@@ -1,0 +1,6 @@
+// V4 static shell only: no Firebase, authentication, ad or user data caching.
+const CACHE='hamster-bakery-shell-v4.0.2';
+const SHELL=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,self.registration.scope).href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('hamster-bakery-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;const scope=new URL(self.registration.scope);const path=u.pathname;const isNav=r.mode==='navigate'&&(path===scope.pathname||path===scope.pathname+'index.html');if(isNav){e.respondWith((async()=>{try{const response=await fetch(r);if(response.ok){const c=await caches.open(CACHE);await c.put(SHELL[0],response.clone())}return response}catch(_){return (await caches.match(SHELL[0]))||new Response('Offline',{status:503})}})());return}if(SHELL.slice(1).includes(u.href)){e.respondWith(caches.match(r).then(x=>x||fetch(r)));}});
