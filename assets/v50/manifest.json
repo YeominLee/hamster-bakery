@@ -2867,11 +2867,19 @@
       ],
       "state": null,
       "path": "assets/v50/acquisitions/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Delivery company "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Delivery company ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6732ca5a90a4b3b01845fb5c209d5dfd8464650b48c68d1eb140c760e4ae352b"
     },
     {
       "group": "acquisitions",
@@ -2883,11 +2891,19 @@
       ],
       "state": null,
       "path": "assets/v50/acquisitions/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dessert brand "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dessert brand ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "72b8edba15b280a7031359b27f95564ff2047276552b6fda1da7e4491397f8f1"
     },
     {
       "group": "acquisitions",
@@ -2899,11 +2915,19 @@
       ],
       "state": null,
       "path": "assets/v50/acquisitions/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hotel chain "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hotel chain ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ba5b42a05761183da15f31129a1c8b3068d34f92e89191e29d198f5a50f3f776"
     },
     {
       "group": "projects",
@@ -2915,11 +2939,19 @@
       ],
       "state": null,
       "path": "assets/v50/projects/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe lab "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe lab ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "91af8a26bc749b6f629d276192c8806cf93cba50df6d75f74d1e0426fdffddd6"
     },
     {
       "group": "projects",
@@ -2931,11 +2963,19 @@
       ],
       "state": null,
       "path": "assets/v50/projects/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Staff training "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Staff training ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fa9cd0fa19c5d171a4b8fe218fd0e352710d1d168314289261ede71aa006c147"
     },
     {
       "group": "projects",
@@ -2947,11 +2987,19 @@
       ],
       "state": null,
       "path": "assets/v50/projects/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Global marketing "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Global marketing ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bd9b49b0952720bc1c3cce9182b7e15ed182ee7f312706823c3730aaa3d57932"
     },
     {
       "group": "projects",
@@ -2963,11 +3011,19 @@
       ],
       "state": null,
       "path": "assets/v50/projects/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Logistics automation "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Logistics automation ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "594da9d6f436def36d64522e651bed4d2133e05e2989b5b13f9b4ec496a7030d"
     },
     {
       "group": "stocks",
@@ -2979,11 +3035,19 @@
       ],
       "state": null,
       "path": "assets/v50/stocks/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Wheat "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Wheat ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "97c88b3413e0ce7e63c668aa45d4d10c30b9fa89379df894561c1f140e765ad2"
     },
     {
       "group": "stocks",
@@ -2995,11 +3059,19 @@
       ],
       "state": null,
       "path": "assets/v50/stocks/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster Dairy "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster Dairy ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c31c6402ea28ee465319781051b2488b06c898e42394e7ea741fc99283e9718e"
     },
     {
       "group": "stocks",
@@ -3011,11 +3083,19 @@
       ],
       "state": null,
       "path": "assets/v50/stocks/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Bakery Tech "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Bakery Tech ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e6a8b668867a73ca25c6dc20ba58aa408dac1c59af22b99df222742d64964048"
     },
     {
       "group": "stocks",
