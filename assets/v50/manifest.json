@@ -6328,11 +6328,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/cupcake.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cupcake "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cupcake ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f99de0645588ff8e9867c102e5e4264cf462b98749431db5bda4307724b93b7f"
     },
     {
       "group": "icons",
@@ -6343,11 +6351,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/diamond.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. diamond "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. diamond ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a3908b24ac1850879e27f5e4cef6cec04c2622fffd4ac17c19a3d603a15bbea9"
     },
     {
       "group": "icons",
@@ -6373,11 +6389,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/flour.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. flour "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. flour ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "1735315934df30cfc0cf4d6285f52dc65779820ee799f20815e563f3cc94b853"
     },
     {
       "group": "icons",
