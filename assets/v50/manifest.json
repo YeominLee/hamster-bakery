@@ -4667,11 +4667,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/68.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Windows 🌤️"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Windows 🌤️",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "09d64411b8bd4f54cdb3a2d9239aaf2385b25daff4c4c7f00c56521e4af13204"
     },
     {
       "group": "furniture",
@@ -4683,11 +4691,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/69.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Windows 🌈"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Windows 🌈",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4940080642f5f9e9ccb40a6fb83f7a952e04839aa5188a6c04b9cdbdee9b460d"
     },
     {
       "group": "furniture",
@@ -4699,11 +4715,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/70.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Windows 🏡"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Windows 🏡",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "388367ff4f32108d938548c3bbc898d3e609dee1e53cd4125acbca10ad72ee4f"
     },
     {
       "group": "furniture",
@@ -4715,11 +4739,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/71.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Windows 🌃"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Windows 🌃",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "257e46bd3c78e934b8f8cb55b75c87c158cd2ab33895f0ef063f141f3d230251"
     },
     {
       "group": "furniture",
@@ -4731,11 +4763,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/72.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Windows 🏰"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Windows 🏰",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "870335d8f29de9b469f012ae2283e10ec3296be376be2957f5d3c6c865856732"
     },
     {
       "group": "furniture",
@@ -4747,11 +4787,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/73.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Windows 🌇"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Windows 🌇",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a84cc82c2828d9773ea4956aa9e29421fc0a7a8aa1868b17c4101bca43494084"
     },
     {
       "group": "furniture",
@@ -4763,11 +4811,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/74.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Windows 🌌"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Windows 🌌",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "481767b709827bcbb91b736d32938689b161f448ff3ac286f8befa8680ad2dbb"
     },
     {
       "group": "furniture",
@@ -4779,11 +4835,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/75.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Wallpaper 🧱"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Wallpaper 🧱",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "b3d83793da7c10f0588ab0f7677bb45264a02a034a25df7c0af7a7b4808e1d45"
     },
     {
       "group": "furniture",
@@ -4795,11 +4859,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/76.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Wallpaper 🌸"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Wallpaper 🌸",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "097a5d90902eb7213d007c319f620205e67ff03085090f09917ebfd52ecb8d2a"
     },
     {
       "group": "furniture",
@@ -4811,11 +4883,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/77.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Wallpaper 🍃"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Wallpaper 🍃",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "86bbc7a0778fc4a0eb37dd0a6feb77d4c56a8849157a723a1d1f8bf7240e1626"
     },
     {
       "group": "furniture",
