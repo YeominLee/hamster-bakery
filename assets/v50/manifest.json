@@ -3107,11 +3107,19 @@
       ],
       "state": null,
       "path": "assets/v50/stocks/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster Logistics "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster Logistics ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a0b65ac463ed316e1639ce6a83aaffea22fdce3d715622d228ec0556bee11395"
     },
     {
       "group": "stocks",
@@ -3123,11 +3131,19 @@
       ],
       "state": null,
       "path": "assets/v50/stocks/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster Hotels "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster Hotels ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ed7677b9fb99d77ff2731b300ede5b5a6e3401df9e97cfa81583abd3f4da76b1"
     },
     {
       "group": "stocks",
@@ -3139,11 +3155,19 @@
       ],
       "state": null,
       "path": "assets/v50/stocks/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Smart Oven "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Smart Oven ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "828ce12320c7b586247dc866f84ed1d71b9d4f167dce73e4116032523bebd3de"
     },
     {
       "group": "competitions",
@@ -3155,11 +3179,19 @@
       ],
       "state": null,
       "path": "assets/v50/competitions/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Neighborhood Croissant Cup "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Neighborhood Croissant Cup ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d0d9bef7edf0999c990f52433e70eb8afca183598ce800adb45dc77ada9ebede"
     },
     {
       "group": "competitions",
@@ -3171,11 +3203,19 @@
       ],
       "state": null,
       "path": "assets/v50/competitions/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Signature Dessert Show "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Signature Dessert Show ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "537de6f51360b6f2f6458cf27c356e0a47f3db4eedc0ad86849315d6654b619e"
     },
     {
       "group": "competitions",
@@ -3187,11 +3227,19 @@
       ],
       "state": null,
       "path": "assets/v50/competitions/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. World Baking Championship "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. World Baking Championship ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7f1f477d0fdc430723bcf8c8b63b61097de9f4156511e3644237ade39e362d84"
     },
     {
       "group": "competitions",
@@ -3203,11 +3251,19 @@
       ],
       "state": null,
       "path": "assets/v50/competitions/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Busan Baking Festival "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Busan Baking Festival ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3c736afe49e25dc7b97980094dd7f41aaaf22c9a3655f50db8cfa1e662f0a09f"
     },
     {
       "group": "competitions",
@@ -3219,11 +3275,19 @@
       ],
       "state": null,
       "path": "assets/v50/competitions/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Paris Pâtisserie Cup "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Paris Pâtisserie Cup ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "42831456e8a603cc8ec545f99e3617217182c0532ae95e0248d6eb14390e80a5"
     },
     {
       "group": "competitions",
@@ -3235,11 +3299,19 @@
       ],
       "state": null,
       "path": "assets/v50/competitions/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Galactic Baking Final "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Galactic Baking Final ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e1c79d01861edf5b2ee9cbd0c914aeda9d8800898fd4141815273009bc443fbb"
     },
     {
       "group": "tools",
@@ -3251,11 +3323,19 @@
       ],
       "state": null,
       "path": "assets/v50/tools/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. mixerDesc "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. mixerDesc ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "38bdc83f5609ad3b4be3650628e0e72c275f04fedc2a9b681038532d576bbc59"
     },
     {
       "group": "tools",
