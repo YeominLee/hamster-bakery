@@ -16,7 +16,7 @@
         768,
         768
       ],
-      "review": "pending",
+      "review": "approved",
       "status": "generated",
       "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker adorable hamster plump golden heart tuft, teal apron and toque standing smiling",
       "original": [
@@ -40,7 +40,7 @@
         768,
         768
       ],
-      "review": "pending",
+      "review": "approved",
       "status": "generated",
       "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker adorable hamster plump golden heart tuft, teal apron and toque knead dough on a board reference idle.png",
       "original": [
@@ -64,7 +64,7 @@
         768,
         768
       ],
-      "review": "pending",
+      "review": "approved",
       "status": "generated",
       "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker adorable hamster plump golden heart tuft, teal apron and toque cheering with finished bake reference idle.png",
       "original": [
@@ -1031,7 +1031,7 @@
         1254,
         1254
       ],
-      "hash": "f1e83ed1e0b95080280367e40eef56793241bbf0657f28200b1d8e49126641ca"
+      "hash": "095bbf31ecfb76f4a9137cc4c1cb3026219913de225031e5c24e3e412eba09ca"
     },
     {
       "group": "hamsters",
@@ -1043,11 +1043,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/14/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster adorable hamster round caramel mane ruby crown stamp royal biscuits reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster adorable hamster round caramel mane ruby crown stamp royal biscuits reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "de5d8ece7a563119e8d77107ed7954edd04e99b23057b5f9a58603dca7c73638"
     },
     {
       "group": "hamsters",
@@ -1059,11 +1067,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/14/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster adorable hamster round caramel mane ruby crown cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster adorable hamster round caramel mane ruby crown cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bf725d116ba915c5ce9d4ac867d81f253593845563d5f4faec20c724de271105"
     },
     {
       "group": "hamsters",
@@ -1075,11 +1091,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/15/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster adorable hamster tall black white blaze sleek tuxedo standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster adorable hamster tall black white blaze sleek tuxedo standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "1e68fe4aa2ac3efdadbfb6f05544790e5df25f4b9c3a3358162e1bbbc44cdb2e"
     },
     {
       "group": "hamsters",
@@ -1091,11 +1115,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/15/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster adorable hamster tall black white blaze sleek tuxedo slice bagel reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster adorable hamster tall black white blaze sleek tuxedo slice bagel reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "877b0b493275953bac6a334e7e8e6b0b3d41f43bb5ea93bcc5f74711c8f6f9a4"
     },
     {
       "group": "hamsters",
@@ -1107,11 +1139,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/15/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster adorable hamster tall black white blaze sleek tuxedo cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster adorable hamster tall black white blaze sleek tuxedo cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "118086e39c3b346234875486feeaa331c78626630f9932c112687acb1357337c"
     },
     {
       "group": "breads",
@@ -1128,7 +1168,7 @@
         768,
         768
       ],
-      "review": "pending",
+      "review": "approved",
       "status": "generated",
       "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant macro bakery photography, detailed crumb, crust and ingredients",
       "original": [
@@ -1147,11 +1187,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Baguette macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Baguette macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d3c7cd0f149c019bf94ef01b564318588c2e9f7ea03c6edde62b3057c8dd29cd"
     },
     {
       "group": "breads",
@@ -1163,11 +1211,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Pretzel macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Pretzel macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e0559f06b4cb76f7565bff62cd7d0be6808eda62df3ca3877d8f4eb9abd7d72e"
     },
     {
       "group": "breads",
@@ -1179,11 +1235,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Milk bread macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Milk bread macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8e5b696f9235014acac9f7bb14163e8ee71385e10fb99fe47ff2cb8660866ff9"
     },
     {
       "group": "breads",
@@ -1195,11 +1259,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry donut macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry donut macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9bd4a0eda5480e15e4866a41bee7ec65598cb481b0d735891b377a8cc4b27bb3"
     },
     {
       "group": "breads",
@@ -1211,11 +1283,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Cupcake macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Cupcake macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "81ffd7c1d7083292c855aabcd2a76d43b1818daab79e339c61952edf61f45b56"
     },
     {
       "group": "breads",
