@@ -2155,11 +2155,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/12.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Crystal chandelier isometric diorama, price 650000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Crystal chandelier isometric diorama, price 650000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7cf063373a0e0a14e009e7cbaa9b9e28176f2e3ac90e6bc4af1328866cea7191"
     },
     {
       "group": "luxury",
@@ -2171,11 +2179,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/13.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Velvet express train isometric diorama, price 30000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        512
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Velvet express train isometric diorama, price 30000000",
+      "original": [
+        1536,
+        1024
+      ],
+      "hash": "226c225d68b087de13c94a6a0cde3e5d2551c006bd8c7875aae8bf3be77aee95"
     },
     {
       "group": "luxury",
@@ -2187,11 +2203,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/14.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private helicopter isometric diorama, price 15000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private helicopter isometric diorama, price 15000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2bc9cc373b2635cd833266ae4a68691c8a68a4bfcf083a576e56197921c1ef49"
     },
     {
       "group": "luxury",
@@ -2203,11 +2227,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/15.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Mint vintage roadster isometric diorama, price 1800000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        512
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Mint vintage roadster isometric diorama, price 1800000",
+      "original": [
+        1536,
+        1024
+      ],
+      "hash": "2f785fbe573d07efb7b250b13b011fd0dc38ec61f7066a3eea9786fa57a8d385"
     },
     {
       "group": "luxury",
@@ -2219,11 +2251,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/16.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Alpine snow chalet isometric diorama, price 48000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Alpine snow chalet isometric diorama, price 48000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "87a036d00bfd0181e5088a7c9d57cb863ce61c22b932f7caf88a7e36ab82558c"
     },
     {
       "group": "luxury",
@@ -2235,11 +2275,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/17.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal bakery palace isometric diorama, price 2500000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal bakery palace isometric diorama, price 2500000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6af83a164c52984d76a305b81c6ee3f24616823628fc2ef8820f193eea3e6912"
     },
     {
       "group": "luxury",
@@ -2251,11 +2299,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/18.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Ocean private aquarium isometric diorama, price 4500000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Ocean private aquarium isometric diorama, price 4500000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c7234a8d571fb0076b9c6c0909881eae276e7e05d810f7a6d240071cba6e697d"
     },
     {
       "group": "luxury",
@@ -2267,11 +2323,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/19.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Secret rose garden isometric diorama, price 160000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Secret rose garden isometric diorama, price 160000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9ac90abdad307018d265817a3b5158ec099ab87c48886becd260192d8525a8f0"
     },
     {
       "group": "luxury",
@@ -2283,11 +2347,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/20.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden art museum isometric diorama, price 350000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden art museum isometric diorama, price 350000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f84d8fa4eb3b088a926f611d49d284a1777c5fcd4f77c88f3c30194f34af29d2"
     },
     {
       "group": "luxury",
@@ -2299,11 +2371,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/21.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Orbital bakery isometric diorama, price 18000000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Orbital bakery isometric diorama, price 18000000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "885f349172443dc8c75d73b9c858358f5917b9155a2ae569adf514bae0a8d8fc"
     },
     {
       "group": "luxury",
