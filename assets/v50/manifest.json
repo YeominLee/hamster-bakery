@@ -6098,11 +6098,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/butter.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. butter "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. butter ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ae348ee36e902b1a921ad65b024de188e3de5f0664d3a34d43d1d312f70d83c8"
     },
     {
       "group": "icons",
@@ -6113,11 +6121,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/cake-slice.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cake-slice "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cake-slice ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "638f520c9ef03e6eb4288704b39082e8a294aa2932aceee94ee6f4fe0ae7b4f5"
     },
     {
       "group": "icons",
@@ -6128,11 +6144,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/cat.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cat "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cat ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e871f111d0b5d8dd208990a86755d0a38b49d6ea7c4666c36311a7477fe8ec11"
     },
     {
       "group": "icons",
@@ -6143,11 +6167,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/chair.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. chair "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. chair ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d4f4fb9141c12e939e4905cde228019605cfc623e7610f87671e6bbe6952ee06"
     },
     {
       "group": "icons",
@@ -6158,11 +6190,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/chocolate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. chocolate "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. chocolate ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "dc09857197e89153c8a9e80fa187ea5f7644bf2066454e5d0db55ed5a9b9e3bc"
     },
     {
       "group": "icons",
@@ -6173,11 +6213,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/coffee.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. coffee "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. coffee ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4b39616065834d013093044d67eff93aa88022cd30501b0832a50f7dd065cd56"
     },
     {
       "group": "icons",
@@ -6188,11 +6236,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/coin.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. coin "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. coin ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e9bd416330295e30c558281c9c73ab8d14a05a56f7c567450e5eabdb5e2dc796"
     },
     {
       "group": "icons",
@@ -6203,11 +6259,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/cookie.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cookie "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. cookie ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8820912540c5080ffaf21dd1ec8f54163ff5df027313901c4f994897e3b48b82"
     },
     {
       "group": "icons",
@@ -6218,11 +6282,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/croissant.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. croissant "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. croissant ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7513072f578691d17a1d6eb2253cf3c6270ffebc1525a8e047ec7c2a03deab7a"
     },
     {
       "group": "icons",
@@ -6233,11 +6305,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/crown.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. crown "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. crown ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cc84188d5b048fa44babe9de00292249bbbee4f821100b80e993d53397519c7e"
     },
     {
       "group": "icons",
