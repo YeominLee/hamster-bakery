@@ -5147,11 +5147,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/88.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Floor 🧊"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Floor 🧊",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "977e701e5ca5d60ee2a841b4fb8f245dacc33462aa02b4b468c187e95bb88a89"
     },
     {
       "group": "furniture",
@@ -5163,11 +5171,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/89.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Floor 🟪"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Floor 🟪",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a92bedcc9d1a1ca22773a7a52bcbcf2ec747bfc6d15f9568a3b6a407928e9788"
     },
     {
       "group": "furniture",
@@ -5179,11 +5195,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/90.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Floor 🧱"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Floor 🧱",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a6604d199ee3bc98d13cc6b8345386bcfec146efcbe7d9cf05004b4d2792af4b"
     },
     {
       "group": "furniture",
@@ -5195,11 +5219,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/91.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Floor 🌑"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Floor 🌑",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7f2e0c53cd8b2e532b2ca81e853bb767b1624eefc567d5572084d0ce5ab225c9"
     },
     {
       "group": "furniture",
@@ -5211,11 +5243,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/92.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Floor ♦️"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Floor ♦️",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5cd0a8136d7d70771b3dbf26e0aa3b0c22cefbbfde255fb3a4f31e656941c861"
     },
     {
       "group": "furniture",
@@ -5227,11 +5267,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/93.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Floor 🟨"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Floor 🟨",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "75737f94c81e67f15b1f454f010c084d75e45bbe83833d6f11f7931758b2c5d7"
     },
     {
       "group": "furniture",
@@ -5243,11 +5291,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/94.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Floor ⭐"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Floor ⭐",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6d3e2a3724fc4a7d98437110ebc6662cf82ba60cd375508343ce4049ddaab4ef"
     },
     {
       "group": "furniture",
@@ -5259,11 +5315,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/95.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Art 🖼️"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Art 🖼️",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c7ebf130e50be01dac1b124a01401529e31a6446342c6c2b6bc488b949051ac9"
     },
     {
       "group": "furniture",
@@ -5275,11 +5339,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/96.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Art 🎨"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Art 🎨",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "0b054f2492ee2443badeb7a1afae30fa790e6736ce3a3817b2d2890448637f81"
     },
     {
       "group": "furniture",
@@ -5291,11 +5363,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/97.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Art 🪷"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Art 🪷",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3f3e02c0905f9bdbd10c949311154f820aaeffc576a6709b508b35fe37e63bc3"
     },
     {
       "group": "furniture",
