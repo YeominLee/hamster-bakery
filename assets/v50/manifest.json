@@ -4907,11 +4907,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/78.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Wallpaper 💧"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Wallpaper 💧",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "859577f3a4908c2cb80d0935edfeeb6d6191e04b30e49275357dc00f2d39dfd8"
     },
     {
       "group": "furniture",
@@ -4923,11 +4931,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/79.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Wallpaper 🪻"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Wallpaper 🪻",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "338ae0c77e690440092052208cb9082e581da1c7bb411bd11da71a52485c14c3"
     },
     {
       "group": "furniture",
@@ -4939,11 +4955,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/80.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Wallpaper 🧱"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Wallpaper 🧱",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c5711a7d49c93bb682b61e6f46d91e42b4f473a7274b16be8c69414ba9c4e43b"
     },
     {
       "group": "furniture",
@@ -4955,11 +4979,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/81.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Wallpaper 🌙"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Wallpaper 🌙",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6f57c6b1bef0c856bb9c23167b5c564aa7e818f4f54e9de702fdc31b48b5ab20"
     },
     {
       "group": "furniture",
@@ -4971,11 +5003,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/82.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Wallpaper ⚜️"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Wallpaper ⚜️",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "793cf93a979c66ed8953e915445aef5aa771cb4f6d0f4be50f20b4a0807b3ad2"
     },
     {
       "group": "furniture",
@@ -4987,11 +5027,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/83.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Wallpaper ✨"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Wallpaper ✨",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c9d138557321e79cedb88cd004d9f9aa636065aae9d8cc0e731135dbbab75de9"
     },
     {
       "group": "furniture",
@@ -5003,11 +5051,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/84.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Wallpaper 🌌"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Wallpaper 🌌",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4d05e3c6bc78c68625cd5c46075bca9108ab2141b6e93dc36bb1756df0db1d80"
     },
     {
       "group": "furniture",
@@ -5019,11 +5075,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/85.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Floor 🪵"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Floor 🪵",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ca9e76e7960d87220fed57d0df9585e09017a39fff155d1e2c924b19f753ff88"
     },
     {
       "group": "furniture",
@@ -5035,11 +5099,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/86.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Floor 🧶"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Floor 🧶",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cd540ef256a1ffdee1621bcdee81f38b0d047a6dbd64f4a7b6cb3faefc3b369d"
     },
     {
       "group": "furniture",
@@ -5051,11 +5123,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/87.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Floor 🍂"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Floor 🍂",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "b3ec66b4d03746345b0f094bb9e814ebb0765c3755bd4944ddd71680cb173c5f"
     },
     {
       "group": "furniture",
