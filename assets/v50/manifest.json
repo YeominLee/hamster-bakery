@@ -2627,11 +2627,19 @@
       ],
       "state": null,
       "path": "assets/v50/property/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Skyscraper "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Skyscraper ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e0f6ae469220afd0e8f99abcc742fd966902e58062907719521cd60ae8f607dd"
     },
     {
       "group": "branches",
@@ -2643,11 +2651,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Busan "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Busan ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9ce4c89eb130ba5c5dcbf3f52e3781e167e9b8fa2d5337d9c3a865cd47c7a719"
     },
     {
       "group": "branches",
@@ -2659,11 +2675,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Seoul "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Seoul ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "32414578e22146f41f18534dd2f908528589db8359e6d889b97265caab558e3a"
     },
     {
       "group": "branches",
@@ -2675,11 +2699,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moscow "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moscow ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "26c902c3612e6ef83aa3d59e6bd74aa539bd180f72856805f791fad5c7606b8c"
     },
     {
       "group": "branches",
@@ -2691,11 +2723,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tokyo "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tokyo ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ae39054fa6f13e66eb82f138cde3572573e9465a0c03555c0f609b99e976b8fa"
     },
     {
       "group": "branches",
@@ -2707,11 +2747,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sydney "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sydney ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "398f1e7a765c652458ce96f77ce2765e065381d2110ddb8e4055f7279ba38ca5"
     },
     {
       "group": "branches",
@@ -2723,11 +2771,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Paris "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Paris ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "06bc0732f19ac5c5c40784327df0a4b4512ffd28f034f873d7ac425e7ca86d04"
     },
     {
       "group": "branches",
@@ -2739,11 +2795,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. New York "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. New York ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9e74043127fd1e8746a9421daba412fe03be99967fa365aed8f2ed3dff8d7985"
     },
     {
       "group": "branches",
@@ -2755,11 +2819,19 @@
       ],
       "state": null,
       "path": "assets/v50/branches/7.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Singapore "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Singapore ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8724ab1b0b4a8f1532e0a41b408e3c30235a016699ee04eab12dcf42309b7695"
     },
     {
       "group": "acquisitions",
@@ -2771,11 +2843,19 @@
       ],
       "state": null,
       "path": "assets/v50/acquisitions/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wheat farm "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wheat farm ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fce9b47d37d7ecc798845b330f6284ee680c2509a67cfb1ae9e986c1e90478b8"
     },
     {
       "group": "acquisitions",
