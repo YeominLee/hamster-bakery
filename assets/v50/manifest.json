@@ -539,11 +539,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/7/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster adorable hamster fluffy pearl star hairpin dimpled cheeks glaze donuts reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster adorable hamster fluffy pearl star hairpin dimpled cheeks glaze donuts reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "74f6eb8eb1bc90c6d185b41a5591c9c8f455c20fdc32f0dddb7a18344a4d2cca"
     },
     {
       "group": "hamsters",
@@ -555,11 +563,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/7/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster adorable hamster fluffy pearl star hairpin dimpled cheeks cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster adorable hamster fluffy pearl star hairpin dimpled cheeks cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d662246091fddf84f6951c143008032d5b236c04d4e772835ead730ced4d72d8"
     },
     {
       "group": "hamsters",
@@ -595,11 +611,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/8/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker adorable hamster chestnut curly moustache suspenders place chocolate chips on cookies reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker adorable hamster chestnut curly moustache suspenders place chocolate chips on cookies reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "64284a0bc61bd43626802e1f1d62ffe4770e6a9ea085e439bc567b74521ad65c"
     },
     {
       "group": "hamsters",
@@ -611,11 +635,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/8/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker adorable hamster chestnut curly moustache suspenders cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker adorable hamster chestnut curly moustache suspenders cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "17fb21ab0c9af9ca3900503cfd77b9afcab508d95c5d8054c70e387d517c42ff"
     },
     {
       "group": "hamsters",
@@ -627,11 +659,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/9/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Explorer Hamster adorable hamster athletic striped tan bushy brows khaki vest standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Explorer Hamster adorable hamster athletic striped tan bushy brows khaki vest standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "094e0950b7b927837445d1d59d7f8ab2f7272c0f15c9444ae8f592cd0eac3081"
     },
     {
       "group": "hamsters",
@@ -675,11 +715,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/10/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flower Fairy adorable hamster tiny champagne down rose wreath standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flower Fairy adorable hamster tiny champagne down rose wreath standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3e0d77a719099cf1ee76cd245f9621d7920447e3ab14973266f8c43aefbd1d03"
     },
     {
       "group": "hamsters",
@@ -723,11 +771,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/11/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dough Artisan adorable hamster stocky cinnamon plush square snout striped smock standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dough Artisan adorable hamster stocky cinnamon plush square snout striped smock standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3ff1acf3322ff0aec0ca5152310ab25b4b065decac5b209c211e916e5e5e3c35"
     },
     {
       "group": "hamsters",
@@ -771,11 +827,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/12/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wizard Hamster adorable hamster black longhair pointed violet hat pale eyebrows standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wizard Hamster adorable hamster black longhair pointed violet hat pale eyebrows standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "06f95875c6f68f8741bf0fb401734e02874a3bb43b31b79162c3275967d26e4a"
     },
     {
       "group": "hamsters",
@@ -819,11 +883,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/13/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Apron Chef adorable hamster oval ivory satin amber eyes gold apron standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Apron Chef adorable hamster oval ivory satin amber eyes gold apron standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a458fbfd19cb31d33df8b8d9c95a81c0b50efd617e813ed3e8ee369371818994"
     },
     {
       "group": "hamsters",
@@ -867,11 +939,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/14/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster adorable hamster round caramel mane ruby crown standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster adorable hamster round caramel mane ruby crown standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f1e83ed1e0b95080280367e40eef56793241bbf0657f28200b1d8e49126641ca"
     },
     {
       "group": "hamsters",
