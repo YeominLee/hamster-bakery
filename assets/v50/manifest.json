@@ -323,11 +323,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/4/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster adorable hamster small sable freckles berry scarf arrange blueberries on tart reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster adorable hamster small sable freckles berry scarf arrange blueberries on tart reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "eb5f698ce440684b805e8b52fc9e81e92a6b32c07b5a9959802411bda9403226"
     },
     {
       "group": "hamsters",
@@ -339,11 +347,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/4/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster adorable hamster small sable freckles berry scarf cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster adorable hamster small sable freckles berry scarf cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "0cbeb3dd699ce06ef6705d711a7ecc5ad179742818a4d28f9810b3e394e7b757"
     },
     {
       "group": "hamsters",
@@ -355,11 +371,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/5/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master adorable hamster broad russet wiry brow leather bib standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master adorable hamster broad russet wiry brow leather bib standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "94888e413720cd4705e48804713843a56f1b67e6d83d45da6d39b948cc3a7008"
     },
     {
       "group": "hamsters",
@@ -371,11 +395,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/5/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master adorable hamster broad russet wiry brow leather bib slide baguette on peel reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master adorable hamster broad russet wiry brow leather bib slide baguette on peel reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e386a55d45a28c5ce3fced26575df36d76a69b679f3dde7da2c5150585bb458b"
     },
     {
       "group": "hamsters",
@@ -387,11 +419,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/5/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master adorable hamster broad russet wiry brow leather bib cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master adorable hamster broad russet wiry brow leather bib cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "706c6a07b93077426d733eb5ebf00bccc2da3aad8930411fcf51f35ecfb2bd27"
     },
     {
       "group": "hamsters",
@@ -403,11 +443,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/6/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar adorable hamster slim silver speckled spectacles lab coat standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar adorable hamster slim silver speckled spectacles lab coat standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5751a26760287e08cb1d7d51a0f77305ef09c0aef44312e3c9721178e2a13ea8"
     },
     {
       "group": "hamsters",
@@ -419,11 +467,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/6/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar adorable hamster slim silver speckled spectacles lab coat weigh sourdough starter reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar adorable hamster slim silver speckled spectacles lab coat weigh sourdough starter reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3bf39c6d87f7414c18b9269a6271482dabea7de829be1c66e91837fec3e252c4"
     },
     {
       "group": "hamsters",
@@ -435,11 +491,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/6/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar adorable hamster slim silver speckled spectacles lab coat cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar adorable hamster slim silver speckled spectacles lab coat cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "772001f15bbdc63f170055ef852409af7e72aabf1c653e31db41623c85d377dc"
     },
     {
       "group": "hamsters",
@@ -451,11 +515,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/7/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster adorable hamster fluffy pearl star hairpin dimpled cheeks standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster adorable hamster fluffy pearl star hairpin dimpled cheeks standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "89da1382ec8d2a05e7e2b83043ba2904af83db2cc6cf1781f25bb4c86a6d49bc"
     },
     {
       "group": "hamsters",
@@ -499,11 +571,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/8/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker adorable hamster chestnut curly moustache suspenders standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker adorable hamster chestnut curly moustache suspenders standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "409477a4fbf3f9eeb76cb1a3c7a575dbcf49cb952d7731e833d85836913f9006"
     },
     {
       "group": "hamsters",
