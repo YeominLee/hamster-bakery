@@ -1547,11 +1547,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Premium milk bagel macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Premium milk bagel macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "78e781d0471dc9dc6e71e6ff6455923855ee2b504ae64ea82e3ffb7de6698a92"
     },
     {
       "group": "breads/signature",
@@ -1563,11 +1571,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/7.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Double chocolate cookie macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Double chocolate cookie macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3168919010ea0ac33bc3daa4b4388280f5313a471f0d6dcc266cfd8a9574b4a5"
     },
     {
       "group": "breads/signature",
@@ -1579,11 +1595,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/8.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden apple pie macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden apple pie macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "dacde90b455dc8931c5f8cc68d39dc00854a3c4569af0705043a43aa402aaf40"
     },
     {
       "group": "breads/signature",
@@ -1595,11 +1619,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/9.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Signature strawberry cake macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Signature strawberry cake macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bb54206ec9dcb483069fa8d65c97f4fd77a24e1077583b39b0b2d275c56efe16"
     },
     {
       "group": "breads/signature",
@@ -1611,11 +1643,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/10.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Paris royal croissant macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Paris royal croissant macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2bca7b468cb26e24cb9df622c3f5fc6aa30fda622cae782d3d8ec3f2dacb345d"
     },
     {
       "group": "breads/signature",
@@ -1627,11 +1667,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/11.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moscow snow cupcake macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moscow snow cupcake macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2cdedfa7c711dfa82682e78c182ae9fa036cb0be6dc880b6c5970f299138c6ee"
     },
     {
       "group": "breads/signature",
@@ -1643,11 +1691,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/12.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. World expo apple pie macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. World expo apple pie macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "97894cf58a9b074480ed97e1509b11f8e697bf0d7e708667a546403121f17349"
     },
     {
       "group": "breads/signature",
@@ -1659,11 +1715,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/13.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Empire crown cake macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Empire crown cake macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c272d34d47f892f20babb4ab4f2ab2dffdf33dac2a0f23a316906c1b5669554f"
     },
     {
       "group": "ingredients",
@@ -1803,11 +1867,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Owner villa isometric diorama, price 120000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Owner villa isometric diorama, price 120000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4e4be12be86ba72a2f1b2eb79290a24dd2faf2a932bc57686bb4a4beae2c1fd7"
     },
     {
       "group": "luxury",
@@ -1819,11 +1891,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster supercar isometric diorama, price 850000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        512
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Hamster supercar isometric diorama, price 850000",
+      "original": [
+        1536,
+        1024
+      ],
+      "hash": "6d249e5e5fa200aef768a0f01f413cbf94e584770a080ee21020a2c47f18858d"
     },
     {
       "group": "luxury",
