@@ -1307,11 +1307,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Bagel macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Bagel macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fa3deb938f47c8172051899caa7827e83d085d3fececeda9195300d0d2cc5f68"
     },
     {
       "group": "breads",
@@ -1323,11 +1331,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/7.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Butter cookie macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Butter cookie macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8bcc63d0a7af6eb3d0b2576a6c938bcdca26d8601f05ab7e95852de4d6c178b1"
     },
     {
       "group": "breads",
@@ -1339,11 +1355,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/8.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Apple pie macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Apple pie macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "99ff55a8e22bd882ea2fee3d7f9158733000e2fdde7f9fe0c8008876c7d3b6b5"
     },
     {
       "group": "breads",
@@ -1355,11 +1379,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/9.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry cake macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry cake macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2be67572a5754b103fc450f67f5f36f8d536e6ea2fdf6ba0413ee7871e36cd31"
     },
     {
       "group": "breads/signature",
@@ -1371,11 +1403,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden butter croissant macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden butter croissant macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6e48b1759e3ee39e92ad8fab8d417973a8629118e94f4b3e3c75dc7e135d5983"
     },
     {
       "group": "breads/signature",
@@ -1387,11 +1427,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Milk baguette macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Milk baguette macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4721b9325e782aa83eae5a0bc65e334378f202fa37412b6e6f369b58135b962a"
     },
     {
       "group": "breads/signature",
@@ -1403,11 +1451,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal sweet pretzel macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal sweet pretzel macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8886ce31126bb334a5fee12934f419c558d194eae22dc337d7d9d00f93b17169"
     },
     {
       "group": "breads/signature",
@@ -1419,11 +1475,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Double butter loaf macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Double butter loaf macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bc2660f2a8f9880d79f6cd2a5e20e9c38d33730e6c054d17b8fcc39675a3b366"
     },
     {
       "group": "breads/signature",
@@ -1435,11 +1499,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry festival donut macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry festival donut macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a86582932ec2e640bc5dadc4d6f64cd4fe54d07a35a03990795eb847777b809e"
     },
     {
       "group": "breads/signature",
@@ -1451,11 +1523,19 @@
       ],
       "state": null,
       "path": "assets/v50/breads/signature/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry cream cupcake macro bakery photography, detailed crumb, crust and ingredients"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry cream cupcake macro bakery photography, detailed crumb, crust and ingredients",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "29e8d61bee3b5906768da1f000061d198a022b991dc4b9cf50f0c8fbe235df33"
     },
     {
       "group": "breads/signature",
