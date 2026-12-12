@@ -19,7 +19,8 @@
       const icon = document.createElement('span');
       icon.className = 'hb41-icon';
       const img = document.createElement('img');
-      img.src = new URL(catalog[hit[1]] + '.svg', base).href;
+      img.loading = "lazy";
+      img.src = window.v50Files?.["icons/"+catalog[hit[1]]] || new URL(catalog[hit[1]] + '.svg', base).href;
       img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.decoding = 'async';
       const text = document.createElement('span'); text.className = 'hb41-icon-text'; text.textContent = hit[0];
       // Failed assets remain readable; original text is never removed from textContent.

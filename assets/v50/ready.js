@@ -1,0 +1,1 @@
+window.v50Files={"hamsters/0/idle":"assets/v50/hamsters/0/idle.webp","hamsters/0/baking":"assets/v50/hamsters/0/baking.webp","hamsters/0/celebrate":"assets/v50/hamsters/0/celebrate.webp","breads/0":"assets/v50/breads/0.webp"};
