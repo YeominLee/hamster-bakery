@@ -1915,11 +1915,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private yacht isometric diorama, price 9000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        702
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private yacht isometric diorama, price 9000000",
+      "original": [
+        1312,
+        1199
+      ],
+      "hash": "ead6897f9f0a6efc600ff7d82ddac48992f731680867744ca1539c58acd907fb"
     },
     {
       "group": "luxury",
@@ -1931,11 +1939,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private jet isometric diorama, price 80000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private jet isometric diorama, price 80000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ad66b177e64898cab2b30ee3971ac20046277e4f1c424e035bb343c3d740b7ef"
     },
     {
       "group": "islands",
@@ -1947,11 +1963,19 @@
       ],
       "state": null,
       "path": "assets/v50/islands/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private island isometric diorama, price 750000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Private island isometric diorama, price 750000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4292c56bc9db0a7149ee2a5241e55f5e086ad98fb34a7f59b21d0114ce2326b6"
     },
     {
       "group": "luxury",
@@ -1963,11 +1987,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moon villa isometric diorama, price 6000000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moon villa isometric diorama, price 6000000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5a76577532e57094895c34f27ac154e114d73585a0439186f91293f51f5a672a"
     },
     {
       "group": "luxury",
@@ -1979,11 +2011,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Gold classic watch isometric diorama, price 25000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Gold classic watch isometric diorama, price 25000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fe52a854315c0b760ecfe533e502ce84e910951b2030c6b207b31fc326d3a527"
     },
     {
       "group": "luxury",
@@ -1995,11 +2035,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/7.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal gold crown isometric diorama, price 500000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal gold crown isometric diorama, price 500000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fa87436cfd7abc5c03b167a6c2458f815921a478b5efda13ebc02e4c390e20d5"
     },
     {
       "group": "luxury",
@@ -2011,11 +2059,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/8.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Aurora diamond necklace isometric diorama, price 2500000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Aurora diamond necklace isometric diorama, price 2500000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a7132f0b4c1ad8bd7308865f7730d89a87ad8874d95daabf6271641bc965cfa7"
     },
     {
       "group": "luxury",
@@ -2027,11 +2083,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/9.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Rose couture bag isometric diorama, price 80000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Rose couture bag isometric diorama, price 80000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f4f11258003c97fb674e9d030d1d75fb85fa3d4829314f783020f3ae734367ae"
     },
     {
       "group": "luxury",
@@ -2043,11 +2107,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/10.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden espresso machine isometric diorama, price 240000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden espresso machine isometric diorama, price 240000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "11371d6ead1652603e40d705f1771915d8a00f74b2e0be3e8b76786b0057ae8d"
     },
     {
       "group": "luxury",
@@ -2059,11 +2131,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/11.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Concert grand piano isometric diorama, price 1200000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Concert grand piano isometric diorama, price 1200000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e04a2228dd5073dffc78b54f30897eff54a193b495b8383e3e006578cc2c6d1f"
     },
     {
       "group": "luxury",
