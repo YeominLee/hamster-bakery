@@ -1739,11 +1739,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flour "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flour ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d67cd6de0c5420d53276a4daced7edb4ebdb44c1c1eaa50e017f47147442532f"
     },
     {
       "group": "ingredients",
@@ -1755,11 +1763,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Egg "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Egg ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e0a8917e4bdbf0e6454ef83443966943443d0142bb8eea3440402348ee867aac"
     },
     {
       "group": "ingredients",
@@ -1771,11 +1787,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Butter "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Butter ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "373c0b12cc868a200940c795cc8e0edfc9def636fa704b5a22ee898ae4e32099"
     },
     {
       "group": "ingredients",
@@ -5387,11 +5411,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/98.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Art 🌅"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Art 🌅",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "b7835ba703fc09acffa6b626b0ea67ac2e41258e8a1cafecd944a5c81271e844"
     },
     {
       "group": "furniture",
@@ -5403,11 +5435,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/99.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Art 🎭"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Art 🎭",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7322417d059c689d0ec0ffc7573dc143328bd9dce72ce6a87bf7436e7e20c1f8"
     },
     {
       "group": "furniture",
@@ -5419,11 +5459,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/100.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Art 🗿"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Art 🗿",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d19af22fe237109fafa75b68674c43110f75b743e08f16b16c88fe8cf6259b16"
     },
     {
       "group": "furniture",
@@ -5435,11 +5483,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/101.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Art 🌙"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Art 🌙",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "79bfab4e123f1cbde48e8b598d96bccc93e9cdf2d2cb5d1acff59024aa56c183"
     },
     {
       "group": "furniture",
@@ -5451,11 +5507,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/102.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Art 🖼️"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Art 🖼️",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bb4485467f2d70e2663bd7aac420a4f395fdaafe8be14d2a43c280cb64c893e7"
     },
     {
       "group": "furniture",
@@ -5467,11 +5531,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/103.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Art 🏅"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Art 🏅",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5c0b0d1195c61aeff52c766ff94c9f9e871bb44bb99b882f2e5488046e3a8842"
     },
     {
       "group": "furniture",
@@ -5483,11 +5555,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/104.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Art 🌌"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Art 🌌",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ab827ed93bfa5ac6b962f1ffe4d59657f2d0d94990a9f4b43bba2e3e7530b3ca"
     },
     {
       "group": "icons",
