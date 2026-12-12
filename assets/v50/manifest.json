@@ -3347,11 +3347,19 @@
       ],
       "state": null,
       "path": "assets/v50/tools/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. counterDesc "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. counterDesc ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9e76863ca73fcad1712a1b88ff8053ab4a22ba24cf7cdc3aeff417c2ec271a60"
     },
     {
       "group": "tools",
@@ -3363,11 +3371,19 @@
       ],
       "state": null,
       "path": "assets/v50/tools/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. turboDesc "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. turboDesc ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ac2a33048ce044f01d1a95ff80e5ca5f58342e5c402b21b129d9edf026512a0d"
     },
     {
       "group": "furniture",
@@ -5898,11 +5914,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/apple-pie.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. apple-pie "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. apple-pie ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d21fb391554e8fcba375b543872e6e21114821a7791914ac09657b002321cd73"
     },
     {
       "group": "icons",
@@ -5913,11 +5937,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/apple.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. apple "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. apple ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6401558b98fe43cadbe7f0be2df8b98d00c0a7ca9d152c40cb6fea4d9b3cdf8c"
     },
     {
       "group": "icons",
@@ -5928,11 +5960,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/bagel.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. bagel "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. bagel ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8a9e6c8d1e435aa9feeb318cf82999b2852eb2babb6992554b2f0cd44efbc2c1"
     },
     {
       "group": "icons",
@@ -5943,11 +5983,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/baguette.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. baguette "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. baguette ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3c129bca55a53277f29b60a1bd5ed307c1f783242f9edccd6f2ce13deb76e6d9"
     },
     {
       "group": "icons",
@@ -5958,11 +6006,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/bear.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. bear "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. bear ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6b3d22f5d0d2c718678ca068ba3c4dc5f77ddf6bfa4e8a74ba238994ddbfa9ea"
     },
     {
       "group": "icons",
@@ -5973,11 +6029,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/berry-donut.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. berry-donut "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. berry-donut ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a574c6011bffd3f691bf6b643c5e2c890e4545e1ae57116ef32e057452a5794d"
     },
     {
       "group": "icons",
@@ -5988,11 +6052,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/books.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. books "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. books ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "522b3727960a32af84ea0999eaf8ba1c5f94d9e16745e6a923a333af09774201"
     },
     {
       "group": "icons",
@@ -6003,11 +6075,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/bronze-medal.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. bronze-medal "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. bronze-medal ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "082ddffa415914706a1e622dde7f5428018f40f0d2cdfbbece4236b23a6c05b6"
     },
     {
       "group": "icons",
