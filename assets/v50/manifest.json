@@ -3467,11 +3467,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/18.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Garden 💐"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sky Garden 💐",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5b99ae86456a0d2e33c25fe594d01132a14283db35743bbbee6e8b99500da715"
     },
     {
       "group": "furniture",
@@ -3483,11 +3491,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/19.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Garden 🪷"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Lavender Garden 🪷",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ded5d7f9c4f5e55ac5c1b4ccc5be72a58190fc65b91a3c49e97bfdb2d26ef160"
     },
     {
       "group": "furniture",
@@ -3499,11 +3515,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/20.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Garden 🌺"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Garden 🌺",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "920ce16982048d5f8b2c5192132e0da417d84db8019334cb31f70ba06548e710"
     },
     {
       "group": "furniture",
@@ -3515,11 +3539,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/21.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Garden 🍄"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Moonlight Garden 🍄",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bfcb34d672905b785d74522d9055f66a7f900e3572bd2524df16d628a08b45e0"
     },
     {
       "group": "furniture",
@@ -3531,11 +3563,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/22.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Garden ⛲"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Garden ⛲",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c9196570a4dbbbc70a54a13ff0e8917e07e3cd74739085b3a5ba3fdbb32c19dc"
     },
     {
       "group": "furniture",
@@ -3547,11 +3587,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/23.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Garden 🌹"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Garden 🌹",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6eb36ae745baa650997762b2d16c1f009ceabd9e5bd4d5f9d924999c0cbb36f2"
     },
     {
       "group": "furniture",
@@ -3563,11 +3611,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/24.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Garden 🦋"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Starlight Garden 🦋",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c9e39cec6842d2dd3729a3a2738a26e6c99343988a621e09dac56545f619c8ed"
     },
     {
       "group": "furniture",
@@ -3579,11 +3635,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/25.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Ornaments 🧸"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Ornaments 🧸",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "1c27d0463c1d4e7ea1ee8f503d9e5dfee2d3b6dd9f886d50d3025fb75e037152"
     },
     {
       "group": "furniture",
@@ -3595,11 +3659,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/26.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Ornaments 🐰"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Ornaments 🐰",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6026de69e6f0c4e46d838708b2051290c8edae90bdb7daa50dbda46b88dcc35f"
     },
     {
       "group": "furniture",
@@ -3611,11 +3683,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/27.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Ornaments 🐱"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Ornaments 🐱",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "31f922e970b83e68b930fb819bc5e0ec35cdbda568ad1598487761bf3ca3d518"
     },
     {
       "group": "furniture",
