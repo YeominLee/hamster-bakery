@@ -83,11 +83,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/1/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker adorable hamster round shaggy cream sleepy eyes moon cap standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker adorable hamster round shaggy cream sleepy eyes moon cap standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "15ccad060fe6a825e498bf00caf814506553d086bc722ff8af9fe00bf5b1bb0d"
     },
     {
       "group": "hamsters",
@@ -99,11 +107,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/1/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker adorable hamster round shaggy cream sleepy eyes moon cap brush milk loaf reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker adorable hamster round shaggy cream sleepy eyes moon cap brush milk loaf reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "1b3030bc7fb92362484c154213ce9735197def7a85666ec449781f30fdae7bea"
     },
     {
       "group": "hamsters",
@@ -115,11 +131,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/1/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker adorable hamster round shaggy cream sleepy eyes moon cap cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker adorable hamster round shaggy cream sleepy eyes moon cap cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5d0f32d51cd120e9d1ac980ea994c75d3aaad15140b0fbffbbd41f506eb301ff"
     },
     {
       "group": "hamsters",
@@ -131,11 +155,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/2/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef adorable hamster petite white silky pointed cheeks pink beret standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef adorable hamster petite white silky pointed cheeks pink beret standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cdc887e2a4009f9b3a4b355570afec486d58075b0819aa7b2d073cc51d1f30e3"
     },
     {
       "group": "hamsters",
@@ -147,11 +179,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/2/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef adorable hamster petite white silky pointed cheeks pink beret pipe cream on strawberry cake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef adorable hamster petite white silky pointed cheeks pink beret pipe cream on strawberry cake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "55bbf51f63522f59b46bb8ff9f7c4a1e3982ecd7fb5659c2e38770ed413f6f41"
     },
     {
       "group": "hamsters",
@@ -163,11 +203,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/2/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef adorable hamster petite white silky pointed cheeks pink beret cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef adorable hamster petite white silky pointed cheeks pink beret cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3542885c3150e87fc022b7d669ee2a546f293b8c0dadfd390aacf8cc7b53275f"
     },
     {
       "group": "hamsters",
@@ -179,11 +227,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/3/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster adorable hamster pear shaped grey velvet wide ears blue mitts standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster adorable hamster pear shaped grey velvet wide ears blue mitts standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "95c538b7a2a73716ecaa845f29cf6e1a3d4a165ab654b1888bef80838ec3060d"
     },
     {
       "group": "hamsters",
@@ -195,11 +251,19 @@
       ],
       "state": "baking",
       "path": "assets/v50/hamsters/3/baking.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster adorable hamster pear shaped grey velvet wide ears blue mitts pull croissants from oven reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster adorable hamster pear shaped grey velvet wide ears blue mitts pull croissants from oven reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "635b3b84f6143b4726a76c0efb199a11a5c69a97901289268d4261c5937ba1da"
     },
     {
       "group": "hamsters",
@@ -211,11 +275,19 @@
       ],
       "state": "celebrate",
       "path": "assets/v50/hamsters/3/celebrate.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster adorable hamster pear shaped grey velvet wide ears blue mitts cheering with finished bake reference idle.png"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster adorable hamster pear shaped grey velvet wide ears blue mitts cheering with finished bake reference idle.png",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "eb6cf34d1f202e1d3da95c2ab2676070401c929874025bf0dd0e9dfede044f6d"
     },
     {
       "group": "hamsters",
@@ -227,11 +299,19 @@
       ],
       "state": "idle",
       "path": "assets/v50/hamsters/4/idle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster adorable hamster small sable freckles berry scarf standing smiling"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster adorable hamster small sable freckles berry scarf standing smiling",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8da07c994b4ad3547a5d84c44b26dd35046bcfd3beb6fe17ff7fa7cadf858852"
     },
     {
       "group": "hamsters",
