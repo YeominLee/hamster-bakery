@@ -2395,11 +2395,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/22.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Diamond gold oven isometric diorama, price 150000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Diamond gold oven isometric diorama, price 150000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6d46ee169e313f5825a5e9c56d27fc434b351378323d6fed18d1ce659791ad4a"
     },
     {
       "group": "luxury",
@@ -2411,11 +2419,19 @@
       ],
       "state": null,
       "path": "assets/v50/luxury/23.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Crystal luxury cruise isometric diorama, price 1200000000"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Crystal luxury cruise isometric diorama, price 1200000000",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d6e32bc7272e2361e1d6cd4be522b752864e97b35c5311d853c6f7ec63d47eef"
     },
     {
       "group": "property",
@@ -3019,11 +3035,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Plant 🪴"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Plant 🪴",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "77bc4b2406626e993ca4d67e0260e64b0ed7d02842bfb237004b8646e45afb3c"
     },
     {
       "group": "furniture",
@@ -3035,11 +3059,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tulips 🌷"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tulips 🌷",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "47d8cf6d4f10320b26617e00ceed4b2fcc150af778c6a6abb525fb020c89d116"
     },
     {
       "group": "furniture",
@@ -3051,11 +3083,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Teddy 🧸"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Teddy 🧸",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "0a77e171a731b74ebdfe402c44a679d9687cfc58d1690064f2aeb889a50b7d76"
     },
     {
       "group": "furniture",
@@ -3067,11 +3107,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Ribbon 🎀"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Ribbon 🎀",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c0969a9419ed47a1b33985ce5cc08f48e0a693fdf0b3d5b1948cb9ed068a8626"
     },
     {
       "group": "furniture",
@@ -3083,11 +3131,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Star lamp 🌟"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Star lamp 🌟",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9c8bb51d2caede9fbdbce4354feb3c6c1908fc2e4138e15d65fc5b17aad9e194"
     },
     {
       "group": "furniture",
@@ -3099,11 +3155,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Plants 🪴"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Classic Plants 🪴",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5f1d37c62763dc37e3d5f8ed3b186f0ab765821d0e8e65fd89b515cad316dcba"
     },
     {
       "group": "furniture",
@@ -3115,11 +3179,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Plants 🌵"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Plants 🌵",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c198f6a4bb1c07b65a590b4e3a3fbde2eac7720979ac7b322a4c28873d43d72a"
     },
     {
       "group": "furniture",
@@ -3131,11 +3203,19 @@
       ],
       "state": null,
       "path": "assets/v50/furniture/7.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Plants 🌿"
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Matcha Plants 🌿",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bf492e5cedb08ceeaf0e1fb4d964cd79901485f35f40436acb2cf78f08a2401f"
     },
     {
       "group": "furniture",
