@@ -1811,11 +1811,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Milk "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Milk ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "1f06d013cc5ba7bcf45d4f201ca54b11a7d17355a20f5d23b7d2da154612c03f"
     },
     {
       "group": "ingredients",
@@ -1827,11 +1835,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6b388d9a8eda6696c37c5c373076f72af66f0965def463147852173450fb5c6e"
     },
     {
       "group": "ingredients",
@@ -1843,11 +1859,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Chocolate "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Chocolate ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c0ac7df5a9497565e89d93ce241a6178e9ce56cfa5493480d2b14b03b6ea373d"
     },
     {
       "group": "ingredients",
@@ -1859,11 +1883,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Apple "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Apple ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "049e7fa8704a66826cab5b455cd9e5a7ea4d47e63463c31fcc89effcede290d3"
     },
     {
       "group": "ingredients",
@@ -1875,11 +1907,19 @@
       ],
       "state": null,
       "path": "assets/v50/ingredients/7.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sugar "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sugar ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "013487fb995f2459337daf4e67412d7543d1a962d1a6fa6ee1333842412b7f9d"
     },
     {
       "group": "luxury",
@@ -2467,11 +2507,19 @@
       ],
       "state": null,
       "path": "assets/v50/property/0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Small shop "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Small shop ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "42e31ca31a16cfc90ee9414f08a28653fe061da3944758c1fcc74ac5fe3e9739"
     },
     {
       "group": "property",
@@ -2483,11 +2531,19 @@
       ],
       "state": null,
       "path": "assets/v50/property/1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Apartments "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Apartments ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "61a007bdfaf81e484fef72d3b57245a93bb1cf59373a109143dfa6a6788756b3"
     },
     {
       "group": "property",
@@ -2499,11 +2555,19 @@
       ],
       "state": null,
       "path": "assets/v50/property/2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Office building "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Office building ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "0c0a9986e6dbb6bb3d6c50acbe3926c82e472d6f258f34c7d389cc33ba58db5b"
     },
     {
       "group": "property",
@@ -2515,11 +2579,19 @@
       ],
       "state": null,
       "path": "assets/v50/property/3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Mall "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Mall ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "391cf3dd55711f95703fdd687739d9f297158c62def04cef7c059212605212c1"
     },
     {
       "group": "property",
@@ -2531,11 +2603,19 @@
       ],
       "state": null,
       "path": "assets/v50/property/4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Luxury hotel "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Luxury hotel ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bd3bcba185a06c7a7bdb05bb1bc096ebf2d5964fda193a92056deeae569ca96c"
     },
     {
       "group": "property",
