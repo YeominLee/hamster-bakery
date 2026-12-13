@@ -7018,11 +7018,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/silver-medal.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. silver-medal "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. silver-medal ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "dc983e59855d3855bfeda689e6d81bfb6a978a797223e0c1b58d83d607289e53"
     },
     {
       "group": "icons",
@@ -7033,11 +7041,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/sofa.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. sofa "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. sofa ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5285d376a7a7fb752784a377584a01b98893a6498176b5b616dba694a74a1909"
     },
     {
       "group": "icons",
@@ -7048,11 +7064,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/sparkles.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. sparkles "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. sparkles ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "dbad61f0e2e01cb53bbd97d38339c39f8324ea1bbbf936ea2e0fbf7fb8962a42"
     },
     {
       "group": "icons",
@@ -7063,11 +7087,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/star-lamp.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. star-lamp "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. star-lamp ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e3ce1acabf2e44a54a8f487fdea20af725ad7179ebd85bc83111f4e2c2657425"
     },
     {
       "group": "icons",
@@ -7078,11 +7110,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/star.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. star "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. star ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9601dbbcf1ae623716c971082938c5709a0aae80aee32b3da97cde3f33b41999"
     },
     {
       "group": "icons",
@@ -7093,11 +7133,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/strawberry.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. strawberry "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. strawberry ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5ebd1b00b0ef41ff5050fbbaac21fdf1a07bcf5951cd508f0b199386c841e646"
     },
     {
       "group": "icons",
@@ -7108,11 +7156,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/sugar.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. sugar "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. sugar ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c57f0a1509c3ed76c39f44fa95fb7783e1785f58513c31829854db0d153b557a"
     },
     {
       "group": "icons",
@@ -7123,11 +7179,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/supercar.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. supercar "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. supercar ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "eba499d10002fe3dc377308e0fcd93bd4fad402fef184f92476251de87be23fb"
     },
     {
       "group": "icons",
@@ -7138,11 +7202,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/teddy.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. teddy "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. teddy ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e27a0aad4523a0c809e0ef6215ff5ee674d1af61d1ef535a61985f063bc203e0"
     },
     {
       "group": "icons",
@@ -7153,11 +7225,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/trophy.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. trophy "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. trophy ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2b254a8d69c9f8f7780b28e26ff25dccf71e768f1c074363d1eedf9728c2ce83"
     },
     {
       "group": "icons",
