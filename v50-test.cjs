@@ -103,6 +103,9 @@ async function check(){
    check(festival.checkIn(date)&&s.streak===1,'missed day')
    s=fresh()
    s.kitchenRecipe=0;s.kitchenStage=2;s.kitchenHits=shapeGoal()
+   check(missions.reduce((sum,m)=>sum+dailyPay(m[3]),dailyPay(250))===640,'daily sum')
+   newOrder(0)
+   check(craftPay(order(0),true)>order(0).reward*2,'handmade pay')
    check(startSpecialBake(),'oven')
    const {start,end,qty}=s.job
    check(festival.controlHeat(start+.75*(end-start))&&!festival.controlHeat(start),'single heat attempt')
@@ -113,10 +116,17 @@ async function check(){
    const now=Date.now()
    check(enterCompetition(0,now),'contest entry')
    contestNeeds(0).forEach((count,i)=>{for(let j=0;j<count;j++)contestAdd(i,now)})
-   for(let j=0;j<50&&s.empire.contest.stage<3;j++)contestAction(now+4000)
+   for(let j=0;j<50&&s.empire.contest.stage<3;j++)contestAction(now+4000,foldSide(s.empire.contest))
    const done=now+4000+contestOvenMs(0)
    contestAction(done)
    check(finishContest(0,done+500)&&!finishContest(0,done+510)&&s.empire.compWins[0]===3&&s.gold===1200,'gold medal')
+   check(enterCompetition(0,now),'repeat entry')
+   const c=s.empire.contest
+   c.stage=2
+   contestAction(now,1-foldSide(c))
+   check(c.hits===0&&c.penalty===65,'fold penalty')
+   c.stage=4;c.ovenScore=350
+   check(finishContest(0,now+5000)&&s.gold===1350,'repeat gold')
   }finally{s=prior;$('celebrate').hidden=true;render.prev='';render()}
  })
  console.log('attendance, title, pass, manual bonuses and contest passed')
@@ -125,13 +135,14 @@ async function check(){
  let signed=false
  social.sdk={A:{signInWithEmailAndPassword:async(_,email,pass)=>{signed=email==='test@example.invalid'&&pass==='sample'}},
  F:{collection(){},query(){},orderBy(){},limit(){},doc(){},getDoc:async()=>({exists:()=>false}),
- getDocs:async()=>({docs:[{id:'sample',data:()=>({nick:'Test',score:123})}]})}}
+ getDocs:async()=>({docs:[{id:'sample',data:()=>({nick:'Test',score:123})},{id:'other',data:()=>({nick:'Baker',score:112})}]})}}
  $('socialEmail').value='test@example.invalid'
  $('socialPassword').value='sample'
  await socialAuthAction(false)
  if(!signed||$('socialPassword').value)throw Error('auth')
  social.user={uid:'sample'}
  await socialRank()
+ if(leaderboardRows().filter(r=>r.real).length!==1||!leaderboardRows().some(r=>r.real&&r.name==='Baker'))throw Error('mixed board')
  if(social.rows[0].p.score!==123||!$('socialBoard').textContent)throw Error('rank')
  Object.assign(social,previous)
  })

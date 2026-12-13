@@ -21,7 +21,7 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 #v4Calendar .v4-day:last-child{background:#ffdf92;border-color:#d4a23d}
 #giftChoices,#titleShelf{padding:12px;margin:12px 0;background:linear-gradient(115deg,#fff8e6,#ffedcc);border:1px solid #ead0a5;border-radius:14px;font-size:14px}
 #giftChoices select,#titleShelf select{width:100%;margin:8px 0;padding:10px;border:1px solid #d8b583;border-radius:10px;background:#fffdf8;color:#592f18}
-#wornTitle{position:absolute;top:8px;left:8px;z-index:4;background:#60332c;color:#ffebba;font-size:12px;font-weight:bold;border:1px solid #f2c766;padding:5px 10px;border-radius:30px;pointer-events:none}
+
 #scene.festivalFrame{outline:3px solid #ebb948;box-shadow:0 0 0 6px #a96418,0 4px 14px #ddac55}
 @media(max-width:380px){body .ordercard{grid-template-columns:1fr}}
 
@@ -30,3 +30,28 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 #heatControl{min-height:48px;margin:6px 0;touch-action:none}
 #workArt #workPhoto{animation:none}
 #workArt{background:linear-gradient(120deg,#9e5b33,#f1c37a,#9b5a35)}
+
+#needGrid:not(:empty){display:flex;flex-wrap:wrap;justify-content:center;gap:3px 14px;padding:12px;background:repeating-linear-gradient(#fff6df 0 29px,#eedbbb 29px 30px);border:1px solid #dec399;box-shadow:0 3px 0 #e3c79f;border-radius:4px}
+#needGrid .needchip{border:none;padding:0;background:none;line-height:30px;font-size:14px;font-weight:700}
+#needGrid .done{color:#386744;text-decoration:line-through}
+#scene .counter{position:relative;z-index:3;display:grid;justify-items:center;padding:9px 6px;gap:6px;background:linear-gradient(#b6723b,#764020 14%,#5a2b17);border-top:4px solid #f4bd79;pointer-events:none}
+#scene .counter .hint{position:static;transform:none;margin:0;padding:0;background:none;border:none;color:#ffedce;box-shadow:none;font-size:13px}
+#wornTitle{position:relative;border:2px solid transparent;border-radius:24px;padding:5px 26px;font-weight:800;letter-spacing:.04em;font-size:14px;color:#fff6c4;background:linear-gradient(110deg,#722d18 30%,#ad6027 49%,#722d18 70%) padding-box,linear-gradient(115deg,#f7bd48,#fffdeb,#f39a20,#fffde0,#edbd52) border-box;background-size:280% 100%;box-shadow:0 0 9px #ffb42c99,inset 0 1px 4px #411705;animation:goldSweep 3s linear infinite}
+#wornTitle:before,#wornTitle:after{content:'✦';position:absolute;top:4px;left:7px;color:#fffce6;text-shadow:0 0 5px #ffdc40;animation:twinkle 1.7s ease-in-out infinite alternate}
+#wornTitle:after{left:auto;right:7px;animation-delay:-1s}
+@keyframes goldSweep{to{background-position:155% 0}}
+@keyframes twinkle{from{transform:scale(.55) rotate(0);opacity:.55}to{transform:scale(1.24) rotate(105deg)}}
+@media(prefers-reduced-motion:reduce){#wornTitle,#wornTitle:before,#wornTitle:after{animation:none}}
+#displayShelf:not(:empty){display:flex;justify-content:space-evenly;align-items:end;width:98%;border-bottom:5px solid #d69c60;box-shadow:0 3px 2px #411f14}
+#displayShelf .placed{position:static;display:block;width:12%;max-width:62px;min-width:0;padding:0;background:transparent!important;box-shadow:none;border:0}
+#displayShelf .itemArt{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 2px #24100599)}
+#scene .interior-overlay{bottom:auto;aspect-ratio:400/290}
+#scene .helpers{position:static;justify-content:center;gap:0}
+#scene .helpers:empty{display:none}
+#scene .helper-art{border-radius:50%;height:32px;width:32px;border:2px solid #efc67c;margin:0 -2px;overflow:hidden}
+#scene .helper-art img{border-radius:50%}
+#scene .counter .hint{cursor:pointer;pointer-events:auto}
+.foldCue{text-align:center;font-size:24px;font-weight:900;color:#763f16;padding:12px;background:#ffe7ac;border-radius:14px}
+#leaderboard .leadrow{display:grid;grid-template-columns:auto 1fr auto;overflow-wrap:anywhere}
+#leaderboard .human{background:#e5f3ff}
+#leaderboard .human small{color:#265a88;font-weight:bold}
