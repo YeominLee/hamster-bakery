@@ -86,6 +86,40 @@ async function check(){
  assert.equal(await p.evaluate(()=>lang),language)
  }
  console.log('languages passed')
+ await p.evaluate(()=>{
+  const prior=s,check=(ok,label)=>{if(!ok)throw Error(label)}
+  try{
+   s=fresh()
+   const date=new Date()
+   date.setDate(date.getDate()-7)
+   for(let i=1;i<=7;i++){
+    date.setDate(date.getDate()+1)
+    check(festival.checkIn(date,0)&&!festival.checkIn(date,0)&&s.streak===i,'daily limit')
+   }
+   s=normalize(JSON.parse(JSON.stringify(s)))
+   check(s.fest.title===8&&s.fest.trim&&s.fest.tickets===1,'day seven')
+   check(festival.redeem(15)&&s.skin===15&&!festival.redeem(14),'one permanent unlock')
+   date.setDate(date.getDate()+2)
+   check(festival.checkIn(date)&&s.streak===1,'missed day')
+   s=fresh()
+   s.kitchenRecipe=0;s.kitchenStage=2;s.kitchenHits=shapeGoal()
+   check(startSpecialBake(),'oven')
+   const {start,end,qty}=s.job
+   check(festival.controlHeat(start+.75*(end-start))&&!festival.controlHeat(start),'single heat attempt')
+   completeBatch()
+   const before=s.stock[0],pick=festival.target()
+   check(finishWork(end+100,pick)&&!finishWork(end+110,pick)&&s.stock[0]===before+qty+3,'single batch')
+   s=fresh();s.room=2;s.gold=300;s.signatureSeals[0]=1
+   const now=Date.now()
+   check(enterCompetition(0,now),'contest entry')
+   contestNeeds(0).forEach((count,i)=>{for(let j=0;j<count;j++)contestAdd(i,now)})
+   for(let j=0;j<50&&s.empire.contest.stage<3;j++)contestAction(now+4000)
+   const done=now+4000+contestOvenMs(0)
+   contestAction(done)
+   check(finishContest(0,done+500)&&!finishContest(0,done+510)&&s.empire.compWins[0]===3&&s.gold===1200,'gold medal')
+  }finally{s=prior;$('celebrate').hidden=true;render.prev='';render()}
+ })
+ console.log('attendance, title, pass, manual bonuses and contest passed')
  await p.evaluate(async()=>{
  const previous={...social}
  let signed=false

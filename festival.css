@@ -1,0 +1,32 @@
+/* Preserve full silhouettes even inside the compact tiles. */
+body .art-tile .pic{display:block;height:auto;max-height:none;overflow:visible}
+body .tile .bread-thumb,body #signaturePreview,body .luxurycard .galleryArt,body .galleryhero .galleryArt,body #galleryCover{aspect-ratio:1;width:100%;height:auto;object-fit:contain;box-sizing:border-box;padding:5px}
+body #signaturePreview{max-width:240px;margin:auto}
+#interiorItems .tile .bread-thumb,#decorations .tile .bread-thumb{padding:8px}
+body #competitionList .itemArt,body .marketcard>.itemArt,body .trophy .itemArt{display:block;width:min(100%,175px);height:auto;aspect-ratio:1;object-fit:contain;margin:4px auto 10px}
+body .trophyShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body .trophy{border-radius:16px;text-align:center;padding:9px}
+#finance .line:has(>.order-bread-art),#empire .line:has(>.order-bread-art),#empire .line:has(>.itemArt){display:grid;grid-template-columns:minmax(0,1fr) auto}
+body :is(#finance,#empire) .line>:is(.order-bread-art,.itemArt){grid-column:1/-1;width:min(100%,205px);height:auto;aspect-ratio:1;object-fit:contain;float:none;justify-self:center;margin:0;border:0}
+body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:14px;border:1px solid #e9d7bb;border-radius:13px;margin-top:9px}
+.ordercard .dualbtns{grid-column:1/-1}
+.ordercard .ordertimer{font-variant-numeric:tabular-nums;align-self:start}
+#finishChoices:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#finishChoices button{background:#834328;color:white;min-height:52px;touch-action:none}
+#freshTiming{background:#fff0ca;border:1px solid #cf9548;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#v4Calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#v4Calendar .v4-day{display:grid;gap:4px;align-items:center;font-size:12px;overflow-wrap:anywhere}
+.v4-day b{font:700 22px Georgia,serif;color:#92532e}
+.v4-day.done b{color:#477237}
+#v4Calendar .v4-day:last-child{background:#ffdf92;border-color:#d4a23d}
+#giftChoices,#titleShelf{padding:12px;margin:12px 0;background:linear-gradient(115deg,#fff8e6,#ffedcc);border:1px solid #ead0a5;border-radius:14px;font-size:14px}
+#giftChoices select,#titleShelf select{width:100%;margin:8px 0;padding:10px;border:1px solid #d8b583;border-radius:10px;background:#fffdf8;color:#592f18}
+#wornTitle{position:absolute;top:8px;left:8px;z-index:4;background:#60332c;color:#ffebba;font-size:12px;font-weight:bold;border:1px solid #f2c766;padding:5px 10px;border-radius:30px;pointer-events:none}
+#scene.festivalFrame{outline:3px solid #ebb948;box-shadow:0 0 0 6px #a96418,0 4px 14px #ddac55}
+@media(max-width:380px){body .ordercard{grid-template-columns:1fr}}
+
+#workProgress.timedBake{position:relative;height:18px;background:linear-gradient(90deg,#e8ccb0 var(--from),#59ac64 var(--from) var(--to),#e8ccb0 var(--to))}
+#workProgress.timedBake i{transition:none;background:#65311122;border-right:4px solid #432409;border-radius:0}
+#heatControl{min-height:48px;margin:6px 0;touch-action:none}
+#workArt #workPhoto{animation:none}
+#workArt{background:linear-gradient(120deg,#9e5b33,#f1c37a,#9b5a35)}
