@@ -105,7 +105,7 @@ async function check(){
    s.kitchenRecipe=0;s.kitchenStage=2;s.kitchenHits=shapeGoal()
    check(missions.reduce((sum,m)=>sum+dailyPay(m[3]),dailyPay(250))===640,'daily sum')
    newOrder(0)
-   check(craftPay(order(0),true)>order(0).reward*2,'handmade pay')
+   check(craftPay(order(0),true)===54&&craftPay(order(0))===36,'handmade pay')
    check(startSpecialBake(),'oven')
    const {start,end,qty}=s.job
    check(festival.controlHeat(start+.75*(end-start))&&!festival.controlHeat(start),'single heat attempt')
@@ -120,7 +120,13 @@ async function check(){
    check(!festival.finishChain(false)&&!s.fest.fever,'miss ends fever')
    s=fresh();s.room=6;s.empire.properties[0]=10;newOrder(0)
    const skilled=craftPay(order(0),true,true)
-   check(skilled>=30*financials().net&&craftPay(order(0),true,true,true)===skilled*3,'active income floor and triple pay')
+   check(skilled>15*financials().net&&craftPay(order(0),true,true,true)===skilled*3,'skilled pay and fever')
+   s.empire.properties[0]=0
+   check(craftPay(order(0),true,true)===skilled,'investment independent')
+   s.workers=100;s.ovenLevel=100
+   check(craftPay(order(0),true,true)<=skilled*2+1,'bounded bakery boost')
+   s=fresh();newOrder(0)
+   check(craftPay(order(0),true,true)===68,'starter pay')
    s=fresh();s.room=2;s.gold=300;s.signatureSeals[0]=1
    const now=Date.now()
    check(enterCompetition(0,now),'contest entry')

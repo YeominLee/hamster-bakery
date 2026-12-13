@@ -384,12 +384,13 @@ function guestType(id){return id%5===2?1:id%5===4?2:0}
 function newOrder(slot,now=Date.now(),increment=false){if(increment)s.orderIds[slot]=(s.orderIds[slot]+3)%100000000;const id=s.orderIds[slot];s.orderRecipe[slot]=(id+slot)%Math.min(10,s.ovenLevel);s.orderQty[slot]=3+id%5+Math.min(30,Math.floor(s.workers/3));s.orderDue[slot]=now+orderLimit(slot,id)}
 function ensureOrders(now=Date.now()){for(let k=0;k<3;k++){if(s.orderRecipe[k]<0||!s.orderQty[k]||!s.orderDue[k])newOrder(k,now);else if(s.orderDue[k]<=now){if(s.activeOrder===k&&s.kitchenOrderId===s.orderIds[k]){s.combo=0;s.activeOrder=-1;s.kitchenOrderId=-1;msg('orderLostStock')}newOrder(k,now,true)}}}
 function order(slot,now=Date.now()){const id=s.orderIds[slot],i=s.orderRecipe[slot],qty=s.orderQty[slot],type=guestType(id),reward=Math.round((qty*price(i)+18+qty*4)*[1,1.2,1.5][type]),remain=Math.max(0,s.orderDue[slot]-now);return{id,i,qty,reward,type,guest:guests[id%guests.length],remain}}
-// A skilled delivery earns at least 15 seconds of bakery output, excluding investment income.
+// Price craft work by order and tier. Bakery output can double the base, investments cannot inflate it.
 function craftPay(o,perfect=false,skilled=false,hot=false){
- const base=Math.max(Math.round(o.reward*1.5),Math.ceil(financials().bakery*15),Math.round((roomCost()||ROOM_COST[14])/250))
+ const floor=Math.max(o.reward,Math.round((roomCost()||ROOM_COST[14])/500))
+ const base=Math.min(floor*2,Math.max(floor,Math.ceil(financials().bakery*15)))
  const regular=base+(perfect?Math.round(base*.5):0)
  if(!skilled)return regular
- return Math.min(LIMIT,Math.max(Math.round(regular*1.25),Math.ceil(financials().net*30))*(hot?3:1))
+ return Math.min(LIMIT,Math.round(regular*1.25)*(hot?3:1))
 }
 function dailyPay(base){return Math.round(base*Math.max(1,s.room, (roomCost()||ROOM_COST[14])/50000))}
 function deliverOrder(slot,handmade=false,now=Date.now(),freshBake=false,skilled=false,hot=false){if(slot<0||slot>2||s.orderDue[slot]<=now)return false;const o=order(slot,now);if(s.stock[o.i]<o.qty)return false;s.stock[o.i]-=o.qty;const rating=o.remain>=20000?3:o.remain>=8000?2:1;s.lastStars=rating;s.combo=int(s.combo+1,0,100000);s.bestCombo=Math.max(s.bestCombo,s.combo);const bonus=Math.round(o.reward*(Math.min(10,s.combo-1)*.025+(rating===3?.1:0)))+(handmade?craftPay(o,freshBake,skilled,hot):0);if(handmade){rollWeek(now);s.v4.week.orders=int(s.v4.week.orders+1,0,100000);s.empire.handmadeOrders=int(s.empire.handmadeOrders+1);if(freshBake)s.empire.freshOrders=int(s.empire.freshOrders+1)}gold(o.reward+bonus);s.sold=int(s.sold+o.qty);s.daily.sell=int(s.daily.sell+o.qty);s.orders=int(s.orders+1);s.daily.order=int(s.daily.order+1);xp(15+Math.min(100,Math.floor(bonus/20)));newOrder(slot,now,true);if(s.activeOrder===slot&&s.kitchenOrderId===o.id){s.activeOrder=-1;s.kitchenOrderId=-1}msg('orderDone');sound('reward');return true}
