@@ -6788,11 +6788,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/mystery.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. mystery "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. mystery ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3e189bc293ce630f70e95e2765942a21bf8dd180ecd29970a975d108c1416e55"
     },
     {
       "group": "icons",
@@ -6803,11 +6811,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/office.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. office "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. office ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "df8bd6da6c3c7b7354e0d1100ca9dfa018227abece8b732f359776688df79f63"
     },
     {
       "group": "icons",
@@ -6818,11 +6834,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/oven-flame.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. oven-flame "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. oven-flame ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "552046898652473036fe5c7eb84603598056ed47ef225bfd9f5ece863ce4e8fd"
     },
     {
       "group": "icons",
@@ -6833,11 +6857,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/plant.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. plant "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. plant ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d8191c0312471d3ec5de0fcb287f600b981d7cc44efa03b8a2ad93418aa573c0"
     },
     {
       "group": "icons",
@@ -6848,11 +6880,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/pretzel.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. pretzel "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. pretzel ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a00406c00ee3db3541d95f2c1eb56df1abfcf2eb692e54472d3c23eb2013a7d1"
     },
     {
       "group": "icons",
@@ -6863,11 +6903,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/private-jet.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. private-jet "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. private-jet ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d721b87423ecef6cfe9b95e8289f2b4504e331373bef857b1f119a5319d2d381"
     },
     {
       "group": "icons",
@@ -6878,11 +6926,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/rabbit.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. rabbit "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. rabbit ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7fffc3a2ed370bbd6992b3bf24a56a36768069c64ea400cffbdbedf231a0ee5e"
     },
     {
       "group": "icons",
@@ -6893,11 +6949,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/ribbon.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. ribbon "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. ribbon ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "89c4b9f8f21bd14becc774d2d20dd8ab697547dbc7af14e782da1323075e5e41"
     },
     {
       "group": "icons",
@@ -6908,11 +6972,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/rocket.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. rocket "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. rocket ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cc5238f0b8ab2cafee5b6b4791e0dcf310a08b141389779677408f24c6c0dd04"
     },
     {
       "group": "icons",
@@ -6923,11 +6995,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/shop.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. shop "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. shop ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fde88072b0d150a3cc952d44e3607c0de8c91c29e11a7349fd582c766fc248a1"
     },
     {
       "group": "icons",
