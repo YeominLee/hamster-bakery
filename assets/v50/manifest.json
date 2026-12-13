@@ -7248,11 +7248,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/tulip.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. tulip "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. tulip ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a157a890491a6181211919bf42f8438d2f9878751001faf3909283b42ed6d7ba"
     },
     {
       "group": "icons",
@@ -7263,11 +7271,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/watch.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. watch "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. watch ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ba4241a311a262e333a30c94d84469c913f5d6dfac95c55cc492ff43d7dcf03b"
     },
     {
       "group": "icons",
@@ -7278,11 +7294,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/water.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. water "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. water ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "56ced5c251cbd455c4cd11249f5cf7776608c9a6840af74f0d3779816d33af1d"
     },
     {
       "group": "icons",
@@ -7293,11 +7317,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/yacht.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. yacht "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. yacht ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6c080af26e04eabfaa27f6a5636c31198e8e22d505bc188eb15b4cf430a34db0"
     },
     {
       "group": "backgrounds",
@@ -7308,11 +7340,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_WORK0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 0 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 0 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "0c8e970f735580477b67c59dfeb7f7cede63d4b40b690ef3f39de1513223f93d"
     },
     {
       "group": "backgrounds",
@@ -7323,11 +7363,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_WORK1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 1 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 1 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e1e7dcae2c69ac13f7d5f484856550274d771139c894ac67892f2b859f4ac5f3"
     },
     {
       "group": "backgrounds",
@@ -7338,11 +7386,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_WORK2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 2 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 2 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "008bf7a50f43a86943f65ae59d78e6030f84f4f6e7bfb672fbfa71b8146bbb98"
     },
     {
       "group": "backgrounds",
@@ -7353,11 +7409,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_WORK3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 3 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 3 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f38af4e91593cb003479d19256941160f5d25517840a4e8d0f74a3fab0e3b9cd"
     },
     {
       "group": "backgrounds",
@@ -7368,11 +7432,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_WORK4.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 4 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 4 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "a4f26a55a979bf08effa4be700ae56da43d13b9c1c09d8d65e0e1fc64065e988"
     },
     {
       "group": "backgrounds",
@@ -7383,11 +7455,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_WORK5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 5 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_WORK 5 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "09a101299b3fab7a30fdcc9ccf1734232ab8586700477c2f3b784d99800e1867"
     },
     {
       "group": "backgrounds",
