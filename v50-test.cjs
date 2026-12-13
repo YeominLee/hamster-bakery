@@ -3,7 +3,7 @@ const server=require('http').createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
  if(path==='legacy.html')return res.writeHead(200,{'Content-Type':'text/html'}).end(require('child_process').execFileSync('git',['show','backup/pre-v50:index.html'],{maxBuffer:8000000}))
  if(!/^(assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(path)||!fs.statSync(path).isFile())return res.writeHead(404).end()
- res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',svg:'image/svg+xml',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
+ res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
  res.end(fs.readFileSync(path))
 })
 async function check(){
@@ -20,6 +20,67 @@ async function check(){
  await p.goto(new URL('/',p.url()).href)
  assert.equal(await p.evaluate(()=>s.gold),43210)
  console.log('save restored')
+ await p.evaluate(()=>{
+   const check=(ok,why)=>{if(!ok)throw Error(why)}
+   const legacy={...fresh(),workers:8,skin:4}
+   delete legacy.unlockedSkins
+   const migrated=normalize(legacy)
+   check(migrated.skin===4&&migrated.unlockedSkins.join()==='0,1,2,3,4','legacy')
+   check(normalize({...fresh(),workers:100,skin:14}).skin===0,'staff bypass')
+   check(normalize({...fresh(),unlockedSkins:[1,1,-1,99,'2']}).unlockedSkins.join()==='0,1','malformed')
+   const goals=[
+     [14,a=>a.empire.compWins.fill(3)],[12,a=>a.signatureSeals=SIGNATURE_BREADS.map(r=>r[7])],
+     [10,a=>a.empire.luxuryOwned.fill(1,0,12)],[2,a=>a.empire.freshOrders=50],
+     [7,a=>a.empire.compWins=[3,3,3,1,0,0]],[15,a=>a.empire.branches.fill(1)],
+     [1,a=>a.streak=7],[4,a=>a.empire.handmadeOrders=25],[9,a=>a.empire.branches.fill(1,0,3)],
+     [3,a=>a.orders=100],[13,a=>a.signatureSeals.fill(1,0,6)],[8,a=>a.owned=Array.from({length:12},(_,i)=>i)],
+     [6,a=>a.discovered.fill(true)],[11,a=>a.baked=300],[5,a=>a.orders=5]
+   ]
+   for(const [id,complete] of goals){
+     const a=fresh();complete(a);friendAlbum.earn(a)
+     check(a.unlockedSkins.includes(id)&&a.gold===0,'challenge '+id)
+     a.streak=0;a.skin=id
+     check(normalize(a).skin===id,'permanent '+id)
+   }
+   s=fresh();s.tutorialSeen=true;s.gold=9999;save();$('tab-collect').click()
+   const buy=id=>document.querySelector('.friendCard[data-id="'+id+'"] button')
+   check(buy(5).disabled&&s.unlockedSkins.length===1,'insufficient')
+   s.gold=10000;render()
+   const original=window.confirm
+   try{
+     window.confirm=()=>false;buy(5).click()
+     check(s.gold===10000&&s.skin===0,'cancel')
+     window.confirm=()=>true
+     const first=buy(5);first.click();first.click()
+     check(s.skin===5&&s.gold===0&&s.empire.spent===10000,'charge once')
+     for(const [id] of goals){
+       s=fresh();s.gold=1e12;render.prev='';render()
+       const button=buy(id)
+       button.click();button.click()
+       check(s.gold===1e12-s.empire.spent&&s.gold<1e12&&s.skin===id&&s.unlockedSkins.length===2,'purchase '+id)
+     }
+     s=fresh();s.tutorialSeen=true;s.gold=10000;render.prev='';render();buy(5).click()
+   }finally{window.confirm=original}
+ })
+ await p.reload()
+ assert.equal(await p.evaluate(()=>s.skin),5)
+ await p.evaluate(()=>{$('tab-collect').click();document.querySelector('.friendBar button').click()})
+ assert.equal(await p.locator('.friendCard').nth(1).getAttribute('data-id'),'14')
+ for(const lang of ['ko','en','ru']){
+   await p.selectOption('#language',lang)
+   assert.equal(await p.locator('.friendCard').count(),16)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }
+ await p.evaluate(()=>{s.orders=5;s.baked=300;save();render()})
+ await p.locator('.friendCard[data-id="11"] button').tap()
+ assert.equal(await p.evaluate(()=>s.skin),11)
+ await p.evaluate(()=>{s.gold=100000;render()})
+ p.once('dialog',d=>d.accept())
+ await p.locator('.friendCard[data-id="6"] button').tap()
+ assert.deepEqual(await p.evaluate(()=>[s.skin,s.gold]),[6,0])
+ console.log('friend migration, 15 goals, purchases, selection, reload and ranking passed')
+ await p.evaluate(()=>{$('tab-bakery').click()})
+
  for(const language of ['ko','en','ru']){
  await p.selectOption('#language',language)
  assert.equal(await p.evaluate(()=>lang),language)
