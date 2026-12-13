@@ -112,6 +112,15 @@ async function check(){
    completeBatch()
    const before=s.stock[0],pick=festival.target()
    check(finishWork(end+100,pick)&&!finishWork(end+110,pick)&&s.stock[0]===before+qty+3,'single batch')
+   check(s.fest.chain===1&&!festival.finishChain(true)&&festival.finishChain(true),'third perfect triggers fever')
+   s=normalize(JSON.parse(JSON.stringify(s)))
+   check(s.fest.fever===2&&festival.finishChain(true)&&festival.finishChain(true)&&!festival.finishChain(true),'saved fever lasts three batches')
+   check(!festival.finishChain(false)&&s.fest.chain===0,'miss resets chain')
+   s.fest.fever=2
+   check(!festival.finishChain(false)&&!s.fest.fever,'miss ends fever')
+   s=fresh();s.room=6;s.empire.properties[0]=10;newOrder(0)
+   const skilled=craftPay(order(0),true,true)
+   check(skilled>=30*financials().net&&craftPay(order(0),true,true,true)===skilled*3,'active income floor and triple pay')
    s=fresh();s.room=2;s.gold=300;s.signatureSeals[0]=1
    const now=Date.now()
    check(enterCompetition(0,now),'contest entry')

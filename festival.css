@@ -55,3 +55,11 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 #leaderboard .leadrow{display:grid;grid-template-columns:auto 1fr auto;overflow-wrap:anywhere}
 #leaderboard .human{background:#e5f3ff}
 #leaderboard .human small{color:#265a88;font-weight:bold}
+
+#feverMeter{padding:12px 14px;border:1px solid #dfa869;border-radius:14px;margin:10px 0;background:linear-gradient(120deg,#fff7da,#ffebce);color:#763718}
+#feverDots{display:flex;gap:5px;margin:8px 0}
+#feverDots i{flex:1;height:8px;border-radius:8px;background:#77401e29}
+#feverDots .lit{background:linear-gradient(90deg,#ff772c,#fabe21);box-shadow:0 0 6px #ffb530}
+#feverMeter.hot{color:#fff3c8;background:linear-gradient(115deg,#812916,#b44211,#7d1f10);background-size:250% 100%;border-color:#ffb531}
+#feverMeter small{display:block;line-height:1.5;color:inherit}
+@media(prefers-reduced-motion:no-preference){#feverMeter.hot{animation:goldSweep 3s linear infinite}}

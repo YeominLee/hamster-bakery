@@ -8,10 +8,10 @@ const festival=(()=>{
   ['황금 손길','Golden touch','Золотые руки'],['새벽의 단골','Early bird','Ранняя пташка'],
   ['일곱 빛깔 파티셰','Seven-star pâtissier','Кондитер семи звёзд']
  ]
- const fresh=()=>({tickets:0,festivalDay:false,title:-1,trim:false,gift:0,heat:0})
+ const fresh=()=>({tickets:0,festivalDay:false,title:-1,trim:false,gift:0,heat:0,chain:0,fever:0})
  function restore(a,b){
   const v=a.fest||{}
-  b.fest={tickets:int(v.tickets,0,15),festivalDay:v.festivalDay===true,title:Number.isInteger(v.title)?int(v.title,-1,8):-1,trim:v.trim===true,gift:int(v.gift),heat:int(v.heat,0,2)}
+  b.fest={tickets:int(v.tickets,0,15),festivalDay:v.festivalDay===true,title:Number.isInteger(v.title)?int(v.title,-1,8):-1,trim:v.trim===true,gift:int(v.gift),heat:int(v.heat,0,2),chain:int(v.chain,0,2),fever:int(v.fever,0,2)}
   if(!owns(b,b.fest.title))b.fest.title=-1
   return b
  }
@@ -133,6 +133,25 @@ const festival=(()=>{
   sound(s.fest.heat===2?'reward':'tap')
   return true
  }
+ // Count completed batches rather than wall time so reading orders costs no fever.
+ function finishChain(skill){
+  const f=s.fest
+  if(!skill){f.chain=f.fever=0;return false}
+  if(f.fever){f.fever--;return true}
+  if(++f.chain<3)return false
+  f.chain=0;f.fever=2
+  return true
+ }
+ function drawChain(){
+  const {chain,fever}=s.fest,box=$('feverMeter')
+  box.classList.toggle('hot',!!fever)
+  set('feverLabel',fever?tr('피버 ×3 · 남은 횟수 ','FEVER ×3 · Batches left ','ЖАР ×3 · Осталось ')+fever:
+   tr('완벽 제빵 ','Perfect bakes ','Идеальная выпечка ')+chain+' / 3')
+  Array.from($('feverDots').children).forEach((dot,i)=>dot.classList.toggle('lit',i<(fever||chain)))
+  set('feverRule',tr('초록 구간 불 조절 + 제시간에 맞는 토핑! 3연속부터 3회 동안 수제 수당 3배 · 빵 +2. 실수하면 초기화돼요.',
+   'Green heat + correct topping on time. From the third straight success, get triple handmade pay and 2 extra pastries for 3 batches. A miss resets it.',
+   'Зелёная зона и верный декор вовремя. С третьего успеха подряд на 3 партии доплата ×3 и +2 булочки. Ошибка сбрасывает серию.'))
+ }
  function timer(now){
   const stage=s.kitchenStage
   const heat=$('heatControl'),meter=$('workProgress')
@@ -153,5 +172,5 @@ const festival=(()=>{
   const left=Math.max(0,windowMs()-(now-ms))
   set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+t(toppings[pick])+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
  }
- return {controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
+ return {finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
 })()
