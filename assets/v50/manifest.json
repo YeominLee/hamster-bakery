@@ -6374,11 +6374,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/egg.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. egg "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. egg ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "90bb4a13b0e67063b69c8aa5fd5e7fda1fc44209c72b87200f11777dbad6fdcc"
     },
     {
       "group": "icons",
@@ -6412,11 +6420,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/globe.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. globe "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. globe ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5cfa6904f4038ccd7c61f833940343bae77eb2bc72ff290641e55d8133e306a1"
     },
     {
       "group": "icons",
@@ -6427,11 +6443,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/gold-medal.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. gold-medal "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. gold-medal ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "992b59ce54f15a75e7703706fe62ef415524d461a22cedb951a7a492c6c155c2"
     },
     {
       "group": "icons",
@@ -6442,11 +6466,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/graduation.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. graduation "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. graduation ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "df55047720cbf751de1f0775403d0ed462f39c668fa14e6ace8175f5e66b4874"
     },
     {
       "group": "icons",
@@ -6457,11 +6489,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/hamster.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. hamster "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. hamster ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6f02ebc95b99de4ba1a5c9e42a2ea59c94a9e85231ac2649570bdfb92fa3193f"
     },
     {
       "group": "icons",
@@ -6472,11 +6512,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/handbag.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. handbag "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. handbag ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "9b8e8d78130f72078def525cff503373bc342375e5975d7a3af06f31f13d0c57"
     },
     {
       "group": "icons",
@@ -6487,11 +6535,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/house.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. house "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. house ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "356312fdb4491bc8d6f2ca3b58f92561bd775974bc7ee77baafc60eb047b0896"
     },
     {
       "group": "icons",
