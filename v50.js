@@ -27,6 +27,9 @@ const previewArt = (() => {
     return image?.naturalWidth ? image.src : fallback
   }
   function install() {
+    for (const [key,list] of [['REAL_WORK',REAL_WORK],['REAL_BUILDINGS',REAL_BUILDINGS]]) {
+      list.forEach((old,i)=>{list[i]=files['backgrounds/'+key+i] || old})
+    }
     for (const [group,list] of [['breads',BREAD_ART],['breads/signature',SIGNATURE_ART],['luxury',LUXURY_ART],['hamsters',PORTRAITS]]) {
       list.forEach((src,i)=>{
         const key = group==='hamsters' ? group+'/'+i+'/idle' : group==='luxury' && i===4 ? 'islands/4' : group+'/'+i
