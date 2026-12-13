@@ -7478,11 +7478,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_BUILDINGS0.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 0 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 0 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bf9b3397312b616b40ede108dcf015383f26b2260e4220f74761457dbf5fe205"
     },
     {
       "group": "backgrounds",
@@ -7493,11 +7501,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_BUILDINGS1.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 1 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 1 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6b4840609b482cd6f2664df7ca273daf3953ec67ced6016d28bd2765267abbbe"
     },
     {
       "group": "backgrounds",
@@ -7508,11 +7524,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_BUILDINGS2.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 2 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 2 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f916a4d11285866a075c95c601a2082d2de70b952600c48cfd37766aa4fb2955"
     },
     {
       "group": "backgrounds",
@@ -7523,11 +7547,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_BUILDINGS3.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 3 "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BUILDINGS 3 ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "73ff54c2fd5301a42b29a25193d5156fa723b09a88e8b8eb6971f627ab83ed3f"
     },
     {
       "group": "backgrounds",
@@ -7538,11 +7570,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_BACKGROUND.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BACKGROUND "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_BACKGROUND ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "98b86ff1ab94cb48ffd749b4f7ec84143aa30e0c4cde8b326d20ec4911a12d6e"
     },
     {
       "group": "backgrounds",
@@ -7553,11 +7593,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_SLEEP.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_SLEEP "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_SLEEP ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "28a26a3a71e7d22e7cd042173eb96ccacf69edd055e0fa6671417c586e558eb6"
     },
     {
       "group": "backgrounds",
@@ -7568,11 +7616,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/REAL_GALLERY.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_GALLERY "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. REAL_GALLERY ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "fffa5872f7fc0ec78e12d82194cf2eec81a0af4aa115e8aaba4f158d5107dd36"
     },
     {
       "group": "backgrounds",
@@ -7583,11 +7639,19 @@
       ],
       "state": null,
       "path": "assets/v50/backgrounds/app-icon.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. app-icon "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. app-icon ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cb7cd8077569906136a2fa533cba64eed38fb4f2c189e832f92a3daf8479cf5e"
     }
   ],
   "legacy": [
