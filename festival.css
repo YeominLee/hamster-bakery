@@ -63,3 +63,20 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 #feverMeter.hot{color:#fff3c8;background:linear-gradient(115deg,#812916,#b44211,#7d1f10);background-size:250% 100%;border-color:#ffb531}
 #feverMeter small{display:block;line-height:1.5;color:inherit}
 @media(prefers-reduced-motion:no-preference){#feverMeter.hot{animation:goldSweep 3s linear infinite}}
+
+#celebrate[data-effect]:not([data-effect=""]) .celebrate-card{border-color:var(--accent);background:radial-gradient(ellipse at 50% 25%,#fffef7 10%,#fff4dc 75%);box-shadow:0 12px 48px #3c1c1477,0 0 20px var(--accent)}
+#celebrate[data-effect=silver] .celebrate-card{background:linear-gradient(#e1f4ff,#fffdf6)}
+#celebrate[data-effect=fever] .celebrate-card{background:linear-gradient(#ffce86,#fff4df)}
+#celebrate[data-effect]:not([data-effect=""]) .sparkles{color:var(--accent)}
+#celebrate .confetti b{position:absolute;left:calc(50% + var(--x));top:calc(73px + var(--y));line-height:1;color:var(--accent);opacity:0;text-shadow:0 0 5px white;animation:cupRise 1.6s ease-out both}
+#celebrate[data-effect=silver] b{animation-name:cupDrift}
+#celebrate:is([data-effect=gold],[data-effect=fever]) b{animation:cupFlash 1.25s ease-out 2 both}
+#celebrate[data-effect=gold] #celebrateIcon{animation:cupLift .65s ease-out}
+#celebrate .icon,#celebrateClose{position:relative}
+@keyframes cupRise{0%{transform:translateY(24px) scale(.3);opacity:0}35%{opacity:1}100%{transform:translateY(-26px) rotate(80deg);opacity:0}}
+@keyframes cupDrift{0%{transform:translate(-14px,-32px);opacity:0}40%{opacity:1}100%{transform:translate(16px,30px) rotate(145deg);opacity:0}}
+@keyframes cupFlash{0%{opacity:0;transform:scale(.1)}35%{opacity:1;transform:scale(1.28) rotate(70deg)}100%{opacity:0;transform:translateY(34px) scale(.4) rotate(180deg)}}
+@keyframes cupLift{0%{transform:scale(.6) rotate(-16deg)}65%{transform:scale(1.24) rotate(6deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#celebrate[data-effect] #celebrateIcon,#celebrate .confetti b{animation:none}}
+
+#celebrate[data-effect]:not([data-effect=""]) .confetti{height:116px}

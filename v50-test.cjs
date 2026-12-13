@@ -136,6 +136,15 @@ async function check(){
    check(c.hits===0&&c.penalty===65,'fold penalty')
    c.stage=4;c.ovenScore=350
    check(finishContest(0,now+5000)&&s.gold===1350,'repeat gold')
+   for(const [penalty,effect,count] of [[500,'practice',7],[400,'bronze',12],[200,'silver',18],[0,'gold',28]]){
+    s.gold=300
+    enterCompetition(0,now)
+    Object.assign(s.empire.contest,{stage:4,ovenScore:350,penalty})
+    finishContest(0,now+5000)
+    check($('celebrate').dataset.effect===effect&&$('confetti').childElementCount===count,effect)
+   }
+   showCelebrate('','Test','')
+   check(!$('celebrate').dataset.effect&&!$('confetti').querySelector('b'),'clear medal effects')
   }finally{s=prior;$('celebrate').hidden=true;render.prev='';render()}
  })
  console.log('attendance, title, pass, manual bonuses and contest passed')

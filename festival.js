@@ -172,5 +172,34 @@ const festival=(()=>{
   const left=Math.max(0,windowMs()-(now-ms))
   set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+t(toppings[pick])+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
  }
- return {finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
+ const effects={
+  timeout:[4,'·','#97776b',[392,294]],
+  practice:[7,'✧','#a97642',[392,494]],
+  bronze:[12,'✦','#bb5829',[392,494,587]],
+  silver:[18,'✧✦','#497ca3',[494,587,740,988]],
+  gold:[28,'✦✧★','#d88909',[523,659,784,1047,1319]],
+  fever:[22,'✦✧','#ee5112',[659,784,988,1319]]
+ }
+ function chime(kind){
+  if(!Object.prototype.hasOwnProperty.call(effects,kind))return false
+  effects[kind][3].forEach((hz,i)=>tone(hz,.22,.035,i*.085))
+  return true
+ }
+ function burst(root,kind){
+  const [count,marks,color]=effects[kind]
+  const card=root.parentElement
+  card.style.setProperty('--accent',color)
+  card.querySelector('.sparkles').textContent=kind==='timeout'?'· · ·':marks[0]+'  '+marks[marks.length-1]+'  '+marks[0]
+  root.replaceChildren()
+  for(let i=0;i<count;i++){
+   const a=node('b','',marks[i%marks.length])
+   const angle=(i/count)*Math.PI*2
+   a.style.setProperty('--x',Math.round(Math.cos(angle)*(32+i%3*5))+'%')
+   a.style.setProperty('--y',Math.round(Math.sin(angle)*60)+'px')
+   a.style.animationDelay=(i%7)*.07+'s'
+   a.style.fontSize=(12+i%4*3)+'px'
+   root.append(a)
+  }
+ }
+ return {burst,chime,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
 })()
