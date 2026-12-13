@@ -6558,11 +6558,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/kneading.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. kneading "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. kneading ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c005b8723cd163cbd316392908076449befaec67f76bd25aa1e1d7915c2adf9c"
     },
     {
       "group": "icons",
@@ -6573,11 +6581,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/light-bulb.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. light-bulb "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. light-bulb ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "078b3d87730b5c67de45aed070fad43b95fbd3972823681d48ba98959f79dd01"
     },
     {
       "group": "icons",
@@ -6588,11 +6604,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/lock.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. lock "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. lock ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "619059a52ce5094b0632a1c882d0824626f206037f00cebfd6198a744104950b"
     },
     {
       "group": "icons",
@@ -6603,11 +6627,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/medal.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. medal "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. medal ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "b8460939e05f1cd9d321fc93a2450c74f401ec67acb26812c94ade2f31e4a96c"
     },
     {
       "group": "icons",
@@ -6618,11 +6650,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/megaphone.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. megaphone "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. megaphone ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ca9bb4544725ca87416836fbd44dcfd37fc6a6411feca8ff4dbd274cc07e3010"
     },
     {
       "group": "icons",
@@ -6633,11 +6673,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/microscope.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. microscope "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. microscope ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "dbf94f85aea06b9b729ae26c86f1c8df46e5fef856b10cf310e8db98bbbed248"
     },
     {
       "group": "icons",
@@ -6648,11 +6696,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/milk-loaf.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. milk-loaf "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. milk-loaf ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "8c45815a3aeba593da43353ed10ea41abb78f169e0b1344e64ee4edd0329e11a"
     },
     {
       "group": "icons",
@@ -6663,11 +6719,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/milk.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. milk "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. milk ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2562baec6b75a938dad2231917d1feaeb8e2afcdad17e7aad3f6ce46cb0a8872"
     },
     {
       "group": "icons",
@@ -6678,11 +6742,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/mixing-bowl.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. mixing-bowl "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. mixing-bowl ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cd0ecbec20675772bead10763c874eb033ebc0cb86186da7a0b55b77b172de94"
     },
     {
       "group": "icons",
@@ -6693,11 +6765,19 @@
       ],
       "state": null,
       "path": "assets/v50/icons/moon.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. moon "
+      "method": "individual PNG → sharp WebP",
+      "size": [
+        192,
+        192
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. moon ",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "23f9eb050e956f407d58662aa9e39e53497744167433a6f17fbdbff3f7c40a5e"
     },
     {
       "group": "icons",
