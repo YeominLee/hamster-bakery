@@ -149,13 +149,6 @@ main:has(#lesson:not([hidden])){padding-bottom:calc(225px + env(safe-area-inset-
 
 #tutorialModal .tutorial-photo{display:block;margin:auto}
 body .art-tile .bread-thumb{max-width:none}
-#artView{margin:auto;background:#fff4de;color:#5c391f;border:none;padding:10px;width:min(98vw,810px);max-width:98vw;max-height:94dvh;border-radius:22px}
-#artView::backdrop{background:#190c05cd}
-#artView div{display:flex;align-items:center;gap:10px}
-#artView button{border:0;border-radius:14px;min-height:44px;min-width:44px;background:#efdbbd;color:inherit;font-size:22px}
-#artClose{margin-left:auto}
-#artFull{display:block;width:100%;height:min(94vw,76dvh,780px);object-fit:contain}
-body #pageBar #artZoom{font-size:26px;background:#456449;color:white}
 body #bake #heroPortrait{transform-origin:center}
 
 #goalCard{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(108deg,#fff8d8,#f5dfb8);border:1px solid #d8aa68;border-radius:14px;padding:5px 10px;font-size:14px}

@@ -129,37 +129,3 @@ const coach=(()=>{
  function run(){const fn=action;action=null;if(fn){fn();render()}}
  return {intro,stop,start,refresh,run,began,baked,decorated,delivery}
 })()
-
-function initArtViewer(){
- const dialog=$('artView')
- let files=[],i=0
- function show(n){
-  i=(n+files.length)%files.length
-  $('artFull').src=files[i]
-  set('artCount',(i+1)+' / '+files.length)
-  $('artPrev').disabled=$('artNext').disabled=files.length<2
- }
- $('artZoom').onclick=()=>{
-  const pics=[...$(tab).querySelectorAll('img:not(.hb41-icon img),image')].filter(e=>!e.closest('.away,[hidden]')&&e.getBoundingClientRect().width>20)
-  if(tab==='attic')files=['attic.webp']
-  else files=[]
-  for(const p of pics){
-   const path=p.getAttribute('src')||p.getAttribute('href')
-   if(path&&!files.includes(path))files.push(path)
-  }
-  if(!files.length)files=[PORTRAITS[s.skin]]
-  const first=pics.find(p=>{const r=p.getBoundingClientRect();return r.top>=0&&r.top<innerHeight-80})
-  show(first&&tab!=='attic'?Math.max(0,files.indexOf(first.getAttribute('src')||first.getAttribute('href'))):0)
-  dialog.showModal()
- }
- $('artPrev').onclick=()=>show(i-1)
- $('artNext').onclick=()=>show(i+1)
- $('artClose').onclick=()=>dialog.close()
- dialog.onclose=()=>{$('artFull').removeAttribute('src');files=[]}
- dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
- let x
- dialog.ontouchstart=e=>{x=e.touches.length===1?e.touches[0].clientX:null}
- dialog.ontouchend=e=>{if(x===null||!e.changedTouches[0])return;const dx=e.changedTouches[0].clientX-x;x=null;if(Math.abs(dx)>55)show(i+(dx<0?1:-1))}
- dialog.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')show(i+(e.key==='ArrowRight'?1:-1))}
-}
-document.addEventListener('DOMContentLoaded',initArtViewer)
