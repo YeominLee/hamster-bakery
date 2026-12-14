@@ -6,16 +6,16 @@ const festival=(()=>{
   ['배달의 달인','Delivery ace','Мастер доставки'],['오븐 명장','Oven master','Мастер печи'],
   ['거리의 랜드마크','Local legend','Легенда города'],['레시피 수집가','Recipe collector','Знаток рецептов'],
   ['황금 손길','Golden touch','Золотые руки'],['새벽의 단골','Early bird','Ранняя пташка'],
-  ['일곱 빛깔 파티셰','Seven-star pâtissier','Кондитер семи звёзд']
+  ['일곱 빛깔 파티셰','Seven-star pâtissier','Кондитер семи звёзд'],['햄찌의 단짝','Baker’s best friend','Лучший друг']
  ]
  const fresh=()=>({tickets:0,festivalDay:false,title:-1,trim:false,gift:0,heat:0,chain:0,fever:0})
  function restore(a,b){
   const v=a.fest||{}
-  b.fest={tickets:int(v.tickets,0,15),festivalDay:v.festivalDay===true,title:Number.isInteger(v.title)?int(v.title,-1,8):-1,trim:v.trim===true,gift:int(v.gift),heat:int(v.heat,0,2),chain:int(v.chain,0,2),fever:int(v.fever,0,2)}
+  b.fest={tickets:int(v.tickets,0,15),festivalDay:v.festivalDay===true,title:Number.isInteger(v.title)?int(v.title,-1,9):-1,trim:v.trim===true,gift:int(v.gift),heat:int(v.heat,0,2),chain:int(v.chain,0,2),fever:int(v.fever,0,2)}
   if(!owns(b,b.fest.title))b.fest.title=-1
   return b
  }
- function owns(a,i){return i===8?a.fest.festivalDay:a.claimedAchievements.includes(i)}
+ function owns(a,i){return i===9?a.path.step>=6:i===8?a.fest.festivalDay:a.claimedAchievements.includes(i)}
  const label=i=>titles[i][li()]
  const day7=()=>tr('7일마다 햄찌 해금 50% 할인권과 금빛 테두리·칭호를 받아요. 도전과제 완료 후 사용할 수 있어요.','Every 7 days: 50% off one baker after completing their goal, a gold frame and a title.','Каждые 7 дней — скидка 50% на хомячка после выполнения цели, рамка и титул.')
  const cash=()=>Math.max(10000,ROOM_COST[s.room-1]||0)

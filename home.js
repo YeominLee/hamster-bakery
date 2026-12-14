@@ -134,12 +134,12 @@ const home=(()=>{
  function drawRoom(){
   const a=s.home
   slot=Math.min(slot,a.level)
-  const next=JSON.stringify([a,slot,s.skin,s.owned,lang,s.room])
+  const next=JSON.stringify([a,s.path.step,slot,s.skin,s.owned,lang,s.room])
   if(next===roomKey)return
   roomKey=next
   const area=$('roomScene'),list=$('roomItems')
   area.replaceChildren();list.replaceChildren()
-  const ham=artImage(PORTRAITS[s.skin]);ham.className='resident';area.append(ham)
+  const ham=artImage(PORTRAITS[s.skin]);ham.className='resident';area.append(ham);bakerPath.room(area,ham)
   set('roomTitle',text('햇살 다락방','Sunny attic','Мансарда')+' · Lv. '+a.level)
   set('roomSpot',text('자리','Spot','Место')+' '+(slot+1)+' / '+(a.level+1))
   locations.slice(0,a.level+1).forEach(([x,y],i)=>{
@@ -159,7 +159,7 @@ const home=(()=>{
    b.onclick=()=>act(()=>{
     const prev=a.items.indexOf(i)
     if(prev>=0)a.items[prev]=-1
-    a.items[slot]=i;coach.decorated();sound('tap')
+    a.items[slot]=i;s.path.placed=true;coach.decorated();sound('tap')
    })
    list.append(b)
   }

@@ -20,7 +20,7 @@ const coach=(()=>{
   set('tutorialSkip',tr('건너뛰기','Skip','Пропустить'))
   set('tutorialNext',done&&done<5?tr('이어서 하기','Resume','Продолжить'):tr('직접 해보기','Try it','Начать'))
   set('tutorialTip',done===5?tr('연습은 추가 보상이 없어요.','Practice gives no extra rewards.','Без повторных наград.'):tr('탭별 20~60 G · 완주 100 G · 총 250 G','20–60 G per tab · 100 G finish · 250 G total','20–60 G за вкладку · 100 G за финиш · всего 250 G'))
-  $('tutorialIcon').replaceChildren(artImage(PORTRAITS[s.skin],'tutorial-photo'))
+  const image=artImage(PORTRAITS[s.skin],'tutorial-photo');image.loading='eager';image.decoding='sync';$('tutorialIcon').replaceChildren(image)
  }
  function start(){
   stop()
@@ -66,6 +66,7 @@ const coach=(()=>{
   if(stage===5){
    stop()
    showCelebrate('🏆',tr('제빵 학교 수료!','Baking school complete!','Школа окончена!'),earned?tr('이번 수업 보상 ','This session ','За уроки ')+ '+'+fmt(earned)+' G · '+tr('완주 보너스 포함','Finish bonus included','С бонусом за финиш'):tr('연습 완료','Practice complete','Практика завершена'))
+   bakerPath.graduation()
   }else if(reward)sound('reward')
  }
  function baked(){if(stage===0&&sub===1)complete(0)}

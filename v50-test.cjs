@@ -48,6 +48,7 @@ async function checkArtwork(){
   await tap('#tutorialOpen')
   await tap('#tutorialNext')
   await tap('#orderList .quiet')
+  assert.equal(await p.evaluate(()=>kneadGoal()+shapeGoal()+2),6)
   for(let i=0;i<20&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('.guided')
   await p.waitForFunction(()=>s.kitchenStage===4)
   await tap('#finishChoices .guided')
@@ -55,7 +56,9 @@ async function checkArtwork(){
   await tap('#celebrateClose')
   for(let i=0;i<12&&await p.evaluate(()=>s.lesson<5);i++)await tap('.guided')
   assert.deepEqual(await p.evaluate(()=>[s.lesson,s.gold,s.orders]),[5,orderGold+170,1])
-  await tap('#celebrateClose')
+  assert.deepEqual(await p.evaluate(()=>[tab,$('nextSteps').hidden,$('nextGoal').textContent.includes(String(800-s.gold))]),['bakery',false,true])
+  await tap('#nextDelivery')
+  assert.equal(await p.evaluate(()=>tab),'orders')
   await p.evaluate(()=>{s.lesson=0;openTutorial()})
   await tap('#tutorialNext')
   await tap('#bake')
@@ -288,6 +291,25 @@ async function check(){
   }finally{s=prior;$('celebrate').hidden=true;render.prev='';render()}
  })
  console.log('attendance, title, pass, manual bonuses and contest passed')
+ await p.evaluate(()=>{
+  const old=s
+  try{
+   s=fresh()
+   const start=s.gold
+   s.workers=1;s.orders=3;s.path.perfect=3;s.path.placed=true;s.home.level=2;s.unlockedSkins.push(5)
+   for(let i=0;i<6;i++)if(!bakerPath.claim(i)||bakerPath.claim(i))throw Error('growth reward '+i)
+   if(s.gold!==start+380||s.fest.title!==9||normalize(JSON.parse(JSON.stringify(s))).fest.title!==9)throw Error('growth restore')
+   const base=Date.now()
+   function payout(wait,hand){
+    s=fresh();s.orderIds[0]=4;newOrder(0,base)
+    const o=order(0,base);s.stock[o.i]=o.qty
+    if(!deliverOrder(0,hand,base+wait))throw Error('VIP delivery')
+    return [s.gold,bakerPath.tipGold(o)]
+   }
+   const [early,tip]=payout(1000,true)
+   if(early-payout(46000,true)[0]!==tip||payout(1000,false)[0]!==payout(46000,false)[0])throw Error('VIP tips')
+  }finally{s=old;$('celebrate').hidden=true;render.prev='';render()}
+ })
  await p.evaluate(async()=>{
  const previous={...social}
  let signed=false

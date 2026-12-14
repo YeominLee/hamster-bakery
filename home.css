@@ -157,3 +157,91 @@ body .art-tile .bread-thumb{max-width:none}
 #artFull{display:block;width:100%;height:min(94vw,76dvh,780px);object-fit:contain}
 body #pageBar #artZoom{font-size:26px;background:#456449;color:white}
 body #bake #heroPortrait{transform-origin:center}
+
+#goalCard{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(108deg,#fff8d8,#f5dfb8);border:1px solid #d8aa68;border-radius:14px;padding:5px 10px;font-size:14px}
+#goalCard small{display:block;color:#775231;font-size:12px}
+#goalAct{flex-shrink:0;background:#365f40;color:white;min-height:39px;padding:5px 15px}
+#nextSteps{position:relative}
+#nextSteps button{margin:3px 0}
+#nextSteps #nextDelivery{background:#345b42;color:#fff}
+#nextSteps:not([hidden])+#celebrateClose{margin-top:3px}
+#orders .ordercard.vip{background:#fff0cc;border-color:#d59832}
+#orders .vipTime{color:#974217;font-weight:800}
+#roomScene .pet{left:49%;top:78%;height:31%;width:32%;background:none;border:none}
+#roomScene>.itemArt{left:73%;top:36%;width:15%;height:auto;margin:0}
+#roomScene .petNote{left:48%;top:47%;background:#fffae6;border-radius:14px;padding:5px 10px;white-space:nowrap}
+.roomStatus{display:flex;justify-content:space-between;margin:8px 3px 0;color:#805435;font-size:13px}
+#workArt:is([data-stage="1"],[data-stage="2"]){touch-action:none;cursor:grab}
+#workshop #specialBakeButton{position:sticky;bottom:calc(82px + env(safe-area-inset-bottom));z-index:6}
+main:has(#lesson:not([hidden])) #specialBakeButton{position:static}
+#workshop #workArt[data-stage="0"] svg{height:100%}
+#tutorialModal #tutorialIcon{background:url("assets/v50/hamsters/0/idle.webp") center/contain no-repeat}
+#tutorialModal #tutorialIcon .tutorial-photo{background:#fff7e9}
+@media(prefers-reduced-motion:no-preference){
+ #roomScene .resident{transform-origin:50% 100%;animation:breath 4s ease-in-out infinite}
+ #roomScene .resident[data-play]{animation:hop .55s ease-out 2}
+ @keyframes breath{50%{scale:1.016}}
+ @keyframes hop{50%{translate:0 -12px}}
+ #goalCard:has(.buy:active){filter:brightness(1.08)}
+}
+@media(max-height:745px){
+ .bakingPage main>header,.bakingPage main>#stats{display:none}
+ .bakingPage #pageBar{padding:0;position:static}
+ body.bakingPage #workshop #workArt[data-stage="0"]{display:none}
+ .bakingPage #workshop #workArt svg{max-height:13dvh}
+ .bakingPage #workshop #ingredientButtons .itemArt{width:24px;height:24px}
+ .bakingPage #workshop .ingbtn{min-height:43px}
+ .bakingPage #workshop .workcontrols button{min-height:36px}
+ .bakingPage #workshop #stagePath{display:none}
+ .bakingPage .foldHelp{font-size:12px}
+ .bakingPage #workshop #yieldInfo{display:none}
+ .bakingPage #orders>.shop{padding:2px 6px}
+ .bakingPage #workshop{padding:2px}
+ .bakingPage #workshop #kitchenStatus{min-height:0;margin:1px 0}
+ .bakingPage #workshop #specialBakeButton{margin:1px 0}
+ body #dock img{height:28px}
+}
+
+body.inAttic main>:is(.topline,#xpMeter,#status),body.inBakery main>.topline+div#xpMeter{display:none}
+body.inBakery #scene .counter{padding-block:4px;gap:2px}
+body.inBakery main>.topline{margin:0}
+body.inBakery #bakery:not(.subpage){row-gap:4px}
+body.inBakery #scene svg{max-height:30dvh}
+body.inAttic #roomScene{width:min(100%,45dvh)}
+body.inAttic .roomRow button{padding-inline:7px}
+#workshop #specialBakeButton{bottom:calc(81px + env(safe-area-inset-bottom))}
+@media(max-height:790px){
+ body.inAttic #roomScene{width:min(100%,41dvh)}
+ body.inAttic #roomItems .roomChoice{height:74px}
+ body.inAttic #roomItems .roomChoice .itemArt{height:48px}
+ body.inBakery #scene svg{max-height:26dvh}
+ body.inBakery #scene .counter .hint{font-size:11px}
+ body.inBakery #displayShelf .itemArt{max-height:31px}
+}
+@media(max-height:660px){
+ body.inAttic #roomScene{width:min(100%,35dvh)}
+ body.inBakery #scene svg{max-height:22dvh}
+ body.inBakery #goalCard{padding:3px 8px}
+ body.inBakery #goalCard strong{font-size:12px}
+ body.inBakery #stats small:last-child{display:none}
+ body.inBakery main>#status{display:none}
+}
+
+@media(max-height:790px){
+ body.inBakery #bakery:not(.subpage){grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.inBakery #bakery:not(.subpage) #sell{grid-column:auto;flex-direction:column;justify-content:center;gap:0;font-size:12px;padding:2px}
+ body.inBakery #bakery .energycard{padding:2px 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+ body.inBakery #bakery .energytop{font-size:12px;gap:6px}
+ body.inBakery #energyMeter{flex:1;min-width:38px}
+ body.inBakery #bakeProgress{width:100%}
+ body.inBakery main #status{display:none}
+ body.inBakery #bakery #freeBake,body.inBakery #bakery #signatureQuick{font-size:12px;padding:2px}
+ body.inBakery #scene #bake svg{max-height:31dvh}
+}
+@media(max-height:660px){
+ body.inBakery #scene #bake svg{max-height:29dvh}
+ body.inBakery #scene .hint{display:none}
+ body.inAttic #roomItems{padding-block:3px}
+ body.inAttic .roomRow{margin:2px 0}
+ body.inAttic #roomScene{width:min(100%,34dvh)}
+}
