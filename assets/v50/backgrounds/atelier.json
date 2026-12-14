@@ -1,0 +1,26 @@
+[
+  {
+    "id": "atelier-1",
+    "path": "assets/v50/backgrounds/atelier-1.webp",
+    "generator": "image_gen",
+    "prompt": "A single 4:3 landscape gameplay background, premium cozy miniature bakery simulation game, photorealistic handcrafted diorama with soft cinematic light, detailed artisan breads and pastries along both extreme edges. Camera at countertop level facing straight into an EMPTY bakery. Clear unobstructed level wooden countertop spans bottom 15 percent for a character added later. Quiet softly lit warm uncluttered middle half of image. No characters, animals, text, UI, borders or collage. Theme: European village bakery, brick arch, rustic pale oak bread shelves, herbs, blue check curtains, sunlit flower boxes"
+  },
+  {
+    "id": "atelier-2",
+    "path": "assets/v50/backgrounds/atelier-2.webp",
+    "generator": "image_gen",
+    "prompt": "A single 4:3 landscape gameplay background, premium cozy miniature bakery simulation game, photorealistic handcrafted diorama with soft cinematic light, detailed artisan breads and pastries along both extreme edges. Camera at countertop level facing straight into an EMPTY bakery. Clear unobstructed level wooden countertop spans bottom 15 percent for a character added later. Quiet softly lit warm uncluttered middle half of image. No characters, animals, text, UI, borders or collage. Theme: Parisian patisserie, rose and mint, delicate macarons and cakes, brass window, morning light, romantic Paris rooftops"
+  },
+  {
+    "id": "atelier-3",
+    "path": "assets/v50/backgrounds/atelier-3.webp",
+    "generator": "image_gen",
+    "prompt": "A single 4:3 landscape gameplay background, premium cozy miniature bakery simulation game, photorealistic handcrafted diorama with soft cinematic light, detailed artisan breads and pastries along both extreme edges. Camera at countertop level facing straight into an EMPTY bakery. Clear unobstructed level wooden countertop spans bottom 15 percent for a character added later. Quiet softly lit warm uncluttered middle half of image. No characters, animals, text, UI, borders or collage. Theme: Grand luxury hotel bakery, Art Deco teal and amber, polished walnut, brass hanging lamps at sides, twilight skyline"
+  },
+  {
+    "id": "atelier-4",
+    "path": "assets/v50/backgrounds/atelier-4.webp",
+    "generator": "image_gen",
+    "prompt": "A single 4:3 landscape gameplay background, premium cozy miniature bakery simulation game, photorealistic handcrafted diorama with soft cinematic light, detailed artisan breads and pastries along both extreme edges. Camera at countertop level facing straight into an EMPTY bakery. Clear unobstructed level wooden countertop spans bottom 15 percent for a character added later. Quiet softly lit warm uncluttered middle half of image. No characters, animals, text, UI, borders or collage. Theme: Royal palace bakery, ivory carved columns and rich gold crown ornament, ruby velvet drapes, pink flowering garden, magical golden hour"
+  }
+]

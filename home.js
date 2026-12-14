@@ -89,6 +89,7 @@ const home=(()=>{
  }
  function choose(i){navigate(groups[i][0])}
  function panels(id){return [...$(id).children].filter(c=>c.classList.contains('shop'))}
+ const shortNames={"빵집 업그레이드":"직원과 오븐","빵집 확장과 꾸미기":"확장 · 리모델링","제빵 기구 강화":"제빵 도구","매일의 작은 선물":"출석 · 미션","주간 베이킹 시즌":"주간 도전","동물 손님의 주문":"주문서","인테리어 스튜디오":"가구점","햄찌 친구 도감":"햄찌 해금","빵 수집 도감":"빵 숙련도","시그니처 빵 도감":"특별한 빵","랭킹 시스템":"순위","햄찌 월드 · 온라인 베타":"친구 · 대전","햄찌 글로벌 그룹":"기업","햄찌 부동산":"부동산","햄찌 증권거래소":"주식","사장님의 사치품":"사치품","사장님의 전시실":"전시실"}
  function choices(id){
   const group=groups.find(g=>g.includes(id)),opts=[]
   for(const key of group){
@@ -107,7 +108,7 @@ const home=(()=>{
   const i=groups.findIndex(g=>g.includes(tab))
   document.body.classList.toggle('bakingPage',tab==='orders'&&section===1)
   const opts=choices(tab),box=$('pagePick')
-  box.replaceChildren(...opts.map(([id,n,label])=>new Option(label,id+':'+n)))
+  box.replaceChildren(...opts.map(([id,n,label])=>new Option(shortNames[label]||label,id+':'+n)))
   box.value=tab+':'+section
   for(const [j,b] of [...$('dock').children].entries()){
    b.setAttribute('aria-pressed',String(i===j));b.lastChild.textContent=text(...labels[j])

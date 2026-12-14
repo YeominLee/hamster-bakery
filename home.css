@@ -260,3 +260,23 @@ body.bakingPage #workshop #workArt svg{position:absolute;inset:0;width:100%;heig
  body.bakingPage #workshop #workArt{--photo:clamp(180px,calc(100dvh - 538px - env(safe-area-inset-bottom)),360px)}
 }
 body.bakingPage #workshop #workArt[data-stage="0"]{width:min(100%,17dvh)}
+
+.remodel{border-block:1px solid #d9b78b;padding:10px 0;margin:10px 0}
+#shopStyles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#shopStyles button{padding:2px;border:2px solid transparent;background:#f7e5ca;color:#553621;border-radius:10px;min-width:0;font-size:11px;overflow-wrap:anywhere}
+#shopStyles button[aria-pressed=true]{border-color:#48744c;background:#e1efd9}
+#shopStyles img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;margin-bottom:4px}
+#shopStyles button:disabled{opacity:.72}
+#roomScene .resident[data-play][data-bond="3"]{filter:drop-shadow(0 0 9px #ffd348)}
+#roomScene .petNote{z-index:3}
+#roomBudget,#bondLabel{font-size:12px}
+#pageBar select{font-size:16px}
+@media(max-width:430px){
+ main .shop{min-width:0;overflow-wrap:anywhere}
+ main .line>.desc,main .ordercard>*{min-width:0}
+ main .line{flex-wrap:wrap}
+ main .shop button{white-space:normal;overflow-wrap:anywhere}
+ #shopStyles button{font-size:10px}
+}
+
+#orderList .specialGuest{background:#fff1cd;border:2px solid #b67627}

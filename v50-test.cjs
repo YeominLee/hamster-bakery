@@ -314,6 +314,48 @@ async function check(){
   }finally{s=prior;$('celebrate').hidden=true;render.prev='';render()}
  })
  console.log('attendance, title, pass, manual bonuses and contest passed')
+ await p.evaluate(async()=>{
+  const prior=s
+  const check=(v,m)=>{if(!v)throw Error(m)}
+  try{
+   s=fresh();s.gold=200000
+   const raw=JSON.parse(JSON.stringify(s))
+   delete raw.path
+   raw.empire.renovations=5
+   s=normalize(raw)
+   check(bakerPath.backdrop().includes('atelier-2'),'existing remodel')
+   s=fresh();s.gold=200000
+   const flavors=new Set()
+   for(let j=1;j<=20;j++){
+    const before=s.gold,cost=renovationCost()
+    check(bakerPath.upgrade()&&before-s.gold===cost,'remodel payment')
+    $('celebrate').hidden=true
+    if(![1,5,10,20].includes(j))continue
+    const img=new Image()
+    img.src=bakerPath.backdrop()
+    await img.decode()
+    check(img.naturalWidth===1024,'shop image')
+    s.orderIds[0]=8;newOrder(0);initKitchen(0,0)
+    const k=s.path.flavor
+    flavors.add(k)
+    check(k>=0&&kitchenNeeds()[k]===RECIPE_NEEDS[0][k]+1,'special mix')
+    check(bakerPath.premium(order(0))===25*flavors.size,'guest premium')
+   }
+   const balance=s.gold
+   check(flavors.size===4&&!bakerPath.upgrade()&&s.gold===balance,'cap')
+   s.orders=1;s.kitchenStage=2
+   for(let i=0;i<10;i++){
+    s.kitchenRecipe=i
+    const angle='→↘↓↙←↖↑↗'.indexOf(bakerPath.cue())*Math.PI/4
+    check(bakerPath.stroke(55*Math.cos(angle),55*Math.sin(angle))&&!bakerPath.stroke(-55*Math.cos(angle),-55*Math.sin(angle)),'direction')
+    for(let j=0;j<11;j++)bakerPath.baked(true,i)
+   }
+   s=normalize(JSON.parse(JSON.stringify(s)))
+   check(s.path.mastery.every(n=>n===10)&&s.path.bond[0]===30,'mastery and bond restore')
+   check(bakerPath.premium({id:1,i:0})===35,'master and bond pay')
+  }finally{s=prior;home.navigate('bakery');render.prev='';render()}
+ })
+ console.log('remodel, special requests, recipe gestures, mastery and bond passed')
  await p.evaluate(()=>{
   const old=s
   try{

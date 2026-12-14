@@ -10,9 +10,12 @@ const bakerPath=(()=>{
   ['다락방 확장','Expand your attic','Расширьте мансарду'],
   ['새 햄찌 해금','Unlock a baker','Откройте хомячка']
  ]
- const fresh=()=>({step:0,perfect:0,placed:false,bond:{}})
+ const fresh=()=>({step:0,perfect:0,placed:false,bond:{},theme:-1,flavor:-1,mastery:[]})
  function restore(raw,b){
   const v=raw.path||{},m=b.path=fresh()
+  m.flavor=[2,4,5,6].includes(v.flavor)?v.flavor:-1
+  m.theme=Number.isInteger(v.theme)&&v.theme>=0&&v.theme<=4?v.theme:-1
+  m.mastery=RECIPES.map((_,i)=>int(v.mastery?.[i],0,10))
   m.step=int(v.step,0,tasks.length)
   m.perfect=int(v.perfect,0,3)
   m.placed=v.placed===true||(!raw.path&&Array.isArray(raw.home?.items)&&raw.home.items.join()!=='0,2,-1,-1'&&raw.home.items.some(i=>Number.isInteger(i)&&i>=0))
@@ -63,11 +66,23 @@ const bakerPath=(()=>{
    const amt=800*s.home.level
    set('roomBudget',s.home.level<3&&funds(amt)?short(amt):'')
    const points=s.path.bond[s.skin]||0
-   set('bondLabel',tr('친밀도 ','Bond ','Дружба ')+points+'/30')
+   set('bondLabel',tr('친밀도 ','Bond ','Дружба ')+points+'/30 · '+tr('수제','Craft','Вручную')+' +'+Math.floor(points/10)*5+'%')
   }
   if(tab!=='bakery'||$('bakery').classList.contains('subpage'))return
   const i=s.path.step,box=$('goalCard')
-  box.hidden=i>=tasks.length||!$('lesson').hidden
+  const late=i>=tasks.length
+  box.hidden=!$('lesson').hidden
+  if(late&&!box.hidden){
+   const n=s.empire.renovations,expand=n<20&&(!n||s.empire.compWins.every(x=>x===3))
+   const cup=s.empire.compWins.findIndex(x=>x<3)
+   const recipe=RECIPES.findIndex((_,k)=>mastery(k)<10)
+   if(!expand&&cup<0&&recipe<0){box.hidden=true;return}
+   set('goalLabel',expand?tr(...shops[tier()+1]):cup>=0?name(COMPETITIONS[cup]):name(RECIPES[recipe]))
+   set('goalProgress',expand?tr('리모델링 ','Remodel ','Ремонт ')+n+'/'+milestones[tier()+1]+' · '+formatGold(renovationCost()):cup>=0?('★ '+s.empire.compWins[cup]+'/3 · '+s.empire.compBest[cup]+'/1000'):badge(recipe))
+   set('goalAct',tr('이동','Go','Перейти'))
+   $('goalAct').onclick=()=>expand?home.navigate('bakery',3):cup>=0?home.navigate('contest'):orders()
+   return
+  }
   if(box.hidden)return
   const ready=progress(i)>=targets[i]
   set('goalLabel',tr(...tasks[i])+' · '+prize(i))
@@ -90,7 +105,8 @@ const bakerPath=(()=>{
    $(id).onclick=()=>{$('celebrate').hidden=true;go()}
   }
  }
- function baked(skilled){
+ function baked(skilled,i){
+  if(skilled&&RECIPES[i])s.path.mastery[i]=Math.min(10,mastery(i)+1)
   if(skilled)s.path.perfect=Math.min(3,s.path.perfect+1)
   s.path.bond[s.skin]=Math.min(30,(s.path.bond[s.skin]||0)+1)
  }
@@ -101,12 +117,13 @@ const bakerPath=(()=>{
   area.append(pet)
   pet.onclick=()=>{
    if(ham.dataset.play)return
-   ham.dataset.play='yes'
+   ham.dataset.play='yes';ham.dataset.bond=String(Math.floor((s.path.bond[s.skin]||0)/10))
    const reward=window.v50Files['hamsters/'+s.skin+'/celebrate']
    const idle=ham.src
    ham.src=reward||idle
    const msg=node('span','petNote',tr('같이 구워요!','Let’s bake!','Печём вместе!'))
    if(s.path.bond[s.skin]>=10)msg.textContent=tr('오늘도 기다렸어요!','I missed you!','Я скучал!')
+   if(s.path.bond[s.skin]>=30)msg.textContent=tr('평생 단짝! ♥','Best friends! ♥','Друзья навек! ♥')
    area.append(msg)
    setTimeout(()=>{ham.src=idle;delete ham.dataset.play;msg.remove()},1600)
   }
@@ -144,7 +161,7 @@ const bakerPath=(()=>{
   const verbs=[
    ['말기','Roll','Свернуть'],['칼집 내기','Score','Надрезать'],['꼬기','Twist','Скрутить'],['접기','Fold','Сложить'],['글레이즈','Glaze','Глазурь'],['크림 짜기','Pipe','Крем'],['고리 만들기','Shape ring','Кольцо'],['칩 얹기','Add chips','Посыпать'],['격자 엮기','Weave','Сплести'],['딸기 얹기','Add berries','Ягоды']
   ]
-  return tr(...verbs[s.kitchenRecipe])+' · '+(s.kitchenRecipe%2?'↕':'↔')+' '+tr('그림을 밀거나 버튼을 눌러요.','Swipe or tap.','Проведите или нажмите.')
+  return tr(...verbs[s.kitchenRecipe])+' · '+(trainingBatch()?'↔':cue())+' '+(trainingBatch()?tr('밀거나 눌러요','Swipe or tap','Проведите или нажмите'):tr('밀면 2칸 · 버튼 1칸','Swipe +2 · Tap +1','Жест +2 · Кнопка +1'))
  }
  function wire(){
   const art=$('workArt')
@@ -159,11 +176,64 @@ const bakerPath=(()=>{
    if(!start||start.id!==e.pointerId)return
    const a=start;start=null
    if(s.kitchenStage!==a.stage||s.job||a.stage===2&&s.kitchenHits>=shapeGoal())return
-   const dx=Math.abs(e.clientX-a.x),dy=Math.abs(e.clientY-a.y)
-   if(a.stage===2&&s.kitchenRecipe%2?dy>24&&dy>dx:dx>24&&dx>dy){
-    act(kitchenAction);sound('tap')
+
+   if(stroke(e.clientX-a.x,e.clientY-a.y)){
+    act(()=>{if(a.stage===2&&!trainingBatch()&&s.kitchenHits+1<shapeGoal())s.kitchenHits++;kitchenAction()});sound('tap')
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{scale:'.96'},{scale:'1'}],{duration:210})
    }
   })
  }
- return {fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ const milestones=[0,1,5,10,20]
+ const shops=[['동네 빵집','Corner bakery','Пекарня'],['유럽 골목 빵집','Village bakery','Европейская пекарня'],['파리 디저트숍','Paris pâtisserie','Парижская кондитерская'],['호텔 베이커리','Grand hotel','Гранд-отель'],['왕실 베이커리','Royal bakery','Королевская пекарня']]
+ const tier=()=>milestones.filter(n=>s.empire.renovations>=n).length-1
+ const background=n=>n?'assets/v50/backgrounds/atelier-'+n+'.webp':window.v50Files['backgrounds/REAL_BACKGROUND']
+ const backdrop=()=>background(s.path.theme>=0&&s.path.theme<=tier()?s.path.theme:tier())
+ function remodel(){
+  const n=s.empire.renovations,j=tier(),next=milestones[j+1],cost=renovationCost(),btn=$('renovationButton')
+  btn.disabled=n>=20||s.gold<cost
+  set('renovationButton',n>=20?tr('완료','Max','Готово'):formatGold(cost))
+  set('renovationCount',tr('직원 수익','Staff income','Доход персонала')+' +'+Math.min(n,20)+'%')
+  set('renovationEffect',next?tr(...shops[j+1])+' · '+n+'/'+next+(s.gold<cost?' · '+short(cost):''):tr('모든 배경 해금','All interiors unlocked','Все интерьеры открыты'))
+  const list=$('shopStyles'),key=[lang,j,s.path.theme].join('/')
+  if(list.dataset.key===key)return
+  list.dataset.key=key
+  list.replaceChildren(...shops.map((title,k)=>{
+   const b=node('button','styleChoice'),img=new Image()
+   img.loading='lazy';img.src=background(k);img.alt=''
+   b.disabled=k>j;b.setAttribute('aria-pressed',String(img.getAttribute('src')===backdrop()))
+   b.append(img,node('span','',tr(...title)+(b.disabled?' · '+milestones[k]:'')))
+   b.onclick=()=>act(()=>{if(k<=tier()){s.path.theme=k;home.navigate('bakery')}})
+   return b
+  }))
+ }
+ function upgrade(){
+  if(s.empire.renovations>=20||!spend(renovationCost()))return false
+  s.empire.renovations++
+  if(milestones.includes(s.empire.renovations)){
+   s.path.theme=tier()
+   home.navigate('bakery')
+   showCelebrate('✨',tr(...shops[tier()]),specialLabel())
+  }else msg('decorDone')
+  return true
+ }
+ const special=o=>tier()>0&&o.id%10===8
+ const flavor=()=>[-1,2,4,5,6][tier()]
+ const specialLabel=()=>tr(...[['단골','Regular','Гость'],['여행 작가','Travel writer','Путешественник'],['파리 미식가','Paris critic','Критик'],['호텔 셰프','Hotel chef','Шеф отеля'],['왕실 사절','Royal envoy','Посол']][tier()])+' · '+iname(flavor())+' '+tr('수제','Craft','Вручную')+' +'+tier()*25+'%'
+ const mastery=i=>s.path.mastery[i]||0
+ function badge(i){
+  const n=mastery(i)
+  return n>=10?tr('마스터','Master','Мастер'):tr('완벽 ','Perfect ','Идеально ')+n+'/10'
+ }
+ function premium(o){
+  return mastery(o.i)*2+Math.floor((s.path.bond[s.skin]||0)/10)*5+(special(o)?tier()*25:0)
+ }
+ const directions=['→←','↓','↙↘','↑→↓←','←→','↑','→↓←↑','↓↑','→↓','↗↖']
+ function cue(){const seq=directions[s.kitchenRecipe]||'→';return seq[Math.floor(s.kitchenHits/2)%seq.length]}
+ function stroke(dx,dy){
+  if(Math.hypot(dx,dy)<25)return false
+  if(s.kitchenStage===1||trainingBatch())return Math.abs(dx)>Math.abs(dy)
+  const angle=Math.atan2(dy,dx),target='→↘↓↙←↖↑↗'.indexOf(cue())*Math.PI/4
+  return Math.cos(angle-target)>.85
+ }
+ return {flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()
