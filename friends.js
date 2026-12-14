@@ -16,7 +16,7 @@ const friendAlbum = (() => {
     [8,300_000,12, a=>new Set(a.owned).size, '장식 보유 수','Decorations owned','Предметы декора'],
     [6,100_000,10, a=>a.discovered.filter(Boolean).length, '일반 빵 발견','Bread varieties discovered','Виды обычной выпечки'],
     [11,30_000,300, a=>a.baked, '누적 제빵 수량','Breads baked','Испечено изделий'],
-    [5,10_000,5, a=>a.orders, '주문 납품','Orders delivered','Выполненные заказы']
+    [5,1_000,5, a=>a.orders, '주문 납품','Orders delivered','Выполненные заказы']
   ].map(([id,price,target,count,...labels],index)=>({id,price,target,count,labels,rank:index+1}))
   const starter={id:0,rank:0}
   const tr=(...words)=>words[li()]

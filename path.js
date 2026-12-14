@@ -35,7 +35,7 @@ const bakerPath=(()=>{
  function route(i){
   if(!i){if(s.gold<workerCost())orders();else home.navigate('bakery',1);return}
   if(i===3||i===4){home.navigate('attic');return}
-  if(i===5){home.navigate('collect');return}
+  if(i===5){if(s.orders<5||s.gold<1000)orders();else home.navigate('collect');return}
   orders()
  }
  function claim(i){
@@ -55,7 +55,7 @@ const bakerPath=(()=>{
  function details(i){
   if(i===0&&!s.workers)return tr('고용 비용 ','Cost ','Цена ')+fmt(workerCost())+' G'+(funds(workerCost())?' · '+short(workerCost()):'')
   if(i===4&&s.home.level<2)return funds(800)?short(800):'800 G'
-  if(i===5&&s.unlockedSkins.length===1)return tr('첫 목표 · 주문 ','First goal · Orders ','Заказы ')+Math.min(5,s.orders)+'/5 · '+fmt(Math.min(s.gold,10000))+'/10,000 G'
+  if(i===5&&s.unlockedSkins.length===1)return tr('첫 목표 · 주문 ','First goal · Orders ','Заказы ')+Math.min(5,s.orders)+'/5 · '+fmt(Math.min(s.gold,1000))+'/1,000 G'
   return Math.min(progress(i),targets[i])+'/'+targets[i]
  }
  function draw(){
@@ -87,7 +87,7 @@ const bakerPath=(()=>{
   const ready=progress(i)>=targets[i]
   set('goalLabel',tr(...tasks[i])+' · '+prize(i))
   set('goalProgress',details(i))
-  set('goalAct',ready?t('claim'):i===0&&funds(workerCost())?tr('주문','Orders','Заказы'):tr('이동','Go','Перейти'))
+  set('goalAct',ready?t('claim'):i===0&&funds(workerCost())||i===5&&(s.orders<5||s.gold<1000)?tr('주문','Orders','Заказы'):tr('이동','Go','Перейти'))
   $('goalAct').onclick=()=>{
    if(i!==s.path.step)return
    if(ready)act(()=>claim(i))
@@ -98,12 +98,13 @@ const bakerPath=(()=>{
   home.navigate('bakery')
   const panel=$('nextSteps')
   panel.hidden=false
-  set('nextGoal',tr('집 확장 · ','Attic upgrade · ','Расширение · ')+(s.home.level===3?tr('완료','Done','Готово'):funds(s.home.level*800)?short(s.home.level*800):tr('확장 가능','Ready','Доступно')))
+  const hire=!s.workers&&s.gold>=workerCost()
+  set('nextGoal',hire?tr('추천 · 첫 직원을 고용해 자동 판매를 시작해요','Hire a helper for automatic sales','Наймите помощника для автопродаж'):tr('다음 목표 · 주문 3회 납품','Next · Deliver 3 orders','Цель · 3 заказа'))
+  $('nextHire').hidden=!hire
+  set('nextHire',tr('첫 직원 고용하러 가기','Find a helper','Нанять помощника')+' · '+formatGold(workerCost()))
+  $('nextHire').onclick=()=>{$('celebrate').hidden=true;home.navigate('bakery',1)}
   set('nextDelivery',tr('다음 주문 받기','Next order','Следующий заказ'))
-  set('seeRoom',tr('내 방 보기','My room','Моя комната'))
-  for(const [id,go] of [['nextDelivery',orders],['seeRoom',()=>home.navigate('attic')]]){
-   $(id).onclick=()=>{$('celebrate').hidden=true;go()}
-  }
+  $('nextDelivery').onclick=()=>{$('celebrate').hidden=true;orders()}
  }
  function baked(skilled,i){
   if(skilled&&RECIPES[i])s.path.mastery[i]=Math.min(10,mastery(i)+1)
@@ -152,7 +153,7 @@ const bakerPath=(()=>{
    else if(needsSeal&&!$('signatureStart').disabled)$('signatureStart').click()
    else home.navigate('bakery',3)
   }
-  card.append(btn)
+  btn.id='cupRoute';card.prepend(btn)
  }
  function motion(){
   if(s.kitchenRecipe<0||s.kitchenStage<1||s.kitchenStage>2)return ''
@@ -163,7 +164,17 @@ const bakerPath=(()=>{
   ]
   return tr(...verbs[s.kitchenRecipe])+' · '+(trainingBatch()?'↔':cue())+' '+(trainingBatch()?tr('밀거나 눌러요','Swipe or tap','Проведите или нажмите'):tr('밀면 2칸 · 버튼 1칸','Swipe +2 · Tap +1','Жест +2 · Кнопка +1'))
  }
+ function track(){
+  const b=$('friendTrack')
+  b.hidden=s.unlockedSkins.includes(5)||!$('lesson').hidden
+  if(b.hidden)return
+  const can=s.orders>=5&&s.gold>=1000
+  b.classList.toggle('available',can)
+  set('friendTrack',name(FRIENDS[5])+' · '+(can?tr('해금하러 가기','Unlock','Открыть'):tr('주문 ','Orders ','Заказы ')+Math.min(s.orders,5)+'/5 · '+fmt(Math.min(s.gold,1000))+'/1,000 G')+' ›')
+ }
  function wire(){
+  $('friendTrack').onclick=()=>{home.navigate('collect');requestAnimationFrame(()=>document.querySelector('.friendCard[data-id="5"]')?.scrollIntoView({block:'center'}))}
+
   const art=$('workArt')
   let start=null
   art.addEventListener('pointerdown',e=>{
@@ -235,5 +246,19 @@ const bakerPath=(()=>{
   const angle=Math.atan2(dy,dx),target='→↘↓↙←↖↑↗'.indexOf(cue())*Math.PI/4
   return Math.cos(angle-target)>.85
  }
- return {flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ function quote(o,hand=false,perfect=false,hot=false,tip=0,skilled=perfect){
+  const extra=Math.round(o.reward*(Math.min(10,s.combo)*.025+(o.remain>=20000?.1:0)))
+  const craft=hand?craftPay(o,perfect,skilled,hot):0
+  return o.reward+extra+craft+tip
+ }
+ function estimate(row,k,now){
+  const o=order(k,now),el=row.querySelector('.estimate')
+  if(!el)return
+  const amount=quote(o,true,true,!!s.fest.fever||s.fest.chain===2,tip(k,now)?tipGold(o):0)
+  const line=tr('재고 납품 ','Stock now ','Сейчас ')+fmt(quote(o))+' G · '+tr('완벽 예상 ','Perfect ~','Идеально ~')+fmt(amount)+' G'
+  if(el.textContent!==line)el.textContent=line
+ }
+ function taste(o){return special(o)?flavor():o.i===0&&o.id===1?5:o.i===0&&o.id===2?4:-1}
+ function dish(o){const k=taste(o);return (k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
+ return {track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()

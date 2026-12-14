@@ -79,7 +79,7 @@ async function checkArtwork(){
   await p.setViewportSize(viewport)
   for(let i=0;i<12&&await p.evaluate(()=>s.lesson<5);i++)await tap('.guided')
   assert.deepEqual(await p.evaluate(()=>[s.lesson,s.gold,s.orders]),[5,orderGold+170,1])
-  assert.deepEqual(await p.evaluate(()=>[tab,$('nextSteps').hidden,$('nextGoal').textContent.includes(String(800-s.gold))]),['bakery',false,true])
+  assert.deepEqual(await p.evaluate(()=>[tab,$('nextSteps').hidden,!$('nextHire').hidden&&$('nextHire').textContent.includes('20')]),['bakery',false,true])
   await tap('#nextDelivery')
   assert.equal(await p.evaluate(()=>tab),'orders')
   await p.evaluate(()=>{s.lesson=0;openTutorial()})
@@ -89,6 +89,24 @@ async function checkArtwork(){
   assert.equal(await p.evaluate(()=>s.gold),orderGold+170)
   await tap('#lessonSkip')
   console.log('guided taps, resume, completion and reward replay guard passed')
+  await p.reload()
+  await tap('#trial')
+  await tap('#tutorialSkip')
+  for(const [width,height] of [[320,568],[393,696],[390,844]]){
+   await p.setViewportSize({width,height})
+   for(const [id,k,sel] of [['bakery',3,'#renovationButton'],['contest',0,'#cupRoute'],['orders',0,'#orderList .ordercard:last-child .quiet']]){
+    await p.evaluate(([id,k])=>home.navigate(id,k),[id,k])
+    await p.waitForTimeout(150)
+    assert(await p.evaluate(sel=>{
+     const el=document.querySelector(sel),r=el.getBoundingClientRect()
+     return r.bottom<=$('dock').getBoundingClientRect().top&&document.elementFromPoint(r.x+10,r.y+10)?.closest('button')===el
+    },sel),width+' '+sel)
+   }
+  }
+  assert.equal(await p.evaluate(()=>new Set([...$('orderList').querySelectorAll('strong')].map(x=>x.innerText.split(' ×')[0])).size),3)
+  await tap('#dock button:nth-child(4)')
+  await tap('#cupRoute')
+  assert.equal(await p.evaluate(()=>!!activeSignature()),true)
   await p.reload()
   await tap('#trial')
   await tap('#tutorialSkip')
@@ -200,7 +218,7 @@ async function check(){
      a.streak=0;a.skin=id
      check(normalize(a).skin===id,'permanent '+id)
    }
-   s=fresh();s.tutorialSeen=true;s.gold=9999;save();$('tab-collect').click()
+   s=fresh();s.tutorialSeen=true;s.gold=999;save();$('tab-collect').click()
    const buy=id=>document.querySelector('.friendCard[data-id="'+id+'"] button')
    check(buy(5).disabled&&s.unlockedSkins.length===1,'insufficient')
    s.gold=10000;render();check(buy(5).disabled,'gold alone');s.orders=5;render()
@@ -210,7 +228,7 @@ async function check(){
      check(s.gold===10000&&s.skin===0,'cancel')
      window.confirm=()=>true
      const first=buy(5);first.click();first.click()
-     check(s.skin===5&&s.gold===0&&s.empire.spent===10000,'charge once')
+     check(s.skin===5&&s.gold===9000&&s.empire.spent===1000,'charge once')
      for(const [id,complete] of goals){
        s=fresh();s.gold=1e12;render.prev='';render();check(buy(id).disabled,'gold bypass '+id);complete(s);friendAlbum.earn(s);render()
        const button=buy(id)
@@ -353,6 +371,16 @@ async function check(){
    s=normalize(JSON.parse(JSON.stringify(s)))
    check(s.path.mastery.every(n=>n===10)&&s.path.bond[0]===30,'mastery and bond restore')
    check(bakerPath.premium({id:1,i:0})===35,'master and bond pay')
+   for(const [slot,flavor] of [[0,-1],[1,5],[2,4]]){
+    s=fresh();const now=Date.now()
+    newOrder(slot,now);const o=order(slot,now)
+    initKitchen(o.i,slot)
+    check(s.path.flavor===flavor,'intro flavor')
+    if(flavor>=0)check(kitchenNeeds()[flavor]===1,'intro mix')
+    const predicted=bakerPath.quote(o,true,true)
+    s.stock[o.i]=o.qty
+    check(deliverOrder(slot,true,now,true,true)&&s.gold===predicted,'accurate order quote')
+   }
   }finally{s=prior;home.navigate('bakery');render.prev='';render()}
  })
  console.log('remodel, special requests, recipe gestures, mastery and bond passed')

@@ -280,3 +280,43 @@ body.bakingPage #workshop #workArt[data-stage="0"]{width:min(100%,17dvh)}
 }
 
 #orderList .specialGuest{background:#fff1cd;border:2px solid #b67627}
+
+/* Keep purchase actions above the previews on small screens. */
+#growthShop:not(.away){display:flex;flex-direction:column}
+#growthShop>.building{order:3}
+#growthShop .remodel{display:flex;flex-direction:column}
+#growthShop #shopStyles{order:3}
+#growthShop #renovationEffect{order:2}
+#growthShop>.line,#growthShop .remodel>.line{margin-block:4px}
+#growthShop h2,#growthShop p{margin:3px 0}
+#growthShop .remodel{padding-block:5px}
+#contest .compbox #cupRoute,#orderList .quiet:not(:disabled){background:#345e42;color:white}
+#competitionList .compbox:first-child>button{width:100%;min-height:44px;margin:4px 0 10px}
+#competitionList .compbox h3{margin-top:3px}
+#orderList .estimate{color:#285f3e;font-weight:700}
+#orderList .ordercard .dualbtns button{min-height:44px}
+#nextHire{margin-bottom:6px}
+@media(max-height:680px){
+ #growthShop .remodel .sub{font-size:12px}
+ #contest .shop>h2,#growthShop h2{font-size:17px}
+}
+
+#orders #orderList .ordercard{position:relative;grid-template-columns:minmax(0,1fr)}
+#orders .ordercard .ordertimer{position:absolute;right:6px;top:8px}
+#orderList .desc strong{display:block;padding-right:86px;line-height:1.3}
+#orderList .desc .estimate{font-variant-numeric:tabular-nums}
+#orders #orderList .dualbtns{margin:1px 0 0}
+@media(max-height:640px){
+ body:has(#orders:not([hidden])):not(.bakingPage) main>:is(#stats,#status,.topline,#xpMeter){display:none}
+ #orders #orderList .ordercard{padding:4px 6px;margin-top:3px;gap:1px}
+ #orders .ordercard .desc small{line-height:1.35}
+ #orders .ordercard .ordertimer{top:5px}
+ #orders #orderList .desc strong{font-size:14px}
+ #orders>.shop:has(#orderList){padding:4px 6px}
+}
+
+#orders #friendTrack{margin:0;padding:2px 5px;background:#eaf1df;color:#31523a;border:1px solid #bbc9a6;font-size:12px;min-height:40px}
+#orders #friendTrack.available{background:#386044;color:white}
+@media(max-height:700px){#orders>.shop:has(#orderList){padding-block:2px}#orders #friendTrack{min-height:35px}}
+
+#orders #orderList .desc strong{padding-right:46px}
