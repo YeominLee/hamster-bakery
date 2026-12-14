@@ -49,6 +49,13 @@ async function checkArtwork(){
   await tap('#tutorialNext')
   await tap('#orderList .quiet')
   assert.equal(await p.evaluate(()=>kneadGoal()+shapeGoal()+2),6)
+  const viewport=p.viewportSize()
+  await p.setViewportSize({width:393,height:696})
+  for(let n=0;n<10&&await p.evaluate(()=>s.kitchenStage===0);n++)await tap('.guided')
+  assert.equal(await p.evaluate(()=>s.kitchenStage),1)
+  assert.ok(await p.evaluate(()=>$('workPhoto').getBoundingClientRect().height>220&&
+   $('specialBakeButton').getBoundingClientRect().bottom<$('lesson').getBoundingClientRect().top))
+  await p.setViewportSize(viewport)
   for(let i=0;i<20&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('.guided')
   await p.waitForFunction(()=>s.kitchenStage===4)
   await tap('#finishChoices .guided')

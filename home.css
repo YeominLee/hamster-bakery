@@ -188,7 +188,7 @@ main:has(#lesson:not([hidden])) #specialBakeButton{position:static}
  .bakingPage main>header,.bakingPage main>#stats{display:none}
  .bakingPage #pageBar{padding:0;position:static}
  body.bakingPage #workshop #workArt[data-stage="0"]{display:none}
- .bakingPage #workshop #workArt svg{max-height:13dvh}
+
  .bakingPage #workshop #ingredientButtons .itemArt{width:24px;height:24px}
  .bakingPage #workshop .ingbtn{min-height:43px}
  .bakingPage #workshop .workcontrols button{min-height:36px}
@@ -255,3 +255,15 @@ body.inAttic .roomRow button{padding-inline:7px}
  body .tile.art-tile .pic .bread-thumb{width:100%;height:100%;object-fit:contain}
  body .luxury-illustration .galleryArt{width:calc(100% + 12px);max-width:none;margin-inline:-6px;object-fit:contain}
 }
+
+/* Fit the square baking photo to the space above the guided action. */
+body.bakingPage #workshop #workArt{
+ --photo:clamp(126px,calc(100dvh - 450px - env(safe-area-inset-bottom)),350px);
+ width:min(100%,var(--photo));height:auto;aspect-ratio:1;max-height:none
+}
+body.bakingPage #workshop #workArt svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+@media(min-height:746px){
+ body.bakingPage main>header,body.bakingPage main>#stats{display:none}
+ body.bakingPage #workshop #workArt{--photo:clamp(180px,calc(100dvh - 538px - env(safe-area-inset-bottom)),360px)}
+}
+body.bakingPage #workshop #workArt[data-stage="0"]{width:min(100%,17dvh)}
