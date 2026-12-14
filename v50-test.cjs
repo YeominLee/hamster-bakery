@@ -6,7 +6,43 @@ const server=require('http').createServer((req,res)=>{
  res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
  res.end(fs.readFileSync(path))
 })
+async function checkArtwork(){
+ const browser=await require('playwright').webkit.launch()
+ try{
+  const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:390,height:844},locale:'ko-KR'})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(8500)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/')
+  const tap=selector=>p.locator(selector).first().tap()
+  await tap('#tutorialSkip')
+  await p.evaluate(()=>{s.workers=10;s.gold=1234567;render()})
+  for(const id of ['bakery','orders','collect','contest','gallery','interior','finance','empire']){
+   await tap('#tab-'+id)
+   await p.waitForTimeout(200)
+   const counts=await p.evaluate(id=>{
+    const images=[...$(id).querySelectorAll('img')]
+    for(let j=0;j<5;j++){gold(20);render()}
+    return [images.length,images.filter(i=>!i.isConnected).length]
+   },id)
+   console.log(id,counts)
+   assert(counts[0]>0&&counts[1]===0,id+' replaced artwork')
+  }
+  await tap('#tab-orders')
+  await tap('#orderList .quiet')
+  const flour=await p.locator('#ingredientButtons img').first().elementHandle()
+  for(const i of [1,1,3,4])await tap('#ingredientButtons button:nth-child('+i+')')
+  assert(await flour.evaluate(el=>el.isConnected&&el.naturalWidth>0))
+  for(let i=0;i<20&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('#specialBakeButton')
+  await p.waitForFunction(()=>s.kitchenStage===4)
+  await tap('#finishChoices button:nth-child('+await p.evaluate(()=>festival.target()+1)+')')
+  assert(await p.evaluate(()=>s.kitchenStage===5&&s.orders===1))
+  assert.deepEqual(errors,[])
+  console.log('WebKit stable artwork and touch order passed')
+ }finally{await browser.close()}
+}
 async function check(){
+ if(process.argv.includes('--webkit'))return checkArtwork()
  const browser=await chromium.launch({channel:'chrome'})
  try{
  const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}})
