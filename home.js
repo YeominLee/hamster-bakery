@@ -1,0 +1,224 @@
+const home=(()=>{
+ const text=(...words)=>words[li()]
+ const main=document.querySelector('main')
+ const groups=[['bakery','daily'],['orders'],['attic','interior','collect'],['contest','social'],['finance','empire','gallery']]
+ const keys=['shop','croissant','house','trophy','office']
+ const labels=[['빵집','Bakery','Пекарня'],['주문','Orders','Заказы'],['내 방','Home','Дом'],['대회','Cups','Кубки'],['경영','Business','Бизнес']]
+ const locations=[[17,66],[79,79],[22,88],[66,91]]
+ let guest=false,active=false,signup=true,slot=0,section=0,lastTab='',lastLang='',roomKey='',mounted=false
+ const ledger=new Map()
+ function clean(a,b){
+  const level=int(a.home?.level,1,3)
+  const items=Array(4).fill(-1)
+  for(let i=0;i<=level;i++){
+   const k=a.home?.items?.[i]
+   if(Number.isInteger(k)&&DECORS[k]&&(k<5||b.owned.includes(k))&&!items.includes(k))items[i]=k
+  }
+  b.home=a.home?{level,items}:{level:1,items:[0,2,-1,-1]}
+  return b
+ }
+ function authLabels(){
+  set('gateTitle',t('title'));set('legacyPrompt',t('v4Migrate'))
+  document.querySelectorAll('.foldHelp summary').forEach(n=>n.textContent=text('도움말','Help','Подсказка'))
+  set('joinTab',t('onlineSignup'));set('loginTab',t('onlineLogin'))
+  $('joinTab').setAttribute('aria-pressed',String(signup))
+  $('loginTab').setAttribute('aria-pressed',String(!signup))
+  $('gateMail').placeholder=t('onlineEmail')
+  $('gatePass').placeholder=t('onlinePassword')
+  $('gatePass').autocomplete=signup?'new-password':'current-password'
+  set('authenticate',signup?text('가입하고 시작하기','Sign up and play','Создать аккаунт'):t('onlineLogin'))
+  set('trial',text('저장 없이 체험하기','Try without saving','Играть без сохранения'))
+  set('trialNote',text('체험은 종료하거나 새로고침하면 사라져요.','Trial progress resets on exit or reload.','При выходе или обновлении прогресс исчезнет.'))
+  set('gateReset',t('onlineReset'));$('gateReset').hidden=signup
+  set('gateBenefit',text('계정별 기기 저장 · 온라인 순위','Local saves per account · Online rankings','Сохранения на устройстве · Рейтинг'))
+  set('trialJoin',text('저장 안 됨 · 회원가입','Unsaved · Sign up','Без сохранения · Войти'))
+  set('accountLink',t('onlineTab')||'Online')
+  $('gateLanguage').value=lang
+ }
+ async function authenticate(reset=false){
+  const email=$('gateMail').value.trim(),pass=$('gatePass').value,join=signup
+  if(!$('gateMail').reportValidity()||(!reset&&!$('gatePass').reportValidity()))return
+  const controls=$('gateForm').querySelectorAll('button')
+  controls.forEach(b=>b.disabled=true)
+  set('gateMessage',t('onlineConnecting'))
+  try{
+   await socialConnect()
+   if(!social.ready)throw Error('offline')
+   if(active)return
+   const A=social.sdk.A
+   if(reset){await A.sendPasswordResetEmail(social.auth,email);set('gateMessage',t('onlineResetSent'));return}
+   await (join?A.createUserWithEmailAndPassword:A.signInWithEmailAndPassword)(social.auth,email,pass)
+  }catch(err){
+   const msgs={'auth/email-already-in-use':['이미 가입한 이메일이에요. 로그인해 주세요.','Email already registered. Please sign in.','Адрес занят. Войдите.'],'auth/weak-password':['비밀번호는 6자 이상 입력하세요.','Use at least 6 characters.','Минимум 6 символов.'],'auth/invalid-credential':['이메일과 비밀번호를 확인하세요.','Check email and password.','Проверьте адрес и пароль.']}
+   set('gateMessage',text(...(msgs[err.code]||['연결과 입력 내용을 확인 후 다시 시도하세요.','Check your connection and try again.','Проверьте соединение и повторите.'])))
+  }finally{controls.forEach(b=>b.disabled=false)}
+ }
+ function session(user){
+  if(guest)return
+  if(!user){
+   if(active)location.reload()
+   return
+  }
+  enter(false)
+ }
+ function enter(trial){
+  if(active)return
+  if(trial){guest=true;s=fresh();offlineNotice=0;advance()}
+  active=true
+  $('gatePass').value='';$('gateMail').value=''
+  $('frontDoor').hidden=true;main.hidden=false
+  $('trialJoin').hidden=!guest;$('accountLink').hidden=guest
+  document.body.classList.toggle('noSave',guest)
+  applyLanguage();navigate('bakery')
+  if(!guest&&guestAvailable()){
+   const old=$('v4Migrate')
+   $('legacyPrompt').hidden=false
+   set('legacyPrompt',t('v4Migrate'))
+   $('legacyPrompt').onclick=()=>{if(!old.disabled&&migrateGuest())$('legacyPrompt').hidden=true}
+  }
+  if(!s.tutorialSeen)openTutorial(0)
+ }
+ function exitTrial(){
+  if(confirm(text('체험 기록을 지우고 가입 화면으로 이동할까요?','Discard trial progress and return to sign-up?','Сбросить прогресс и перейти к регистрации?')))location.reload()
+ }
+ function navigate(id,n=0){
+  if(guest&&id==='social'){showPage();return exitTrial()}
+  section=n;lastTab=''
+  $('tab-'+id).click()
+  scrollTo(0,0)
+ }
+ function choose(i){navigate(groups[i][0])}
+ function panels(id){return [...$(id).children].filter(c=>c.classList.contains('shop'))}
+ function choices(id){
+  const group=groups.find(g=>g.includes(id)),opts=[]
+  for(const key of group){
+   const list=panels(key),base=key==='bakery'?1:0
+   if(key==='bakery'||key==='attic')opts.push([key,0,key==='bakery'?text('빵집 홈','Bakery home','Пекарня'):text('햇살 다락방','Sunny attic','Мансарда')])
+   list.forEach((el,i)=>{if(!guest||!el.classList.contains('v4-ad'))opts.push([key,i+base,el.querySelector('h2')?.textContent||key])})
+   if(key==='social'&&social.user)opts.push([key,1,text('친구와 순위','Friends & ranks','Друзья и рейтинг')])
+  }
+  return opts
+ }
+ function showPage(){
+  const list=panels(tab),base=tab==='bakery'?1:0
+  list.forEach((x,i)=>x.classList.toggle('away',section!==i+base))
+  if(tab==='bakery')$('bakery').classList.toggle('subpage',section!==0)
+  if(tab==='social')$('socialWorld').classList.toggle('away',section!==1||!social.user)
+  const i=groups.findIndex(g=>g.includes(tab))
+  document.body.classList.toggle('bakingPage',tab==='orders'&&section===1)
+  const opts=choices(tab),box=$('pagePick')
+  box.replaceChildren(...opts.map(([id,n,label])=>new Option(label,id+':'+n)))
+  box.value=tab+':'+section
+  for(const [j,b] of [...$('dock').children].entries()){
+   b.setAttribute('aria-pressed',String(i===j));b.lastChild.textContent=text(...labels[j])
+  }
+  lastTab=tab;lastLang=lang
+ }
+ function sync(){
+  if(!mounted||!active)return
+  if(!$('legacyPrompt').hidden&&!guestAvailable())$('legacyPrompt').hidden=true
+  if(lastTab!==tab||lastLang!==lang){
+   if(lastTab&&lastTab!==tab)section=tab==='orders'&&s.kitchenRecipe>=0?1:0
+   if(lastLang!==lang)authLabels()
+   showPage()
+  }
+  if(tab==='attic')drawRoom()
+ }
+ function page(n){
+  section=n;showPage();scrollTo(0,0)
+ }
+ function turn(delta){
+  const i=groups.findIndex(g=>g.includes(tab))+delta
+  if(i>=0&&i<groups.length)choose(i)
+ }
+ function drawRoom(){
+  const a=s.home
+  slot=Math.min(slot,a.level)
+  const next=JSON.stringify([a,slot,s.skin,s.owned,lang,s.room])
+  if(next===roomKey)return
+  roomKey=next
+  const area=$('roomScene'),list=$('roomItems')
+  area.replaceChildren();list.replaceChildren()
+  const ham=artImage(PORTRAITS[s.skin]);ham.className='resident';area.append(ham)
+  set('roomTitle',text('햇살 다락방','Sunny attic','Мансарда')+' · Lv. '+a.level)
+  set('roomSpot',text('자리','Spot','Место')+' '+(slot+1)+' / '+(a.level+1))
+  locations.slice(0,a.level+1).forEach(([x,y],i)=>{
+   const b=node('button','roomSpot')
+   b.style.left=x+'%';b.style.top=y+'%'
+   b.setAttribute('aria-pressed',String(i===slot))
+   b.setAttribute('aria-label',text('자리 ','Spot ','Место ')+(i+1))
+   if(a.items[i]!==-1)b.append(itemArt('furniture',a.items[i]))
+   else b.textContent='+'
+   b.onclick=()=>{slot=i;drawRoom()};area.append(b)
+  })
+  for(const i of new Set([0,1,2,3,4,...s.owned])){
+   if(!DECORS[i]||[7,8].includes(DECOR_META[i].cat))continue
+   const b=node('button','roomChoice')
+   b.append(itemArt('furniture',i),node('span','',name(DECORS[i])))
+   b.setAttribute('aria-pressed',String(a.items[slot]===i))
+   b.onclick=()=>act(()=>{
+    const prev=a.items.indexOf(i)
+    if(prev>=0)a.items[prev]=-1
+    a.items[slot]=i;sound('tap')
+   })
+   list.append(b)
+  }
+  set('roomClear',text('치우기','Remove','Убрать'))
+  set('roomShop',text('가구점','Shop','Магазин'))
+  $('roomUp').disabled=a.level===3
+  set('roomUp',a.level===3?text('확장 완료','Fully upgraded','Максимум'):text('집 확장','Expand','Расширить')+' · '+fmt(a.level*800)+' G')
+ }
+ function init(){
+  mounted=true
+  for(const [i,ids] of [['orderHelp','orderFreshHint'],['speedBakeHelp']].entries()){
+   const box=panels('orders')[i],info=node('details','foldHelp')
+   info.append(node('summary',''))
+   for(const id of ids)info.append(box.querySelector('[data-t="'+id+'"]'))
+   if(i)info.append($('feverRule'),$('comboStats'))
+   else info.append($('freshStats'))
+   box.prepend(info)
+  }
+  $('workshop').querySelector('.workcontrols').prepend($('kitchenRest'))
+  panels('daily').slice(-1)[0].append($('reset'))
+  $('gateLanguage').innerHTML=$('language').innerHTML
+  $('gateLanguage').onchange=()=>{$('language').value=$('gateLanguage').value;$('language').onchange();authLabels()}
+  for(const [i,id] of ['loginTab','joinTab'].entries())$(id).onclick=()=>{signup=!!i;authLabels();set('gateMessage','')}
+  $('gateForm').onsubmit=e=>{e.preventDefault();authenticate()}
+  $('gateReset').onclick=()=>authenticate(true)
+  $('trial').onclick=()=>enter(true)
+  $('trialJoin').onclick=exitTrial
+  $('accountLink').onclick=()=>navigate('social')
+  $('roomClear').onclick=()=>act(()=>{s.home.items[slot]=-1})
+  $('roomShop').onclick=()=>navigate('interior')
+  $('roomUp').onclick=()=>act(()=>{
+   const a=s.home,cost=a.level*800
+   if(a.level>=3)return
+   if(s.gold<cost){alert(text('골드가 부족해요.','Not enough gold.','Не хватает золота.'));return}
+   if(!confirm($('roomUp').textContent+'?')||!spend(cost))return
+   slot=++a.level;sound('reward')
+  })
+  for(const [i,k] of keys.entries()){
+   const b=node('button','')
+   b.append(artImage(window.v50Files['icons/'+k]),node('span','',text(...labels[i])))
+   b.onclick=()=>choose(i);$('dock').append(b)
+  }
+  $('pagePick').onchange=e=>{const [key,n]=e.target.value.split(':');navigate(key,Number(n))}
+  function cycle(delta){
+   const box=$('pagePick')
+   box.selectedIndex=(box.selectedIndex+delta+box.length)%box.length;box.dispatchEvent(new Event('change'))
+  }
+  $('prevPage').onclick=()=>cycle(-1);$('nextPage').onclick=()=>cycle(1)
+  let start=null
+  main.addEventListener('touchstart',e=>{
+   start=e.touches.length===1&&!e.target.closest('input,select,textarea,#roomItems,[role=dialog],#contestArena,#workshop')?e.touches[0]:null
+  },{passive:true,capture:true})
+  main.addEventListener('touchend',e=>{
+   if(!start||!e.changedTouches[0])return
+   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null
+   if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1)
+  },{passive:true,capture:true})
+  authLabels()
+  window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
+ }
+ return {init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}
+})()

@@ -15,10 +15,32 @@ async function checkArtwork(){
   p.setDefaultTimeout(8500)
   await p.goto('http://127.0.0.1:'+server.address().port+'/')
   const tap=selector=>p.locator(selector).first().tap()
+  await tap('#trial')
   await tap('#tutorialSkip')
+  await p.evaluate(()=>{s.gold=2400;render()})
+  await tap('#dock button:nth-child(3)')
+  p.on('dialog',d=>d.accept())
+  await tap('#roomUp')
+  await tap('#roomItems button:nth-child(4)')
+  await tap('#roomUp')
+  assert.deepEqual(await p.evaluate(()=>[s.gold,s.home.level,s.home.items[2],localStorage.getItem(KEY)]),[0,3,3,null])
+  await p.reload()
+  assert(await p.locator('#frontDoor').isVisible())
+  await tap('#trial')
+  await tap('#tutorialSkip')
+  assert.equal(await p.evaluate(()=>s.home.level),1)
+  await p.evaluate(()=>{
+   for(const [type,x] of [['touchstart',300],['touchend',80]]){
+    const ev=new Event(type,{bubbles:true})
+    ev.touches=ev.changedTouches=[{clientX:x,clientY:240}]
+    $('scene').dispatchEvent(ev)
+   }
+  })
+  assert.equal(await p.evaluate(()=>tab),'orders')
+  console.log('guest isolation, room expansion and swipe passed')
   await p.evaluate(()=>{s.workers=10;s.gold=1234567;render()})
   for(const id of ['bakery','orders','collect','contest','gallery','interior','finance','empire']){
-   await tap('#tab-'+id)
+   await p.evaluate(id=>home.navigate(id),id)
    await p.waitForTimeout(200)
    const counts=await p.evaluate(id=>{
     const images=[...$(id).querySelectorAll('img')]
@@ -28,7 +50,7 @@ async function checkArtwork(){
    console.log(id,counts)
    assert(counts[0]>0&&counts[1]===0,id+' replaced artwork')
   }
-  await tap('#tab-orders')
+  await tap('#dock button:nth-child(2)')
   await tap('#orderList .quiet')
   const flour=await p.locator('#ingredientButtons img').first().elementHandle()
   for(const i of [1,1,3,4])await tap('#ingredientButtons button:nth-child('+i+')')
@@ -46,6 +68,46 @@ async function check(){
  const browser=await chromium.launch({channel:'chrome'})
  try{
  const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}})
+ const authPage=await context.newPage()
+ await authPage.route('https://www.gstatic.com/firebasejs/**',route=>{
+  const url=route.request().url()
+  const body=url.endsWith('firebase-app.js')?'export function initializeApp(){}':
+   url.endsWith('firebase-auth.js')?`
+    export function getAuth(){return {}}
+    export function onAuthStateChanged(auth,cb){auth.notify=cb;cb(null)}
+    export async function createUserWithEmailAndPassword(a){a.notify({uid:'signup'})}
+    export async function signInWithEmailAndPassword(a){a.notify({uid:'login'})}
+    export async function signOut(a){a.notify(null)}
+   `:`
+    export function getFirestore(){return {}}
+    export function doc(){};export function collection(){};export function query(){}
+    export function orderBy(){};export function limit(){}
+    export async function getDocs(){return {docs:[]}}
+    export async function getDoc(){return {exists:()=>false}}
+   `
+  return route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body})
+ })
+ authPage.setDefaultTimeout(6000)
+ const base='http://127.0.0.1:'+server.address().port+'/'
+ for(const mode of ['signup','login','signup']){
+  await authPage.goto(base)
+  if(mode==='login')await authPage.locator('#loginTab').tap()
+  await authPage.fill('#gateMail','baker@example.invalid')
+  await authPage.fill('#gatePass','sample123')
+  await authPage.locator('#authenticate').tap()
+  await authPage.waitForSelector('main')
+  assert.equal(await authPage.evaluate(()=>scopeUid),mode)
+  if(mode==='signup'){
+   await authPage.evaluate(()=>{
+    if(s.tutorialSeen){if(s.home.level!==2||s.home.items[2]!==4)throw Error('room restore');return}
+    s.tutorialSeen=true;s.home={level:2,items:[0,2,4,-1]};save()
+   })
+  }else assert.equal(await authPage.evaluate(()=>s.home.level),1)
+  await authPage.evaluate(()=>$('socialLogout').click())
+  await authPage.waitForSelector('#frontDoor')
+ }
+ await authPage.close()
+ console.log('mock Firebase sign-up, login, logout and account-specific rooms passed')
  const p=await context.newPage(),errors=[]
  p.setDefaultTimeout(7000)
  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
@@ -54,7 +116,13 @@ async function check(){
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller)
  await p.evaluate(()=>{s.gold=43210;save()})
  await p.goto(new URL('/',p.url()).href)
- assert.equal(await p.evaluate(()=>s.gold),43210)
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).gold),43210)
+ await p.locator('#trial').tap()
+ await p.locator('#tutorialSkip').tap()
+ assert(await p.evaluate(()=>{s.gold=900;save();return JSON.parse(localStorage.getItem(KEY)).gold===43210}))
+ await p.reload()
+ await p.evaluate(()=>{switchSaveScope('mock-baker');home.session({uid:'mock-baker'});closeTutorial(true)})
+ assert(await p.evaluate(()=>{window.confirm=()=>true;migrateGuest();closeTutorial(true);return s.gold===43210}))
  console.log('save restored')
  await p.evaluate(()=>{
    const check=(ok,why)=>{if(!ok)throw Error(why)}
@@ -99,6 +167,7 @@ async function check(){
    }finally{window.confirm=original}
  })
  await p.reload()
+ await p.evaluate(()=>{switchSaveScope('mock-baker');home.session({uid:'mock-baker'})})
  assert.equal(await p.evaluate(()=>s.skin),5)
  await p.evaluate(()=>{$('tab-collect').click();document.querySelector('.friendBar button').click()})
  assert.equal(await p.locator('.friendCard').nth(1).getAttribute('data-id'),'14')
