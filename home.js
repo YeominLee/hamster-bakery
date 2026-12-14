@@ -159,7 +159,7 @@ const home=(()=>{
    b.onclick=()=>act(()=>{
     const prev=a.items.indexOf(i)
     if(prev>=0)a.items[prev]=-1
-    a.items[slot]=i;sound('tap')
+    a.items[slot]=i;coach.decorated();sound('tap')
    })
    list.append(b)
   }

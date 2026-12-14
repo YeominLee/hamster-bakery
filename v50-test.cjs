@@ -38,6 +38,34 @@ async function checkArtwork(){
   })
   assert.equal(await p.evaluate(()=>tab),'orders')
   console.log('guest isolation, room expansion and swipe passed')
+  await p.reload()
+  await tap('#trial')
+  await tap('#tutorialNext')
+  await tap('#bake')
+  await p.waitForFunction(()=>s.lesson===1)
+  await tap('#lessonSkip')
+  assert.equal(await p.evaluate(()=>s.gold),20)
+  await tap('#tutorialOpen')
+  await tap('#tutorialNext')
+  await tap('#orderList .quiet')
+  for(let i=0;i<20&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('.guided')
+  await p.waitForFunction(()=>s.kitchenStage===4)
+  await tap('#finishChoices .guided')
+  const orderGold=await p.evaluate(()=>s.gold)
+  await tap('#celebrateClose')
+  for(let i=0;i<12&&await p.evaluate(()=>s.lesson<5);i++)await tap('.guided')
+  assert.deepEqual(await p.evaluate(()=>[s.lesson,s.gold,s.orders]),[5,orderGold+170,1])
+  await tap('#celebrateClose')
+  await p.evaluate(()=>{s.lesson=0;openTutorial()})
+  await tap('#tutorialNext')
+  await tap('#bake')
+  await p.waitForFunction(()=>s.lesson===1)
+  assert.equal(await p.evaluate(()=>s.gold),orderGold+170)
+  await tap('#lessonSkip')
+  console.log('guided taps, resume, completion and reward replay guard passed')
+  await p.reload()
+  await tap('#trial')
+  await tap('#tutorialSkip')
   await p.evaluate(()=>{s.workers=10;s.gold=1234567;render()})
   for(const id of ['bakery','orders','collect','contest','gallery','interior','finance','empire']){
    await p.evaluate(id=>home.navigate(id),id)
@@ -142,14 +170,14 @@ async function check(){
    ]
    for(const [id,complete] of goals){
      const a=fresh();complete(a);friendAlbum.earn(a)
-     check(a.unlockedSkins.includes(id)&&a.gold===0,'challenge '+id)
+     check(!a.unlockedSkins.includes(id)&&a.friendGoals.includes(id),'goal alone '+id);a.unlockedSkins.push(id)
      a.streak=0;a.skin=id
      check(normalize(a).skin===id,'permanent '+id)
    }
    s=fresh();s.tutorialSeen=true;s.gold=9999;save();$('tab-collect').click()
    const buy=id=>document.querySelector('.friendCard[data-id="'+id+'"] button')
    check(buy(5).disabled&&s.unlockedSkins.length===1,'insufficient')
-   s.gold=10000;render()
+   s.gold=10000;render();check(buy(5).disabled,'gold alone');s.orders=5;render()
    const original=window.confirm
    try{
      window.confirm=()=>false;buy(5).click()
@@ -157,13 +185,13 @@ async function check(){
      window.confirm=()=>true
      const first=buy(5);first.click();first.click()
      check(s.skin===5&&s.gold===0&&s.empire.spent===10000,'charge once')
-     for(const [id] of goals){
-       s=fresh();s.gold=1e12;render.prev='';render()
+     for(const [id,complete] of goals){
+       s=fresh();s.gold=1e12;render.prev='';render();check(buy(id).disabled,'gold bypass '+id);complete(s);friendAlbum.earn(s);render()
        const button=buy(id)
        button.click();button.click()
        check(s.gold===1e12-s.empire.spent&&s.gold<1e12&&s.skin===id&&s.unlockedSkins.length===2,'purchase '+id)
      }
-     s=fresh();s.tutorialSeen=true;s.gold=10000;render.prev='';render();buy(5).click()
+     s=fresh();s.tutorialSeen=true;s.gold=10000;s.orders=5;render.prev='';render();buy(5).click()
    }finally{window.confirm=original}
  })
  await p.reload()
@@ -176,10 +204,11 @@ async function check(){
    assert.equal(await p.locator('.friendCard').count(),16)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  }
- await p.evaluate(()=>{s.orders=5;s.baked=300;save();render()})
+ await p.evaluate(()=>{s.orders=5;s.baked=300;s.gold=30000;save();render()})
+ p.once('dialog',d=>d.accept())
  await p.locator('.friendCard[data-id="11"] button').tap()
  assert.equal(await p.evaluate(()=>s.skin),11)
- await p.evaluate(()=>{s.gold=100000;render()})
+ await p.evaluate(()=>{s.gold=100000;s.discovered.fill(true);render()})
  p.once('dialog',d=>d.accept())
  await p.locator('.friendCard[data-id="6"] button').tap()
  assert.deepEqual(await p.evaluate(()=>[s.skin,s.gold]),[6,0])
@@ -203,7 +232,7 @@ async function check(){
    }
    s=normalize(JSON.parse(JSON.stringify(s)))
    check(s.fest.title===8&&s.fest.trim&&s.fest.tickets===1,'day seven')
-   check(festival.redeem(15)&&s.skin===15&&!festival.redeem(14),'one permanent unlock')
+   check(!festival.redeem(15)&&s.fest.tickets===1,'ticket alone');s.gold=1e12;check(!festival.redeem(15),'ticket plus gold');s.empire.branches.fill(1);s.gold=0;check(!festival.redeem(15),'ticket plus goal');s.gold=250000000;check(festival.redeem(15)&&s.gold===0&&s.skin===15&&!festival.redeem(14),'one discounted unlock')
    date.setDate(date.getDate()+2)
    check(festival.checkIn(date)&&s.streak===1,'missed day')
    s=fresh()

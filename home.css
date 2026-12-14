@@ -114,3 +114,46 @@ body .panel[hidden],#frontDoor [hidden],main [hidden]{display:none!important}
 #roomItems .roomChoice span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 
 body #workArt svg{height:100%;width:100%;max-height:12dvh}
+
+/* Keep artwork at its natural proportions. */
+body #scene #bake svg{max-height:none;width:100%;height:auto}
+body #roomScene{width:min(100%,55dvh)}
+body #workshop #workArt,body #workshop #workArt svg{width:100%;height:auto;max-height:23dvh}
+body #workshop #workArt[data-stage="0"]{display:block;max-height:17dvh}
+body #workshop #workArt[data-stage="0"] svg{max-height:17dvh}
+#workshop #ingredientButtons .itemArt{width:37px;height:37px}
+#roomItems .roomChoice{height:100px}
+#roomItems .roomChoice .itemArt{height:68px}
+body .friendCard .portrait{width:100%;height:auto;max-height:none;object-fit:contain;padding:2px}
+body .friendGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body .friendGrid .friendCard{padding:5px}
+body .collection:has(.art-tile){grid-template-columns:repeat(2,minmax(0,1fr))}
+body .tile.art-tile .bread-thumb{padding:0;max-height:none;object-fit:contain}
+body #competitionList .itemArt,body .marketcard>.itemArt,body .trophy .itemArt,body :is(#finance,#empire) .line>:is(.order-bread-art,.itemArt){width:min(100%,255px);object-fit:contain}
+body #dock img{height:39px;width:39px}
+#tutorialPrev,#tutorialDone,#tutorialDots,#tutorialProgressText{display:none!important}
+#tutorialModal .tutorial-actions{display:block}
+#tutorialModal #tutorialNext{display:block;width:100%;min-height:48px}
+#tutorialModal #tutorialIcon{height:auto}
+#tutorialModal .tutorial-photo{width:min(100%,230px);height:min(27dvh,230px);object-fit:contain}
+#lesson{position:fixed;z-index:31;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:min(calc(100% - 16px),515px);padding:9px 10px;border:2px solid #ba3020;border-radius:17px;background:#fff9eb;box-shadow:0 4px 19px #5124124a;font-size:13px;line-height:1.35}
+#lesson div{flex:1}
+#lesson b{display:block;color:#a32b17;margin-bottom:2px}
+#lesson button{padding:6px;min-height:44px;width:auto;font-size:12px;max-width:26%;overflow-wrap:anywhere}
+body .guided{outline:3px solid #ed2822!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 5px #fff6d6,0 0 0 2px #fff7d7,0 0 11px #ee321ca1!important}
+body #bake.guided{outline-offset:-5px!important;border-radius:21px}
+body #bake.guided:before{content:'';position:absolute;inset:3px;border-radius:17px;border:4px solid #ed2822;pointer-events:none;z-index:5}
+main:has(#lesson:not([hidden])){padding-bottom:calc(225px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:no-preference){.guided{animation:guidePulse 1.2s ease-in-out infinite alternate}@keyframes guidePulse{to{outline-color:#bd0909;outline-offset:-1px}}}
+@media(max-height:720px){body #workshop #workArt[data-stage="0"]{display:none}}
+
+#tutorialModal .tutorial-photo{display:block;margin:auto}
+body .art-tile .bread-thumb{max-width:none}
+#artView{margin:auto;background:#fff4de;color:#5c391f;border:none;padding:10px;width:min(98vw,810px);max-width:98vw;max-height:94dvh;border-radius:22px}
+#artView::backdrop{background:#190c05cd}
+#artView div{display:flex;align-items:center;gap:10px}
+#artView button{border:0;border-radius:14px;min-height:44px;min-width:44px;background:#efdbbd;color:inherit;font-size:22px}
+#artClose{margin-left:auto}
+#artFull{display:block;width:100%;height:min(94vw,76dvh,780px);object-fit:contain}
+body #pageBar #artZoom{font-size:26px;background:#456449;color:white}
+body #bake #heroPortrait{transform-origin:center}

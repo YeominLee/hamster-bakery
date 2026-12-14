@@ -17,7 +17,7 @@ const festival=(()=>{
  }
  function owns(a,i){return i===8?a.fest.festivalDay:a.claimedAchievements.includes(i)}
  const label=i=>titles[i][li()]
- const day7=()=>tr('7일마다 원하는 햄찌 1종 영구 해금권과 금빛 테두리·칭호를 받아요.','Every 7 days: a permanent baker of your choice, gold frame and title.','Каждые 7 дней — выбор хомячка навсегда, золотая рамка и титул.')
+ const day7=()=>tr('7일마다 햄찌 해금 50% 할인권과 금빛 테두리·칭호를 받아요. 도전과제 완료 후 사용할 수 있어요.','Every 7 days: 50% off one baker after completing their goal, a gold frame and a title.','Каждые 7 дней — скидка 50% на хомячка после выполнения цели, рамка и титул.')
  const cash=()=>Math.max(10000,ROOM_COST[s.room-1]||0)
  function checkIn(now=new Date(),roll=Math.random()){
   const date=day(now)
@@ -34,7 +34,7 @@ const festival=(()=>{
    f.festivalDay=true
    if(s.unlockedSkins.length+f.tickets<FRIENDS.length){
     f.tickets++
-    prize=tr('햄찌 선택권 1장 · 오늘 탭에서 사용','Baker pass · Redeem in Today','Билет на хомячка · вкладка Сегодня')
+    prize=tr('햄찌 해금 50% 할인권 · 출석 화면에서 사용','50% baker voucher · Redeem at check-in','Скидка 50% · календарь')
    }else extra=cash()
   }
   const surprise=Math.max(10,Math.round(10*s.room*s.room*[1,2,5][Math.min(2,Math.floor(roll*3))]))
@@ -51,6 +51,8 @@ const festival=(()=>{
    gold(cash())
   }else{
    if(!Number.isInteger(id)||!FRIENDS[id]||s.unlockedSkins.includes(id))return false
+   const offer=friendAlbum.offer(id)
+   if(!offer?.eligible||!spend(offer.price))return false
    s.unlockedSkins.push(id);s.skin=id
   }
   f.tickets--;sound('reward');return true
@@ -73,12 +75,19 @@ const festival=(()=>{
   sel.setAttribute('aria-label',t('staffAlbum'))
   FRIENDS.forEach((r,i)=>{if(!s.unlockedSkins.includes(i))sel.add(new Option(name(r),String(i)))})
   const all=!sel.options.length
-  box.append(node('h3','',tr('햄찌 선택권 × ','Baker passes × ','Билеты × ')+f.tickets))
+  box.append(node('h3','',tr('해금 할인권 × ','Vouchers × ','Купоны × ')+f.tickets))
   if(!all)box.append(sel)
-  btn.textContent=all?'+'+fmt(cash())+' G':tr('선택권 사용','Redeem pass','Использовать билет')
+  const update=()=>{
+   if(all){btn.textContent='+'+fmt(cash())+' G';return}
+   const deal=friendAlbum.offer(Number(sel.value))
+   btn.textContent=(deal.eligible?tr('50% 할인 해금','Unlock −50%','Открыть −50%'):tr('목표 필요 · ','Goal required · ','Нужна цель · ')+deal.goal)+' · '+fmt(deal.price)+' G'
+   btn.disabled=!deal.eligible
+  }
+  sel.onchange=update;update()
   btn.onclick=()=>{
    if(f!==s.fest)return
    const id=Number(sel.value)
+   if(!all&&s.gold<friendAlbum.offer(id).price){alert(tr('골드가 부족해요.','Not enough gold.','Не хватает золота.'));return}
    if(all||confirm(name(FRIENDS[id])+' · '+btn.textContent+'?'))act(()=>redeem(id))
   }
   box.append(btn)

@@ -20,11 +20,17 @@ const friendAlbum = (() => {
   ].map(([id,price,target,count,...labels],index)=>({id,price,target,count,labels,rank:index+1}))
   const starter={id:0,rank:0}
   const tr=(...words)=>words[li()]
+  // Remember completed goals even if a streak later breaks.
   function earn(a) {
-    for(const r of rules) {
-      if(!a.unlockedSkins.includes(r.id) && r.count(a)>=r.target) a.unlockedSkins.push(r.id)
-    }
+    a.friendGoals??=[]
+    for(const r of rules)if(r.count(a)>=r.target&&!a.friendGoals.includes(r.id))a.friendGoals.push(r.id)
     return a
+  }
+  const ready=(a,r)=>a.friendGoals?.includes(r.id)||r.count(a)>=r.target
+  function offer(id){
+    const r=rules.find(r=>r.id===id)
+    if(!r)return null
+    return {price:r.price/2,eligible:ready(s,r),goal:r.labels[li()]}
   }
   function restoreFriends(raw,a) {
     // Only old saves inherit the former staff milestones.
@@ -32,6 +38,7 @@ const friendAlbum = (() => {
       ? raw.unlockedSkins.filter(id=>Number.isInteger(id)&&id>0&&id<FRIENDS.length)
       : FRIENDS.flatMap((row,id)=>row[4]<=a.workers?[id]:[])
     a.unlockedSkins=[...new Set([0,...ids])]
+    a.friendGoals=rules.filter(r=>Array.isArray(raw.friendGoals)&&raw.friendGoals.includes(r.id)).map(r=>r.id)
     earn(a)
     if(!a.unlockedSkins.includes(a.skin)) a.skin=0
     return a
@@ -40,14 +47,14 @@ const friendAlbum = (() => {
     act(()=>{
       earn(s)
       if(!s.unlockedSkins.includes(r.id)) {
-        if(s.gold<r.price)return
+        if(!ready(s,r)||s.gold<r.price)return
         const label=name(FRIENDS[r.id]), cost=fmt(r.price)+' G'
         if(!confirm(tr(
           label+' 해금에 '+cost+'를 사용할까요? 구매 후 바로 선택됩니다.',
           'Spend '+cost+' to unlock and select '+label+'?',
           'Открыть и выбрать «'+label+'» за '+cost+'?'
         )))return
-        if(!spend(r.price))return
+        if(!ready(s,r)||s.unlockedSkins.includes(r.id)||!spend(r.price))return
         s.unlockedSkins.push(r.id)
       }
       s.skin=r.id
@@ -80,14 +87,14 @@ const friendAlbum = (() => {
       const badge=node('span','friendBadge',r.rank?'#'+r.rank:tr('기본','Starter','Старт'))
       const button=node('button','friendAction')
       button.type='button'
-      button.disabled=selected||(!owned&&s.gold<r.price)
+      button.disabled=selected||(!owned&&(!ready(s,r)||s.gold<r.price))
       button.onclick=()=>choose(r)
       card.append(pic,badge,node('strong','',title))
       if(owned) {
         button.textContent=selected?tr('선택 중','Selected','Выбран'):tr('선택','Select','Выбрать')
         button.setAttribute('aria-pressed',String(selected))
       } else {
-        const progress=Math.min(r.count(s),r.target)
+        const progress=ready(s,r)?r.target:Math.min(r.count(s),r.target)
         const detail=node('small','',r.labels[li()])
         detail.append(node('b','',fmt(progress)+' / '+fmt(r.target)))
         card.append(detail)
@@ -96,7 +103,7 @@ const friendAlbum = (() => {
         meter.value=progress
         meter.setAttribute('aria-label',r.labels[li()])
         card.append(meter)
-        button.append(tr('즉시 해금','Unlock now','Открыть'),node('b','',fmt(r.price)+' G'))
+        button.append(ready(s,r)?tr('해금','Unlock','Открыть'):tr('도전 필요','Goal required','Нужна цель'),node('b','',fmt(r.price)+' G'))
       }
       button.setAttribute('aria-label',title+' · '+Array.from(button.childNodes,n=>n.textContent).join(' '))
       card.append(button)
@@ -104,5 +111,5 @@ const friendAlbum = (() => {
     }
     root.replaceChildren(bar,grid)
   }
-  return {draw,key,earn,restoreFriends}
+  return {draw,key,earn,restoreFriends,offer}
 })()
