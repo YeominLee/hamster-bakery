@@ -44,12 +44,12 @@ body #bakery .energycard .sub{display:none}
 #dock button[aria-pressed=true],#roomItems button[aria-pressed=true]{background:#e5edd7;box-shadow:inset 0 0 0 2px #86a167;color:#354e33}
 #roomScene{position:relative;isolation:isolate;background:url(attic.webp) center/cover;aspect-ratio:1;width:min(100%,45vh);margin:auto;border-radius:22px;box-shadow:0 4px 0 #c8975b}
 #roomScene>*{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(2px 5px 3px #48220d66)}
-#roomScene .resident{left:49%;top:78%;width:33%}
-#roomScene .roomSpot{width:20%;aspect-ratio:1;padding:0;border:none;background:none;font-size:25px;color:white;border-radius:20px}
+#roomScene .resident{left:49%;top:78%;width:39%}
+#roomScene .roomSpot{width:23%;aspect-ratio:1;padding:0;border:none;background:none;font-size:25px;color:white;border-radius:20px}
 #roomScene .roomSpot[aria-pressed=true]{outline:2px dashed #fffbce}
 #roomScene .roomSpot img,#roomItems .itemArt{width:100%;height:100%;object-fit:contain;margin:auto;display:block;float:none}
 #roomItems{display:flex;gap:5px;overflow-x:auto;padding:9px 1px;scroll-snap-type:x proximity}
-#roomItems button{flex:0 0 calc(20% - 4px);min-width:0;padding:4px;font-size:11px;scroll-snap-align:start;overflow-wrap:anywhere}
+#roomItems button{flex:0 0 calc(25% - 4px);min-width:0;padding:4px;font-size:11px;scroll-snap-align:start;overflow-wrap:anywhere}
 #roomItems .itemArt{height:clamp(32px,6vh,52px)}
 .roomRow button{padding:5px 9px;font-size:13px}
 #roomUp{flex:1}
@@ -129,13 +129,13 @@ body .friendGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 body .friendGrid .friendCard{padding:5px}
 body .collection:has(.art-tile){grid-template-columns:repeat(2,minmax(0,1fr))}
 body .tile.art-tile .bread-thumb{padding:0;max-height:none;object-fit:contain}
-body #competitionList .itemArt,body .marketcard>.itemArt,body .trophy .itemArt,body :is(#finance,#empire) .line>:is(.order-bread-art,.itemArt){width:min(100%,255px);object-fit:contain}
+body #competitionList .itemArt,body .marketcard>.itemArt,body .trophy .itemArt,body :is(#finance,#empire) .line>:is(.order-bread-art,.itemArt){width:min(100%,305px);object-fit:contain}
 body #dock img{height:39px;width:39px}
 #tutorialPrev,#tutorialDone,#tutorialDots,#tutorialProgressText{display:none!important}
 #tutorialModal .tutorial-actions{display:block}
 #tutorialModal #tutorialNext{display:block;width:100%;min-height:48px}
 #tutorialModal #tutorialIcon{height:auto}
-#tutorialModal .tutorial-photo{width:min(100%,230px);height:min(27dvh,230px);object-fit:contain}
+#tutorialModal .tutorial-photo{width:min(100%,275px);height:min(29dvh,275px);object-fit:contain}
 #lesson{position:fixed;z-index:31;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:min(calc(100% - 16px),515px);padding:9px 10px;border:2px solid #ba3020;border-radius:17px;background:#fff9eb;box-shadow:0 4px 19px #5124124a;font-size:13px;line-height:1.35}
 #lesson div{flex:1}
 #lesson b{display:block;color:#a32b17;margin-bottom:2px}
@@ -244,4 +244,14 @@ body.inAttic .roomRow button{padding-inline:7px}
  body.inAttic #roomItems{padding-block:3px}
  body.inAttic .roomRow{margin:2px 0}
  body.inAttic #roomScene{width:min(100%,34dvh)}
+}
+
+@media(max-width:520px){
+ body :is(.friendGrid,.collection:has(.art-tile)){margin-inline:-9px;gap:5px}
+ body .friendGrid .friendCard{padding:3px}
+ body .friendCard .portrait{padding:0}
+ body .collection .tile.art-tile{padding:4px}
+ body .tile.art-tile .pic{width:100%;height:auto;aspect-ratio:1}
+ body .tile.art-tile .pic .bread-thumb{width:100%;height:100%;object-fit:contain}
+ body .luxury-illustration .galleryArt{width:calc(100% + 12px);max-width:none;margin-inline:-6px;object-fit:contain}
 }
