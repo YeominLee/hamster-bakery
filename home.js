@@ -223,3 +223,69 @@ const home=(()=>{
  }
  return {init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}
 })()
+
+;(() => {
+  const originalInit = home.init;
+  home.init = function (...args) {
+    originalInit.apply(this, args);
+
+    try {
+      if (['ko', 'en', 'ru'].includes(
+        localStorage.getItem(LANG_KEY)
+      )) return;
+    } catch (_) {}
+
+    const box = document.createElement('dialog');
+    box.style.cssText = `
+      width:85%;max-width:340px;
+      margin:auto;padding:25px;
+      border:2px solid #e5bb8f;
+      border-radius:24px;
+      background:#fff4e3;
+      color:#664434;
+      text-align:center;
+    `;
+
+    box.innerHTML = `
+      <img src="assets/v50/hamsters/0/idle.webp"
+        style="width:110px" alt="">
+      <h2>Hamster Bakery</h2>
+      <p>Choose your language</p>
+      <p>언어 선택 · Выберите язык</p>
+    `;
+
+    const style = document.createElement('style');
+    style.textContent =
+      'dialog::backdrop{background:#402819bb}';
+    document.head.appendChild(style);
+
+    for (const [code, label] of [
+      ['ko', '🇰🇷 한국어'],
+      ['en', '🇺🇸 English'],
+      ['ru', '🇷🇺 Русский']
+    ]) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.style.cssText = `
+        display:block;width:100%;
+        padding:15px;margin:10px 0;
+        border:1px solid #dfc7ac;
+        border-radius:14px;
+        background:#f5dfbd;
+        font-size:18px;font-weight:bold;
+      `;
+      btn.onclick = () => {
+        document.getElementById('gateLanguage').value = code;
+        document.getElementById('gateLanguage').onchange();
+        box.close();
+        box.remove();
+        style.remove();
+      };
+      box.appendChild(btn);
+    }
+
+    box.addEventListener('cancel', e => e.preventDefault());
+    document.body.appendChild(box);
+    box.showModal();
+  };
+})();
