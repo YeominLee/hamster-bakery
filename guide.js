@@ -102,7 +102,7 @@ const coach=(()=>{
    if(s.kitchenRecipe<0||s.kitchenStage===5)return point('#prevPage',tr('주문을 골라 볼까요?','Choose an order.','Выберите заказ.'))
    if(s.kitchenStage===0){
     const need=kitchenNeeds(),i=need.findIndex((n,j)=>s.mix[j]<n)
-    if(s.mix.some((n,j)=>n>need[j]))return point('#clearMix',tr('재료가 많아요. 볼을 비워요.','Too much. Clear the bowl.','Очистите миску.'))
+    if(s.mix.some((n,j)=>n>need[j]))return point('#undoMix',s.mixHistory.length?tr('마지막 재료를 하나 빼요.','Undo the last ingredient.','Отмените последний ингредиент.'):tr('초과 재료를 하나 빼요.','Remove an extra ingredient.','Уберите лишний ингредиент.'))
     if(i>=0)return point($('ingredientButtons').children[i],iname(i)+' × '+(need[i]-s.mix[i])+tr(' 더 넣어요.',' more.',' ещё.'))
     return point('#specialBakeButton',tr('재료가 맞아요! 다음 단계로.','Mix ready. Continue.','Смесь готова. Дальше.'))
    }

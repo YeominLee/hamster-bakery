@@ -15,6 +15,19 @@ async function checkArtwork(){
   p.setDefaultTimeout(8500)
   await p.goto('http://127.0.0.1:'+server.address().port+'/')
   const tap=selector=>p.locator(selector).first().tap()
+  for(const locale of ['en','ru','ko']){
+   await tap('#pickLanguage button[lang="'+locale+'"]')
+   assert.equal(await p.evaluate(()=>lang),locale)
+   assert(await p.locator('#installTips').isVisible())
+   await tap('#androidHelp summary')
+   assert(await p.locator('#androidSteps').isVisible())
+   if(locale!=='ko')await tap('#welcomeBack')
+  }
+  await tap('#welcomeDone')
+  await p.reload()
+  assert(await p.locator('#welcome').isHidden())
+  await tap('#gateHelp')
+  await tap('#welcomeDone')
   await tap('#trial')
   await tap('#tutorialSkip')
   await p.evaluate(()=>{s.gold=2400;render()})
@@ -125,6 +138,24 @@ async function checkArtwork(){
   await tap('#dock button:nth-child(2)')
   await tap('#orderList .quiet')
   const flour=await p.locator('#ingredientButtons img').first().elementHandle()
+  assert(await p.evaluate(()=>{
+   const previous=s
+   try{
+    const old=JSON.parse(JSON.stringify(s))
+    delete old.mixHistory
+    old.mix[0]=1
+    old.mix[1]=1
+    s=normalize(old)
+    return undoIngredient()&&s.mix[0]===1&&s.mix[1]===0&&!undoIngredient()
+   }finally{s=previous}
+  }))
+  for(const i of [1,2,5])await tap('#ingredientButtons button:nth-child('+i+')')
+  await tap('#undoMix')
+  assert.deepEqual(await p.evaluate(()=>s.mix.slice(0,5)),[1,1,0,0,0])
+  await tap('#undoMix')
+  assert.deepEqual(await p.evaluate(()=>s.mix.slice(0,5)),[1,0,0,0,0])
+  await tap('#clearMix')
+  assert(await p.locator('#undoMix').isDisabled())
   for(const i of [1,1,3,4])await tap('#ingredientButtons button:nth-child('+i+')')
   assert(await flour.evaluate(el=>el.isConnected&&el.naturalWidth>0))
   for(let i=0;i<20&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('#specialBakeButton')
@@ -163,6 +194,10 @@ async function check(){
  const base='http://127.0.0.1:'+server.address().port+'/'
  for(const mode of ['signup','login','signup']){
   await authPage.goto(base)
+  if(await authPage.locator('#welcome').isVisible()){
+   await authPage.locator('#pickLanguage button[lang="ko"]').tap()
+   await authPage.locator('#welcomeDone').tap()
+  }
   if(mode==='login')await authPage.locator('#loginTab').tap()
   await authPage.fill('#gateMail','baker@example.invalid')
   await authPage.fill('#gatePass','sample123')
@@ -188,6 +223,10 @@ async function check(){
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller)
  await p.evaluate(()=>{s.gold=43210;save()})
  await p.goto(new URL('/',p.url()).href)
+ if(await p.locator('#welcome').isVisible()){
+  await p.locator('#pickLanguage button[lang="ko"]').tap()
+  await p.locator('#welcomeDone').tap()
+ }
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).gold),43210)
  await p.locator('#trial').tap()
  await p.locator('#tutorialSkip').tap()

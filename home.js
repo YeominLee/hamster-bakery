@@ -33,6 +33,7 @@ const home=(()=>{
   set('gateBenefit',text('계정별 기기 저장 · 온라인 순위','Local saves per account · Online rankings','Сохранения на устройстве · Рейтинг'))
   set('trialJoin',text('저장 안 됨 · 회원가입','Unsaved · Sign up','Без сохранения · Войти'))
   set('accountLink',t('onlineTab')||'Online')
+  for(const id of ['gateHelp','settingsHelp'])set(id,text('홈 화면 추가','Add to Home','На экран домой'))
   $('gateLanguage').value=lang
  }
  async function authenticate(reset=false){
@@ -169,6 +170,43 @@ const home=(()=>{
   $('roomUp').disabled=a.level===3
   set('roomUp',a.level===3?text('확장 완료','Fully upgraded','Максимум'):text('집 확장','Expand','Расширить')+' · '+fmt(a.level*800)+' G')
  }
+ function welcome(){
+  const dialog=$('welcome'),picker=$('pickLanguage'),tips=$('installTips')
+  function showTips(){
+   picker.hidden=true;tips.hidden=false
+   set('welcomeTitle',text('홈 화면에 추가','Add to Home Screen','На главный экран'))
+   set('installIntro',text('휴대폰에서 앱처럼 바로 열 수 있어요.','Launch the bakery like an app.','Открывайте пекарню как приложение.'))
+   set('iosSteps',text('Safari에서 열기 → 공유 → 홈 화면에 추가 → 추가','Open in Safari → Share → Add to Home Screen → Add','Safari → Поделиться → На экран «Домой» → Добавить'))
+   set('iosHint',text('공유가 안 보이면 페이지 메뉴를 여세요. ‘웹 앱으로 열기’가 있으면 켜세요.','Look in the page menu for Share. Enable Open as Web App if shown.','Ищите «Поделиться» в меню страницы. Если доступно, включите «Открывать как веб-приложение».'))
+   set('androidSteps',text('Chrome에서 열기 → ⋮ → 설치 및 바로가기 만들기 → 설치','Open in Chrome → ⋮ → Install and create shortcut → Install','Chrome → ⋮ → Установка и создание ярлыка → Установить'))
+   set('androidHint',text('버전에 따라 ‘홈 화면에 추가’ 또는 ‘바로가기 만들기’를 선택하세요.','Depending on your version, choose Add to Home screen or Create shortcut.','В некоторых версиях выберите «Добавить на главный экран» или «Создать ярлык».'))
+   set('welcomeDone',text('설치 없이 계속하기','Continue without installing','Продолжить без установки'))
+   set('welcomeBack',text('언어 변경','Change language','Выбрать язык'))
+   const android=/Android/i.test(navigator.userAgent)
+   $('androidHelp').open=android
+   $('appleHelp').open=!android
+   if(!dialog.open)dialog.showModal()
+   dialog.scrollTop=0
+  }
+  function choose(){
+   tips.hidden=true;picker.hidden=false
+   set('welcomeTitle','언어 선택 · Language · Язык')
+   if(!dialog.open)dialog.showModal()
+   picker.querySelector('button').focus()
+  }
+  for(const b of picker.querySelectorAll('button'))b.onclick=()=>{
+   $('gateLanguage').value=b.lang
+   $('gateLanguage').onchange()
+   if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)dialog.close()
+   else showTips()
+  }
+  $('welcomeDone').onclick=()=>dialog.close()
+  $('welcomeBack').onclick=choose
+  $('gateHelp').onclick=$('settingsHelp').onclick=showTips
+  let saved=false
+  try{saved=Object.hasOwn(I18N,localStorage.getItem(LANG_KEY))}catch{}
+  if(!saved)choose()
+ }
  function init(){
   mounted=true
   for(const [i,ids] of [['orderHelp','orderFreshHint'],['speedBakeHelp']].entries()){
@@ -218,7 +256,7 @@ const home=(()=>{
    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1)
   },{passive:true,capture:true})
-  authLabels()
+  authLabels();welcome()
   window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
  }
  return {init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}

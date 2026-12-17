@@ -320,3 +320,22 @@ body.bakingPage #workshop #workArt[data-stage="0"]{width:min(100%,17dvh)}
 @media(max-height:700px){#orders>.shop:has(#orderList){padding-block:2px}#orders #friendTrack{min-height:35px}}
 
 #orders #orderList .desc strong{padding-right:46px}
+
+#welcome{margin:auto;width:min(92vw,385px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #dfba84;border-radius:24px;padding:20px;background:#fff9ee;color:#55351e;text-align:center;box-shadow:0 15px 60px #30170355}
+#welcome::backdrop{background:#301b12a8;backdrop-filter:blur(4px)}
+#welcome h2{font-size:19px;margin:6px 0 13px}
+#welcome button,#welcome summary,#gateHelp{font:inherit;font-weight:bold;cursor:pointer;min-height:44px;border:0;border-radius:14px;background:#f4e4c9;color:#503321}
+#welcome button{display:block;width:100%;margin-top:8px;padding:10px}
+#welcome button:focus-visible{outline:3px solid #48805b}
+#welcome #welcomeDone{background:#356044;color:white}
+#welcome #welcomeBack{background:none;font-size:14px}
+#welcome details{text-align:left;background:#f8edd9;border-radius:14px;margin:10px 0;padding-bottom:1px}
+#welcome summary{padding:11px 13px;font-size:15px}
+#welcome p,#welcome small{display:block;margin:10px 13px;font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#welcome small{font-size:13px;color:#765136}
+#gateHelp{position:absolute;left:12px;top:max(8px,env(safe-area-inset-top));background:#fff8e9;font-size:12px;padding:6px 10px;min-height:32px}
+#workshop #undoMix{color:#245038;background:#e1f0d8}
+#workshop #undoMix.fixMix{background:#a53623;color:white}
+#workshop .workcontrols button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){#workshop .workcontrols button{font-size:12px}}
+@media(max-height:630px){#welcome img{height:48px;width:48px}#welcome{padding:12px}}
