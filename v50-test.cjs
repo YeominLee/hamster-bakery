@@ -68,7 +68,19 @@ async function checkArtwork(){
     $('scene').dispatchEvent(ev)
    }
   })
-  assert.equal(await p.evaluate(()=>tab),'orders')
+  assert.equal(await p.evaluate(()=>$('pagePick').selectedIndex),1)
+  await tap('#backDot')
+  for(let i=1;i<=5;i++){
+   await tap('#dock button:nth-child('+i+')')
+   await tap('#forwardDot')
+   assert(await p.evaluate(()=>{
+    const dots=[...$('beads').children],box=$('pagePick')
+    return dots.length===box.length&&box.selectedIndex===1&&dots[1].ariaCurrent==='page'&&
+     dots.filter(b=>b.ariaCurrent==='page').length===1&&$('pager').getBoundingClientRect().right<=innerWidth
+   }))
+   await tap('#beads button:first-child')
+   assert.equal(await p.evaluate(()=>$('pagePick').selectedIndex),0)
+  }
   console.log('guest isolation, room expansion and swipe passed')
   await p.reload()
   await tap('#trial')

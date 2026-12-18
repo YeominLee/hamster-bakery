@@ -16,7 +16,7 @@ body main[hidden],#tabs,.away,#bakery.subpage>:not(.shop),.noSave :is(#exportSav
 #gateMessage:empty{display:none}
 #gateForm #trial{text-decoration:underline;font-size:14px}
 #gateForm small{color:#815c41}
-body main{max-width:540px;padding:6px 12px calc(92px + env(safe-area-inset-bottom));margin:auto}
+body main{max-width:540px;padding:6px 12px calc(var(--bar,120px) + 12px);margin:auto}
 body main>header{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0;padding:0;flex-wrap:wrap}
 body main>header h1{font-size:16px;margin:0}
 main>header .kicker{display:none}
@@ -38,7 +38,8 @@ body #bakery:not(.subpage)>*{margin:0!important;min-width:0}
 #bakery>:is(#scene,.energycard,#signatureQuick){grid-column:1/-1}
 body #bakery .energycard{padding:6px 10px}
 body #bakery .energycard .sub{display:none}
-#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:3px;width:min(100%,540px);z-index:20;background:#fff9ee;padding:6px 8px max(6px,env(safe-area-inset-bottom));border-top:1px solid #dfc9a5;box-shadow:0 -4px 16px #583b1712}
+#bottomBar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,540px);z-index:20}
+#dock{display:flex;gap:3px;background:#fff9ee;padding:6px 8px max(6px,env(safe-area-inset-bottom));border-top:1px solid #dfc9a5;box-shadow:0 -4px 16px #583b1712}
 #dock button{flex:1;min-width:0;font-size:12px;padding:4px 1px;background:none;overflow-wrap:anywhere}
 #dock img{display:block;width:34px;height:34px;margin:auto;object-fit:contain}
 #dock button[aria-pressed=true],#roomItems button[aria-pressed=true]{background:#e5edd7;box-shadow:inset 0 0 0 2px #86a167;color:#354e33}
@@ -136,14 +137,14 @@ body #dock img{height:39px;width:39px}
 #tutorialModal #tutorialNext{display:block;width:100%;min-height:48px}
 #tutorialModal #tutorialIcon{height:auto}
 #tutorialModal .tutorial-photo{width:min(100%,275px);height:min(29dvh,275px);object-fit:contain}
-#lesson{position:fixed;z-index:31;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:min(calc(100% - 16px),515px);padding:9px 10px;border:2px solid #ba3020;border-radius:17px;background:#fff9eb;box-shadow:0 4px 19px #5124124a;font-size:13px;line-height:1.35}
+#lesson{position:fixed;z-index:31;bottom:calc(var(--bar,120px) + 5px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:min(calc(100% - 16px),515px);padding:9px 10px;border:2px solid #ba3020;border-radius:17px;background:#fff9eb;box-shadow:0 4px 19px #5124124a;font-size:13px;line-height:1.35}
 #lesson div{flex:1}
 #lesson b{display:block;color:#a32b17;margin-bottom:2px}
 #lesson button{padding:6px;min-height:44px;width:auto;font-size:12px;max-width:26%;overflow-wrap:anywhere}
 body .guided{outline:3px solid #ed2822!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 5px #fff6d6,0 0 0 2px #fff7d7,0 0 11px #ee321ca1!important}
 body #bake.guided{outline-offset:-5px!important;border-radius:21px}
 body #bake.guided:before{content:'';position:absolute;inset:3px;border-radius:17px;border:4px solid #ed2822;pointer-events:none;z-index:5}
-main:has(#lesson:not([hidden])){padding-bottom:calc(225px + env(safe-area-inset-bottom))}
+main:has(#lesson:not([hidden])){padding-bottom:calc(var(--bar,120px) + 145px)}
 @media(prefers-reduced-motion:no-preference){.guided{animation:guidePulse 1.2s ease-in-out infinite alternate}@keyframes guidePulse{to{outline-color:#bd0909;outline-offset:-1px}}}
 @media(max-height:720px){body #workshop #workArt[data-stage="0"]{display:none}}
 
@@ -165,7 +166,7 @@ body #bake #heroPortrait{transform-origin:center}
 #roomScene .petNote{left:48%;top:47%;background:#fffae6;border-radius:14px;padding:5px 10px;white-space:nowrap}
 .roomStatus{display:flex;justify-content:space-between;margin:8px 3px 0;color:#805435;font-size:13px}
 #workArt:is([data-stage="1"],[data-stage="2"]){touch-action:none;cursor:grab}
-#workshop #specialBakeButton{position:sticky;bottom:calc(82px + env(safe-area-inset-bottom));z-index:6}
+#workshop #specialBakeButton{position:sticky;bottom:calc(var(--bar,120px) + 5px);z-index:6}
 main:has(#lesson:not([hidden])) #specialBakeButton{position:static}
 #workshop #workArt[data-stage="0"] svg{height:100%}
 #tutorialModal #tutorialIcon{background:url("assets/v50/hamsters/0/idle.webp") center/contain no-repeat}
@@ -202,7 +203,7 @@ body.inBakery #bakery:not(.subpage){row-gap:4px}
 body.inBakery #scene svg{max-height:30dvh}
 body.inAttic #roomScene{width:min(100%,45dvh)}
 body.inAttic .roomRow button{padding-inline:7px}
-#workshop #specialBakeButton{bottom:calc(81px + env(safe-area-inset-bottom))}
+#workshop #specialBakeButton{bottom:calc(var(--bar,120px) + 5px)}
 @media(max-height:790px){
  body.inAttic #roomScene{width:min(100%,41dvh)}
  body.inAttic #roomItems .roomChoice{height:74px}
@@ -342,3 +343,12 @@ body.bakingPage #workshop #workArt[data-stage="0"]{width:min(100%,17dvh)}
 
 body #bakery:not(.subpage) :is(#sell,#freeBake){width:100%;margin:0;align-self:stretch;min-height:44px;padding:3px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;line-height:1.2}
 #bakery #sell #sale{font-size:11px;white-space:normal;overflow-wrap:anywhere}
+#pager{background:#fcf3e1;border-top:1px solid #e7d2ae;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;touch-action:pan-y}
+#pager button{display:grid;place-items:center;min-width:0;min-height:0;height:36px;padding:0;background:none;border:0;box-shadow:none;color:#85522c;font-size:20px;touch-action:pan-y}
+#pager>button{flex:0 0 40px}
+#beads{display:flex;min-width:0}
+#beads button{flex:0 1 28px;width:28px}
+#beads button::before{content:"";width:11px;height:11px;box-sizing:border-box;border:1.6px solid #ac8151;border-radius:50%;background:#fff9eb}
+#beads button[aria-current=page]::before{background:#41664b;border-color:#33563d;transform:scale(1.19);box-shadow:0 0 0 2px #e7d7ad}
+@media(prefers-reduced-motion:no-preference){#beads button::before{transition:background-color .23s,border-color .23s,transform .23s}}
+body:has(#bottomBar){overflow-x:clip}

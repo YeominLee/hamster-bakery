@@ -94,6 +94,7 @@ const home=(()=>{
  function choices(id){
   const group=groups.find(g=>g.includes(id)),opts=[]
   for(const key of group){
+   if(guest&&key==='social')continue
    const list=panels(key),base=key==='bakery'?1:0
    if(key==='bakery'||key==='attic')opts.push([key,0,key==='bakery'?text('빵집 홈','Bakery home','Пекарня'):text('햇살 다락방','Sunny attic','Мансарда')])
    list.forEach((el,i)=>{if(!guest||!el.classList.contains('v4-ad'))opts.push([key,i+base,el.querySelector('h2')?.textContent||key])})
@@ -111,6 +112,21 @@ const home=(()=>{
   const opts=choices(tab),box=$('pagePick')
   box.replaceChildren(...opts.map(([id,n,label])=>new Option(shortNames[label]||label,id+':'+n)))
   box.value=tab+':'+section
+  const beads=$('beads')
+  if(beads.children.length!==box.length){
+   beads.replaceChildren(...Array.from(box.options,(_,i)=>{
+    const dot=document.createElement('button')
+    dot.onclick=()=>slide(i,Math.sign(i-box.selectedIndex))
+    return dot
+   }))
+  }
+  $('pager').setAttribute('aria-label',text('메뉴 이동','Pages','Страницы'))
+  $('backDot').setAttribute('aria-label',text('이전 메뉴','Previous','Назад'))
+  $('forwardDot').setAttribute('aria-label',text('다음 메뉴','Next','Далее'))
+  Array.from(beads.children).forEach((b,j)=>{
+   b.setAttribute('aria-label',(j+1)+' / '+box.length+' · '+box.options[j].text)
+   b.setAttribute('aria-current',j===box.selectedIndex?'page':'false')
+  })
   for(const [j,b] of [...$('dock').children].entries()){
    b.setAttribute('aria-pressed',String(i===j));b.lastChild.textContent=text(...labels[j])
   }
@@ -129,9 +145,17 @@ const home=(()=>{
  function page(n){
   section=n;showPage();scrollTo(0,0)
  }
- function turn(delta){
-  const i=groups.findIndex(g=>g.includes(tab))+delta
-  if(i>=0&&i<groups.length)choose(i)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ function glide(panel,x){
+  panel.style.translate=''
+  if(!reduced.matches&&x)panel.animate([{translate:x+'px 0'},{translate:'0px 0'}],{duration:230,easing:'ease-out'})
+ }
+ function slide(index,dir){
+  const box=$('pagePick')
+  if(!dir||!box.length)return
+  box.selectedIndex=(index+box.length)%box.length
+  box.dispatchEvent(new Event('change'))
+  glide($(tab),dir*Math.min(120,innerWidth*.3))
  }
  function drawRoom(){
   const a=s.home
@@ -241,21 +265,47 @@ const home=(()=>{
    b.append(artImage(window.v50Files['icons/'+k]),node('span','',text(...labels[i])))
    b.onclick=()=>choose(i);$('dock').append(b)
   }
+  new ResizeObserver(()=>{
+   const height=$('bottomBar').offsetHeight
+   if(height)main.style.setProperty('--bar',height+'px')
+  }).observe($('bottomBar'))
   $('pagePick').onchange=e=>{const [key,n]=e.target.value.split(':');navigate(key,Number(n))}
   function cycle(delta){
    const box=$('pagePick')
-   box.selectedIndex=(box.selectedIndex+delta+box.length)%box.length;box.dispatchEvent(new Event('change'))
+   slide(box.selectedIndex+delta,delta)
   }
-  $('prevPage').onclick=()=>cycle(-1);$('nextPage').onclick=()=>cycle(1)
+  $('backDot').onclick=$('prevPage').onclick=()=>cycle(-1)
+  $('forwardDot').onclick=$('nextPage').onclick=()=>cycle(1)
   let start=null
+  function resetDrag(){
+   if(start?.shift)glide(start.panel,start.shift)
+   start=null
+  }
   main.addEventListener('touchstart',e=>{
-   start=e.touches.length===1&&!e.target.closest('input,select,textarea,#roomItems,[role=dialog],#contestArena,#workshop')?e.touches[0]:null
+   resetDrag()
+   if(e.touches.length!==1||e.target.closest('input,select,textarea,#roomItems,[role=dialog],#contestArena,#workshop,#dock'))return
+   const p=e.touches[0]
+   start={x:p.clientX,y:p.clientY,panel:$(tab)}
+  },{passive:true,capture:true})
+  main.addEventListener('touchcancel',resetDrag,{passive:true,capture:true})
+  main.addEventListener('touchmove',e=>{
+   if(!start)return
+   if(e.touches.length!==1)return resetDrag()
+   const dx=e.touches[0].clientX-start.x,dy=e.touches[0].clientY-start.y
+   if(Math.abs(dy)>10&&Math.abs(dx)<=2*Math.abs(dy))return resetDrag()
+   if(Math.abs(dx)>10&&!reduced.matches){
+    start.shift=Math.max(-120,Math.min(120,dx*.65))
+    start.panel.style.translate=start.shift+'px 0'
+   }
   },{passive:true,capture:true})
   main.addEventListener('touchend',e=>{
    if(!start||!e.changedTouches[0])return
-   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null
-   if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1)
-  },{passive:true,capture:true})
+   const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
+   if(Math.abs(dx)<=60||Math.abs(dx)<=2*Math.abs(dy))return resetDrag()
+   if(e.cancelable)e.preventDefault()
+   start.panel.style.translate='';start=null
+   cycle(dx<0?1:-1)
+  },{passive:false,capture:true})
   authLabels();welcome()
   window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
  }
