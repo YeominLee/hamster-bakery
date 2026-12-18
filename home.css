@@ -33,9 +33,9 @@ body #status:empty{display:none}
 #pageBar>*,.roomRow button,#roomItems button,#dock button{border:none;background:#f8e9d1;color:#57361e;min-height:42px;border-radius:12px;font-weight:700}
 #pageBar button{width:44px;font-size:23px}
 #pageBar select{min-width:0;flex:1;text-align:center;font-size:15px;background:#fffaf0}
-body #bakery:not(.subpage){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body #bakery:not(.subpage){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 body #bakery:not(.subpage)>*{margin:0!important;min-width:0}
-#bakery>:is(#scene,.energycard,#sell){grid-column:1/-1}
+#bakery>:is(#scene,.energycard,#signatureQuick){grid-column:1/-1}
 body #bakery .energycard{padding:6px 10px}
 body #bakery .energycard .sub{display:none}
 #dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:3px;width:min(100%,540px);z-index:20;background:#fff9ee;padding:6px 8px max(6px,env(safe-area-inset-bottom));border-top:1px solid #dfc9a5;box-shadow:0 -4px 16px #583b1712}
@@ -221,8 +221,8 @@ body.inAttic .roomRow button{padding-inline:7px}
 }
 
 @media(max-height:790px){
- body.inBakery #bakery:not(.subpage){grid-template-columns:repeat(3,minmax(0,1fr))}
- body.inBakery #bakery:not(.subpage) #sell{grid-column:auto;flex-direction:column;justify-content:center;gap:0;font-size:12px;padding:2px}
+
+
  body.inBakery #bakery .energycard{padding:2px 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
  body.inBakery #bakery .energytop{font-size:12px;gap:6px}
  body.inBakery #energyMeter{flex:1;min-width:38px}
@@ -339,3 +339,6 @@ body.bakingPage #workshop #workArt[data-stage="0"]{width:min(100%,17dvh)}
 #workshop .workcontrols button{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){#workshop .workcontrols button{font-size:12px}}
 @media(max-height:630px){#welcome img{height:48px;width:48px}#welcome{padding:12px}}
+
+body #bakery:not(.subpage) :is(#sell,#freeBake){width:100%;margin:0;align-self:stretch;min-height:44px;padding:3px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;line-height:1.2}
+#bakery #sell #sale{font-size:11px;white-space:normal;overflow-wrap:anywhere}

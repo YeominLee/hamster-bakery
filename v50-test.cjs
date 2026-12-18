@@ -30,6 +30,14 @@ async function checkArtwork(){
   await tap('#welcomeDone')
   await tap('#trial')
   await tap('#tutorialSkip')
+  for(const [width,height] of [[320,568],[390,844]]){
+   await p.setViewportSize({width,height})
+   assert(await p.evaluate(()=>{
+    const a=$('freeBake').getBoundingClientRect(),b=$('sell').getBoundingClientRect()
+    return a.width>0&&a.width===b.width&&a.height===b.height&&a.top===b.top&&a.right<b.left&&
+     getComputedStyle($('bake')).touchAction==='pan-y'&&!$('cancelKitchen')
+   }))
+  }
   await p.evaluate(()=>{s.gold=2400;render()})
   await tap('#dock button:nth-child(3)')
   const checkResident=async()=>assert.ok(await p.evaluate(()=>{
