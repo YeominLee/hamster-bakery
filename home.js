@@ -30,7 +30,7 @@ const home=(()=>{
   set('trial',text('저장 없이 체험하기','Try without saving','Играть без сохранения'))
   set('trialNote',text('체험은 종료하거나 새로고침하면 사라져요.','Trial progress resets on exit or reload.','При выходе или обновлении прогресс исчезнет.'))
   set('gateReset',t('onlineReset'));$('gateReset').hidden=signup
-  set('gateBenefit',text('계정별 기기 저장 · 온라인 순위','Local saves per account · Online rankings','Сохранения на устройстве · Рейтинг'))
+  set('gateBenefit',text('로그인 시 빵집·점수 자동 공개 · 비공개 백업','Sign in to publish bakery & score · Private backup','Вход публикует пекарню и счёт · Личная копия'))
   set('trialJoin',text('저장 안 됨 · 회원가입','Unsaved · Sign up','Без сохранения · Войти'))
   set('accountLink',t('onlineTab')||'Online')
   for(const id of ['gateHelp','settingsHelp'])set(id,text('홈 화면 추가','Add to Home','На экран домой'))

@@ -203,10 +203,17 @@ async function check(){
     export async function signOut(a){a.notify(null)}
    `:`
     export function getFirestore(){return {}}
-    export function doc(){};export function collection(){};export function query(){}
+    export function doc(db,col,id){return col+'/'+id};export function collection(){};export function query(){}
+    const docs=window.testDocs={}
+    export function serverTimestamp(){return Date.now()}
+    export async function runTransaction(db,callback){
+     return callback({get:getDoc,set:(k,v)=>docs[k]=v,delete:k=>delete docs[k]})
+    }
+    export function where(){};export async function getCountFromServer(){return {data:()=>({count:1})}}
     export function orderBy(){};export function limit(){}
     export async function getDocs(){return {docs:[]}}
-    export async function getDoc(){return {exists:()=>false}}
+    export async function getDoc(k){return {exists:()=>!!docs[k],data:()=>docs[k]}}
+    export const getDocFromServer=getDoc
    `
   return route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body})
  })
@@ -224,6 +231,32 @@ async function check(){
   await authPage.locator('#authenticate').tap()
   await authPage.waitForSelector('main')
   assert.equal(await authPage.evaluate(()=>scopeUid),mode)
+  await authPage.evaluate(async()=>{
+   await bakerySync.auto()
+   const p='profiles/'+scopeUid,c='saves/'+scopeUid
+   if(!/^플레이어 [0-9]+$/.test(testDocs[p]?.nick)||!JSON.parse(testDocs[c].payload).syncRev)throw Error('auto setup')
+   $('socialNick').value='Cookie Baker'
+   await bakerySync.run('rename')
+   if(testDocs[p].nick!=='Cookie Baker')throw Error('rename')
+   await bakerySync.run('hide')
+   await bakerySync.auto()
+   if(testDocs[p]||!JSON.parse(testDocs[c].payload).bakeryHidden)throw Error('privacy')
+   await bakerySync.run('show')
+   if(testDocs[p].nick!=='Cookie Baker')throw Error('republish')
+   s.gold+=101
+   await bakerySync.auto()
+   if(JSON.parse(testDocs[c].payload).gold!==s.gold||testDocs[p].score!==makePublicProfile('test').score)throw Error('sync')
+   const before=testDocs[c].payload
+   testDocs[c].payload=JSON.stringify({...JSON.parse(before),syncRev:'other',gold:9999})
+   await bakerySync.auto()
+   if(JSON.parse(testDocs[c].payload).gold!==9999)throw Error('cloud conflict')
+   const legacy=JSON.parse(before)
+   delete legacy.syncRev
+   testDocs[c]={payload:JSON.stringify(legacy),updatedAt:{seconds:12,nanoseconds:32}}
+   const prompt=window.confirm
+   try{window.confirm=()=>true;await bakerySync.run('restore')}finally{window.confirm=prompt}
+   if(!JSON.parse(testDocs[c].payload).syncRev||s.syncRev.startsWith('legacy-'))throw Error('legacy restore')
+  })
   if(mode==='signup'){
    await authPage.evaluate(()=>{
     if(s.tutorialSeen){if(s.home.level!==2||s.home.items[2]!==4)throw Error('room restore');return}
