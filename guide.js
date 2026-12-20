@@ -97,7 +97,8 @@ const coach=(()=>{
   if(stage===1){
    if(page!=='orders:1'){
     if(s.kitchenStage===4||s.job?.mode==='special'||s.activeOrder>=0&&s.kitchenStage<5)return point('#nextPage',tr('작업대로 이동해요.','Go to the workbench.','Перейдите к тесту.'))
-    return point('#orderList .quiet:not(:disabled)',tr('첫 주문을 선택해요. 수제 납품은 추가 골드를 줘요.','Select an order for extra handmade pay.','Выберите заказ. За ручную работу платят больше.'))
+    if(!s.orderState.includes('ACCEPTED'))return point('#orderList .acceptOrder',tr('수락하면 시간이 시작돼요.','Accept to start the timer.','Примите заказ, чтобы запустить таймер.'))
+    return point('#orderList .quiet:not(.acceptOrder):not(:disabled)',tr('첫 주문을 선택해요. 수제 납품은 추가 골드를 줘요.','Select an order for extra handmade pay.','Выберите заказ. За ручную работу платят больше.'))
    }
    if(s.kitchenRecipe<0||s.kitchenStage===5)return point('#prevPage',tr('주문을 골라 볼까요?','Choose an order.','Выберите заказ.'))
    if(s.kitchenStage===0){

@@ -91,6 +91,7 @@ async function checkArtwork(){
   assert.equal(await p.evaluate(()=>s.gold),20)
   await tap('#tutorialOpen')
   await tap('#tutorialNext')
+  await tap('#orderList .acceptOrder')
   await tap('#orderList .quiet')
   assert.equal(await p.evaluate(()=>kneadGoal()+shapeGoal()+2),6)
   const viewport=p.viewportSize()
@@ -156,6 +157,7 @@ async function checkArtwork(){
    assert(counts[0]>0&&counts[1]===0,id+' replaced artwork')
   }
   await tap('#dock button:nth-child(2)')
+  await tap('#orderList .acceptOrder')
   await tap('#orderList .quiet')
   const flour=await p.locator('#ingredientButtons img').first().elementHandle()
   assert(await p.evaluate(()=>{
@@ -192,6 +194,7 @@ async function check(){
  try{
  const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}})
  const authPage=await context.newPage()
+ await context.route('https://**',route=>route.abort())
  await authPage.route('https://www.gstatic.com/firebasejs/**',route=>{
   const url=route.request().url()
   const body=url.endsWith('firebase-app.js')?'export function initializeApp(){}':
@@ -207,6 +210,7 @@ async function check(){
     const docs=window.testDocs={}
     export function serverTimestamp(){return Date.now()}
     export async function runTransaction(db,callback){
+     if(window.denySync)throw {code:'permission-denied'}
      return callback({get:getDoc,set:(k,v)=>docs[k]=v,delete:k=>delete docs[k]})
     }
     export function where(){};export async function getCountFromServer(){return {data:()=>({count:1})}}
@@ -256,7 +260,16 @@ async function check(){
    const prompt=window.confirm
    try{window.confirm=()=>true;await bakerySync.run('restore')}finally{window.confirm=prompt}
    if(!JSON.parse(testDocs[c].payload).syncRev||s.syncRev.startsWith('legacy-'))throw Error('legacy restore')
+   if(!localStorage.getItem(saveScope+'-before-cloud-restore'))throw Error('missing restore snapshot')
+   window.denySync=true
+   await bakerySync.auto()
+   if(!$('syncNotice').textContent.includes('권한'))throw Error('permission notice')
+   window.denySync=false
   })
+  await context.setOffline(true)
+  const rev=await authPage.evaluate(async()=>{await bakerySync.auto();return s.syncRev})
+  await context.setOffline(false)
+  await authPage.waitForFunction(old=>s.syncRev!==old,rev)
   if(mode==='signup'){
    await authPage.evaluate(()=>{
     if(s.tutorialSeen){if(s.home.level!==2||s.home.items[2]!==4)throw Error('room restore');return}
@@ -288,6 +301,36 @@ async function check(){
  await p.evaluate(()=>{switchSaveScope('mock-baker');home.session({uid:'mock-baker'});closeTutorial(true)})
  assert(await p.evaluate(()=>{window.confirm=()=>true;migrateGuest();closeTutorial(true);return s.gold===43210}))
  console.log('save restored')
+ const due=await p.evaluate(()=>{
+  const ok=(x,label)=>{if(!x)throw Error(label)}
+  const now=Date.now()
+  ensureOrders(now);ensureOrders(now+86400000)
+  ok(s.orderState.every(v=>v==='WAITING')&&s.orderDue.every(v=>!v),'waiting')
+  const o=order(0)
+  s.stock[o.i]=o.qty*3
+  ok(!deliverOrder(0)&&!initKitchen(o.i,0),'waiting locked')
+  ok(acceptOrder(0,o.id,now)&&!acceptOrder(0,o.id,now+5000),'one accept')
+  ok(deliverOrder(0)&&s.lastOrder[0].state==='COMPLETED','stock')
+  const paid=s.gold
+  ok(!deliverOrder(0)&&!acceptOrder(0,o.id)&&s.gold===paid,'replay')
+  const k=1
+  acceptOrder(k,s.orderIds[k],now)
+  ok(initKitchen(s.orderRecipe[k],k),'kitchen')
+  const legacy=JSON.parse(JSON.stringify(s))
+  delete legacy.orderState;delete legacy.acceptedAt
+  legacy.orderDue[0]=now+20000
+  const migrated=normalize(legacy)
+  ok(migrated.orderDue[k]===s.orderDue[k]&&!migrated.orderDue[0],'migration')
+  const stock=s.stock.slice()
+  ensureOrders(s.orderDue[k])
+  ok(s.lastOrder[k].state==='EXPIRED'&&s.activeOrder===-1&&String(stock)===String(s.stock),'expiry')
+  acceptOrder(2,s.orderIds[2]);save()
+  return s.orderDue[2]
+ })
+ await p.reload()
+ await p.evaluate(()=>{switchSaveScope('mock-baker');home.session({uid:'mock-baker'})})
+ assert.deepEqual(await p.evaluate(()=>[s.orderState[2],s.orderDue[2]]),['ACCEPTED',due])
+ console.log('waiting, acceptance, stock, migration, expiration, replay and reload passed')
  await p.evaluate(()=>{
    const check=(ok,why)=>{if(!ok)throw Error(why)}
    const legacy={...fresh(),workers:8,skin:4}
@@ -445,7 +488,7 @@ async function check(){
     img.src=bakerPath.backdrop()
     await img.decode()
     check(img.naturalWidth===1024,'shop image')
-    s.orderIds[0]=8;newOrder(0);initKitchen(0,0)
+    s.orderIds[0]=8;newOrder(0);acceptOrder(0,8);initKitchen(0,0)
     const k=s.path.flavor
     flavors.add(k)
     check(k>=0&&kitchenNeeds()[k]===RECIPE_NEEDS[0][k]+1,'special mix')
@@ -465,7 +508,7 @@ async function check(){
    check(bakerPath.premium({id:1,i:0})===35,'master and bond pay')
    for(const [slot,flavor] of [[0,-1],[1,5],[2,4]]){
     s=fresh();const now=Date.now()
-    newOrder(slot,now);const o=order(slot,now)
+    newOrder(slot,now);acceptOrder(slot,s.orderIds[slot],now);const o=order(slot,now)
     initKitchen(o.i,slot)
     check(s.path.flavor===flavor,'intro flavor')
     if(flavor>=0)check(kitchenNeeds()[flavor]===1,'intro mix')
@@ -486,7 +529,7 @@ async function check(){
    if(s.gold!==start+380||s.fest.title!==9||normalize(JSON.parse(JSON.stringify(s))).fest.title!==9)throw Error('growth restore')
    const base=Date.now()
    function payout(wait,hand){
-    s=fresh();s.orderIds[0]=4;newOrder(0,base)
+    s=fresh();s.orderIds[0]=4;newOrder(0,base);acceptOrder(0,4,base)
     const o=order(0,base);s.stock[o.i]=o.qty
     if(!deliverOrder(0,hand,base+wait))throw Error('VIP delivery')
     return [s.gold,bakerPath.tipGold(o)]

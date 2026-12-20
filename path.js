@@ -132,8 +132,8 @@ const bakerPath=(()=>{
  // Only fresh handmade VIP orders earn a tip. No penalty on expiry.
  function tip(slot,now){
   const id=s.orderIds[slot]
-  if(guestType(id)!==2)return 0
-  return Math.max(0,Math.ceil((s.orderDue[slot]-orderLimit(slot,id)+45000-now)/1000))
+  if(guestType(id)!==2||s.orderState[slot]!=='ACCEPTED'||s.orderDue[slot]<=now)return 0
+  return Math.max(0,Math.ceil((s.acceptedAt[slot]+45000-now)/1000))
  }
  const tipGold=o=>Math.round(o.reward*.5)
  function vip(row,k,now){

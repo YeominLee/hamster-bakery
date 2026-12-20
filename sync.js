@@ -96,7 +96,9 @@ const bakerySync=(()=>{
    return
   }
   try{await run()}catch(e){
-   if(valid(seq))set('syncNotice',socText('자동 동기화 실패 · 재시도 예정','Sync failed · will retry','Ошибка · повторим позже')+' '+(e.code||''))
+   if(valid(seq))set('syncNotice',e.code==='permission-denied'
+    ?socText('저장 또는 공개 권한이 거부됐어요. 기기 저장을 확인하고 다시 로그인하세요.','Save or profile access denied. Check local save and sign in again.','Нет доступа к копии или профилю. Проверьте локальное сохранение и войдите снова.')
+    :socText('자동 동기화 실패 · 재시도 예정','Sync failed · will retry','Ошибка · повторим позже')+' '+(e.code||''))
   }
  }
  setInterval(()=>{if(!document.hidden&&Date.now()-last>=120000)auto()},15000)
