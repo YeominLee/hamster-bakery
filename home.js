@@ -209,7 +209,7 @@ const home=(()=>{
    const android=/Android/i.test(navigator.userAgent)
    $('androidHelp').open=android
    $('appleHelp').open=!android
-   if(!dialog.open)dialog.showModal()
+   if(!dialog.open&&$('tutorialModal').hidden&&$('celebrate').hidden)dialog.showModal()
    dialog.scrollTop=0
   }
   function choose(){

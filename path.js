@@ -254,7 +254,9 @@ const bakerPath=(()=>{
  function estimate(row,k,now){
   const o=order(k,now),el=row.querySelector('.estimate')
   if(!el)return
-  const amount=quote(o,true,true,!!s.fest.fever||s.fest.chain===2,tip(k,now)?tipGold(o):0)
+  const waiting=o.state==='WAITING'
+  if(waiting)o.remain=orderLimit(k,o.id)
+  const amount=quote(o,true,true,!!s.fest.fever||s.fest.chain===2,(waiting?o.type===2:tip(k,now))?tipGold(o):0)
   const line=tr('재고 납품 ','Stock now ','Сейчас ')+fmt(quote(o))+' G · '+tr('완벽 예상 ','Perfect ~','Идеально ~')+fmt(amount)+' G'
   if(el.textContent!==line)el.textContent=line
  }

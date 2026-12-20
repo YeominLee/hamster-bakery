@@ -1,6 +1,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict')
 const server=require('http').createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
+ if(path==='cache-fixture.html')return res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><title>Cache fixture</title>')
  if(path==='legacy.html')return res.writeHead(200,{'Content-Type':'text/html'}).end(require('child_process').execFileSync('git',['show','backup/pre-v50:index.html'],{maxBuffer:8000000}))
  if(!/^(assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(path)||!fs.statSync(path).isFile())return res.writeHead(404).end()
  res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
@@ -12,6 +13,7 @@ async function checkArtwork(){
   const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:390,height:844},locale:'ko-KR'})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   p.setDefaultTimeout(8500)
   await p.goto('http://127.0.0.1:'+server.address().port+'/')
   const tap=selector=>p.locator(selector).first().tap()
@@ -35,7 +37,7 @@ async function checkArtwork(){
    assert(await p.evaluate(()=>{
     const a=$('freeBake').getBoundingClientRect(),b=$('sell').getBoundingClientRect()
     return a.width>0&&a.width===b.width&&a.height===b.height&&a.top===b.top&&a.right<b.left&&
-     getComputedStyle($('bake')).touchAction==='pan-y'&&!$('cancelKitchen')
+     getComputedStyle($('bake')).touchAction==='pan-y pinch-zoom'&&!$('cancelKitchen')
    }))
   }
   await p.evaluate(()=>{s.gold=2400;render()})
@@ -138,6 +140,7 @@ async function checkArtwork(){
    }
   }
   assert.equal(await p.evaluate(()=>new Set([...$('orderList').querySelectorAll('strong')].map(x=>x.innerText.split(' ×')[0])).size),3)
+  await checkOrderLayouts(p)
   await tap('#dock button:nth-child(4)')
   await tap('#cupRoute')
   assert.equal(await p.evaluate(()=>!!activeSignature()),true)
@@ -188,6 +191,36 @@ async function checkArtwork(){
   console.log('WebKit stable artwork and touch order passed')
  }finally{await browser.close()}
 }
+async function checkOrderLayouts(p,sizes=[[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
+ const previous=p.viewportSize(),locale=await p.evaluate(()=>lang)
+ for(const language of ['ko','en','ru']){
+  await p.evaluate(l=>{
+   $('language').value=l;$('language').onchange();home.navigate('orders',0)
+  },language)
+  for(const [width,height] of sizes){
+   await p.setViewportSize({width,height})
+   await p.waitForTimeout(70)
+   const problems=await p.evaluate(l=>{
+    const rows=[...$('orderList').children],issues=[]
+    if(lang!==l||document.documentElement.scrollWidth>innerWidth+1)issues.push('viewport')
+    if(rows.length!==3||rows[0].offsetTop!==rows[1].offsetTop)issues.push('columns')
+    if(rows[2].getBoundingClientRect().bottom>$('bottomBar').getBoundingClientRect().top)issues.push('dock overlap')
+    renderOrders()
+    if(!rows.every(el=>el.isConnected))issues.push('rebuild')
+    for(const e of document.querySelectorAll('#orderList button,#orderList .desc,#pager,#pageBar button,#dock button')){
+     const r=e.getBoundingClientRect()
+     if(!r.width)continue
+     if(r.left<0||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+1||e.matches('button')&&r.height<44)issues.push([e.id||e.className,r.width,r.height,e.scrollWidth])
+    }
+    return issues
+   },language)
+   assert.deepEqual(problems,[],language+' '+width+' '+JSON.stringify(problems))
+  }
+ }
+ await p.setViewportSize(previous)
+ await p.evaluate(l=>{$('language').value=l;$('language').onchange()},locale)
+ console.log(sizes.length*3,'order layouts passed')
+}
 async function check(){
  if(process.argv.includes('--webkit'))return checkArtwork()
  const browser=await chromium.launch({channel:'chrome'})
@@ -223,6 +256,22 @@ async function check(){
  })
  authPage.setDefaultTimeout(6000)
  const base='http://127.0.0.1:'+server.address().port+'/'
+ const pc=await browser.newPage({viewport:{width:1920,height:1080}})
+ await pc.route('https://**',r=>r.abort())
+ const pcErrors=[]
+ pc.on('pageerror',e=>pcErrors.push(e.message))
+ pc.on('console',m=>{if(m.type()==='error')pcErrors.push(m.text())})
+ await pc.goto(base+'cache-fixture.html')
+ await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
+ await pc.goto(base)
+ await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-27'])
+ for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
+ await checkOrderLayouts(pc,[[1920,1080]])
+ await pc.click('#orderList .acceptOrder')
+ assert.equal(await pc.evaluate(()=>s.orderState[0]),'ACCEPTED')
+ assert.deepEqual(pcErrors,[])
+ await pc.close()
  for(const mode of ['signup','login','signup']){
   await authPage.goto(base)
   if(await authPage.locator('#welcome').isVisible()){
@@ -284,6 +333,7 @@ async function check(){
  const p=await context.newPage(),errors=[]
  p.setDefaultTimeout(7000)
  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  p.on('response',r=>{if(r.status()===404&& !r.url().endsWith('favicon.ico'))errors.push(r.url())})
  await p.goto('http://127.0.0.1:'+server.address().port+'/legacy.html')
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller)
@@ -296,6 +346,7 @@ async function check(){
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).gold),43210)
  await p.locator('#trial').tap()
  await p.locator('#tutorialSkip').tap()
+ await checkOrderLayouts(p)
  assert(await p.evaluate(()=>{s.gold=900;save();return JSON.parse(localStorage.getItem(KEY)).gold===43210}))
  await p.reload()
  await p.evaluate(()=>{switchSaveScope('mock-baker');home.session({uid:'mock-baker'});closeTutorial(true)})
@@ -324,6 +375,25 @@ async function check(){
   const stock=s.stock.slice()
   ensureOrders(s.orderDue[k])
   ok(s.lastOrder[k].state==='EXPIRED'&&s.activeOrder===-1&&String(stock)===String(s.stock),'expiry')
+  const count=s.orders,recipe=s.kitchenRecipe
+  s.kitchenStage=4;s.kitchenQty=3
+  finishWork(now,0)
+  ok(s.orders===count&&s.stock[recipe]>=stock[recipe]+3,'late batch kept')
+  const prior=s
+  try{
+   s=fresh();s.workers=1
+   const end=s.lastUpdated+10000
+   advance(end)
+   ok(s.gold>0,'staff income')
+   const earned=s.gold
+   advance(end);ok(s.gold===earned,'staff replay')
+   const original=Storage.prototype.setItem
+   try{
+    Storage.prototype.setItem=()=>{throw Error('full')}
+    save()
+    ok(!storageOK&&$('saveStatus').textContent.includes('저장 실패'),'save failure')
+   }finally{Storage.prototype.setItem=original}
+  }finally{s=prior}
   acceptOrder(2,s.orderIds[2]);save()
   return s.orderDue[2]
  })
@@ -528,6 +598,10 @@ async function check(){
    for(let i=0;i<6;i++)if(!bakerPath.claim(i)||bakerPath.claim(i))throw Error('growth reward '+i)
    if(s.gold!==start+380||s.fest.title!==9||normalize(JSON.parse(JSON.stringify(s))).fest.title!==9)throw Error('growth restore')
    const base=Date.now()
+   s=fresh();s.orderIds[0]=4;newOrder(0,base-180000)
+   if(bakerPath.tip(0,base)||!acceptOrder(0,4,base))throw Error('VIP waiting')
+   s.tools[2]=10
+   if(bakerPath.tip(0,base+1000)!==44||bakerPath.tip(0,base+45000)!==0)throw Error('VIP clock changed')
    function payout(wait,hand){
     s=fresh();s.orderIds[0]=4;newOrder(0,base);acceptOrder(0,4,base)
     const o=order(0,base);s.stock[o.i]=o.qty
@@ -582,6 +656,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-27')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)
