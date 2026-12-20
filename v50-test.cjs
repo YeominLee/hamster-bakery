@@ -187,9 +187,140 @@ async function checkArtwork(){
   await p.waitForFunction(()=>s.kitchenStage===4)
   await tap('#finishChoices button:nth-child('+await p.evaluate(()=>festival.target()+1)+')')
   assert(await p.evaluate(()=>s.kitchenStage===5&&s.orders===1))
+  await checkP2(p)
+  await checkP2Controls(p)
   assert.deepEqual(errors,[])
   console.log('WebKit stable artwork and touch order passed')
  }finally{await browser.close()}
+}
+async function checkP2(p){
+ const summary=await p.evaluate(()=>{
+  const original=s,check=(ok,msg)=>{if(!ok)throw Error(msg)}
+  const roundtrip=()=>normalize(JSON.parse(JSON.stringify(s)))
+  try{
+   const now=Date.now(),kinds=new Set(),catalog=new Set()
+   for(let id=0;id<40;id++){
+    s=fresh();s.ovenLevel=10;s.orderIds[0]=id;newOrder(0)
+    const o=order(0),c=bakerPath.customer(o.type)
+    kinds.add(o.type)
+    check(o.state==='WAITING'&&o.remain===0,'customer waiting')
+    check(id<3||c.bread.includes(o.i),'preferences')
+    check(acceptOrder(0,id,now)&&s.orderDue[0]===now+c.seconds*1000,'customer deadline')
+    s=roundtrip()
+    check(s.orderKind[0]===o.type&&order(0,now).reward===o.reward,'customer save')
+    s.stock[o.i]=o.qty
+    const expected=bakerPath.quote(order(0,now))
+    check(deliverOrder(0,false,now)&&s.gold===expected&&!deliverOrder(0,false,now),'stock quote')
+   }
+   check(kinds.size===7,'guest types')
+   const legacy=fresh()
+   delete legacy.orderKind;delete legacy.fest.batch
+   legacy.orderIds[0]=11;legacy.orderRecipe[0]=0;legacy.orderQty[0]=4
+   legacy.orderState[0]='ACCEPTED';legacy.orderDue[0]=now+42000;legacy.acceptedAt[0]=now-48000
+   s=normalize(legacy)
+   check(order(0,now).type===0&&order(0,now).remain===42000&&s.fest.batch.beats===0,'old guest mapping')
+   function run(timed,finish,heat,secret=false){
+    s=fresh()
+    if(secret)s.path.mastery[0]=1
+    check(initKitchen(0),'new bake')
+    if(secret)check(festival.toggleSecret(),'secret on')
+    s.mix=kitchenNeeds()
+    const start=now-12000
+    check(kitchenAction(start),'mix')
+    kitchenAction(start+(timed?600:10));kitchenAction(start+(timed?650:20))
+    check(s.fest.batch.beats===Number(timed),'beat counts once')
+    s=roundtrip()
+    while(s.kitchenStage===1)kitchenAction(start+(timed?2000:30))
+    check(s.fest.batch.beats===(timed?2:0),'rhythm after restore')
+    for(let n=0;n<shapeGoal();n++)kitchenAction(start+3000)
+    s=roundtrip()
+    check(kitchenAction(start+(timed?5100:3010))&&s.fest.batch.proof===timed,'proof')
+    const {end,start:oven,qty}=s.job
+    if(heat)check(festival.controlHeat(oven+(end-oven)*.75)&&s.fest.batch.temp===195,'degrees')
+    completeBatch()
+    s=roundtrip()
+    const pick=finish?festival.target():'plain'
+    check(finishWork(end+100,pick)&&!finishWork(end+100,pick),'finish once')
+    const count=s.stock[0],grade=s.fest.batch.grade
+    check(count===qty+(timed?2:0)+(finish?2:0)+(heat?1:0)+(finish&&secret?2:0),'yield')
+    check(s.path.bond[0]===1&&s.fest.batch.found===(!secret&&finish&&heat),'bond and unlock')
+    s=roundtrip()
+    check(s.stock[0]===count&&s.fest.batch.grade===grade&&!finishWork(end+101,pick),'no replay')
+    return [grade,count]
+   }
+   const outcomes=[run(false,false,false),run(true,false,false),run(false,true,true),run(true,true,true,true)]
+   check(outcomes.map(v=>v[0]).join()==='0,1,2,2','quality')
+   check(s.path.mastery[0]===2&&$('celebrate').dataset.effect==='perfect','perfect effect')
+   for(let i=0;i<10;i++){
+    s=fresh();s.ovenLevel=10;initKitchen(i)
+    check(!festival.toggleSecret(),'locked secret')
+    bakerPath.baked(true,i)
+    check(festival.toggleSecret(),'secret unlock')
+    s=roundtrip()
+    const need=kitchenNeeds(),flavor=bakerPath.variant(i)[0]
+    check(need[flavor]===RECIPE_NEEDS[i][flavor]+1,'secret ingredient')
+    catalog.add(bakerPath.secretName(i))
+    s.mix=need;check(!festival.toggleSecret(),'no mid-mix switch')
+   }
+   check(catalog.size===10,'ten different recipes')
+   s=fresh();newOrder(0);acceptOrder(0,0);initKitchen(0,0)
+   s.kitchenStage=4;s.kitchenReadyAt=now;s.kitchenQty=3
+   s.fest.heat=2;s.fest.batch.beats=2;s.fest.batch.proof=true
+   const quoted=bakerPath.quote(order(0,now),true,true)
+   check(finishWork(now,festival.target())&&s.gold===quoted&&s.stock[0]===5,'handmade quote')
+   check(s.path.mastery[0]===1&&s.fest.chain===1&&s.orders===1&&!finishWork(now,0),'single mastery')
+   return {customers:kinds.size,recipes:catalog.size,outcomes,quoted}
+  }finally{s=original;$('celebrate').hidden=true;render.prev='';render()}
+ })
+ console.log('P2 passed',JSON.stringify(summary))
+}
+async function checkP2Controls(p){
+ const original=p.viewportSize()
+ for(const language of ['ko','en','ru']){
+  await p.evaluate(l=>{
+   $('language').value=l;$('language').onchange()
+   s=fresh();s.tutorialSeen=true;s.ovenLevel=10;s.orders=5
+   s.path.mastery[4]=1;s.discovered[4]=true
+   home.navigate('collect',1)
+  },language)
+  await p.tap('#breadAlbum button:nth-child(5)')
+  assert(await p.evaluate(()=>s.fest.batch.secret&&s.kitchenRecipe===4&&tab==='orders'))
+  await p.tap('#secretMix')
+  assert(await p.evaluate(()=>!s.fest.batch.secret))
+  for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
+   await p.setViewportSize({width,height})
+   for(const phase of ['knead','rise','oven','finish']){
+    await p.evaluate(phase=>{
+     s=fresh();s.tutorialSeen=true;s.orders=5;s.ovenLevel=10
+     s.orderIds[0]=11;ensureOrders();acceptOrder(0,11);initKitchen(s.orderRecipe[0],0)
+     s.mix=kitchenNeeds();kitchenAction()
+     if(phase!=='knead'){
+      s.kitchenStage=2;s.kitchenHits=shapeGoal();s.fest.batch.rise=Date.now()
+      if(phase!=='rise'){
+       startSpecialBake()
+       if(phase==='finish'){s.job.end=Date.now();completeBatch()}
+      }
+     }
+     home.navigate('orders',1);render()
+    },phase)
+    await p.waitForTimeout(45)
+    const issue=await p.evaluate(phase=>{
+     const btns=phase==='oven'?'#heatControl':phase==='finish'?'#finishChoices button':'#specialBakeButton'
+     if(document.documentElement.scrollWidth>innerWidth+1)return 'width'
+     for(const btn of document.querySelectorAll(btns)){
+      const r=btn.getBoundingClientRect()
+      if(r.height<44||r.bottom>$('bottomBar').getBoundingClientRect().top||document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')!==btn)return btn.id||btn.textContent
+     }
+     return null
+    },phase)
+    assert.equal(issue,null,language+' '+width+' '+phase+' '+issue)
+   }
+  }
+  await p.tap('#plainFinish')
+  assert(await p.evaluate(()=>s.kitchenStage===5&&s.fest.batch.grade===0))
+ }
+ await p.setViewportSize(original)
+ console.log('P2 touch controls passed: 72 layouts')
 }
 async function checkOrderLayouts(p,sizes=[[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
  const previous=p.viewportSize(),locale=await p.evaluate(()=>lang)
@@ -265,7 +396,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-27'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-28'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -589,6 +720,7 @@ async function check(){
   }finally{s=prior;home.navigate('bakery');render.prev='';render()}
  })
  console.log('remodel, special requests, recipe gestures, mastery and bond passed')
+ await checkP2(p)
  await p.evaluate(()=>{
   const old=s
   try{
@@ -656,7 +788,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-27')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-28')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)

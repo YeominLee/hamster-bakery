@@ -8,11 +8,26 @@ const festival=(()=>{
   ['황금 손길','Golden touch','Золотые руки'],['새벽의 단골','Early bird','Ранняя пташка'],
   ['일곱 빛깔 파티셰','Seven-star pâtissier','Кондитер семи звёзд'],['햄찌의 단짝','Baker’s best friend','Лучший друг']
  ]
- const fresh=()=>({tickets:0,festivalDay:false,title:-1,trim:false,gift:0,heat:0,chain:0,fever:0})
+ const batch=()=>({start:0,beats:0,cycle:-1,rise:0,proof:false,secret:false,temp:0,grade:-1,extra:0,found:false})
+ const fresh=()=>({tickets:0,festivalDay:false,title:-1,trim:false,gift:0,heat:0,chain:0,fever:0,batch:batch()})
  function restore(a,b){
   const v=a.fest||{}
   b.fest={tickets:int(v.tickets,0,15),festivalDay:v.festivalDay===true,title:Number.isInteger(v.title)?int(v.title,-1,9):-1,trim:v.trim===true,gift:int(v.gift),heat:int(v.heat,0,2),chain:int(v.chain,0,2),fever:int(v.fever,0,2)}
   if(!owns(b,b.fest.title))b.fest.title=-1
+  const q=v.batch||{},d=b.fest.batch=batch()
+  if(b.kitchenRecipe>=0){
+   d.secret=q.secret===true&&b.activeOrder===-1&&!b.signatureTarget&&b.path.mastery[b.kitchenRecipe]>0
+   if(b.kitchenStage>=1){
+    d.start=int(q.start,0,Date.now())
+    d.beats=int(q.beats,0,2)
+    d.cycle=Number.isInteger(q.cycle)?int(q.cycle,-1,1e8):-1
+   }
+   if(b.kitchenStage>=2)d.rise=int(q.rise,0,Date.now())
+   if(b.kitchenStage>=3){d.proof=q.proof===true;d.temp=int(q.temp,0,300)}
+   if(b.kitchenStage===5&&Number.isInteger(q.grade)){
+    d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
+   }
+  }
   return b
  }
  function owns(a,i){return i===9?a.path.step>=6:i===8?a.fest.festivalDay:a.claimedAchievements.includes(i)}
@@ -119,6 +134,93 @@ const festival=(()=>{
  const target=()=>((s.kitchenRecipe+Math.floor(s.kitchenReadyAt/1000))%3)
  const toppings=['toppingSugar','toppingBerry','toppingChoc']
  const windowMs=()=>Math.max(1200,2200-s.kitchenRecipe*100)
+ // The regular knead/oven controls always advance. A well-timed action adds
+ // stock at the single finishWork settlement, never from an animation.
+ function rhythm(now){
+  const elapsed=Math.max(0,now-s.fest.batch.start)
+  const period=1400-s.kitchenRecipe*30
+  return {cycle:Math.floor(elapsed/period),ratio:(elapsed%period)/period}
+ }
+ function knead(now){
+  const d=s.fest.batch
+  if(!d.start)d.start=now
+  const {cycle,ratio}=rhythm(now)
+  if(d.beats<2&&cycle!==d.cycle&&ratio>=.36&&ratio<=.70){
+   d.cycle=cycle;d.beats++
+   if(d.beats===2)sound('reward')
+  }
+ }
+ const riseRatio=now=>(now-s.fest.batch.rise)/(3000+s.kitchenRecipe*100)
+ function proof(now){
+  const d=s.fest.batch,r=riseRatio(now)
+  d.proof=!!d.rise&&r>=.53&&r<=.84
+ }
+ function assess(correct,skilled,capacity){
+  const d=s.fest.batch
+  const heat=s.fest.heat===2
+  d.grade=skilled?2:correct||heat||d.beats===2||d.proof?1:0
+  const bonus=Number(d.beats===2)+Number(d.proof)+(d.secret&&correct?2:0)
+  d.extra=Math.min(bonus,Math.max(0,capacity))
+  d.found=skilled&&!bakerPath.variant(s.kitchenRecipe)
+  return d.extra
+ }
+ function quality(showGrade=true){
+  const d=s.fest.batch
+  if(d.grade<0)return ''
+  const grade=[['일반','Standard','Обычно'],['우수','Excellent','Отлично'],['완벽','Perfect','Идеально']][d.grade]
+  const line=[showGrade&&tr(...grade),d.extra>0&&tr('추가 빵 +','Extra pastries +','Ещё булочек +')+d.extra].filter(Boolean).join(' · ')
+  const unlock=d.found&&tr('새 레시피 · ','New recipe · ','Новый рецепт · ')+bakerPath.secretName(s.kitchenRecipe)
+  return [line,unlock].filter(Boolean).join('\n')
+ }
+ function deliverySummary(o,earned,tip,perfect,skilled,hot){
+  const title=hot?tr('피버! 수제 수당 ×3','FEVER! Handmade ×3','ЖАР! Доплата ×3'):
+   skilled?tr('완벽한 납품','Perfect delivery','Идеальный заказ'):t('orderDone')
+  const next=s.fest.heat!==2?tr('다음엔 초록 구간에서 불 조절!','Tap in green next time!','Ловите зелёную зону!'):
+   !perfect?tr('다음엔 토핑을 시간 안에 맞혀요!','Match the topping on time!','Успейте выбрать декор!'):''
+  const lines=[
+   bakerPath.dish(o)+' × '+o.qty+' · +'+fmt(earned)+' G',
+   tr('기본 ','Base ','База ')+fmt(o.reward)+tr(' + 보너스 ',' + bonus ',' + бонус ')+fmt(earned-o.reward)+' G',
+   tip&&tr('VIP 팁 포함 ','Includes VIP tip ','Включая чаевые VIP ')+fmt(tip)+' G',
+   [skilled&&bakerPath.badge(o.i),quality(!skilled)].filter(Boolean).join(' · '),next
+  ]
+  showCelebrate(perfect?'🏆':'🥐',title,lines.filter(Boolean).join('\n'),hot?'fever':skilled?'perfect':'')
+ }
+ function timing(now){
+  const box=$('timingZone'),d=s.fest.batch
+  const beat=s.kitchenStage===1,proofing=s.kitchenStage===2&&s.kitchenHits>=shapeGoal()
+  box.hidden=(!beat&&!proofing)||!$('lesson').hidden||s.kitchenRecipe<0
+  if(box.hidden)return
+  const {cycle,ratio}=rhythm(now)
+  const progress=beat?ratio:riseRatio(now)
+  const [lo,hi]=beat?[.36,.7]:[.53,.84]
+  const done=beat?d.beats===2:!d.rise||progress>hi
+  const ready=!done&&progress>=lo&&progress<=hi&&(!beat||cycle!==d.cycle)
+  box.classList.toggle('onBeat',ready)
+  box.dataset.phase=beat?'beat':'rise'
+  $('timingMeter').hidden=done
+  if(!done)$('timingNeedle').style.left=Math.max(0,Math.min(1,progress))*100+'%'
+  const hint=beat?tr('초록에 반죽 · 두 박자 +1','Knead in green · 2 beats +1','Месите на зелёном · 2 такта +1')+' ('+d.beats+'/2)':
+   tr('발효 중 · 초록에 오븐 시작 +1','Proofing · Bake in green +1','Расстойка · В печь на зелёном +1')
+  set('timingHint',done?(beat?tr('리듬 성공 · 빵 +1','On beat · +1 pastry','В такт · +1'):tr('바로 구워도 돼요','Bake whenever ready','Можно печь')):hint)
+ }
+ function results(){
+  const d=s.fest.batch,i=s.kitchenRecipe,box=$('batchNote')
+  const done=s.kitchenStage===5&&d.grade>=0
+  box.hidden=!done
+  if(done)set('batchNote',quality()+' · '+bakerPath.badge(i))
+  const b=$('secretMix')
+  b.hidden=i<0||s.kitchenStage!==0||s.activeOrder>=0||!!activeSignature()||!bakerPath.variant(i)
+  if(!b.hidden){
+   b.disabled=s.mix.some(Boolean)||!!s.job
+   b.setAttribute('aria-pressed',String(d.secret))
+   set('secretMix',(d.secret?'✓ ':'')+bakerPath.secretName(i)+' · '+tr('토핑 정답 +2','Right topping +2','Верный декор +2'))
+  }
+ }
+ function toggleSecret(){
+  if(s.kitchenStage!==0||s.job||s.activeOrder>=0||activeSignature()||s.mix.some(Boolean)||!bakerPath.variant(s.kitchenRecipe))return false
+  s.fest.batch.secret=!s.fest.batch.secret
+  return true
+ }
  function finishPanel(){
   const panel=$('finishChoices'),ready=s.kitchenReadyAt
   panel.hidden=s.kitchenStage!==4
@@ -134,10 +236,12 @@ const festival=(()=>{
   const portion=Math.min(.48,Math.max(.18,650/(j.end-j.start)))
   return [.75-portion/2,.75+portion/2]
  }
+ const degrees=(j,r)=>Math.round([195,230,215,180,175,170,210,165,190,160][j.i]+(r-.75)*100)
  function controlHeat(now=Date.now()){
   const j=s.job
-  if(s.kitchenStage!==3||j?.mode!=='special'||s.fest.heat||now>=j.end)return false
+  if(s.kitchenStage!==3||j?.mode!=='special'||s.fest.heat||now<j.start||now>=j.end)return false
   const [start,end]=heatZone(j),ratio=(now-j.start)/(j.end-j.start)
+  s.fest.batch.temp=degrees(j,ratio)
   s.fest.heat=ratio>=start&&ratio<=end?2:1
   sound(s.fest.heat===2?'reward':'tap')
   return true
@@ -161,9 +265,22 @@ const festival=(()=>{
    'Green heat + correct topping on time. From the third straight success, get triple handmade pay and 2 extra pastries for 3 batches. A miss resets it.',
    'Зелёная зона и верный декор вовремя. С третьего успеха подряд на 3 партии доплата ×3 и +2 булочки. Ошибка сбрасывает серию.'))
  }
+ // Refresh only the visible timing cues between the 150 ms simulation ticks.
+ // Tap scoring and save restoration use the same absolute timestamps.
+ let frame=0,lastFrame=0
+ function refreshCue(timestamp){
+  frame=0
+  if(document.hidden||!home.active||!document.body.classList.contains('bakingPage'))return
+  if(timestamp-lastFrame<32){frame=requestAnimationFrame(refreshCue);return}
+  lastFrame=timestamp
+  timer(Date.now())
+ }
  function timer(now){
   const stage=s.kitchenStage
+  timing(now)
   const heat=$('heatControl'),meter=$('workProgress')
+  if(!frame&&document.body.classList.contains('bakingPage')&&!document.hidden&&
+    (stage===3||(!$('timingZone').hidden&&!$('timingMeter').hidden)))frame=requestAnimationFrame(refreshCue)
   heat.hidden=stage!==3
   meter.classList.toggle('timedBake',stage===3)
   if(stage===3&&s.job?.mode==='special'){
@@ -171,7 +288,12 @@ const festival=(()=>{
    meter.style.setProperty('--from',start*100+'%')
    meter.style.setProperty('--to',end*100+'%')
    heat.disabled=!!s.fest.heat
-   set('heatControl',s.fest.heat===2?tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1'):s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):tr('초록 구간에서 불 조절 · 한 번만','Tap once in green','Нажмите один раз в зелёной зоне'))
+   const j=s.job,ratio=(now-j.start)/(j.end-j.start)
+   $('workBar').style.width=Math.max(0,Math.min(100,ratio*100))+'%'
+   const temp=s.fest.batch.temp||degrees(j,ratio)
+   const range=degrees(j,start)+'–'+degrees(j,end)+'°C'
+   heat.classList.toggle('idealHeat',!s.fest.heat&&ratio>=start&&ratio<=end)
+   set('heatControl',temp+'°C · '+(s.fest.heat===2?tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1'):s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):tr('불 조절 ','Set heat ','Нагрев ')+range))
   }
   const box=$('freshTiming')
   box.hidden=stage!==3&&stage!==4
@@ -187,6 +309,7 @@ const festival=(()=>{
   bronze:[12,'✦','#bb5829',[392,494,587]],
   silver:[18,'✧✦','#497ca3',[494,587,740,988]],
   gold:[28,'✦✧★','#d88909',[523,659,784,1047,1319]],
+  perfect:[24,'✧✦','#b46c15',[523,784,988,1175]],
   fever:[22,'✦✧','#ee5112',[659,784,988,1319]]
  }
  function chime(kind){
@@ -210,5 +333,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {burst,chime,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
+ return {batch,knead,proof,assess,quality,deliverySummary,results,toggleSecret,burst,chime,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
 })()

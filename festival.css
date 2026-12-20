@@ -80,3 +80,41 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 @media(prefers-reduced-motion:reduce){#celebrate[data-effect] #celebrateIcon,#celebrate .confetti b{animation:none}}
 
 #celebrate[data-effect]:not([data-effect=""]) .confetti{height:116px}
+
+/* Optional timing hints never block the standard workbench controls. */
+#workshop :is(#timingZone,#guestLine,#batchNote){
+ margin:5px 0;padding:7px 10px;border-radius:12px;
+ background:#fff4d9;border:1px solid #e9c591;color:#623718;
+ font-size:13px;line-height:1.32;text-align:center;overflow-wrap:anywhere
+}
+#workshop #guestLine{font-style:italic;padding:4px 8px}
+#workshop #timingZone{--start:36%;--stop:70%;font-weight:700}
+#workshop #timingZone[data-phase=rise]{--start:53%;--stop:84%}
+#timingMeter{position:relative;margin:6px 1px 1px;height:10px;border-radius:10px;
+ background:linear-gradient(90deg,#e7c597 var(--start),#489457 var(--start) var(--stop),#e7c597 var(--stop))}
+#timingNeedle{position:absolute;top:-3px;width:5px;height:16px;border-radius:4px;background:#492612;transform:translateX(-50%);box-shadow:0 0 0 1px #fff}
+#workshop :is(#timingZone.onBeat,#batchNote,#secretMix[aria-pressed=true]){
+ background:#e9f2d9;color:#265533;border-color:#8ca771
+}
+#workshop #heatControl.idealHeat{background:#35613c;color:white}
+#workshop :is(#secretMix,#plainFinish){padding:5px 8px;margin:4px 0;min-height:44px;font-size:14px;white-space:normal}
+#workshop #heatControl{font-variant-numeric:tabular-nums}
+#workshop:has(#workArt:not([data-stage="0"])) #clearMix,
+#workshop:has(#workArt:not([data-stage="0"])) .workcontrols:has(#kitchenRest:disabled),
+#workshop:has(#workArt:is([data-stage="3"],[data-stage="4"],[data-stage="5"])) .workcontrols,
+#workshop:has(#workArt:is([data-stage="4"],[data-stage="5"])) :is(#kitchenStatus,#workProgress){display:none}
+body #workshop:has(#workArt:not([data-stage="0"])) .workcontrols{grid-template-columns:1fr}
+#celebrateText,#batchNote{white-space:pre-line;overflow-wrap:anywhere}
+#workshop #finishChoices button{min-width:0;font-size:14px;padding:4px;overflow-wrap:anywhere}
+#workshop #freshTiming{line-height:1.2}
+#breadAlbum button:enabled{border-color:#a77129;background:#fff0ce}
+#breadAlbum button:enabled small{color:#365735;white-space:normal;overflow-wrap:anywhere}
+#celebrate[data-effect=perfect] .celebrate-card{background:radial-gradient(ellipse at top,#fffefa,#ffedba)}
+@media(prefers-reduced-motion:no-preference){
+ #celebrate[data-effect=perfect] #celebrateIcon{animation:cupLift .7s ease-out}
+ #celebrate[data-effect=perfect] .confetti b{animation:cupFlash 1.15s ease-out 2 both}
+}
+@media(max-height:740px){
+ #workshop :is(#timingZone,#guestLine,#batchNote){font-size:12px;margin:3px 0;padding:4px 6px}
+ #workshop #freshTiming{font-size:13px;margin:3px 0;padding:5px}
+}

@@ -131,8 +131,7 @@ const bakerPath=(()=>{
  }
  // Only fresh handmade VIP orders earn a tip. No penalty on expiry.
  function tip(slot,now){
-  const id=s.orderIds[slot]
-  if(guestType(id)!==2||s.orderState[slot]!=='ACCEPTED'||s.orderDue[slot]<=now)return 0
+  if(s.orderKind[slot]!==2||s.orderState[slot]!=='ACCEPTED'||s.orderDue[slot]<=now)return 0
   return Math.max(0,Math.ceil((s.acceptedAt[slot]+45000-now)/1000))
  }
  const tipGold=o=>Math.round(o.reward*.5)
@@ -228,9 +227,65 @@ const bakerPath=(()=>{
   return true
  }
  const special=o=>tier()>0&&o.id%10===8
+ // The first three indices also identify pre-P2 guests in saved orders.
+ const customers=[
+  {title:['일반 손님','Visitor','Гость'],line:['따뜻할 때 먹고 싶어요.','I love it warm.','Люблю тёплую выпечку.'],bread:[0,3],qty:3,seconds:90,pay:1},
+  {title:['바쁜 직장인','Commuter','Клерк'],line:['기차를 타야 해요!','My train leaves soon!','Я спешу на поезд!'],bread:[6,1],qty:2,seconds:55,pay:1.2},
+  {title:['VIP 손님','VIP','VIP'],line:['45초 안에 수제 납품하면 팁을 드릴게요.','Handmade in 45s earns a tip.','За ручную выпечку за 45 с дам чаевые.'],bread:[9,0],qty:5,seconds:105,pay:1.5},
+  {title:['단골손님','Regular','Завсегдатай'],line:['늘 먹던 걸로 부탁해요.','My usual, please!','Мне как обычно!'],bread:[3,7],qty:4,seconds:115,pay:1.12},
+  {title:['미식가','Food critic','Гурман'],line:['겉은 바삭하고 속은 촉촉하게!','Crisp outside, soft inside!','Хрустящую корочку и нежный мякиш!'],bread:[8,2],qty:2,seconds:80,pay:1.4},
+  {title:['대량 주문','Caterer','Кейтеринг'],line:['우리 팀 간식이에요. 여러 번 구워도 돼요.','For the whole team. Several batches are fine.','Для всей команды. Можно печь в несколько партий.'],bread:[1,6],qty:9,seconds:180,pay:1.16},
+  {title:['축제 손님','Festival guest','Гость фестиваля'],line:['축제 퍼레이드가 곧 시작해요!','The parade starts soon!','Скоро начнётся парад!'],bread:[4,5],qty:6,seconds:75,pay:1.65}
+ ]
+ function customer(kind){return customers[kind]}
+ function guestKind(id){
+  // Keep the original commuter and VIP slots. Each lane advances by three.
+  return [0,0,1,3,2,4,5,1,0,2,3,6,1,0,2,4,3,1,0,2][id%20]
+ }
+ function request(id,slot,kind){
+  const c=customer(kind),level=Math.min(s.ovenLevel,RECIPES.length)
+  const menu=c.bread.filter(i=>i<level)
+  const i=id<3||!menu.length?(id+slot)%level:menu[Math.floor(id/20)%menu.length]
+  const qty=(id<3?3+id:c.qty+id%3)+Math.min(30,Math.floor(s.workers/3))
+  return {i,qty}
+ }
  const flavor=()=>[-1,2,4,5,6][tier()]
  const specialLabel=()=>tr(...[['단골','Regular','Гость'],['여행 작가','Travel writer','Путешественник'],['파리 미식가','Paris critic','Критик'],['호텔 셰프','Hotel chef','Шеф отеля'],['왕실 사절','Royal envoy','Посол']][tier()])+' · '+iname(flavor())+' '+tr('수제','Craft','Вручную')+' +'+tier()*25+'%'
  const mastery=i=>s.path.mastery[i]||0
+ // Each variant uses an existing bread as its stock ID. The first perfect
+ // bake unlocks it, including perfect bakes recorded before this update.
+ const variants=[
+  [6,'애플 크루아상','Apple croissant','Круассан с яблоком'],
+  [2,'버터 바게트','Butter baguette','Багет с маслом'],
+  [5,'쇼콜라 프레첼','Cocoa pretzel','Шоколадный крендель'],
+  [4,'딸기 우유식빵','Strawberry milk loaf','Клубничный хлеб'],
+  [5,'초코 베리 도넛','Chocolate berry donut','Пончик с шоколадом и ягодами'],
+  [6,'사과 컵케이크','Apple cupcake','Яблочный капкейк'],
+  [4,'베리 베이글','Berry bagel','Ягодный бейгл'],
+  [5,'초코칩 쿠키','Chocolate chip cookie','Печенье с шоколадом'],
+  [4,'베리 애플파이','Berry apple pie','Пирог с яблоками и ягодами'],
+  [5,'딸기 쇼콜라 케이크','Chocolate strawberry cake','Шоколадно-клубничный торт']
+ ]
+ function variant(i){
+  return mastery(i)>0?variants[i]:null
+ }
+ function secretName(i){return tr(...variants[i].slice(1))}
+ function chooseSecret(i){
+  if(!variant(i)||i>=s.ovenLevel||s.job||s.kitchenStage===4)return false
+  if(s.kitchenRecipe>=0&&s.kitchenStage<5&&(s.activeOrder>=0||activeSignature()||s.kitchenStage>0||s.mix.some(Boolean))){
+   if(!confirm(tr('진행 중인 반죽 대신 비밀 레시피를 시작할까요? 주문 시간은 계속 흘러요.','Replace this dough? The order timer keeps running.','Заменить тесто? Время заказа не остановится.')))return false
+  }
+  if(!initKitchen(i))return false
+  s.fest.batch.secret=true
+  home.navigate('orders',1)
+  return true
+ }
+ function album(el,i){
+  const known=!!variant(i)
+  const detail=s.discovered[i]||known?badge(i):t('undiscovered')
+  tile(el,name(RECIPES[i]),detail+(known?' · '+secretName(i)+' ›':''),RECIPES[i][0],
+   known?()=>chooseSecret(i):null,!known||i>=s.ovenLevel||!!s.job||s.kitchenStage===4,false,s.discovered[i]||known?BREAD_ART[i]:null)
+ }
  function badge(i){
   const n=mastery(i)
   return n>=10?tr('마스터','Master','Мастер'):tr('완벽 ','Perfect ','Идеально ')+n+'/10'
@@ -262,5 +317,5 @@ const bakerPath=(()=>{
  }
  function taste(o){return special(o)?flavor():o.i===0&&o.id===1?5:o.i===0&&o.id===2?4:-1}
  function dish(o){const k=taste(o);return (k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
- return {track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ return {customer,guestKind,request,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()
