@@ -160,7 +160,7 @@ const home=(()=>{
  function drawRoom(){
   const a=s.home
   slot=Math.min(slot,a.level)
-  const next=JSON.stringify([a,s.path.step,slot,s.skin,s.owned,lang,s.room])
+  const next=JSON.stringify([a,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
   if(next===roomKey)return
   roomKey=next
   const area=$('roomScene'),list=$('roomItems')

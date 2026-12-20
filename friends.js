@@ -57,13 +57,79 @@ const friendAlbum = (() => {
         if(!ready(s,r)||s.unlockedSkins.includes(r.id)||!spend(r.price))return
         s.unlockedSkins.push(r.id)
       }
+      growth.recruit(r.id)
       s.skin=r.id
       sound('tap')
     })
   }
   let topFirst=false
   function key() {
-    return [s.unlockedSkins,rules.map(r=>[Math.min(r.target,r.count(s)),s.gold>=r.price])]
+    return [s.unlockedSkins,s.crew,s.friendGoals,rules.map(r=>[Math.min(r.target,r.count(s)),s.gold>=r.price])]
+  }
+  function dismiss(){
+    if($('friendProfile').open)$('friendProfile').close()
+    $('bakerLevelUp').hidden=true
+  }
+  function inspect(r,preview=false){
+    const id=r.id,owned=s.unlockedSkins.includes(id),lv=growth.level(id)
+    const panel=$('friendProfile'),record=s.crew[id]
+    const top=node('div','bioTop'),pic=node('div','bioPic'),portrait=artImage(PORTRAITS[id])
+    const info=node('div','bioIntro'),heading=node('h2','',growth.nickname(id))
+    heading.id='bakerName'
+    portrait.loading='eager'
+    const showBase=lv>=8&&growth.wearing(id)
+    pic.append(portrait)
+    if(!preview||!showBase)regalia.mount(portrait,id,'bio',preview)
+    const close=node('button','bioClose','×')
+    close.type='button';close.setAttribute('aria-label',tr('닫기','Close','Закрыть'))
+    close.onclick=()=>panel.close()
+    info.append(heading,node('small','',name(FRIENDS[id])),node('strong','',tr(...growth.bakers[id][1])),
+      node('span','',tr('좋아하는 빵','Favourite','Любит')+' · '+name(RECIPES[growth.favorite(id)])))
+    top.append(pic,info)
+    const body=node('div','bioBody')
+    if(owned){
+      const line=node('div','bioLevel'),xp=record?.xp||0,goal=growth.thresholds[lv]
+      line.append(node('strong','', 'Lv. '+lv),node('span','',goal?xp+' / '+goal+' XP':'MAX'),
+       node('span','',tr('친밀도','Bond','Дружба')+' '+(s.path.bond[id]||0)+'/30'))
+      const meter=node('progress','bioProgress')
+      meter.max=goal||1;meter.value=goal?xp:1;meter.setAttribute('aria-label','XP')
+      body.append(line,meter,node('div','bioQuote','“'+growth.message(id)+'”'))
+    }else{
+      const met=ready(s,r)
+      body.append(node('strong','',r.labels[li()]+' · '+(met?r.target:Math.min(r.count(s),r.target))+' / '+r.target),
+       node('div','',fmt(r.price)+' G · '+(s.gold>=r.price?tr('골드 충분','Enough gold','Золота хватает'):bakerPath.short(r.price))))
+    }
+    const passive=node('div','bioPerk',(lv<2?'Lv. 2 · ':'')+growth.appeal(id))
+    body.append(passive)
+    function control(label,fn,disabled=false){
+      const b=node('button','quiet',label)
+      b.type='button';b.disabled=disabled;b.onclick=fn
+      return b
+    }
+    const unlock=tr('착용','Wear','Надеть'),remove=tr('해제','Remove','Снять')
+    const gear=lv<3?growth.brooch():growth.outfit(id)
+    const costume=control((lv<2?'Lv. 2 · ':record.coat?remove+' · ':unlock+' · ')+gear,()=>{
+      act(()=>{record.coat=!record.coat});inspect(r)
+    },lv<2)
+    const badge=control((lv<5?'Lv. 5 · ':record.title?remove+' · ':unlock+' · ')+growth.title(id),()=>{
+      act(()=>{record.title=!record.title});inspect(r)
+    },lv<5)
+    const tryOn=showBase?tr('기본 모습 보기','Base look','Без наряда'):tr('최종 의상 보기','Preview outfit','Примерить')
+    const previewButton=control(preview?tr('현재 모습','Current look','Текущий вид'):tryOn,()=>inspect(r,!preview))
+    previewButton.className='tryOn';previewButton.setAttribute('aria-pressed',String(preview))
+    pic.append(previewButton)
+    body.append(costume,badge,node('small','bioHint',tr(
+     '일반 +1 · 수제 +6 · 완벽 +3 XP. 좋아하는 빵은 일반 +1, 수제 +2 추가. Lv. 3 '+growth.outfit(id)+' · Lv. 5 칭호 · Lv. 8 금장',
+     'Basic +1 · Handmade +6 · Perfect +3 XP. Favourite bread adds 1 or 2 XP. Lv. 3 '+growth.outfit(id)+' · Title at 5 · Gold trim at 8',
+     'Обычно +1 · Вручную +6 · Идеально +3 XP. Любимый хлеб ещё +1 или +2. Ур. 3 '+growth.outfit(id)+' · Титул 5 · Золото 8')))
+    const select=control(owned?(s.skin===id?tr('선택 중','Selected','Выбран'):tr('선택','Select','Выбрать')):tr('해금','Unlock','Открыть')+' · '+fmt(r.price)+' G',()=>{
+      choose(r)
+      if(s.skin===id)panel.close()
+    },s.skin===id||(!owned&&(!ready(s,r)||s.gold<r.price)))
+    select.className='buy wide'
+    body.append(select)
+    panel.replaceChildren(close,top,body)
+    if(!panel.open)panel.showModal()
   }
   function draw() {
     const root=$('staffAlbum')
@@ -72,7 +138,11 @@ const friendAlbum = (() => {
     const toggle=node('button','quiet',topFirst?tr('인기순','Top picks','По популярности'):tr('쉬운 순','Easiest first','Сначала простые'))
     toggle.type='button'
     toggle.onclick=()=>{topFirst=!topFirst;draw();root.querySelector('.friendBar button').focus({preventScroll:true})}
-    bar.append(node('strong','',tr('해금','Unlocked','Открыто')+' '+s.unlockedSkins.length+' / '+FRIENDS.length),toggle)
+    const count=s.unlockedSkins.length,progress=node('progress','')
+    progress.max=FRIENDS.length;progress.value=count;progress.setAttribute('aria-label',t('staffAlbum'))
+    const summary=node('div','friendCount')
+    summary.append(node('strong','',tr('해금','Unlocked','Открыто')+' '+count+' / '+FRIENDS.length+' · '+Math.floor(100*count/FRIENDS.length)+'%'),progress)
+    bar.append(summary,toggle)
     for(const r of [starter,...(topFirst?rules:[...rules].reverse())]){
       const owned=s.unlockedSkins.includes(r.id), selected=s.skin===r.id
       const card=node('article','friendCard')
@@ -89,8 +159,20 @@ const friendAlbum = (() => {
       button.type='button'
       button.disabled=selected||(!owned&&(!ready(s,r)||s.gold<r.price))
       button.onclick=()=>choose(r)
-      card.append(pic,badge,node('strong','',title))
+      const bio=node('a','friendBio')
+      bio.href='#friendProfile'
+      bio.setAttribute('aria-haspopup','dialog')
+      bio.setAttribute('aria-label',growth.nickname(r.id)+' · '+tr('성장 정보','Growth details','Развитие'))
+      bio.onclick=e=>{e.preventDefault();inspect(r)}
+      const level=owned?'Lv. '+growth.level(r.id)+' · ':''
+      bio.append(pic,badge,node('strong','',level+growth.nickname(r.id)+' ›'),node('span','',title))
+      card.append(bio)
       if(owned) {
+        const xp=s.crew[r.id]?.xp||0,next=growth.thresholds[growth.level(r.id)]
+        const note=node('small','',next?xp+' / '+next+' XP':'MAX')
+        const meter=node('progress','')
+        meter.max=next||1;meter.value=next?xp:1;meter.setAttribute('aria-label',growth.nickname(r.id)+' XP')
+        card.append(note,meter)
         button.textContent=selected?tr('선택 중','Selected','Выбран'):tr('선택','Select','Выбрать')
         button.setAttribute('aria-pressed',String(selected))
       } else {
@@ -111,5 +193,5 @@ const friendAlbum = (() => {
     }
     root.replaceChildren(bar,grid)
   }
-  return {draw,key,earn,restoreFriends,offer}
+  return {draw,key,earn,restoreFriends,offer,dismiss}
 })()

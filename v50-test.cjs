@@ -188,7 +188,9 @@ async function checkArtwork(){
   await tap('#finishChoices button:nth-child('+await p.evaluate(()=>festival.target()+1)+')')
   assert(await p.evaluate(()=>s.kitchenStage===5&&s.orders===1))
   await checkP2(p)
+  await checkP3(p)
   await checkP2Controls(p)
+  await checkP3Controls(p)
   assert.deepEqual(errors,[])
   console.log('WebKit stable artwork and touch order passed')
  }finally{await browser.close()}
@@ -322,6 +324,168 @@ async function checkP2Controls(p){
  await p.setViewportSize(original)
  console.log('P2 touch controls passed: 72 layouts')
 }
+async function checkP3(p){
+ const result=await p.evaluate(()=>{
+  const previous=s,now=Date.now(),ids=FRIENDS.map((_,i)=>i)
+  const reload=()=>normalize(JSON.parse(JSON.stringify(s)))
+  let checks=0
+  const verify=(ok,label)=>{if(!ok)throw Error('P3 '+label);checks++}
+  function roster(id,xp=550){
+   s=fresh();s.skin=id;s.unlockedSkins=ids.slice()
+   for(const i of ids){growth.recruit(i);s.crew[i].xp=xp}
+  }
+  try{
+   verify(ids.length===16&&growth.bakers.length===16,'roster size')
+   for(let l=0;l<3;l++)for(const field of [0,1,3,4]){
+    const labels=growth.bakers.map(row=>row[field][l])
+    verify(labels.every(Boolean)&&new Set(labels).size===16,'unique names, traits, titles, outfits '+l+'/'+field)
+   }
+   s=fresh();delete s.crew;s.gold=4000;s.unlockedSkins.push(5);s.path.bond[5]=30;s.skin=5
+   s=reload()
+   verify(s.gold===4000&&s.crew[5].xp===180&&growth.level(5)===6&&s.crew[0].xp===0,'legacy bond credit')
+   s.crew[5].coat=false;s.crew[5].title=true;s.crew[14]={xp:550}
+   s=reload()
+   verify(s.crew[5].xp===180&&!growth.wearing(5)&&growth.named(5)&&!s.crew[14],'isolation and no migration replay')
+   const messages=[0,10,20,30].map(n=>{s.path.bond[5]=n;return growth.message(5)})
+   verify(new Set(messages).size===4,'bond speech')
+   roster(0,0)
+   for(const id of ids)s.path.bond[id]=30
+   verify(new Set(ids.map(id=>growth.message(id))).size===16,'personal best-friend lines')
+   for(const id of ids){
+    const i=growth.favorite(id)
+    verify(RECIPES[i]&&growth.award(id,i,true)===8&&growth.level(id)===2&&growth.tier(id)===1,'favourite '+id)
+    verify(growth.award(id,(i+1)%10,true)===6&&growth.award(id,i,false)===2,'regular XP '+id)
+    s.crew[id].xp=90
+    verify(growth.tier(id)===2&&growth.level(id)===5,'second tier '+id)
+    s.crew[id].xp=549
+    verify(growth.award(id,i,true,true)===1&&growth.award(id,i,false)===0&&growth.level(id)===10,'cap '+id)
+   }
+   for(const id of ids){
+    roster(id)
+    s.orders=1;s.stock[0]=100
+    verify(growth.sale()===(id===3?232:id===8?214:200)&&saleValue()===200,'sales '+id)
+    verify(startBake(now)&&s.job.end-now===(id===0?1440:1600)&&s.energy===(id===1?93:90),'basic '+id)
+    s.job=null;s.energy=100
+    newOrder(0);acceptOrder(0,0,now)
+    verify(s.orderDue[0]-now===bakerPath.customer(0).seconds*1000+(id===9?15000:0),'deadline '+id)
+    initKitchen(4)
+    const need=kitchenNeeds()
+    verify(need[7]===(id===4?0:1)&&need[0]===(id===6?1:2)&&RECIPE_NEEDS[4][7]===1,'ingredients '+id)
+    initKitchen(0)
+    s.skin=(id+1)%16
+    verify(kneadGoal()===(id===11?4:6)&&shapeGoal()===(id===15?2:4)&&festival.windowMs()===(id===2?2650:2200),'timing '+id)
+    s.kitchenStage=2;s.kitchenHits=shapeGoal();s.fest.batch.rise=now-2640
+    verify(startSpecialBake(now)&&s.fest.batch.proof===(id===7),'proof '+id)
+    verify(s.job.end-now===(id===5?2816:3200)&&s.job.qty===(id===13?6:3)&&s.energy===(id===10?89:86),'oven '+id)
+    verify(festival.controlHeat(now+(s.job.end-now)*.61)&&s.fest.heat===(id===12?2:1),'heat '+id)
+   }
+   const vipCounts=[0,8,90,300].map(xp=>{
+    roster(14,xp)
+    let count=0
+    for(let id=20;id<40;id++){s.orderIds[0]=id;newOrder(0);if(order(0).type===2)count++}
+    return count
+   })
+   verify(vipCounts.join()==='4,5,6,7','VIP progression')
+   s.orderIds[0]=10;newOrder(0);acceptOrder(0,10,now);s.skin=0;s=reload()
+   verify(order(0).type===2&&bakerPath.tip(0,now+1000)===44,'retained VIP')
+   roster(0,0);startBake(now);s.skin=5;s=reload()
+   completeBatch();completeBatch()
+   verify(s.crew[0].xp===2&&!s.crew[5].xp&&!s.path.bond[0],'basic owner once')
+   roster(0,0);s.path.bond[0]=9;s.path.bond[5]=30
+   newOrder(0);acceptOrder(0,0,now);initKitchen(0,0)
+   s.skin=5;s=reload()
+   s.kitchenStage=4;s.kitchenQty=3;s.kitchenReadyAt=now;s.fest.heat=2
+   const quote=bakerPath.quote(order(0,now),true,true)
+   verify(growth.worker()===0&&bakerPath.premium(order(0,now))===0,'original baker premium')
+   verify(finishWork(now,festival.target())&&s.gold===quote&&s.fest.batch.earnedXP===11,'pay before growth')
+   s=reload()
+   verify(!finishWork(now,0)&&s.gold===quote&&s.path.bond[0]===10&&s.path.bond[5]===30&&s.path.mastery[0]===1,'single credit')
+   verify(s.crew[0].xp===11&&s.crew[5].xp===0&&festival.quality().includes('+11 XP'),'saved result')
+   roster(6,7);initKitchen(0);s.mix=kitchenNeeds()
+   growth.award(6,0,false);s=reload()
+   verify(growth.level(6)===2&&s.mix[0]===2&&kitchenNeeds()[0]===2&&kitchenAction(now),'no mid-recipe level change')
+   initKitchen(0);s=reload()
+   verify(kitchenNeeds()[0]===1,'next recipe gets reduction')
+   s.path.bond[6]=30;s.mix=RECIPE_NEEDS[0].slice()
+   delete s.crew;delete s.fest.batch.skill;delete s.fest.batch.baker
+   s=reload()
+   verify(growth.level(6)===6&&kitchenAction(now),'unchanged legacy ingredients')
+   roster(4);s.path.mastery[0]=1;initKitchen(0)
+   s.activeOrder=0;s.path.flavor=7
+   verify(kitchenNeeds()[7]===1,'preserve the extra order flavour')
+   roster(13);s.tools[0]=100;s.workers=100;initKitchen(0)
+   verify(specialYield()===155,'yield cap')
+   return {checks,vipCounts,quote}
+  }finally{s=previous;friendAlbum.dismiss();$('celebrate').hidden=true;render.prev='';render()}
+ })
+ console.log('P3 progression passed',JSON.stringify(result))
+}
+async function checkP3Controls(p){
+ const original=p.viewportSize()
+ for(const language of ['ko','en','ru']){
+  await p.evaluate(l=>{
+   $('language').value=l;$('language').onchange()
+   s=fresh();s.tutorialSeen=true;s.crew[0].xp=550
+   home.navigate('collect',0);render()
+  },language)
+  const inspect=id=>p.tap('.friendCard[data-id="'+id+'"] .friendBio')
+  for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
+   await p.setViewportSize({width,height})
+   for(const id of [0,14]){
+    await inspect(id)
+    const issue=await p.evaluate(id=>{
+     const panel=$('friendProfile'),box=panel.getBoundingClientRect()
+     if(!panel.open||box.top<0||box.bottom>innerHeight+1||panel.scrollWidth>panel.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1)return 'overflow'
+     if($('bakerName').textContent!==growth.nickname(id)||!panel.textContent.includes(growth.appeal(id)))return 'details'
+     if(!panel.querySelector('.buy').disabled||!!s.crew[id]===(id===14))return 'eligibility'
+     for(const b of panel.querySelectorAll('button'))if(b.getBoundingClientRect().height<44||b.scrollWidth>b.clientWidth+1)return b.textContent
+     return ''
+    },id)
+    assert.equal(issue,'',language+' '+width+' #'+id+' '+issue)
+    if(width===390){
+     if(id===14){
+      await p.tap('.tryOn')
+      assert(await p.evaluate(()=>$('friendProfile').querySelectorAll('.bioGear').length===2&&!s.crew[14]))
+     }else{
+      const controls=p.locator('.bioBody .quiet')
+      await p.tap('.tryOn')
+      assert(await p.evaluate(()=>growth.wearing(0)&&!document.querySelector('.bioGear')))
+      await p.tap('.tryOn')
+      await controls.first().tap()
+      assert(await p.evaluate(()=>!growth.wearing(0)&&!document.querySelector('.bioGear')))
+      await controls.first().tap();await controls.nth(1).tap()
+      assert(await p.evaluate(()=>growth.wearing(0)&&growth.named(0)))
+     }
+    }
+    await p.tap('.bioClose')
+   }
+  }
+  await p.tap('#dock button:first-child')
+  await p.waitForFunction(()=>$('heroCloak').getAttribute('visibility')==='visible'&&$('wornTitle').textContent===growth.title(0))
+  await p.tap('#dock button:nth-child(3)')
+  await p.waitForSelector('#roomScene .roomGear')
+  await p.tap('#roomScene .pet')
+  assert(await p.evaluate(()=>document.querySelector('.petNote').textContent===growth.message(0)&&
+   getComputedStyle(document.querySelector('.roomGear')).visibility==='hidden'))
+ }
+ await p.setViewportSize(original)
+ await p.evaluate(()=>{
+  s=fresh();s.tutorialSeen=true;s.crew[0].xp=6
+  home.navigate('bakery');render()
+ })
+ await p.tap('#bake')
+ await p.waitForFunction(()=>s.crew[0].xp===8&&$('bake').dataset.phase==='idle')
+ assert(await p.evaluate(()=>growth.level(0)===2&&$('heroPin').getAttribute('visibility')==='visible'&&$('heroCloak').getAttribute('visibility')==='hidden'))
+ await p.evaluate(()=>{
+  s.unlockedSkins.push(3);growth.recruit(3);s.skin=3;s.crew[3].xp=300
+  s.stock[0]=100;render()
+ })
+ await p.tap('#sell')
+ assert(await p.isDisabled('#sell'))
+ await p.evaluate(()=>$('sell').click())
+ assert(await p.evaluate(()=>s.gold===232&&s.sold===100&&total()===0))
+ console.log('P3 owned and locked profiles passed: 36 layouts')
+}
 async function checkOrderLayouts(p,sizes=[[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
  const previous=p.viewportSize(),locale=await p.evaluate(()=>lang)
  for(const language of ['ko','en','ru']){
@@ -396,7 +560,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-28'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-29'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -430,6 +594,7 @@ async function check(){
    s.gold+=101
    await bakerySync.auto()
    if(JSON.parse(testDocs[c].payload).gold!==s.gold||testDocs[p].score!==makePublicProfile('test').score)throw Error('sync')
+   if(JSON.parse(testDocs[c].payload).crew[0].xp!==s.crew[0].xp||'crew' in testDocs[p])throw Error('private growth save')
    const before=testDocs[c].payload
    testDocs[c].payload=JSON.stringify({...JSON.parse(before),syncRev:'other',gold:9999})
    await bakerySync.auto()
@@ -452,10 +617,18 @@ async function check(){
   await authPage.waitForFunction(old=>s.syncRev!==old,rev)
   if(mode==='signup'){
    await authPage.evaluate(()=>{
-    if(s.tutorialSeen){if(s.home.level!==2||s.home.items[2]!==4)throw Error('room restore');return}
+    if(s.tutorialSeen){
+     if(s.home.level!==2||s.home.items[2]!==4)throw Error('room restore')
+     if(s.crew[0].xp!==90||growth.wearing(0)||!growth.named(0))throw Error('growth restore')
+     return
+    }
+    s.crew[0]={xp:90,coat:false,title:true}
     s.tutorialSeen=true;s.home={level:2,items:[0,2,4,-1]};save()
    })
-  }else assert.equal(await authPage.evaluate(()=>s.home.level),1)
+  }else{
+   assert.equal(await authPage.evaluate(()=>s.home.level),1)
+   assert.equal(await authPage.evaluate(()=>s.crew[0].xp),0)
+  }
   await authPage.evaluate(()=>$('socialLogout').click())
   await authPage.waitForSelector('#frontDoor')
  }
@@ -721,6 +894,7 @@ async function check(){
  })
  console.log('remodel, special requests, recipe gestures, mastery and bond passed')
  await checkP2(p)
+ await checkP3(p)
  await p.evaluate(()=>{
   const old=s
   try{
@@ -788,11 +962,12 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-28')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-29')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)
  await p.reload()
+ assert(await p.evaluate(()=>typeof growth==='object'&&typeof regalia==='object'&&growth.bakers.length===16))
  assert(await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))if(!(await fetch(path)).ok)return false;return !!$('bake')}))
  assert.deepEqual(errors,[])
  console.log('offline passed')

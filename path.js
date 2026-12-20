@@ -106,12 +106,14 @@ const bakerPath=(()=>{
   set('nextDelivery',tr('다음 주문 받기','Next order','Следующий заказ'))
   $('nextDelivery').onclick=()=>{$('celebrate').hidden=true;orders()}
  }
- function baked(skilled,i){
+ function baked(skilled,i,baker=s.skin){
   if(skilled&&RECIPES[i])s.path.mastery[i]=Math.min(10,mastery(i)+1)
   if(skilled)s.path.perfect=Math.min(3,s.path.perfect+1)
-  s.path.bond[s.skin]=Math.min(30,(s.path.bond[s.skin]||0)+1)
+  s.path.bond[baker]=Math.min(30,(s.path.bond[baker]||0)+1)
+  return growth.award(baker,i,true,skilled)
  }
  function room(area,ham){
+  regalia.mount(ham,s.skin,'room')
   if(s.path.step>=5)area.append(itemArt('icons','crown'))
   const pet=node('button','pet')
   pet.setAttribute('aria-label',tr('햄찌 쓰다듬기','Pet your baker','Погладить'))
@@ -122,9 +124,7 @@ const bakerPath=(()=>{
    const reward=window.v50Files['hamsters/'+s.skin+'/celebrate']
    const idle=ham.src
    ham.src=reward||idle
-   const msg=node('span','petNote',tr('같이 구워요!','Let’s bake!','Печём вместе!'))
-   if(s.path.bond[s.skin]>=10)msg.textContent=tr('오늘도 기다렸어요!','I missed you!','Я скучал!')
-   if(s.path.bond[s.skin]>=30)msg.textContent=tr('평생 단짝! ♥','Best friends! ♥','Друзья навек! ♥')
+   const msg=node('span','petNote',growth.message(s.skin))
    area.append(msg)
    setTimeout(()=>{ham.src=idle;delete ham.dataset.play;msg.remove()},1600)
   }
@@ -291,7 +291,8 @@ const bakerPath=(()=>{
   return n>=10?tr('마스터','Master','Мастер'):tr('완벽 ','Perfect ','Идеально ')+n+'/10'
  }
  function premium(o){
-  return mastery(o.i)*2+Math.floor((s.path.bond[s.skin]||0)/10)*5+(special(o)?tier()*25:0)
+  const baker=s.activeOrder>=0&&o.id===s.kitchenOrderId?growth.worker():s.skin
+  return mastery(o.i)*2+Math.floor((s.path.bond[baker]||0)/10)*5+(special(o)?tier()*25:0)
  }
  const directions=['→←','↓','↙↘','↑→↓←','←→','↑','→↓←↑','↓↑','→↓','↗↖']
  function cue(){const seq=directions[s.kitchenRecipe]||'→';return seq[Math.floor(s.kitchenHits/2)%seq.length]}

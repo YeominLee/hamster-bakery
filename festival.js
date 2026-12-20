@@ -15,6 +15,7 @@ const festival=(()=>{
   b.fest={tickets:int(v.tickets,0,15),festivalDay:v.festivalDay===true,title:Number.isInteger(v.title)?int(v.title,-1,9):-1,trim:v.trim===true,gift:int(v.gift),heat:int(v.heat,0,2),chain:int(v.chain,0,2),fever:int(v.fever,0,2)}
   if(!owns(b,b.fest.title))b.fest.title=-1
   const q=v.batch||{},d=b.fest.batch=batch()
+  d.baker=q.baker
   if(b.kitchenRecipe>=0){
    d.secret=q.secret===true&&b.activeOrder===-1&&!b.signatureTarget&&b.path.mastery[b.kitchenRecipe]>0
    if(b.kitchenStage>=1){
@@ -26,6 +27,7 @@ const festival=(()=>{
    if(b.kitchenStage>=3){d.proof=q.proof===true;d.temp=int(q.temp,0,300)}
    if(b.kitchenStage===5&&Number.isInteger(q.grade)){
     d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
+    d.earnedXP=int(q.earnedXP,0,11)
    }
   }
   return b
@@ -68,7 +70,7 @@ const festival=(()=>{
    if(!Number.isInteger(id)||!FRIENDS[id]||s.unlockedSkins.includes(id))return false
    const offer=friendAlbum.offer(id)
    if(!offer?.eligible||!spend(offer.price))return false
-   s.unlockedSkins.push(id);s.skin=id
+   s.unlockedSkins.push(id);growth.recruit(id);s.skin=id
   }
   f.tickets--;sound('reward');return true
  }
@@ -111,8 +113,9 @@ const festival=(()=>{
   const f=s.fest
   $('scene').classList.toggle('festivalFrame',f.festivalDay&&f.trim)
   const badge=$('wornTitle')
-  badge.hidden=f.title<0
-  if(!badge.hidden&&badge.textContent!==label(f.title))badge.textContent=label(f.title)
+  const personal=growth.named(s.skin)
+  badge.hidden=!personal&&f.title<0
+  if(!badge.hidden)set('wornTitle',personal?growth.title(s.skin):label(f.title))
  }
  function wardrobe(){
   const box=$('titleShelf'),f=s.fest
@@ -122,7 +125,10 @@ const festival=(()=>{
   sel.add(new Option(tr('칭호 숨기기','No title','Без титула'),'-1'))
   titles.forEach((_,i)=>{if(owns(s,i))sel.add(new Option(label(i),String(i)))})
   sel.value=String(f.title)
-  sel.onchange=()=>act(()=>{const i=Number(sel.value);if(i===-1||owns(s,i))f.title=i})
+  sel.onchange=()=>act(()=>{const i=Number(sel.value);if(i===-1||owns(s,i)){
+   f.title=i
+   if(s.crew[s.skin])s.crew[s.skin].title=false
+  }})
   box.append(sel)
   if(f.festivalDay){
    const toggle=node('button','quiet wide',tr('금빛 테두리','Gold frame','Золотая рамка')+(f.trim?' ✓':''))
@@ -133,7 +139,7 @@ const festival=(()=>{
  }
  const target=()=>((s.kitchenRecipe+Math.floor(s.kitchenReadyAt/1000))%3)
  const toppings=['toppingSugar','toppingBerry','toppingChoc']
- const windowMs=()=>Math.max(1200,2200-s.kitchenRecipe*100)
+ const windowMs=()=>Math.max(1200,2200-s.kitchenRecipe*100)+growth.workPower(2)*150
  // The regular knead/oven controls always advance. A well-timed action adds
  // stock at the single finishWork settlement, never from an animation.
  function rhythm(now){
@@ -151,9 +157,13 @@ const festival=(()=>{
   }
  }
  const riseRatio=now=>(now-s.fest.batch.rise)/(3000+s.kitchenRecipe*100)
+ function riseZone(){
+  const margin=growth.workPower(7)*.02
+  return [.53-margin,.84+margin]
+ }
  function proof(now){
-  const d=s.fest.batch,r=riseRatio(now)
-  d.proof=!!d.rise&&r>=.53&&r<=.84
+  const d=s.fest.batch,r=riseRatio(now),[lo,hi]=riseZone()
+  d.proof=!!d.rise&&r>=lo&&r<=hi
  }
  function assess(correct,skilled,capacity){
   const d=s.fest.batch
@@ -170,7 +180,9 @@ const festival=(()=>{
   const grade=[['일반','Standard','Обычно'],['우수','Excellent','Отлично'],['완벽','Perfect','Идеально']][d.grade]
   const line=[showGrade&&tr(...grade),d.extra>0&&tr('추가 빵 +','Extra pastries +','Ещё булочек +')+d.extra].filter(Boolean).join(' · ')
   const unlock=d.found&&tr('새 레시피 · ','New recipe · ','Новый рецепт · ')+bakerPath.secretName(s.kitchenRecipe)
-  return [line,unlock].filter(Boolean).join('\n')
+  const baker=growth.worker()
+  const experience=d.earnedXP&&growth.nickname(baker)+' Lv.'+growth.level(baker)+' · +'+d.earnedXP+' XP'
+  return [line,unlock,experience].filter(Boolean).join('\n')
  }
  function deliverySummary(o,earned,tip,perfect,skilled,hot){
   const title=hot?tr('피버! 수제 수당 ×3','FEVER! Handmade ×3','ЖАР! Доплата ×3'):
@@ -192,7 +204,12 @@ const festival=(()=>{
   if(box.hidden)return
   const {cycle,ratio}=rhythm(now)
   const progress=beat?ratio:riseRatio(now)
-  const [lo,hi]=beat?[.36,.7]:[.53,.84]
+  const [lo,hi]=beat?[.36,.7]:riseZone()
+  if(box.dataset.phase!==(beat?'beat':'rise')||box.dataset.lo!==String(lo)){
+   box.dataset.lo=lo
+   box.style.setProperty('--start',lo*100+'%')
+   box.style.setProperty('--stop',hi*100+'%')
+  }
   const done=beat?d.beats===2:!d.rise||progress>hi
   const ready=!done&&progress>=lo&&progress<=hi&&(!beat||cycle!==d.cycle)
   box.classList.toggle('onBeat',ready)
@@ -233,7 +250,7 @@ const festival=(()=>{
   })
  }
  function heatZone(j) {
-  const portion=Math.min(.48,Math.max(.18,650/(j.end-j.start)))
+  const portion=Math.min(.5,Math.min(.48,Math.max(.18,650/(j.end-j.start)))+.04*growth.workPower(12))
   return [.75-portion/2,.75+portion/2]
  }
  const degrees=(j,r)=>Math.round([195,230,215,180,175,170,210,165,190,160][j.i]+(r-.75)*100)
