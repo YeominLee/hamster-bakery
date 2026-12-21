@@ -16,7 +16,7 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 #freshTiming{background:#fff0ca;border:1px solid #cf9548;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 #v4Calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 #v4Calendar .v4-day{display:grid;gap:4px;align-items:center;font-size:12px;overflow-wrap:anywhere}
-.v4-day b{font:700 22px Georgia,serif;color:#92532e}
+.v4-day b{font:750 22px var(--game-font);color:#92532e}
 .v4-day.done b{color:#477237}
 #v4Calendar .v4-day:last-child{background:#ffdf92;border-color:#d4a23d}
 #giftChoices,#titleShelf{padding:12px;margin:12px 0;background:linear-gradient(115deg,#fff8e6,#ffedcc);border:1px solid #ead0a5;border-radius:14px;font-size:14px}

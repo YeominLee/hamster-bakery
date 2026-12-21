@@ -121,7 +121,7 @@ async function run(){
    errors.push([a.path,hashes.get(hash)]);continue
   }
   hashes.set(hash,a.path)
-  Object.assign(a,{hash,size:[m.width,m.height],method:extra?'individual imagegen PNG → sharp WebP':'individual PNG → sharp WebP',status:'generated',review:reviewed?'approved':prior?.review||'pending'})
+  Object.assign(a,{hash,size:[m.width,m.height],method:key==='hamsters/11/mantle'?'original PNG with background alpha cleanup → sharp WebP':extra?'individual imagegen PNG → sharp WebP':'individual PNG → sharp WebP',status:'generated',review:reviewed?'approved':prior?.review||'pending'})
   if(a.review==='approved')ready[key]=a.path
  }
  if(approve.size)throw Error('Unknown review keys '+[...approve].join(','))

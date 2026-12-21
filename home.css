@@ -2,7 +2,7 @@ body{margin:0;background:#f4ead5;color:#503321}
 body main[hidden],#tabs,.away,#bakery.subpage>:not(.shop),.noSave :is(#exportSave,#importSave,.v4-ad),#frontDoor[hidden]{display:none!important}
 #frontDoor{max-width:470px;margin:auto;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#fff8ea}
 .coverArt{position:relative;isolation:isolate;flex:1;min-height:230px;text-align:center;background:linear-gradient(#492b19bb,transparent 56%),url(assets/v50/backgrounds/REAL_BACKGROUND.webp) center/cover;border-radius:0 0 30px 30px;padding-top:max(45px,env(safe-area-inset-top));color:#ffeabb}
-.coverArt strong{letter-spacing:3px;font:700 13px Georgia}
+.coverArt strong{letter-spacing:3px;font:750 13px var(--game-font)}
 .coverArt h1{position:relative;z-index:1;color:#fff5da;font-size:clamp(22px,3.7vh,34px);text-shadow:0 3px 4px #4f2914;margin:3px auto}
 .coverArt img{position:absolute;bottom:1%;left:10%;width:80%;height:calc(100% - 102px);object-fit:contain;filter:drop-shadow(0 6px 5px #3d231755)}
 #gateLanguage{position:absolute;right:12px;top:max(8px,env(safe-area-inset-top));font-size:13px;border:0;border-radius:15px;padding:6px;background:#fffaeb}

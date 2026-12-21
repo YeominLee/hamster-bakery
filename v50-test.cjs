@@ -4,7 +4,7 @@ const server=require('http').createServer((req,res)=>{
  if(path==='cache-fixture.html')return res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><title>Cache fixture</title>')
  if(path==='legacy.html')return res.writeHead(200,{'Content-Type':'text/html'}).end(require('child_process').execFileSync('git',['show','backup/pre-v50:index.html'],{maxBuffer:8000000}))
  if(!/^(assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(path)||!fs.statSync(path).isFile())return res.writeHead(404).end()
- res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
+ res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
  res.end(fs.readFileSync(path))
 })
 async function checkArtwork(){
@@ -194,6 +194,7 @@ async function checkArtwork(){
   await checkP3Controls(p)
   await checkP4Controls(p)
   await checkP5(p)
+  await checkFonts(p)
   assert.deepEqual(errors,[])
   console.log('WebKit stable artwork and touch order passed')
  }finally{await browser.close()}
@@ -423,6 +424,17 @@ async function checkP3(p){
  })
  console.log('P3 progression passed',JSON.stringify(result))
 }
+async function checkFonts(p){
+ const issues=await p.evaluate(async()=>{
+  const faces=await document.fonts.load('600 16px Pretendard','햄찌 Bakery Пекарня 1,234')
+  if(!faces.length||faces.some(f=>f.status!=='loaded'))return ['font not loaded']
+  return [...document.querySelectorAll('body,button,select,input,textarea,dialog,h1,h2,small,svg text')]
+   .filter(el=>!getComputedStyle(el).fontFamily.startsWith('Pretendard'))
+   .map(el=>el.id||el.tagName).slice(0,10)
+ })
+ assert.deepEqual(issues,[])
+ console.log('Bundled Pretendard and interface font inheritance passed')
+}
 async function checkP5(p){
  const original=p.viewportSize()
  await p.evaluate(async()=>{
@@ -435,7 +447,7 @@ async function checkP5(p){
     const prefix='hamsters/'+id+'/'
     for(const [i,xp] of [0,8,24,90,300].entries()){
      Object.assign(s.crew[id],{xp,coat:true})
-     const stage=stages.slice(0,i+1).reverse().find(k=>window.v50Files[prefix+k])
+     const stage=stages[i]
      const img=regalia.portrait(id)
      img.loading='eager'
      await img.decode()
@@ -460,7 +472,7 @@ async function checkP5(p){
      await img.decode()
     }
     return book.lang===lang&&book.children.length===7&&book.clientWidth>0&&book.scrollWidth<=book.clientWidth+1&&
-     pics.length>=6&&pics.every(img=>img.naturalWidth===512&&img.loading==='lazy')&&
+     pics.length===7&&pics.every(img=>img.naturalWidth===512&&img.loading==='lazy')&&
      [...book.children].every((card,i)=>card.querySelector('strong').textContent===bakerPath.customer(i).title[li()]&&
       !!card.querySelector('img')===!!window.v50Files['customers/'+i])
    }))
@@ -781,7 +793,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-31'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-32'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -1184,7 +1196,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-31')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-32')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)
@@ -1192,6 +1204,7 @@ async function check(){
  assert(await p.evaluate(()=>typeof growth==='object'&&typeof regalia==='object'&&growth.bakers.length===16))
  assert(await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))if(!(await fetch(path)).ok)return false;return !!$('bake')}))
  assert.deepEqual(errors,[])
+ await checkFonts(p)
  console.log('offline passed')
  }finally{await browser.close()}
 }
