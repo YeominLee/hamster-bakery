@@ -9281,11 +9281,20 @@
       ],
       "state": null,
       "path": "assets/v50/customers/5.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Caterer For the whole team. Several batches are fine."
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        512,
+        512
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Create one ORIGINAL full-body collectible visitor for the cozy premium mobile game Hamster Bakery: A cheerful young red panda catering organizer with huge bushy russet ringed tail, wearing a sage green rolled-sleeve utility jacket, coral bandana, holding a big woven basket containing golden bagels and pretzels for the whole team, beaming with pride. Charming chubby baby-animal proportions, 3D tactile miniature from a warmly lit storybook, exceptionally detailed soft individual silky fur fibers, bright wet eyes with window reflections, expressive face and natural tiny paws. Charming authentic handmade tailoring, creamy pastel palette, bounced soft golden upper left key light, delicate amber rim light, satin highlights, realistic shadows only within the subject. Beautiful polished upscale cinematic character art, easy to read silhouette at phone size. Isolated one character, centered front three-quarter pose, make the fur and outfit very lifelike. Square 1:1, 1024px or higher, true transparent alpha background. Clean crisp contour, whole figure from ear tips to toes, fills 93 percent height with clear padding around all four sides. No floor, no ground shadow, no glow, fog or backdrop whatsoever, no text, no lettering, no border, no lettering on props, no extra limbs.",
+      "sourceHash": "d0e6068dc4e770936a223e1e93258b7f100104f2d3e4dc897de0b5f8d81ddfd1",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3f0fd469f5756d812a2fe8515113959dd33c436179ba6ca486c4aa84a3d1efae"
     },
     {
       "group": "customers",
@@ -9297,11 +9306,20 @@
       ],
       "state": null,
       "path": "assets/v50/customers/6.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Festival guest The parade starts soon!"
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        512,
+        512
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Create one ORIGINAL full-body collectible visitor for the cozy premium mobile game Hamster Bakery: An excited fennec fox cub festival visitor, golden cream fur, enormous soft peach ears with tufts, bright open mouth smile, petal-pink and plum embroidered festival parade jacket, little garland of spring flowers worn on head and tiny brass bells, waving a single charming gold star baton. Charming chubby baby-animal proportions, 3D tactile miniature from a warmly lit storybook, exceptionally detailed soft individual silky fur fibers, bright wet eyes with window reflections, expressive face and natural tiny paws. Charming authentic handmade tailoring, creamy pastel palette, bounced soft golden upper left key light, delicate amber rim light, satin highlights, realistic shadows only within the subject. Beautiful polished upscale cinematic character art, easy to read silhouette at phone size. Isolated one character, centered front three-quarter pose, make the fur and outfit very lifelike. Square 1:1, 1024px or higher, true transparent alpha background. Clean crisp contour, whole figure from ear tips to toes, fills 93 percent height with clear padding around all four sides. No floor, no ground shadow, no glow, fog or backdrop whatsoever, no text, no lettering, no border, no lettering on props, no extra limbs.",
+      "sourceHash": "6ea0b35ab998698096fe1769323d4afa159db5d1a5d81e0ceecae7e917225e50",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5e3eef12369f1d593d86b1b298b98b0c697ed25e288b00cc8ed697b36114d818"
     }
   ],
   "legacy": [
