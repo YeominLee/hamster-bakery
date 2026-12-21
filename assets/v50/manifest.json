@@ -7652,6 +7652,1296 @@
         1254
       ],
       "hash": "cb7cd8077569906136a2fa533cba64eed38fb4f2c189e832f92a3daf8479cf5e"
+    },
+    {
+      "group": "hamsters",
+      "id": 0,
+      "name": [
+        "행복한 베이커",
+        "Happy Baker",
+        "Весёлый пекарь"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/0/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker plump golden heart tuft, teal apron and toque level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 1,
+      "name": [
+        "졸린 베이커",
+        "Sleepy Baker",
+        "Сонный пекарь"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/1/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker round shaggy cream sleepy eyes moon cap level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 2,
+      "name": [
+        "딸기 파티셰",
+        "Strawberry Chef",
+        "Клубничный кондитер"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/2/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef petite white silky pointed cheeks pink beret level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 3,
+      "name": [
+        "크루아상 햄찌",
+        "Croissant Hamster",
+        "Хомячок с круассаном"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/3/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster pear shaped grey velvet wide ears blue mitts level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 4,
+      "name": [
+        "베리 타르트 햄찌",
+        "Berry Tart Hamster",
+        "Хомячок с тартом"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/4/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster small sable freckles berry scarf level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 5,
+      "name": [
+        "오븐 마스터",
+        "Oven Master",
+        "Мастер печи"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/5/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master broad russet wiry brow leather bib level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 6,
+      "name": [
+        "레시피 연구가",
+        "Recipe Scholar",
+        "Знаток рецептов"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/6/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar slim silver speckled spectacles lab coat level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 7,
+      "name": [
+        "반짝이 햄찌",
+        "Sparkling Hamster",
+        "Сияющий хомячок"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/7/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster fluffy pearl star hairpin dimpled cheeks level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 8,
+      "name": [
+        "빈티지 베이커",
+        "Vintage Baker",
+        "Винтажный пекарь"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/8/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker chestnut curly moustache suspenders level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 9,
+      "name": [
+        "탐험가 햄찌",
+        "Explorer Hamster",
+        "Хомячок-исследователь"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/9/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Explorer Hamster athletic striped tan bushy brows khaki vest level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 10,
+      "name": [
+        "꽃의 요정 햄찌",
+        "Flower Fairy",
+        "Цветочная фея"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/10/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flower Fairy tiny champagne down rose wreath level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 11,
+      "name": [
+        "반죽 장인 햄찌",
+        "Dough Artisan",
+        "Мастер теста"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/11/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dough Artisan stocky cinnamon plush square snout striped smock level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 12,
+      "name": [
+        "마법사 햄찌",
+        "Wizard Hamster",
+        "Хомячок-волшебник"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/12/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wizard Hamster black longhair pointed violet hat pale eyebrows level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 13,
+      "name": [
+        "골드 앞치마 셰프",
+        "Golden Apron Chef",
+        "Шеф в золотом фартуке"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/13/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Apron Chef oval ivory satin amber eyes gold apron level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 14,
+      "name": [
+        "왕실 햄찌",
+        "Royal Hamster",
+        "Королевский хомячок"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/14/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster round caramel mane ruby crown level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 15,
+      "name": [
+        "턱시도 햄찌",
+        "Tuxedo Hamster",
+        "Хомячок в смокинге"
+      ],
+      "state": "pin",
+      "path": "assets/v50/hamsters/15/pin.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster tall black white blaze sleek tuxedo level 2 pin outfit. Reference idle.png.",
+      "level": 2
+    },
+    {
+      "group": "hamsters",
+      "id": 0,
+      "name": [
+        "행복한 베이커",
+        "Happy Baker",
+        "Весёлый пекарь"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/0/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker plump golden heart tuft, teal apron and toque level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 1,
+      "name": [
+        "졸린 베이커",
+        "Sleepy Baker",
+        "Сонный пекарь"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/1/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker round shaggy cream sleepy eyes moon cap level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 2,
+      "name": [
+        "딸기 파티셰",
+        "Strawberry Chef",
+        "Клубничный кондитер"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/2/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef petite white silky pointed cheeks pink beret level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 3,
+      "name": [
+        "크루아상 햄찌",
+        "Croissant Hamster",
+        "Хомячок с круассаном"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/3/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster pear shaped grey velvet wide ears blue mitts level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 4,
+      "name": [
+        "베리 타르트 햄찌",
+        "Berry Tart Hamster",
+        "Хомячок с тартом"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/4/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster small sable freckles berry scarf level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 5,
+      "name": [
+        "오븐 마스터",
+        "Oven Master",
+        "Мастер печи"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/5/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master broad russet wiry brow leather bib level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 6,
+      "name": [
+        "레시피 연구가",
+        "Recipe Scholar",
+        "Знаток рецептов"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/6/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar slim silver speckled spectacles lab coat level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 7,
+      "name": [
+        "반짝이 햄찌",
+        "Sparkling Hamster",
+        "Сияющий хомячок"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/7/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster fluffy pearl star hairpin dimpled cheeks level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 8,
+      "name": [
+        "빈티지 베이커",
+        "Vintage Baker",
+        "Винтажный пекарь"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/8/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker chestnut curly moustache suspenders level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 9,
+      "name": [
+        "탐험가 햄찌",
+        "Explorer Hamster",
+        "Хомячок-исследователь"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/9/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Explorer Hamster athletic striped tan bushy brows khaki vest level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 10,
+      "name": [
+        "꽃의 요정 햄찌",
+        "Flower Fairy",
+        "Цветочная фея"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/10/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flower Fairy tiny champagne down rose wreath level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 11,
+      "name": [
+        "반죽 장인 햄찌",
+        "Dough Artisan",
+        "Мастер теста"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/11/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dough Artisan stocky cinnamon plush square snout striped smock level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 12,
+      "name": [
+        "마법사 햄찌",
+        "Wizard Hamster",
+        "Хомячок-волшебник"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/12/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wizard Hamster black longhair pointed violet hat pale eyebrows level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 13,
+      "name": [
+        "골드 앞치마 셰프",
+        "Golden Apron Chef",
+        "Шеф в золотом фартуке"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/13/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Apron Chef oval ivory satin amber eyes gold apron level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 14,
+      "name": [
+        "왕실 햄찌",
+        "Royal Hamster",
+        "Королевский хомячок"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/14/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster round caramel mane ruby crown level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 15,
+      "name": [
+        "턱시도 햄찌",
+        "Tuxedo Hamster",
+        "Хомячок в смокинге"
+      ],
+      "state": "mantle",
+      "path": "assets/v50/hamsters/15/mantle.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster tall black white blaze sleek tuxedo level 3 mantle outfit. Reference idle.png.",
+      "level": 3
+    },
+    {
+      "group": "hamsters",
+      "id": 0,
+      "name": [
+        "행복한 베이커",
+        "Happy Baker",
+        "Весёлый пекарь"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/0/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker plump golden heart tuft, teal apron and toque level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 1,
+      "name": [
+        "졸린 베이커",
+        "Sleepy Baker",
+        "Сонный пекарь"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/1/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker round shaggy cream sleepy eyes moon cap level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 2,
+      "name": [
+        "딸기 파티셰",
+        "Strawberry Chef",
+        "Клубничный кондитер"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/2/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef petite white silky pointed cheeks pink beret level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 3,
+      "name": [
+        "크루아상 햄찌",
+        "Croissant Hamster",
+        "Хомячок с круассаном"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/3/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster pear shaped grey velvet wide ears blue mitts level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 4,
+      "name": [
+        "베리 타르트 햄찌",
+        "Berry Tart Hamster",
+        "Хомячок с тартом"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/4/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster small sable freckles berry scarf level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 5,
+      "name": [
+        "오븐 마스터",
+        "Oven Master",
+        "Мастер печи"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/5/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master broad russet wiry brow leather bib level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 6,
+      "name": [
+        "레시피 연구가",
+        "Recipe Scholar",
+        "Знаток рецептов"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/6/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar slim silver speckled spectacles lab coat level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 7,
+      "name": [
+        "반짝이 햄찌",
+        "Sparkling Hamster",
+        "Сияющий хомячок"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/7/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster fluffy pearl star hairpin dimpled cheeks level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 8,
+      "name": [
+        "빈티지 베이커",
+        "Vintage Baker",
+        "Винтажный пекарь"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/8/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Vintage Baker chestnut curly moustache suspenders level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 9,
+      "name": [
+        "탐험가 햄찌",
+        "Explorer Hamster",
+        "Хомячок-исследователь"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/9/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Explorer Hamster athletic striped tan bushy brows khaki vest level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 10,
+      "name": [
+        "꽃의 요정 햄찌",
+        "Flower Fairy",
+        "Цветочная фея"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/10/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flower Fairy tiny champagne down rose wreath level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 11,
+      "name": [
+        "반죽 장인 햄찌",
+        "Dough Artisan",
+        "Мастер теста"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/11/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dough Artisan stocky cinnamon plush square snout striped smock level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 12,
+      "name": [
+        "마법사 햄찌",
+        "Wizard Hamster",
+        "Хомячок-волшебник"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/12/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wizard Hamster black longhair pointed violet hat pale eyebrows level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 13,
+      "name": [
+        "골드 앞치마 셰프",
+        "Golden Apron Chef",
+        "Шеф в золотом фартуке"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/13/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Apron Chef oval ivory satin amber eyes gold apron level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 14,
+      "name": [
+        "왕실 햄찌",
+        "Royal Hamster",
+        "Королевский хомячок"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/14/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster round caramel mane ruby crown level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 15,
+      "name": [
+        "턱시도 햄찌",
+        "Tuxedo Hamster",
+        "Хомячок в смокинге"
+      ],
+      "state": "honor",
+      "path": "assets/v50/hamsters/15/honor.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster tall black white blaze sleek tuxedo level 5 honor outfit. Reference idle.png.",
+      "level": 5
+    },
+    {
+      "group": "hamsters",
+      "id": 0,
+      "name": [
+        "행복한 베이커",
+        "Happy Baker",
+        "Весёлый пекарь"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/0/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Barley has become the wheatfield master baker. Keep the bright happy open smile, white cheeks, single cinnamon heart on his forehead perfectly visible, soft cream chefs toque, sage teal apron and the two paws clasped below his chin. Add a luxurious deep eucalyptus velvet cape hanging naturally over the shoulders in elegant folds, ivory satin lining, exquisite individually couched golden wheat ears and fine twisted double gold piping around the bottom edges. A small polished oval jade cabochon brooch inside a gold wreath fastens the cape at his chest directly below his paws. On the hat one little golden wheat ear pin. Apron and feet remain visible. Beautiful, calm and refined. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "5ed5f143785dd96a5982c547cfb190d7a2fdeda7f0a92e6c77fa2a480ad7f1e3",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "2f498341673f59eff5bd2b48efb3558cdafcd24dd6e5fafba9cd9066f9e05509"
+    },
+    {
+      "group": "hamsters",
+      "id": 1,
+      "name": [
+        "졸린 베이커",
+        "Sleepy Baker",
+        "Сонный пекарь"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/1/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Mocha the sleepy baker. Retain his cozy sitting posture, plump ivory longhair, tiny closed eyes mid-yawn, one paw covering mouth, knitted blue sleeping cap with pompom, and gingham apron. Wrap his shoulders in a sumptuous draped periwinkle and midnight-blue quilted sleeping shawl, with scalloped cream fleece lining, delicate golden constellations stitched into the dark fabric and a single crescent moon gold clasp with one pearl. His apron pocket and both pink feet peek through. Make everything soft and inviting. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "dbf74c7470ac9b6b059bfe57585de697eb62dd31b6cb2d69bc48492a475f5788",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "c56ec629769b71b0b6c230321d7cc32e16b56ec746ab3883b40462f549f61aa8"
+    },
+    {
+      "group": "hamsters",
+      "id": 2,
+      "name": [
+        "딸기 파티셰",
+        "Strawberry Chef",
+        "Клубничный кондитер"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/2/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Remove the entire hazy white background from this single white hamster. Precisely isolate the complete character in the exact pose with real alpha transparency all the way around the fur and clothes. No surrounding pixels or glow, no floor, no fog. Retain her white fur, pink tilted strawberry beret, facial features and expression, jewel and embroidered velvet strawberry cape, skirt, lace and all other details. Full body, square 1:1. Keep all tips inside frame. High quality 3D cozy miniature storybook illustration. Nothing else.",
+      "level": 8,
+      "sourceHash": "8da00d57630af3534c434d198fdb775ba831d72ab9f6959e266539855ca7073f",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "637e3b670a9f6e865d9c1ca70bda1e4ad6a8bd89408684a3d947aab7399c1411"
+    },
+    {
+      "group": "hamsters",
+      "id": 3,
+      "name": [
+        "크루아상 햄찌",
+        "Croissant Hamster",
+        "Хомячок с круассаном"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/3/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Butter, the confident grey pastry chef with the unmistakable wink and white arched eyebrow patches. Retain his navy chef jacket, bright cobalt quilted mitts on hips, pink ears and cream chef toque, ensure hat is fully in frame. Tailor a magnificent structured midnight navy captain's mantle over his shoulders with gold fringed epaulettes, bronze fastenings, satin royal blue lining and gold embroidered croissant insignia on the collar. Crisp double gold trim on the mantle, keep both blue oven mitts and little feet clearly visible. No weapon. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "07189a7afdb868d3be6bddd131953abd5f0ae8f6b5b709f0a6185b5b48707543",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "946ec24b2f40e6e00101ad1c99ce93b2dd0e1e86134b9c8270ed8ed20b9ee73e"
+    },
+    {
+      "group": "hamsters",
+      "id": 4,
+      "name": [
+        "베리 타르트 햄찌",
+        "Berry Tart Hamster",
+        "Хомячок с тартом"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/4/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Mulberry. Keep the exact dark brown sable freckles and white cheeks, pondering paw and purple polka dot neckerchief, olive corduroy overalls, the wicker blueberry basket in his other paw. Add a gorgeous asymmetric mulberry purple velvet woodland shawl, one filigree cluster of sapphire blueberry jewels with two little gold leaves as a brooch, a detailed subtle trail of embroidered brambles and tiny berries along a gold stitched hem. Sharp cutout, absolutely clear backdrop, no ambient light or haze outside body. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "bd85fbb014e959147f0099bda041e4f1ac1ce4e27e02808b229db21db8ed08ac",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "31d70d2e74ef30bc1a7c7fc09db269aa8be22362b6bcd629f353972ca514a025"
+    },
+    {
+      "group": "hamsters",
+      "id": 5,
+      "name": [
+        "오븐 마스터",
+        "Oven Master",
+        "Мастер печи"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/5/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Rusty the hearth keeper. Retain his exact russet wiry cheek tufts and scowling proud eyebrows, crossed forepaws resting on a single wooden flour-dusted oven peel, leather apron with towel and brush. Add a handsome burnished rust red heavy wool travel mantle, tied back behind the shovel, a pin of polished copper holding a glowing amber cabochon at the scarf knot. Gold flame motifs stitched into the lined hem of the mantle. Absolutely clear cutout; no haze, fire or glow outside silhouette. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "182789ee570eadd9d89a110e98008ce10a2c6284249cc2764b805ef8716db638",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "e4599986ff59da7a45732a5e5a1cc1485b56dac581a707913466b13cd6e69424"
+    },
+    {
+      "group": "hamsters",
+      "id": 6,
+      "name": [
+        "레시피 연구가",
+        "Recipe Scholar",
+        "Знаток рецептов"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/6/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Sage the recipe scholar. Keep the exact silver ticked white face, scholarly round gold spectacles, yellow bow tie, open red recipe book in paws, mint overcoat with pocket tools. Add a deep sage green academic robe over this, formal satin bands with gold embroidered sprigs of sage, a cream velvet stole with twin slim gold stripes and a vintage gold fountain pen nib brooch. Refined, erudite and bookish, no letters on the burgundy book cover. Clean edges, no halo or background. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "30b520dbc13e34c08555a15be5c979aa8100206b7a27cd19e19706e983b0fb4e",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "454cc60db437a960d33999cdfb9155fbabf632cd0a6db1277cd436006b63e078"
+    },
+    {
+      "group": "hamsters",
+      "id": 7,
+      "name": [
+        "반짝이 햄찌",
+        "Sparkling Hamster",
+        "Сияющий хомячок"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/7/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Lulu. Keep her exact ivory face, golden side curl and star hairpin, gleeful expression, big dark eyes and one tiny paw waving, tutu with lilac bow. Level her up into starlight ballet couture with two pairs of delicate translucent lavender and mauve organza butterfly wings rising from her back. Wings are finely embroidered with gold thread and tiny crystal dewdrops, no loose particles. A beautifully tailored lilac ombre tulle skirt with starry embroidery, gold star-shaped sapphire brooch on bodice. Clear alpha all the way around the wings and feet. No atmospheric mist, halo or fog. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "02e90a8fc7124c4a5518f72b3c70ce2b5a8a17238e014a765107dc7dc479989e",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "4419c48bd57edd284e08389c1d5d780e6dfdf653a009ee4f3ddf55bd718a9cc6"
+    },
+    {
+      "group": "hamsters",
+      "id": 8,
+      "name": [
+        "빈티지 베이커",
+        "Vintage Baker",
+        "Винтажный пекарь"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/8/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Uncle Chestnut, the proud portly old town master baker. Preserve curled moustache, little flat cap, visible bright red suspenders he holds, cream pinstripe shirt, brown cuffed trousers. Add a finely tailored chestnut herringbone tweed shoulder cape with a neat russet velvet collar, gold embroidered chestnut leaves, a gleaming brass pocket watch chain draped on his waist and a little acorn lapel pin. Old-world bakery style. No background at all, no haze or outline. Full cap and feet. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "204693b0388374be6140164eae36578930ec1bfc04a916ccf83a76fec2183846",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7d5681ee81e12ae50269641fb29315033cfeac960e14bd354a837fb1de7b1151"
+    },
+    {
+      "group": "hamsters",
+      "id": 9,
+      "name": [
+        "탐험가 햄찌",
+        "Explorer Hamster",
+        "Хомячок-исследователь"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/9/master.webp",
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body ultimate level master portrait. Milo the determined explorer. Keep his exact notched ear, facial stripes, eyesight-shading raised paw, gold compass necklace, khaki pocketed safari vest, backpack complete with rolled bedroll and tin cup. Now give him a sumptuous forest-green waxed canvas expedition cape sweeping to one side in a breeze, antique brass buckles, delicate gold embroidered contours of mountains on the hem and a red compass rose patch secured on his vest. The off-hand grips the bag strap. Crystal-clear alpha, no atmospheric haze. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, standing upright on invisible ground, occupies 94% of height with slim transparent padding. Genuine transparent alpha background, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 8,
+      "sourceHash": "d6cbe8717a679c8eb44d19d194ca3912c0537e6b7a78d46a16e0a8d09f4488bf",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d9f6d1f1a4240f58819be0f8de6d9f626268fce025120547e54c86d8d630a7ad"
+    },
+    {
+      "group": "hamsters",
+      "id": 10,
+      "name": [
+        "꽃의 요정 햄찌",
+        "Flower Fairy",
+        "Цветочная фея"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/10/master.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Flower Fairy tiny champagne down rose wreath level 8 master outfit. Reference idle.png.",
+      "level": 8
+    },
+    {
+      "group": "hamsters",
+      "id": 11,
+      "name": [
+        "반죽 장인 햄찌",
+        "Dough Artisan",
+        "Мастер теста"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/11/master.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Dough Artisan stocky cinnamon plush square snout striped smock level 8 master outfit. Reference idle.png.",
+      "level": 8
+    },
+    {
+      "group": "hamsters",
+      "id": 12,
+      "name": [
+        "마법사 햄찌",
+        "Wizard Hamster",
+        "Хомячок-волшебник"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/12/master.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Wizard Hamster black longhair pointed violet hat pale eyebrows level 8 master outfit. Reference idle.png.",
+      "level": 8
+    },
+    {
+      "group": "hamsters",
+      "id": 13,
+      "name": [
+        "골드 앞치마 셰프",
+        "Golden Apron Chef",
+        "Шеф в золотом фартуке"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/13/master.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Golden Apron Chef oval ivory satin amber eyes gold apron level 8 master outfit. Reference idle.png.",
+      "level": 8
+    },
+    {
+      "group": "hamsters",
+      "id": 14,
+      "name": [
+        "왕실 햄찌",
+        "Royal Hamster",
+        "Королевский хомячок"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/14/master.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster round caramel mane ruby crown level 8 master outfit. Reference idle.png.",
+      "level": 8
+    },
+    {
+      "group": "hamsters",
+      "id": 15,
+      "name": [
+        "턱시도 햄찌",
+        "Tuxedo Hamster",
+        "Хомячок в смокинге"
+      ],
+      "state": "master",
+      "path": "assets/v50/hamsters/15/master.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster tall black white blaze sleek tuxedo level 8 master outfit. Reference idle.png.",
+      "level": 8
+    },
+    {
+      "group": "customers",
+      "id": 0,
+      "name": [
+        "일반 손님",
+        "Visitor",
+        "Гость"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/0.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Visitor I love it warm."
+    },
+    {
+      "group": "customers",
+      "id": 1,
+      "name": [
+        "바쁜 직장인",
+        "Commuter",
+        "Клерк"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/1.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Commuter My train leaves soon!"
+    },
+    {
+      "group": "customers",
+      "id": 2,
+      "name": [
+        "VIP 손님",
+        "VIP",
+        "VIP"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/2.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. VIP Handmade in 45s earns a tip."
+    },
+    {
+      "group": "customers",
+      "id": 3,
+      "name": [
+        "단골손님",
+        "Regular",
+        "Завсегдатай"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/3.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Regular My usual, please!"
+    },
+    {
+      "group": "customers",
+      "id": 4,
+      "name": [
+        "미식가",
+        "Food critic",
+        "Гурман"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/4.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Food critic Crisp outside, soft inside!"
+    },
+    {
+      "group": "customers",
+      "id": 5,
+      "name": [
+        "대량 주문",
+        "Caterer",
+        "Кейтеринг"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/5.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Caterer For the whole team. Several batches are fine."
+    },
+    {
+      "group": "customers",
+      "id": 6,
+      "name": [
+        "축제 손님",
+        "Festival guest",
+        "Гость фестиваля"
+      ],
+      "state": null,
+      "path": "assets/v50/customers/6.webp",
+      "method": null,
+      "size": null,
+      "review": "pending",
+      "status": "missing",
+      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Festival guest The parade starts soon!"
     }
   ],
   "legacy": [
@@ -8349,8 +9639,6 @@
     "🦔",
     "🐿",
     "🥣",
-    "❔",
-    "👆",
     "👍"
   ]
 }
