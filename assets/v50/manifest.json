@@ -8027,12 +8027,21 @@
       ],
       "state": "pin",
       "path": "assets/v50/hamsters/14/pin.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Royal Hamster round caramel mane ruby crown level 2 pin outfit. Reference idle.png.",
-      "level": 2
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. royal golden king in ruby crown and ermine robe, eyes shut, stamp held upright with engraved underside completely hidden against red cushion, intact continuous gold cord across cushion front. Apprentice. Keep exact current outfit, pose and props. One clearly visible new accessory: a clearly visible ruby heart with gold wings on the neck clasp. Make it finely crafted, large enough to see at phone size. No new cloak or other accessories. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 2,
+      "sourceHash": "9f0ad8211c69dd7e44109fd2659f5c76d13fd1b9e2e7d040c00cf5c1d9171f5b",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "827a8a0f3593e0c72a6a91d7af2742fe6ad6c213d9c597b1107e81a2ea822253"
     },
     {
       "group": "hamsters",
@@ -8044,12 +8053,21 @@
       ],
       "state": "pin",
       "path": "assets/v50/hamsters/15/pin.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Tuxedo Hamster tall black white blaze sleek tuxedo level 2 pin outfit. Reference idle.png.",
-      "level": 2
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. elegant black and white hamster in tuxedo with swept hair. Apprentice. Keep exact current outfit, pose and props. One clearly visible new accessory: a silver crescent pin with midnight sapphire on the lapel. Make it finely crafted, large enough to see at phone size. No new cloak or other accessories. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 2,
+      "sourceHash": "4d7dc39a2ae7ffbaf10bcb64beb6d88f4c29943551bb765fab9984fb5c2b89fb",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "6434bb046b4a5d9c8e6feff59653ac5870355181500982662477458a92f89783"
     },
     {
       "group": "hamsters",
@@ -8061,12 +8079,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/0/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Happy Baker plump golden heart tuft, teal apron and toque level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. golden toque, heart forehead, clasped paws, green apron. Intermediate outfit. Tailor and dress this hamster in a moss-green velvet wheatfield cape secured with a teal enamel wheat sprig with honey amber inset on the apron bib just below paws. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "fda59143c2d6332612c2d3b3362d59a8d020af42610c2abf0d8951debef764ee",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "cd0cdd831b2bdb8f9b91f58a8952541c2a6d0c0e161a215997b6b64e450d306d"
     },
     {
       "group": "hamsters",
@@ -8078,12 +8105,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/1/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sleepy Baker round shaggy cream sleepy eyes moon cap level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. sleeping cream baby seated and yawning in blue pompom cap and gingham. Intermediate outfit. Tailor and dress this hamster in a dusty blue quilted moon shawl with fluffy cream piping secured with a golden crescent moon with one suspended pearl at the gingham bib. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "cb7dda69acfabaf9a292ada933c4dcacabb83e99ecc721969ec5d3913f2af019",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "3aaeb340ad58e34eb5b8fadff9d743e64655920e91e1afafe32cb93dc913023f"
     },
     {
       "group": "hamsters",
@@ -8095,12 +8131,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/2/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Strawberry Chef petite white silky pointed cheeks pink beret level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. pink strawberry beret, head tilted, pink lace apron dress. Intermediate outfit. Tailor and dress this hamster in a strawberry pink scalloped capelet edged in white lace secured with a glossy enamel strawberry in a strawberry blossom at the neck bow. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "953a8eafd5ae6b5718c61e9db34ca928d25c489bdb676e9d2aef28e05398f32a",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "f843dd791a57cf3e2173012b6fed504de63634db743a2c595c5fff0d32aa0a13"
     },
     {
       "group": "hamsters",
@@ -8112,12 +8157,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/3/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Croissant Hamster pear shaped grey velvet wide ears blue mitts level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. grey winking chef in toque with blue mitts. Intermediate outfit. Tailor and dress this hamster in a smart naval officer's short navy wool cape with cobalt lining secured with a glistening amber croissant pin at the left chest. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "e49d799c391d5bd7c6d23d71c8fa64228afedc94e07d74a5ed12f1e34c094592",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "ef7d8f16fab16b1a530bd57f8978902606494f587cdd1fc14132bf29d333c3a1"
     },
     {
       "group": "hamsters",
@@ -8129,12 +8183,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/4/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Berry Tart Hamster small sable freckles berry scarf level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. freckled sable with berry basket, green dungarees, purple dotted scarf. Intermediate outfit. Tailor and dress this hamster in a draping plum wool berry shawl secured with a deep amethyst blueberry cluster with silver leaves on the scarf knot. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "630a9749f4cb21bf932654b248f7598aa183abcb7fe64aab8e2d6cf5c5aad83e",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "5d8aadcfedbfb1cc1f11c7ad5dbc52e381ce360fb10f7ad019f88694cd487948"
     },
     {
       "group": "hamsters",
@@ -8146,12 +8209,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/5/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Oven Master broad russet wiry brow leather bib level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. shaggy red baker, leather apron and wooden oven peel. Intermediate outfit. Tailor and dress this hamster in a short rugged burnt sienna ember cape secured with a fiery orange garnet flame clasp on one chest strap. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "256de057741b92eadf48a8b694968ce99f7a2d4427eed0b9bf56253945e101b5",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "7dc7109a60f37507b816f9ab61ae58bfa0f9cb8599d31c8fe01fb251f8ce692f"
     },
     {
       "group": "hamsters",
@@ -8163,12 +8235,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/6/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Recipe Scholar slim silver speckled spectacles lab coat level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. silver scholar with spectacles, yellow bow, red book. Intermediate outfit. Tailor and dress this hamster in a sage-green academic shoulder robe over mint waistcoat secured with a jade sage leaf and pearl pin beside the yellow bow. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "e29f2f72e76b35d80d1e0303c5fd102370b764e772caafbd2893c64b53fd5fd4",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "d90d0b09bf0531f8fd45d5f3d6d220f1b3d6cb28b8f51f6240f0d6308874d38f"
     },
     {
       "group": "hamsters",
@@ -8180,12 +8261,21 @@
       ],
       "state": "mantle",
       "path": "assets/v50/hamsters/7/mantle.webp",
-      "method": null,
-      "size": null,
-      "review": "pending",
-      "status": "missing",
-      "prompt": "Single premium cozy miniature, warm cinematic upper left light, realistic textures, 1024px+, no lettering. Sparkling Hamster fluffy pearl star hairpin dimpled cheeks level 3 mantle outfit. Reference idle.png.",
-      "level": 3
+      "method": "individual imagegen PNG → sharp WebP",
+      "size": [
+        768,
+        768
+      ],
+      "review": "approved",
+      "status": "generated",
+      "prompt": "Premium collectible character illustration for Hamster Bakery, a cozy mobile game. Use the one reference image as a strict identity model for this exact individual hamster. Create one independently rendered full-body journeyman level portrait. ivory dancer waving, blonde curl with star hairpin, lilac tutu. Intermediate outfit. Tailor and dress this hamster in a short translucent lilac tulle wing cape with scalloped fairy layers secured with a gold-edged lilac crystal star pendant at the waist bow. Simple, beautiful woven fabric, no gilded borders, no medals, understated design. Retain all original props. Keep the unmistakable face, body proportions, markings, expression, fur color, and signature accessories from the reference. A beautiful naturally dimensional storybook miniature with softly glowing warm upper-left key light, subtle gold rim light, individual silky strands of plush fur, wet eye highlights, natural tiny paws, exquisite couture textiles, coherent scale and contact shadows. Graceful vivid pastel grading, highly readable silhouette at phone size. A single subject only, square 1:1 image at 1024x1024 or higher. Full headwear and both feet inside frame, centered, maintain its original pose on invisible ground, occupies 94% of height with slim transparent padding. Crisp clean cutout, genuine transparent alpha background, no mist or white halo, no scenery, no floor, no text, no words, no icons, no borders, no loose sparkles, no color wash. No panels, extra characters or duplicate body parts.",
+      "level": 3,
+      "sourceHash": "7b1c9a0d01918aa0a41c343577583f4000699e1eb2923363fb4278b8a6ddb2c4",
+      "original": [
+        1254,
+        1254
+      ],
+      "hash": "bf3df51bbeed382e9338f8287110d655627c4c7309caae7e2b791ee8c2d131af"
     },
     {
       "group": "hamsters",
