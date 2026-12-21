@@ -1,0 +1,70 @@
+#journeyLinks{grid-column:1/-1;display:flex;gap:6px}
+#journeyLinks[hidden],#journeyLinks button[hidden]{display:none}
+#journeyLinks #nextFriend{flex:1.35}
+#goalAct{min-height:44px}
+@media(max-width:480px){
+ body #stats.largeTotals .stat{grid-template-columns:minmax(0,1fr);text-align:left}
+ body main #stats.largeTotals .stat strong{font-size:14px}
+}
+@media(max-height:900px){
+ body.inBakery #bakery .energycard{padding:0 8px 1px}
+ body.inBakery #bakery .energycard #energyMeter{margin:-5px 0 4px;height:5px;width:calc(100% - 92px)}
+ body.inBakery #bakery .energytop #rest{min-height:44px;padding:3px 8px}
+ body.inBakery #bakery #energyText{font-size:14px;padding-bottom:6px}
+ body.inBakery #stats{margin:2px 0}
+ body.inBakery #stats .stat{padding-block:1px}
+ body.inBakery main>.topline,body.inBakery #status{margin:0}
+ body.inBakery #pageBar{padding-block:0;margin-block:1px}
+ body.inBakery #bakery #goalCard{padding-block:2px}
+ body.inBakery #bakery:not(.subpage){row-gap:3px}
+}
+#journeyLinks button,#notice{
+ flex:1 1 0;min-width:0;min-height:44px;padding:6px;border-radius:14px;
+ background:#fff7df;border:1px solid #dec197;color:#6d4023;font-size:13px;
+ font-weight:700;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation
+}
+#journeyLinks #openDaily,#notice{color:#345c41;background:#ebf1d9;border-color:#b6c199}
+#notice{width:100%;margin:4px 0}
+#journeyLinks button:active,#stampBook summary:active,#notice:active{filter:brightness(.94)}
+body:has(#daily:not([hidden])) main>:is(.topline,#xpMeter,#status){display:none}
+#daily>.shop:nth-child(-n+2){padding:10px 12px}
+#daily .shop:first-child h2,#daily #today{display:none}
+#daily .line{display:flex;align-items:center;gap:7px;min-width:0;padding:4px 0;margin:0}
+#daily .desc{flex:1;min-width:0;overflow-wrap:anywhere}
+#daily .line strong,#daily #giftChoices{font-size:14px;overflow-wrap:anywhere}
+#daily .desc small{display:block;line-height:1.25;margin-top:1px;font-size:12px;color:#7b4f30}
+#daily .line button{
+ min-height:44px;padding:6px 8px;flex:0 0 clamp(82px,28%,122px);
+ white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.2
+}
+#daily #v4Calendar{margin:4px 0 0;gap:3px}
+#daily #v4Calendar .v4-day{padding:4px 0;gap:1px;line-height:1.1}
+#v4Calendar .v4-day small{font-size:11px}
+#v4Calendar .v4-day b{font-size:14px}
+#stampBook{color:#7a4a26;font-size:13px;border-bottom:1px solid #e9d9bd;overflow-wrap:anywhere}
+#stampBook summary{box-sizing:border-box;min-height:44px;padding-block:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#stampGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#stampGrid span{background:#f6ebd2;border:1px solid #e4cfaa;padding:5px 0;text-align:center;border-radius:9px;font-weight:600;font-variant-numeric:tabular-nums}
+#stampGrid span:last-child{box-shadow:inset 0 0 0 2px #e3ae49}
+#stampGrid .stamped{background:#476d51;color:white;border-color:#3b5c42}
+#stampGrid .stamped::before{content:'✓';margin-right:2px}
+#stampBook p{line-height:1.35;margin:7px 0}
+#daily #giftChoices:empty{display:none}
+#daily #giftChoices{margin:5px 0 2px;padding:6px 10px}
+#daily #giftChoices h3{margin:5px 0;font-size:14px}
+#daily #giftChoices select,#daily #giftChoices button{min-height:44px}
+#dailyPick{border:1px solid #ebce98;border-radius:15px;background:linear-gradient(113deg,#fff5d3,#f9ead1);padding:1px 8px;margin:6px 0}
+#dailyPick .line img{width:clamp(44px,15vw,66px);height:54px;object-fit:contain}
+#dailyPick .line:first-child .desc small:first-child{font-weight:700;color:#406344}
+#dailyPick .line button:enabled,#weeklySpecial button:enabled,#awaySummary button:enabled{background:#42664c;color:white;border-color:#33573f;box-shadow:0 2px #2e5034}
+#dailyPick .line:last-child,#daily #weeklySpecial .line{border-bottom:0}
+#daily #weeklySpecial{margin:8px 0;border-radius:12px;background:#f7e7c7;padding:4px 10px}
+#awaySummary{display:grid;gap:5px;background:#eaf1de;color:#36513a;border-radius:14px;padding:12px;font-size:15px;overflow-wrap:anywhere}
+#awaySummary small{font-size:13px}
+@media(max-width:350px){
+ #daily>.shop:nth-child(-n+2){padding:7px}
+ #daily .line{gap:4px}
+ #daily .line button{flex-basis:79px}
+ #daily .line strong{font-size:13px}
+ #dailyPick{padding:0 5px}
+}

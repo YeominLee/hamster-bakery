@@ -97,7 +97,12 @@ const home=(()=>{
    if(guest&&key==='social')continue
    const list=panels(key),base=key==='bakery'?1:0
    if(key==='bakery'||key==='attic')opts.push([key,0,key==='bakery'?text('빵집 홈','Bakery home','Пекарня'):text('햇살 다락방','Sunny attic','Мансарда')])
-   list.forEach((el,i)=>{if(!guest||!el.classList.contains('v4-ad'))opts.push([key,i+base,el.querySelector('h2')?.textContent||key])})
+   list.forEach((el,i)=>{
+    if(guest&&el.classList.contains('v4-ad'))return
+    const label=key==='daily'&&i===0?text('출석 · 미션','Daily goals','Ежедневно'):
+     key==='daily'&&i===1?text('주간 · 수익','Week & income','Неделя и доход'):el.querySelector('h2')?.textContent||key
+    opts.push([key,i+base,label])
+   })
    if(key==='social'&&social.user)opts.push([key,1,text('친구와 순위','Friends & ranks','Друзья и рейтинг')])
   }
   return opts

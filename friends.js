@@ -193,5 +193,15 @@ const friendAlbum = (() => {
     }
     root.replaceChildren(bar,grid)
   }
-  return {draw,key,earn,restoreFriends,offer,dismiss}
+  function next(){
+    let closest
+    for(let i=rules.length-1;i>=0;i--){
+      const r=rules[i]
+      if(s.unlockedSkins.includes(r.id))continue
+      if(ready(s,r))return r
+      if(!closest)closest=r
+    }
+    return closest
+  }
+  return {draw,key,earn,restoreFriends,offer,dismiss,next,inspect}
 })()

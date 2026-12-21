@@ -38,7 +38,7 @@ const festival=(()=>{
  const cash=()=>Math.max(10000,ROOM_COST[s.room-1]||0)
  function checkIn(now=new Date(),roll=Math.random()){
   const date=day(now)
-  if(s.checkDate>=date)return false
+  if(s.checkDate>=date||!markOnce('attendance',date))return false
   const y=new Date(now);y.setDate(y.getDate()-1)
   s.streak=s.checkDate===day(y)?s.streak+1:1
   s.checkDate=date
@@ -56,8 +56,10 @@ const festival=(()=>{
   }
   const surprise=Math.max(10,Math.round(10*s.room*s.room*[1,2,5][Math.min(2,Math.floor(roll*3))]))
   f.gift=gold(extra+surprise)
+  const stamp=journal.checkIn()
   xp(10);msg('reward')
-  showCelebrate(week?'👑':'🎁',tr('연속 출석 ','Day ','День ')+s.streak,tr('기본 ','Base ','База ')+fmt(s.v4.lastCheckGold)+' G · '+tr('깜짝 보상 ','Surprise ','Сюрприз ')+fmt(f.gift)+' G '+prize)
+  const milestone=stamp?'\n'+tr('도장 30개','30 stamps','30 отметок')+' · +'+fmt(stamp)+' G':''
+  showCelebrate(week?'👑':'🎁',tr('연속 출석 ','Day ','День ')+s.streak,tr('기본 ','Base ','База ')+fmt(s.v4.lastCheckGold)+' G · '+tr('깜짝 보상 ','Surprise ','Сюрприз ')+fmt(f.gift)+' G '+prize+milestone)
   return true
  }
  function redeem(id){
@@ -85,7 +87,9 @@ const festival=(()=>{
    root.append(c)
   }
   const box=$('giftChoices')
-  box.replaceChildren(node('p','sub',day7()),node('p','sub',tr('매일 기본 골드 + 물음표 보상 · 모두 해금했다면 7일째 추가 골드 ','Daily gold + mystery bonus. All bakers owned? Day 7 extra: ','Золото и сюрприз каждый день. Если все открыты, бонус за 7 дней: ')+fmt(cash())+' G'))
+  journal.calendar(root)
+  set('daySeven',day7()+' '+tr('모두 해금하면 추가 ','All unlocked? Extra ','Если открыты все, бонус ')+fmt(cash())+' G')
+  box.replaceChildren()
   if(today&&f.gift)box.append(node('strong','',tr('오늘의 깜짝 보상 ','Today’s surprise ','Сюрприз дня ')+fmt(f.gift)+' G'))
   if(!f.tickets)return
   const sel=node('select','wide'),btn=node('button','buy wide')

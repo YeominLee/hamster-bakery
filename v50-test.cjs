@@ -189,8 +189,10 @@ async function checkArtwork(){
   assert(await p.evaluate(()=>s.kitchenStage===5&&s.orders===1))
   await checkP2(p)
   await checkP3(p)
+  await checkP4(p)
   await checkP2Controls(p)
   await checkP3Controls(p)
+  await checkP4Controls(p)
   assert.deepEqual(errors,[])
   console.log('WebKit stable artwork and touch order passed')
  }finally{await browser.close()}
@@ -486,6 +488,177 @@ async function checkP3Controls(p){
  assert(await p.evaluate(()=>s.gold===232&&s.sold===100&&total()===0))
  console.log('P3 owned and locked profiles passed: 36 layouts')
 }
+async function checkP4(p){
+ const result=await p.evaluate(()=>{
+  const prior=s,uid=scopeUid,ledger=new Map(home.ledger),clock=Date,oldNotice=offlineNotice
+  const ms=86400000,start=clock.UTC(2026,0,5,12)
+  let now=start,checks=0
+  window.Date=class extends clock{
+   constructor(...args){super(...(args.length?args:[now]))}
+   static now(){return now}
+  }
+  const check=(ok,label)=>{if(!ok)throw Error('P4 '+label);checks++}
+  const copy=()=>JSON.parse(JSON.stringify(s)),reload=()=>{s=normalize(copy())}
+  try{
+   scopeUid=null;home.ledger.clear()
+   s=fresh()
+   const old=copy()
+   delete old.journal
+   old.daily={date:day(),bake:27,sell:20,order:2,claimed:['sell']}
+   old.streak=6;old.checkDate=day(new Date(now-ms));old.gold=456
+   old.v4.week.orders=9
+   s=normalize(old);reload()
+   check(s.journal.stamps===6&&s.daily.bake===27&&s.daily.legacy&&s.v4.week.orders===9&&s.gold===456,'legacy counters')
+   check(journal.claim('order')&&!journal.claim('sell')&&!journal.claim('bake'),'legacy tasks')
+   check(festival.checkIn(new Date(),0)&&s.fest.tickets===1&&s.journal.stamps===7,'seven + stamps')
+   s=normalize(old)
+   check(!festival.checkIn(new Date(),0)&&!journal.claim('order'),'backup cannot replay')
+   home.ledger.clear();s=fresh()
+   const choices=new Set(),rotations=new Set()
+   for(let n=1;n<=30;n++){
+    if(n>1)now+=n===8?2*ms:ms
+    s.ovenLevel=10;dailyRoll();rollWeek()
+    const before=s.gold
+    check(festival.checkIn(new Date(),0)&&!festival.checkIn(new Date(),0),'check-in '+n)
+    check(s.journal.stamps===n&&s.gold-before===s.v4.lastCheckGold+10+(n===30?500:0),'stamp amount '+n)
+    if(n===8)check(s.streak===1&&s.journal.stamps===8,'missed day')
+    renderDaily()
+    rotations.add([...document.querySelectorAll('#missions strong')].map(x=>x.textContent).join('|'))
+    choices.add(s.daily.pick)
+    reload()
+    check(s.journal.stamps===n&&!festival.checkIn(new Date(),0),'reload '+n)
+   }
+   check(choices.size===10&&rotations.size===4,'daily variations')
+   check(s.streak===23&&s.fest.tickets===4,'voucher cadence')
+   now+=ms;dailyRoll()
+   check(festival.checkIn(new Date(),0)&&s.journal.stamps===31,'stamp rollover')
+   home.ledger.clear();s=fresh();ensureOrders()
+   const today=day()
+   check(!journal.claim('pick')&&!journal.claim('special')&&!journal.claim('visit'),'no early rewards')
+   check(acceptOrder(0,0)&&initKitchen(0,0),'accept matching recipe')
+   s.kitchenStage=4;s.kitchenQty=4;s.kitchenReadyAt=now;s.fest.heat=2
+   check(finishWork(now,festival.target())&&!finishWork(now,0),'finish once')
+   check(s.daily.picked&&s.daily.match===1&&s.daily.craft===1&&s.v4.week.picks===1&&s.v4.week.perfect===1,'track one batch')
+   reload()
+   check(s.daily.invited&&order(0).type===6&&order(0).state==='WAITING'&&s.orderDue[0]===0,'festival saved')
+   check(journal.claim('pick')&&!journal.claim('pick'),'daily pick once')
+   check(acceptOrder(0,3)&&initKitchen(s.orderRecipe[0],0),'accept festival')
+   s.kitchenStage=4;s.kitchenQty=20;s.kitchenReadyAt=now
+   check(finishWork(now,'plain')&&s.daily.served&&s.v4.week.picks===1,'festival served')
+   const backup=copy()
+   check(journal.claim('visit')&&!journal.claim('visit'),'visit once')
+   s=normalize(backup)
+   check(!journal.claim('visit'),'old reward snapshot')
+   s.daily.bake=s.daily.sell=s.daily.order=s.daily.craft=s.daily.match=50
+   const goldBefore=s.gold
+   for(const [k] of missions)check(journal.claim(k)&&!journal.claim(k),'daily once '+k)
+   check(claimDailyAll()&&!claimDailyAll()&&s.gold-goldBefore===640,'total still 640')
+   now+=ms;dailyRoll()
+   check(!s.daily.picked&&!s.daily.invited&&!s.daily.served&&!s.daily.claimed.length&&!journal.claim('order',today),'midnight')
+   s.daily.picked=true
+   check(journal.invite(4,2)===2&&!s.daily.invited,'no VIP replacement')
+   s.orderIds[0]=11;newOrder(0);acceptOrder(0,11);s.stock[s.orderRecipe[0]]=30
+   check(deliverOrder(0,false)&&!s.daily.served&&!journal.claim('visit'),'no stock visitor bonus')
+   const weekly=new Set()
+   for(let i=0;i<4;i++){
+    now+=ms*7;rollWeek();dailyRoll()
+    check(!s.v4.week.special&&!s.v4.week.craft&&!journal.claim('special'),'weekly reset')
+    s.v4.week.craft=20;s.v4.week.perfect=7;s.v4.week.orders=15;s.v4.week.picks=3
+    renderDaily();weekly.add($('weeklySpecial').querySelector('strong').textContent)
+    const amount=s.gold
+    check(journal.claim('special')&&claimWeek()&&s.gold-amount===820,'weekly coexistence')
+    reload()
+    check(!journal.claim('special')&&!claimWeek(),'week replay')
+   }
+   check(weekly.size===4,'four weekly challenges')
+   s=fresh();s.workers=1;s.lastUpdated=now-ms*3
+   const prev=copy()
+   check(advance(now)===57600&&advance(now)===0,'eight-hour cap')
+   const r=s.journal.report
+   check(r.capped&&r.seconds===28800&&r.paid===57600&&r.fees===0&&r.gross===57600,'receipt')
+   reload()
+   check(journal.claim('return')&&s.gold===58000&&!journal.claim('return'),'one return payment')
+   s=normalize(prev);advance(now)
+   check(!journal.claim('return'),'stale return')
+   s=fresh();s.workers=1;s.room=6
+   now+=ms*3-1000;advance(now)
+   check(!journal.claim('return')&&s.journal.report.fees>0,'return boundary and payroll')
+   now+=ms*3;advance(now)
+   check(journal.claim('return'),'second legitimate absence')
+   s=fresh();s.room=5;newOrder(0)
+   check(craftPay(order(0),false,false)===400&&craftPay(order(0),true,true)===2325,'skilled bridge')
+   return {checks,recipes:choices.size,daily:rotations.size,weekly:weekly.size}
+  }finally{
+   window.Date=clock;s=prior;scopeUid=uid;offlineNotice=oldNotice
+   home.ledger.clear();for(const [k,v] of ledger)home.ledger.set(k,v)
+   $('celebrate').hidden=true;render.prev='';renderV4.prev='';render()
+  }
+ })
+ console.log('P4 retention passed',JSON.stringify(result))
+}
+async function checkP4Controls(p){
+ const original=p.viewportSize()
+ for(const language of ['ko','en','ru']){
+  await p.evaluate(l=>{
+   $('language').value=l;$('language').onchange()
+   s=fresh();s.tutorialSeen=true;s.ovenLevel=10;s.daily.pick=9
+   s.workers=2;s.lastUpdated=Date.now()-4*86400000;advance()
+   home.navigate('bakery');render()
+  },language)
+  await p.tap('#nextFriend')
+  assert(await p.evaluate(()=>$('friendProfile').open&&$('bakerName').textContent===growth.nickname(5)))
+  await p.tap('.bioClose')
+  await p.tap('#dock button:first-child')
+  await p.tap('#notice')
+  assert(await p.locator('#awaySummary .buy').isVisible())
+  for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
+   await p.setViewportSize({width,height})
+   await p.evaluate(()=>{s=fresh();s.tutorialSeen=true;home.navigate('bakery');render()})
+   const homeIssue=await p.evaluate(()=>{
+    const bottom=$('bottomBar').getBoundingClientRect().top
+    for(const id of ['nextFriend','openDaily','freeBake','sell']){
+     const b=$(id),box=b.getBoundingClientRect()
+     if(box.height<44||box.right>innerWidth+1||b.scrollWidth>b.clientWidth+1)return id
+     if((innerHeight>=844||id==='nextFriend'||id==='openDaily')&&box.bottom>bottom+1)return id
+    }
+    return ''
+   })
+   assert.equal(homeIssue,'',language+' '+width+' home '+homeIssue)
+   await p.evaluate(()=>{
+    s.ovenLevel=10;s.daily.pick=9;s.workers=2;s.lastUpdated=Date.now()-4*86400000;advance()
+    if(innerWidth===320){s.room=15;s.gold=28000000000}
+    render();$('celebrate').hidden=true
+   })
+   for(const page of [1,0]){
+    await p.evaluate(n=>{home.navigate('daily',n);$('stampBook').open=true},page)
+    const issue=await p.evaluate(n=>{
+     if(document.documentElement.scrollWidth>innerWidth+1)return 'viewport'
+     if($('stampGrid').children.length!==30||$('v4Calendar').children.length!==7)return 'calendar'
+     const panel=$('daily').children[n]
+     if(panel.scrollWidth>panel.clientWidth+1)return 'panel'
+     for(const b of panel.querySelectorAll('button,summary')){
+      if(!b.offsetWidth)continue
+      if(b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().height<44)return b.textContent
+     }
+     return ''
+    },page)
+    assert.equal(issue,'',language+' '+width+' page '+page+' '+issue)
+   }
+  }
+  await p.setViewportSize(original)
+  await p.tap('#stampCount')
+  await p.tap('[data-mission=pick] button')
+  assert(await p.evaluate(()=>tab==='orders'&&s.kitchenRecipe===9))
+  await p.evaluate(()=>{s.mix[0]=1;home.navigate('daily',0)})
+  await p.tap('[data-mission=pick] button')
+  assert(await p.evaluate(()=>tab==='orders'&&s.mix[0]===1))
+ }
+ await p.tap('#dock button:first-child')
+ await p.tap('#openDaily')
+ await p.tap('#awaySummary .buy')
+ assert(await p.evaluate(()=>!s.journal.returnAt&&!!s.journal.lastReturn))
+ console.log('P4 touch passed: 18 home and 36 daily/weekly layouts')
+}
 async function checkOrderLayouts(p,sizes=[[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
  const previous=p.viewportSize(),locale=await p.evaluate(()=>lang)
  for(const language of ['ko','en','ru']){
@@ -560,7 +733,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-29'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-30'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -895,6 +1068,7 @@ async function check(){
  console.log('remodel, special requests, recipe gestures, mastery and bond passed')
  await checkP2(p)
  await checkP3(p)
+ await checkP4(p)
  await p.evaluate(()=>{
   const old=s
   try{
@@ -962,7 +1136,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-29')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-30')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)
