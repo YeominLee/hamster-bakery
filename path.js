@@ -113,7 +113,6 @@ const bakerPath=(()=>{
   return growth.award(baker,i,true,skilled)
  }
  function room(area,ham){
-  regalia.mount(ham,s.skin,'room')
   if(s.path.step>=5)area.append(itemArt('icons','crown'))
   const pet=node('button','pet')
   pet.setAttribute('aria-label',tr('햄찌 쓰다듬기','Pet your baker','Погладить'))
@@ -238,6 +237,22 @@ const bakerPath=(()=>{
   {title:['축제 손님','Festival guest','Гость фестиваля'],line:['축제 퍼레이드가 곧 시작해요!','The parade starts soon!','Скоро начнётся парад!'],bread:[4,5],qty:6,seconds:75,pay:1.65}
  ]
  function customer(kind){return customers[kind]}
+ function guestBook(){
+  const book=$('guestAlbum')
+  if(book.lang===lang)return
+  book.lang=lang
+  book.replaceChildren(...customers.map((c,id)=>{
+   const card=node('article','guestCard')
+   const copy=node('div','')
+   copy.append(node('strong','',tr(...c.title)),node('p','',tr(...c.line)),
+    node('small','',tr('선호','Likes','Любит')+' · '+c.bread.map(i=>name(RECIPES[i])).join(' / ')))
+   const src=window.v50Files['customers/'+id]
+   if(src)card.append(artImage(src))
+   else copy.style.gridColumn='1 / -1'
+   card.append(copy)
+   return card
+  }))
+ }
  function guestKind(id){
   // Keep the original commuter and VIP slots. Each lane advances by three.
   return [0,0,1,3,2,4,5,1,0,2,3,6,1,0,2,4,3,1,0,2][id%20]
@@ -318,5 +333,5 @@ const bakerPath=(()=>{
  }
  function taste(o){return special(o)?flavor():o.i===0&&o.id===1?5:o.i===0&&o.id===2?4:-1}
  function dish(o){const k=taste(o);return (k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
- return {customer,guestKind,request,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ return {customer,guestBook,guestKind,request,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()

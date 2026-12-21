@@ -5,14 +5,21 @@ const previewArt = (() => {
     result = {skin:s.skin, recipe:job.i, amount, until:Date.now()+1150}
   }
   function portrait(fallback) {
-    if (skin !== s.skin) {
-      skin = s.skin
-      images = {}
-      for (const state of ['idle','baking','celebrate']) {
-        const src = files['hamsters/'+skin+'/'+state]
-        if (!src) continue
-        const image = images[state] = new Image()
-        image.src = src
+    const changed=skin!==s.skin
+    skin=s.skin
+    const idle=regalia.src(skin)
+    if(changed||images.idle?.path!==idle){
+      if(changed)images={}
+      for(const state of changed?['idle','baking','celebrate']:['idle']){
+        const src=state==='idle'?idle:files['hamsters/'+skin+'/'+state]
+        if(!src)continue
+        const image=images[state]=new Image()
+        image.path=src
+        if(state==='idle'&&src!==PORTRAITS[skin]){
+          const base=PORTRAITS[skin]
+          image.onerror=()=>{image.onerror=null;image.src=base}
+        }
+        image.src=src
         image.decode().catch(()=>{})
       }
     }

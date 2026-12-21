@@ -18,6 +18,7 @@ const home=(()=>{
   return b
  }
  function authLabels(){
+  set('guestHeading',text('손님 수첩','Guest book','Наши гости'))
   set('gateTitle',t('title'));set('legacyPrompt',t('v4Migrate'))
   document.querySelectorAll('.foldHelp summary').forEach(n=>n.textContent=text('도움말','Help','Подсказка'))
   set('joinTab',t('onlineSignup'));set('loginTab',t('onlineLogin'))
@@ -108,6 +109,7 @@ const home=(()=>{
   return opts
  }
  function showPage(){
+  if(tab==='collect'&&panels(tab)[section]===$('guestBook'))bakerPath.guestBook()
   const list=panels(tab),base=tab==='bakery'?1:0
   list.forEach((x,i)=>x.classList.toggle('away',section!==i+base))
   if(tab==='bakery')$('bakery').classList.toggle('subpage',section!==0)
@@ -170,7 +172,7 @@ const home=(()=>{
   roomKey=next
   const area=$('roomScene'),list=$('roomItems')
   area.replaceChildren();list.replaceChildren()
-  const ham=artImage(PORTRAITS[s.skin]);ham.className='resident';area.append(ham);bakerPath.room(area,ham)
+  const ham=regalia.portrait(s.skin);ham.className='resident';area.append(ham);bakerPath.room(area,ham)
   set('roomTitle',text('햇살 다락방','Sunny attic','Мансарда')+' · Lv. '+a.level)
   set('roomSpot',text('자리','Spot','Место')+' '+(slot+1)+' / '+(a.level+1))
   locations.slice(0,a.level+1).forEach(([x,y],i)=>{

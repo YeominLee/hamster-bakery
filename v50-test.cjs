@@ -193,6 +193,7 @@ async function checkArtwork(){
   await checkP2Controls(p)
   await checkP3Controls(p)
   await checkP4Controls(p)
+  await checkP5(p)
   assert.deepEqual(errors,[])
   console.log('WebKit stable artwork and touch order passed')
  }finally{await browser.close()}
@@ -422,6 +423,52 @@ async function checkP3(p){
  })
  console.log('P3 progression passed',JSON.stringify(result))
 }
+async function checkP5(p){
+ const original=p.viewportSize()
+ await p.evaluate(async()=>{
+  const before=s
+  try{
+   s=fresh()
+   const stages=['idle','pin','mantle','honor','master']
+   for(let id=0;id<16;id++){
+    if(id)growth.recruit(id)
+    const prefix='hamsters/'+id+'/'
+    for(const [i,xp] of [0,8,24,90,300].entries()){
+     Object.assign(s.crew[id],{xp,coat:true})
+     const stage=stages.slice(0,i+1).reverse().find(k=>window.v50Files[prefix+k])
+     const img=regalia.portrait(id)
+     img.loading='eager'
+     await img.decode()
+     if(!img.src.endsWith('/'+prefix+stage+'.webp')||img.naturalWidth<512)throw Error(prefix+stage)
+    }
+    s.crew[id].coat=false
+    if(regalia.src(id)!==PORTRAITS[id])throw Error('unequip '+id)
+   }
+  }finally{s=before}
+ })
+ for(const language of ['ko','en','ru']){
+  await p.evaluate(l=>{
+   $('language').value=l;$('language').onchange()
+   home.navigate('collect',4)
+  },language)
+  for(const [width,height] of [[320,568],[390,844],[1920,1080]]){
+   await p.setViewportSize({width,height})
+   assert(await p.evaluate(async()=>{
+    const book=$('guestAlbum'),pics=[...book.querySelectorAll('img')]
+    for(const img of pics){
+     img.scrollIntoView({block:'center'})
+     await img.decode()
+    }
+    return book.lang===lang&&book.children.length===7&&book.clientWidth>0&&book.scrollWidth<=book.clientWidth+1&&
+     pics.length>=6&&pics.every(img=>img.naturalWidth===512&&img.loading==='lazy')&&
+     [...book.children].every((card,i)=>card.querySelector('strong').textContent===bakerPath.customer(i).title[li()]&&
+      !!card.querySelector('img')===!!window.v50Files['customers/'+i])
+   }))
+  }
+ }
+ await p.setViewportSize(original)
+ console.log('P5 wardrobe 80 states and guest book 9 layouts passed')
+}
 async function checkP3Controls(p){
  const original=p.viewportSize()
  for(const language of ['ko','en','ru']){
@@ -447,14 +494,14 @@ async function checkP3Controls(p){
     if(width===390){
      if(id===14){
       await p.tap('.tryOn')
-      assert(await p.evaluate(()=>$('friendProfile').querySelectorAll('.bioGear').length===2&&!s.crew[14]))
+      assert(await p.evaluate(()=>document.querySelector('.bioPic img').src.endsWith('/14/master.webp')&&document.querySelectorAll('.bioPic img').length===1&&!s.crew[14]))
      }else{
       const controls=p.locator('.bioBody .quiet')
       await p.tap('.tryOn')
-      assert(await p.evaluate(()=>growth.wearing(0)&&!document.querySelector('.bioGear')))
+      assert(await p.evaluate(()=>growth.wearing(0)&&document.querySelector('.bioPic img').src.endsWith('/0/idle.webp')))
       await p.tap('.tryOn')
       await controls.first().tap()
-      assert(await p.evaluate(()=>!growth.wearing(0)&&!document.querySelector('.bioGear')))
+      assert(await p.evaluate(()=>!growth.wearing(0)&&document.querySelector('.bioPic img').src.endsWith('/0/idle.webp')))
       await controls.first().tap();await controls.nth(1).tap()
       assert(await p.evaluate(()=>growth.wearing(0)&&growth.named(0)))
      }
@@ -463,12 +510,13 @@ async function checkP3Controls(p){
    }
   }
   await p.tap('#dock button:first-child')
-  await p.waitForFunction(()=>$('heroCloak').getAttribute('visibility')==='visible'&&$('wornTitle').textContent===growth.title(0))
+  await p.waitForFunction(()=>$('heroPortrait').getAttribute('href').endsWith('/0/master.webp')&&$('wornTitle').textContent===growth.title(0))
   await p.tap('#dock button:nth-child(3)')
-  await p.waitForSelector('#roomScene .roomGear')
+  await p.waitForFunction(()=>document.querySelector('#roomScene .resident')?.src.endsWith('/0/master.webp'))
   await p.tap('#roomScene .pet')
   assert(await p.evaluate(()=>document.querySelector('.petNote').textContent===growth.message(0)&&
-   getComputedStyle(document.querySelector('.roomGear')).visibility==='hidden'))
+   document.querySelector('.resident').src.endsWith('/0/celebrate.webp')))
+  await p.waitForFunction(()=>document.querySelector('.resident').src.endsWith('/0/master.webp'))
  }
  await p.setViewportSize(original)
  await p.evaluate(()=>{
@@ -477,7 +525,7 @@ async function checkP3Controls(p){
  })
  await p.tap('#bake')
  await p.waitForFunction(()=>s.crew[0].xp===8&&$('bake').dataset.phase==='idle')
- assert(await p.evaluate(()=>growth.level(0)===2&&$('heroPin').getAttribute('visibility')==='visible'&&$('heroCloak').getAttribute('visibility')==='hidden'))
+ await p.waitForFunction(()=>growth.level(0)===2&&$('heroPortrait').getAttribute('href').endsWith('/0/pin.webp'))
  await p.evaluate(()=>{
   s.unlockedSkins.push(3);growth.recruit(3);s.skin=3;s.crew[3].xp=300
   s.stock[0]=100;render()
@@ -733,7 +781,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-30'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-31'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -1136,7 +1184,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-30')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-31')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)

@@ -73,13 +73,13 @@ const friendAlbum = (() => {
   function inspect(r,preview=false){
     const id=r.id,owned=s.unlockedSkins.includes(id),lv=growth.level(id)
     const panel=$('friendProfile'),record=s.crew[id]
-    const top=node('div','bioTop'),pic=node('div','bioPic'),portrait=artImage(PORTRAITS[id])
+    const top=node('div','bioTop'),pic=node('div','bioPic')
+    const showBase=lv>=8&&growth.wearing(id)
+    const portrait=regalia.portrait(id,preview,preview&&showBase)
     const info=node('div','bioIntro'),heading=node('h2','',growth.nickname(id))
     heading.id='bakerName'
     portrait.loading='eager'
-    const showBase=lv>=8&&growth.wearing(id)
     pic.append(portrait)
-    if(!preview||!showBase)regalia.mount(portrait,id,'bio',preview)
     const close=node('button','bioClose','×')
     close.type='button';close.setAttribute('aria-label',tr('닫기','Close','Закрыть'))
     close.onclick=()=>panel.close()
@@ -149,10 +149,8 @@ const friendAlbum = (() => {
       card.dataset.id=r.id
       card.dataset.tier=r.rank===0?0:Math.ceil(r.rank/3)
       card.dataset.selected=selected
-      const pic=node('img','portrait')
-      pic.loading='lazy'
-      pic.src=PORTRAITS[r.id]
-      pic.alt=''
+      const pic=regalia.portrait(r.id)
+      pic.className='portrait'
       const title=name(FRIENDS[r.id])
       const badge=node('span','friendBadge',r.rank?'#'+r.rank:tr('기본','Starter','Старт'))
       const button=node('button','friendAction')

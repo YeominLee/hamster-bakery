@@ -1,3 +1,18 @@
+# P5 성장 의상과 손님 수첩 검수
+
+기준 커밋 `a10a1ae`에서 이어진 로컬 작업이다. 저장 형식, Firebase, 보안 규칙, 경제 수치는 변경하지 않았다. 실기기와 운영 서버는 테스트하지 않았다.
+
+| 검사 | 결과 |
+| --- | --- |
+| `node v50-test.cjs` | Chrome 통과. 저장 복원, 모의 계정 전환, 16종 터치와 중복 보상, 서비스 워커 31 및 오프라인 실행 |
+| `node v50-test.cjs --webkit` | 최초 실행은 이미지 대기 중 중단. 분리된 테스트용 이미지의 즉시 로딩과 카드 스크롤을 적용한 뒤 전체 통과. 16종 × 5단계의 경로와 디코딩, 의상 해제, 쓰다듬기 복귀, 한·영·러 수첩 9개 화면 확인 |
+| 매니페스트와 ready.js 대조 | 기존 322개 항목 동일. 성장 55장과 손님 6장 추가. 승인 383장만 노출 |
+| `node v50-build.cjs --p5 --strict` | 미통과. 중복·규격 오류 0, 누락 ID 0. 393장 중 10장 미승인 |
+
+레벨 2, 3, 5, 8에서 각각 16, 15, 8, 16장을 연결했다. 미승인 의상은 직전 승인 단계로 표시한다. 80개 상태 검사에는 이 동작도 포함된다. 생성 한도로 미제작 9장, 흰 배경이 남은 찰떡 1장은 [후속 작업](BACKLOG.md)에 기록했다. 정식 배포 보류.
+
+390×844 WebKit에서 [홈 변경 전](docs/qa/p5/p5-hero-before.png)과 [변경 후](docs/qa/p5/p5-hero-after.png), [도감](docs/qa/p5/p5-profile-after.png), [내 방](docs/qa/p5/p5-attic-after.png), [손님 수첩](docs/qa/p5/p5-guests.png)을 확인했다.
+
 # P4 재접속 보상과 경제 검수
 
 P3 커밋 `5d0f7fd`에서 분기한 `codex/p4-retention-economy`의 로컬 결과다. 게임 코드는 `index.html`, `journal.js`, `journal.css`, `festival.js`, `friends.js`, `home.js`, `sw.js`에 반영했다. 운영 Firebase와 보안 규칙은 변경하지 않았다.
