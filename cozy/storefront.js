@@ -23,7 +23,7 @@ const storefront=(()=>{
       #bakery{width:min(100%,max(360px,50dvh),590px);max-height:1280px;
        grid-template-rows:max(54px,8.8%) minmax(0,1fr) max(226px,36%) max(64px,9.8%)}
       .heading{width:100%;font-weight:820;font-size:clamp(17px,min(5.4cqw,2.8cqh),31px);letter-spacing:-.035em}
-      .purse{max-width:30cqw}
+      .purse.gold{flex:1;min-width:0;margin:0 6cqw 0 8cqw;font-variant-numeric:tabular-nums}
       .purse.compact{font-size:3.2cqw}
       .summary strong{overflow-wrap:anywhere}
       .summary span{white-space:nowrap}
@@ -40,7 +40,6 @@ const storefront=(()=>{
      <header>
       <button class="profile"><span class="avatar"></span><b></b></button>
       <button class="purse gold">${picture('icons/coin')}<span></span></button>
-      <button class="purse points">${picture('icons/diamond')}<span></span></button>
       <button class="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
      </header>
      <section class="scene">
@@ -58,7 +57,7 @@ const storefront=(()=>{
    back.onclick=()=>mode(false)
    $('bakery').prepend(back)
    find('.menu').onclick=find('.gold').onclick=()=>mode(true)
-   find('.heading').onclick=find('.points').onclick=()=>home.navigate('orders')
+   find('.heading').onclick=()=>home.navigate('orders')
    find('.profile').onclick=find('.name').onclick=()=>friendAlbum.inspect({id:s.skin})
    find('.character').onclick=()=>$('bake').click()
    // The original renderer swaps the SVG image after home.sync, including pose changes.
@@ -104,14 +103,11 @@ const storefront=(()=>{
      }))
    }
    update(find('.profile b'),'Lv. '+level())
-   for(const [sel,n,label] of [['.gold',s.gold,tr('골드','Gold','Золото')],['.points',s.orders,tr('완료한 주문','Orders completed','Выполнено заказов')]]){
-     const el=find(sel),value=amount(n)
-     if(el.lastElementChild.textContent!==value){
-       el.lastElementChild.textContent=value
-       el.classList.toggle('compact',value.length>6)
-       el.title=el.ariaLabel=label+' '+n
-     }
-   }
+   const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')
+   update(goldButton.lastElementChild,balance)
+   goldButton.classList.toggle('compact',balance.length>15)
+   const goldLabel=tr('골드','Gold','Золото')+' '+balance
+   if(goldButton.title!==goldLabel)goldButton.title=goldButton.ariaLabel=goldLabel
    const resting=s.restUntil>Date.now()
    update(find('.speech'),resting?t('resting'):s.job?t('baking'):s.skin===2?
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):$('cozyLine').textContent)

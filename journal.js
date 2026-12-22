@@ -190,17 +190,11 @@ const journal=(()=>{
    friendAlbum.inspect(next)
   }
   $('openDaily').onclick=()=>home.navigate('daily',canReturn()?1:0)
-  $('notice').onclick=()=>{offlineNotice=0;home.navigate('daily',1)}
  }
  function links(){
   const show=document.body.classList.contains('inBakery')
   $('stats').classList.toggle('largeTotals',s.gold>=1e6||total()>=1e6)
-  // Login can also advance by just a few seconds. Do not link that amount
-  // to a statement for an earlier absence.
-  if(offlineNotice&&s.journal.report?.paid!==offlineNotice)offlineNotice=0
-  $('notice').hidden=!show||!offlineNotice
   if(!show)return
-  if(offlineNotice)set('notice',t('returning',fmt(offlineNotice))+' ›')
   $('journeyLinks').hidden=!$('lesson').hidden
   const next=friendAlbum.next(),btn=$('nextFriend')
   btn.hidden=!next

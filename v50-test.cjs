@@ -678,7 +678,13 @@ async function checkP4Controls(p){
   assert(await p.evaluate(()=>$('friendProfile').open&&$('bakerName').textContent===growth.nickname(5)))
   await p.tap('.bioClose')
   await p.tap('#dock button:first-child')
-  await p.tap('#notice')
+  assert(await p.evaluate(()=>{
+   const root=$('storefront').shadowRoot
+   return !$('notice')&&!root.querySelector('.points, img[src*="diamond"]')&&
+    root.querySelector('.gold').offsetWidth>root.querySelector('header').offsetWidth/2
+  }))
+  await p.tap('#storefront .menu')
+  await p.tap('#openDaily')
   assert(await p.locator('#awaySummary .buy').isVisible())
   for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
    await p.setViewportSize({width,height})
@@ -804,7 +810,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-02'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-03'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -1208,7 +1214,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-02')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-03')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)

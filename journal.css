@@ -18,14 +18,13 @@
  body.inBakery #bakery #goalCard{padding-block:2px}
  body.inBakery #bakery:not(.subpage){row-gap:3px}
 }
-#journeyLinks button,#notice{
+#journeyLinks button{
  flex:1 1 0;min-width:0;min-height:44px;padding:6px;border-radius:14px;
  background:#fff7df;border:1px solid #dec197;color:#6d4023;font-size:13px;
  font-weight:700;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation
 }
-#journeyLinks #openDaily,#notice{color:#345c41;background:#ebf1d9;border-color:#b6c199}
-#notice{width:100%;margin:4px 0}
-#journeyLinks button:active,#stampBook summary:active,#notice:active{filter:brightness(.94)}
+#journeyLinks #openDaily{color:#345c41;background:#ebf1d9;border-color:#b6c199}
+#journeyLinks button:active,#stampBook summary:active{filter:brightness(.94)}
 body:has(#daily:not([hidden])) main>:is(.topline,#xpMeter,#status){display:none}
 #daily>.shop:nth-child(-n+2){padding:10px 12px}
 #daily .shop:first-child h2,#daily #today{display:none}

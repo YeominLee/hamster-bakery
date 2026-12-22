@@ -193,7 +193,7 @@ body.shopFront.shopTools #bakery #storeReturn{display:block;order:5;grid-column:
 body.shopFront:not(.shopTools):has(#lesson[hidden]) main{
  display:block;padding:0;background:none;box-shadow:none;max-width:none;width:100%
 }
-body.shopFront:not(.shopTools):has(#lesson[hidden]) main> :not(#storefront,#tutorialModal,#celebrate,#notice,#recoveryCard,#legacyPrompt){
+body.shopFront:not(.shopTools):has(#lesson[hidden]) main> :not(#storefront,#tutorialModal,#celebrate,#recoveryCard,#legacyPrompt){
  display:none!important
 }
 body.shopFront:not(.shopTools):has(#lesson[hidden]) #storefront{display:block}
