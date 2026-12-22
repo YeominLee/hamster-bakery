@@ -1,9 +1,16 @@
 const home=(()=>{
  const text=(...words)=>words[li()]
  const main=document.querySelector('main')
- const groups=[['bakery','daily'],['orders'],['attic','interior','collect'],['contest','social'],['finance','empire','gallery']]
- const keys=['shop','croissant','house','trophy','office']
- const labels=[['빵집','Bakery','Пекарня'],['주문','Orders','Заказы'],['내 방','Home','Дом'],['대회','Cups','Кубки'],['경영','Business','Бизнес']]
+ // Keep saved routes and section numbers stable. Some old panels now span several tabs.
+ const groups=[
+   ['bakery:0','orders:0','orders:1','bakery:1','bakery:2','bakery:3','bakery:4'],
+   ['collect:0','collect:4','social:0','social:1'],
+   ['collect:5','interior:0','empire:4','gallery:0'],
+   ['attic:0','contest:0','contest:1','finance:0','finance:1','finance:2','empire:0','empire:1','empire:2','empire:3','empire:5'],
+   ['daily:0','daily:1','collect:3','collect:1','collect:2','gallery:1','daily:2','daily:3']
+ ]
+ const keys=['shop','hamster','handbag','house','books']
+ const labels=[['빵집','Bakery','Пекарня'],['친구','Friends','Друзья'],['옷장','Closet','Наряды'],['마을','Village','Деревня'],['다이어리','Diary','Дневник']]
  const locations=[[17,66],[79,79],[22,88],[66,91]]
  let guest=false,active=false,signup=true,slot=0,section=0,lastTab='',lastLang='',roomKey='',mounted=false
  const ledger=new Map()
@@ -89,22 +96,30 @@ const home=(()=>{
   $('tab-'+id).click()
   scrollTo(0,0)
  }
- function choose(i){navigate(groups[i][0])}
+ function choose(i){
+   const [key,n]=groups[i][0].split(':')
+   navigate(key,Number(n))
+ }
  function panels(id){return [...$(id).children].filter(c=>c.classList.contains('shop'))}
  const shortNames={"빵집 업그레이드":"직원과 오븐","빵집 확장과 꾸미기":"확장 · 리모델링","제빵 기구 강화":"제빵 도구","매일의 작은 선물":"출석 · 미션","주간 베이킹 시즌":"주간 도전","동물 손님의 주문":"주문서","인테리어 스튜디오":"가구점","햄찌 친구 도감":"햄찌 해금","빵 수집 도감":"빵 숙련도","시그니처 빵 도감":"특별한 빵","랭킹 시스템":"순위","햄찌 월드 · 온라인 베타":"친구 · 대전","햄찌 글로벌 그룹":"기업","햄찌 부동산":"부동산","햄찌 증권거래소":"주식","사장님의 사치품":"사치품","사장님의 전시실":"전시실"}
- function choices(id){
-  const group=groups.find(g=>g.includes(id)),opts=[]
-  for(const key of group){
-   if(guest&&key==='social')continue
-   const list=panels(key),base=key==='bakery'?1:0
-   if(key==='bakery'||key==='attic')opts.push([key,0,key==='bakery'?text('빵집 홈','Bakery home','Пекарня'):text('햇살 다락방','Sunny attic','Мансарда')])
-   list.forEach((el,i)=>{
-    if(guest&&el.classList.contains('v4-ad'))return
-    const label=key==='daily'&&i===0?text('출석 · 미션','Daily goals','Ежедневно'):
-     key==='daily'&&i===1?text('주간 · 수익','Week & income','Неделя и доход'):el.querySelector('h2')?.textContent||key
-    opts.push([key,i+base,label])
-   })
-   if(key==='social'&&social.user)opts.push([key,1,text('친구와 순위','Friends & ranks','Друзья и рейтинг')])
+ function choices(group){
+  const names={
+   'bakery:0':text('빵집 홈','Bakery home','Пекарня'),
+   'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
+   'attic:0':text('햇살 다락방','Sunny attic','Мансарда'),
+   'daily:0':text('출석 선물 · 미션','Gifts & goals','Подарки и цели'),
+   'daily:1':text('주간 · 수익','Week & income','Неделя и доход'),
+   'social:1':text('친구와 순위','Friends & ranks','Друзья и рейтинг'),
+   'collect:0':text('햄찌 친구들','Bakery friends','Друзья пекарни'),
+   'collect:5':text('나의 옷장','My closet','Мой гардероб')
+  }
+  const opts=[]
+  for(const route of group){
+   const [key,n]=route.split(':')
+   if(key==='social'&&(guest||n==='1'&&!social.user))continue
+   const el=panels(key)[Number(n)-(key==='bakery'?1:0)]
+   if(guest&&el?.classList.contains('v4-ad'))continue
+   opts.push([key,n,names[route]||el?.querySelector('h2')?.textContent||key])
   }
   return opts
  }
@@ -114,9 +129,9 @@ const home=(()=>{
   list.forEach((x,i)=>x.classList.toggle('away',section!==i+base))
   if(tab==='bakery')$('bakery').classList.toggle('subpage',section!==0)
   if(tab==='social')$('socialWorld').classList.toggle('away',section!==1||!social.user)
-  const i=groups.findIndex(g=>g.includes(tab))
+  const i=groups.findIndex(g=>g.includes(tab+':'+section))
   document.body.classList.toggle('bakingPage',tab==='orders'&&section===1)
-  const opts=choices(tab),box=$('pagePick')
+  const opts=choices(groups[i]||[]),box=$('pagePick')
   box.replaceChildren(...opts.map(([id,n,label])=>new Option(shortNames[label]||label,id+':'+n)))
   box.value=tab+':'+section
   const beads=$('beads')
@@ -148,6 +163,7 @@ const home=(()=>{
    showPage()
   }
   if(tab==='attic')drawRoom()
+  cozyUI.draw(tab,section)
  }
  function page(n){
   section=n;showPage();scrollTo(0,0)
@@ -240,6 +256,7 @@ const home=(()=>{
  }
  function init(){
   mounted=true
+  cozyUI.init()
   for(const [i,ids] of [['orderHelp','orderFreshHint'],['speedBakeHelp']].entries()){
    const box=panels('orders')[i],info=node('details','foldHelp')
    info.append(node('summary',''))

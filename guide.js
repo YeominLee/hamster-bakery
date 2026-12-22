@@ -16,10 +16,10 @@ const coach=(()=>{
   const done=s.lesson||0
   set('tutorialLabel',tr('제빵 학교','Baking school','Школа выпечки')+' · '+done+' / 5')
   set('tutorialTitle',done===5?tr('다시 연습하기','Practice again','Повторить'):tr('첫 빵부터 내 가게까지','From dough to storefront','От теста до пекарни'))
-  set('tutorialText',tr('빨간 테두리의 버튼을 따라 빵을 굽고 다섯 메뉴를 익혀요. 게임 가이드에서 이어 할 수 있어요.','Follow the red outlines through all five menus. Resume from Guide.','Нажимайте кнопки с красной рамкой. Продолжить можно через руководство.'))
+  set('tutorialText',tr('빨간 테두리를 따라 빵 굽기부터 가게 경영까지 배워요. 게임 가이드에서 이어 할 수 있어요.','Follow the red outlines to bake and run your shop. Resume from Guide.','Следуйте красным рамкам, чтобы освоить выпечку и управление. Продолжить можно через руководство.'))
   set('tutorialSkip',tr('건너뛰기','Skip','Пропустить'))
   set('tutorialNext',done&&done<5?tr('이어서 하기','Resume','Продолжить'):tr('직접 해보기','Try it','Начать'))
-  set('tutorialTip',done===5?tr('연습은 추가 보상이 없어요.','Practice gives no extra rewards.','Без повторных наград.'):tr('탭별 20~60 G · 완주 100 G · 총 250 G','20–60 G per tab · 100 G finish · 250 G total','20–60 G за вкладку · 100 G за финиш · всего 250 G'))
+  set('tutorialTip',done===5?tr('연습은 추가 보상이 없어요.','Practice gives no extra rewards.','Без повторных наград.'):tr('수업별 20~60 G · 완주 100 G · 총 250 G','20–60 G per lesson · 100 G finish · 250 G total','20–60 G за урок · 100 G за финиш · всего 250 G'))
   const image=artImage(PORTRAITS[s.skin],'tutorial-photo');image.loading='eager';image.decoding='sync';$('tutorialIcon').replaceChildren(image)
  }
  function start(){
@@ -80,13 +80,15 @@ const coach=(()=>{
   const id=ids[stage],page=$('pagePick').value
   if(stage===0&&sub===1&&!s.job)sub=0
   if(tab!==id||(stage===0&&page!=='bakery:0')){
-   point($('dock').children[stage],[
+   const words=[
     tr('빵집으로 돌아가세요.','Go to Bakery.','В пекарню.'),
     tr('주문에서 손님의 빵을 만들어 봐요.','Open Orders to bake for a customer.','Откройте заказы.'),
-    tr('내 방에서 가구를 놓아 봐요.','Open Home to place furniture.','Откройте дом.'),
+    tr('마을의 다락방에 가구를 놓아 봐요.','Place furniture in the village attic.','Расставьте мебель в мансарде в деревне.'),
     tr('대회에서 메달과 순위를 확인해요.','Open Cups for medals and ranks.','Откройте кубки.'),
     tr('경영에서 가게 수익을 확인해요.','Open Business to review income.','Откройте бизнес.')
-   ][stage]);return
+   ][stage]
+   if(stage===0)return point($('dock').children[0],words)
+   return next(tr('이동','Open','Перейти'),words,()=>home.navigate(id,stage===1&&s.kitchenRecipe>=0&&s.kitchenStage<5?1:0))
   }
   notice=''
   if(stage===0){
@@ -125,7 +127,7 @@ const coach=(()=>{
   }
   if(page==='finance:0')return point('#nextPage',tr('순수익을 확인하고 부동산으로 넘겨요.','Review net income, then open properties.','Проверьте доход и откройте недвижимость.'))
   if(page==='finance:1')return point('#nextPage',tr('부동산은 임대 수익이 있어요. 증권 화면도 살펴봐요.','Property earns rent. Next, see stocks.','Недвижимость даёт ренту. Теперь акции.'))
-  next(tr('수료하기','Finish','Завершить'),tr('주가는 변동돼요. 위 메뉴에서 기업과 전시실도 열 수 있어요.','Prices vary. The menu also contains companies and the gallery.','Цены меняются. Компании и галерея есть в меню.'),()=>complete(4))
+  next(tr('수료하기','Finish','Завершить'),tr('주가는 변동돼요. 기업은 마을에서, 전시실은 옷장에서 찾아보세요.','Prices vary. Find companies in Village and the gallery in Closet.','Цены меняются. Компании ищите в деревне, галерею — в разделе «Наряды».'),()=>complete(4))
  }
  function run(){const fn=action;action=null;if(fn){fn();render()}}
  return {intro,stop,start,refresh,run,began,baked,decorated,delivery}

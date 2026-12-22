@@ -3,7 +3,7 @@ const bakerPath=(()=>{
  const tr=(...labels)=>labels[li()]
  const targets=[1,3,3,1,2,2],prizes=[30,100,150,100,0,0]
  const tasks=[
-  ['첫 직원 고용','Hire your first helper','Наймите помощника'],
+  ['첫 친구 만나기','Meet a helper','Встретьте друга'],
   ['주문 3회 납품','Deliver 3 orders','Выполните 3 заказа'],
   ['완벽 제빵 3회','3 perfect bakes','3 идеальные выпечки'],
   ['내 방에 가구 놓기','Place furniture','Поставьте мебель'],
@@ -53,7 +53,7 @@ const bakerPath=(()=>{
   return true
  }
  function details(i){
-  if(i===0&&!s.workers)return tr('고용 비용 ','Cost ','Цена ')+fmt(workerCost())+' G'+(funds(workerCost())?' · '+short(workerCost()):'')
+  if(i===0&&!s.workers)return tr('초대 비용 ','Cost ','Цена ')+fmt(workerCost())+' G'+(funds(workerCost())?' · '+short(workerCost()):'')
   if(i===4&&s.home.level<2)return funds(800)?short(800):'800 G'
   if(i===5&&s.unlockedSkins.length===1)return tr('첫 목표 · 주문 ','First goal · Orders ','Заказы ')+Math.min(5,s.orders)+'/5 · '+fmt(Math.min(s.gold,1000))+'/1,000 G'
   return Math.min(progress(i),targets[i])+'/'+targets[i]
@@ -99,9 +99,9 @@ const bakerPath=(()=>{
   const panel=$('nextSteps')
   panel.hidden=false
   const hire=!s.workers&&s.gold>=workerCost()
-  set('nextGoal',hire?tr('추천 · 첫 직원을 고용해 자동 판매를 시작해요','Hire a helper for automatic sales','Наймите помощника для автопродаж'):tr('다음 목표 · 주문 3회 납품','Next · Deliver 3 orders','Цель · 3 заказа'))
+  set('nextGoal',hire?tr('첫 친구를 초대해 자동 판매를 시작해요','Invite a friend for automatic sales','Пригласите друга для автопродаж'):tr('다음 목표 · 주문 3회 납품','Next · Deliver 3 orders','Цель · 3 заказа'))
   $('nextHire').hidden=!hire
-  set('nextHire',tr('첫 직원 고용하러 가기','Find a helper','Нанять помощника')+' · '+formatGold(workerCost()))
+  set('nextHire',tr('첫 친구 만나기','Meet a helper','Встретить друга')+' · '+formatGold(workerCost()))
   $('nextHire').onclick=()=>{$('celebrate').hidden=true;home.navigate('bakery',1)}
   set('nextDelivery',tr('다음 주문 받기','Next order','Следующий заказ'))
   $('nextDelivery').onclick=()=>{$('celebrate').hidden=true;orders()}

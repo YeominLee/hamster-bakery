@@ -4,7 +4,7 @@ const friendAlbum = (() => {
   const rules = [
     [14,100_000_000_000,18, a=>sum(a.empire.compWins), '대회 최고 별 합계','Competition stars (best scores)','Звёзды за лучшие результаты'],
     [12,50_000_000_000,14, a=>a.signatureSeals.filter((n,i)=>n>=SIGNATURE_BREADS[i][7]).length, '시그니처 도장판 완성','Signature sets completed','Полные наборы печатей'],
-    [10,20_000_000_000,12, a=>a.empire.luxuryOwned.filter(Boolean).length, '사치품 수집','Luxury items owned','Предметы роскоши'],
+    [10,20_000_000_000,12, a=>a.empire.luxuryOwned.filter(Boolean).length, '컬렉션 수집','Collect treasures','Собрать сокровища'],
     [2,5_000_000_000,50, a=>a.empire.freshOrders, '갓 구운 주문 납품','Fresh orders delivered','Свежие заказы'],
     [7,1_000_000_000,10, a=>sum(a.empire.compWins), '대회 최고 별 합계','Competition stars (best scores)','Звёзды за лучшие результаты'],
     [15,500_000_000,8, a=>a.empire.branches.filter(Boolean).length, '지점 개설 도시','Cities with branches','Города с филиалами'],
@@ -127,7 +127,10 @@ const friendAlbum = (() => {
       if(s.skin===id)panel.close()
     },s.skin===id||(!owned&&(!ready(s,r)||s.gold<r.price)))
     select.className='buy wide'
-    body.append(select)
+    const story=node('details','friendStory')
+    const f=cozyCast.read(id,li())
+    story.append(node('summary','',tr('친구 이야기','Baker’s story','История друга')),node('p','',f.story))
+    body.append(select,story)
     panel.replaceChildren(close,top,body)
     if(!panel.open)panel.showModal()
   }

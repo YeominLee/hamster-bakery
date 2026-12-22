@@ -3,7 +3,7 @@ const server=require('http').createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
  if(path==='cache-fixture.html')return res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><title>Cache fixture</title>')
  if(path==='legacy.html')return res.writeHead(200,{'Content-Type':'text/html'}).end(require('child_process').execFileSync('git',['show','backup/pre-v50:index.html'],{maxBuffer:8000000}))
- if(!/^(assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(path)||!fs.statSync(path).isFile())return res.writeHead(404).end()
+ if(!/^(cozy\/(?:cast\.js|storefront\.js|bakery\.css|orders\.css)|assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(path)||!fs.statSync(path).isFile())return res.writeHead(404).end()
  res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
  res.end(fs.readFileSync(path))
 })
@@ -32,6 +32,7 @@ async function checkArtwork(){
   await tap('#welcomeDone')
   await tap('#trial')
   await tap('#tutorialSkip')
+  await tap('#storefront .menu')
   for(const [width,height] of [[320,568],[390,844]]){
    await p.setViewportSize({width,height})
    assert(await p.evaluate(()=>{
@@ -41,7 +42,7 @@ async function checkArtwork(){
    }))
   }
   await p.evaluate(()=>{s.gold=2400;render()})
-  await tap('#dock button:nth-child(3)')
+  await tap('#dock button:nth-child(4)')
   const checkResident=async()=>assert.ok(await p.evaluate(()=>{
    const room=$('roomScene').getBoundingClientRect()
    const ham=document.querySelector('#roomScene .resident').getBoundingClientRect()
@@ -62,6 +63,7 @@ async function checkArtwork(){
   assert(await p.locator('#frontDoor').isVisible())
   await tap('#trial')
   await tap('#tutorialSkip')
+  await tap('#storefront .menu')
   assert.equal(await p.evaluate(()=>s.home.level),1)
   await p.evaluate(()=>{
    for(const [type,x] of [['touchstart',300],['touchend',80]]){
@@ -73,7 +75,9 @@ async function checkArtwork(){
   assert.equal(await p.evaluate(()=>$('pagePick').selectedIndex),1)
   await tap('#backDot')
   for(let i=1;i<=5;i++){
+   if(i<=2)await tap('#storefront .menu')
    await tap('#dock button:nth-child('+i+')')
+   if(i===1)await tap('#storefront .menu')
    await tap('#forwardDot')
    assert(await p.evaluate(()=>{
     const dots=[...$('beads').children],box=$('pagePick')
@@ -91,6 +95,7 @@ async function checkArtwork(){
   await p.waitForFunction(()=>s.lesson===1)
   await tap('#lessonSkip')
   assert.equal(await p.evaluate(()=>s.gold),20)
+  await tap('#storefront .menu')
   await tap('#tutorialOpen')
   await tap('#tutorialNext')
   await tap('#orderList .acceptOrder')
@@ -142,6 +147,7 @@ async function checkArtwork(){
   assert.equal(await p.evaluate(()=>new Set([...$('orderList').querySelectorAll('strong')].map(x=>x.innerText.split(' ×')[0])).size),3)
   await checkOrderLayouts(p)
   await tap('#dock button:nth-child(4)')
+  await tap('.villageLinks button')
   await tap('#cupRoute')
   assert.equal(await p.evaluate(()=>!!activeSignature()),true)
   await p.reload()
@@ -159,7 +165,7 @@ async function checkArtwork(){
    console.log(id,counts)
    assert(counts[0]>0&&counts[1]===0,id+' replaced artwork')
   }
-  await tap('#dock button:nth-child(2)')
+  await tap('#dock button:first-child');await tap('#storefront .heading')
   await tap('#orderList .acceptOrder')
   await tap('#orderList .quiet')
   const flour=await p.locator('#ingredientButtons img').first().elementHandle()
@@ -522,8 +528,9 @@ async function checkP3Controls(p){
    }
   }
   await p.tap('#dock button:first-child')
+  await p.tap('#storefront .menu')
   await p.waitForFunction(()=>$('heroPortrait').getAttribute('href').endsWith('/0/master.webp')&&$('wornTitle').textContent===growth.title(0))
-  await p.tap('#dock button:nth-child(3)')
+  await p.tap('#dock button:nth-child(4)')
   await p.waitForFunction(()=>document.querySelector('#roomScene .resident')?.src.endsWith('/0/master.webp'))
   await p.tap('#roomScene .pet')
   assert(await p.evaluate(()=>document.querySelector('.petNote').textContent===growth.message(0)&&
@@ -535,6 +542,7 @@ async function checkP3Controls(p){
   s=fresh();s.tutorialSeen=true;s.crew[0].xp=6
   home.navigate('bakery');render()
  })
+  await p.tap('#storefront .menu')
  await p.tap('#bake')
  await p.waitForFunction(()=>s.crew[0].xp===8&&$('bake').dataset.phase==='idle')
  await p.waitForFunction(()=>growth.level(0)===2&&$('heroPortrait').getAttribute('href').endsWith('/0/pin.webp'))
@@ -665,6 +673,7 @@ async function checkP4Controls(p){
    s.workers=2;s.lastUpdated=Date.now()-4*86400000;advance()
    home.navigate('bakery');render()
   },language)
+  if(!await p.locator('#nextFriend').isVisible())await p.tap('#storefront .menu')
   await p.tap('#nextFriend')
   assert(await p.evaluate(()=>$('friendProfile').open&&$('bakerName').textContent===growth.nickname(5)))
   await p.tap('.bioClose')
@@ -674,6 +683,7 @@ async function checkP4Controls(p){
   for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
    await p.setViewportSize({width,height})
    await p.evaluate(()=>{s=fresh();s.tutorialSeen=true;home.navigate('bakery');render()})
+   await p.tap('#storefront .menu')
    const homeIssue=await p.evaluate(()=>{
     const bottom=$('bottomBar').getBoundingClientRect().top
     for(const id of ['nextFriend','openDaily','freeBake','sell']){
@@ -714,6 +724,7 @@ async function checkP4Controls(p){
   assert(await p.evaluate(()=>tab==='orders'&&s.mix[0]===1))
  }
  await p.tap('#dock button:first-child')
+  await p.tap('#storefront .menu')
  await p.tap('#openDaily')
  await p.tap('#awaySummary .buy')
  assert(await p.evaluate(()=>!s.journal.returnAt&&!!s.journal.lastReturn))
@@ -793,7 +804,7 @@ async function check(){
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v5-release-32'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-02'])
  for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -1000,6 +1011,7 @@ async function check(){
  assert.deepEqual(await p.evaluate(()=>[s.skin,s.gold]),[6,0])
  console.log('friend migration, 15 goals, purchases, selection, reload and ranking passed')
  await p.evaluate(()=>{$('tab-bakery').click()})
+ await p.tap('#storefront .menu')
 
  for(const language of ['ko','en','ru']){
  await p.selectOption('#language',language)
@@ -1196,7 +1208,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v5-release-32')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-02')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
  await context.setOffline(true)

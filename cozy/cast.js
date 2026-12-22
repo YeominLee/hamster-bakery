@@ -1,0 +1,122 @@
+// Parallel to the original FRIENDS IDs, independent of all live player state.
+// [source pose, accessory, x%, y%, width%, angle, keepsake, outfit, greeting, story]
+const cozyCast = (() => {
+  const looks = [
+    ['mantle','icons/croissant',64,19,13,16,'furniture/13',
+      ['새벽 밀밭','First light','Рассвет'],
+      ['첫 빵은 너랑 나눌래!','Let’s share the first loaf!','Первый хлеб — пополам!'],
+      ['풍차 소리에 맞춰 반죽을 접던 보리. 지금도 가게 문을 열기 전, 첫 크루아상을 반으로 갈라 이웃의 문에 걸어 둬요.',
+       'Barley learned to fold dough to the beat of the windmill. Before opening the shop, Barley still leaves half of the first croissant on a neighbour’s door.',
+       'Колосок учился складывать тесто в такт крыльям мельницы. До открытия он оставляет соседям половинку первого круассана.']],
+    ['master','icons/star',49,80,10,-9,'furniture/54',
+      ['별을 담은 주머니','Pocket of stars','Звёздный карман'],
+      ['빵이 부푸는 동안, 딱 오 분만…','Five more minutes while it rises…','Ещё пять минут, пока тесто растёт…'],
+      ['밤 기차에서 잠들지 못한 꼬마를 위해 모카는 우유 식빵을 구웠어요. 그날 받은 별 단추를 잠옷 주머니에 달았답니다.',
+       'Mocha once baked milk bread for a child who couldn’t sleep on the night train. The star on that little pocket was a thank-you gift.',
+       'Однажды Мокко испёк молочный хлеб для малыша, которому не спалось в ночном поезде. В подарок он получил звёздочку и пришил её к карману.']],
+    ['mantle','furniture/3',54,66,18,-4,'furniture/1',
+      ['딸기 리본 살롱','Strawberry ribbon','Клубничный бант'],
+      ['한 조각 더 담아 줄까?','One more slice for you?','Хочешь ещё кусочек?'],
+      ['루비는 할머니의 리본 가게에서 매듭 묶는 법을 배웠어요. 생일 케이크 위에도 크림으로 똑같은 리본을 짜요.',
+       'Ruby learned to tie bows in Grandma’s ribbon shop. Look closely at a birthday cake and you’ll see the same bow piped in cream.',
+       'В бабушкиной лавке Руби научилась завязывать банты. Теперь на каждом праздничном торте красуется такой же бант из крема.']],
+    ['mantle','icons/gold-medal',43,54,10,-8,'competitions/0',
+      ['파리의 금메달','Paris gold','Золото Парижа'],
+      ['바삭한 소리, 들었어?','Did you hear that crunch?','Слышишь этот хруст?'],
+      ['버터가 처음 딴 금메달은 동네 빵 축제의 어린이 심사단이 준 거예요. 중요한 날엔 꼭 그 메달을 달고 오븐 앞에 서요.',
+       'A panel of children at a neighbourhood bread fair awarded Butter that first gold medal. It goes on the uniform before every big bake.',
+       'Первую медаль Лютику вручило детское жюри на празднике хлеба. Перед важной выпечкой он всегда прикалывает её к форме.']],
+    ['master','furniture/35',31,19,14,-15,'furniture/40',
+      ['오디꽃 소풍','Berry picnic','Ягодный пикник'],
+      ['숲길에 간식 숨겨 뒀어.','I hid a snack on the trail.','На тропинке тебя ждёт сюрприз.'],
+      ['오디는 산책길에 떨어진 열매로 천을 물들여요. 보랏빛 스카프 한 장에는 여름 내내 걸었던 숲길이 담겨 있죠.',
+       'Mulberry dyes cloth with fallen berries gathered on walks. That purple scarf holds a whole summer of woodland paths.',
+       'Тутти красит ткань соком опавших ягод. В лиловом шарфике собраны все летние прогулки по лесу.']],
+    ['mantle','icons/pretzel',44,38,12,-16,'tools/2',
+      ['화덕지기의 매듭','Hearth knot','Узелок пекаря'],
+      ['불씨는 내가 지킬게!','I’ll keep the fire going!','Огонь я сберегу!'],
+      ['눈보라에 마을 불이 꺼진 밤, 로스티의 화덕만 환했어요. 이웃들은 함께 구운 프레첼 모양으로 빵집 문고리를 만들었어요.',
+       'When a blizzard put out the village lights, Rusty’s oven still glowed. The neighbours made a door knocker shaped like the pretzels they baked together.',
+       'В метель на всю деревню светилась одна печка Рыжика. Соседи вместе пекли крендели, а потом сделали дверную ручку в виде кренделя.']],
+    ['mantle','furniture/35',48,53,10,13,'furniture/60',
+      ['압화 레시피','Pressed petals','Цветочный гербарий'],
+      ['오늘의 향을 적어 볼까?','How shall we describe the scent?','Запишем, чем сегодня пахнет?'],
+      ['세이지의 수첩에는 온도와 시간 옆에 작은 꽃이 눌려 있어요. 가장 맛있는 바게트를 구운 날에는 하얀 들꽃을 골랐대요.',
+       'Sage presses flowers beside the temperatures and times in a notebook. A white wildflower marks the day of the best baguette.',
+       'Рядом с записями о температуре и времени Шалфей сушит цветы. Лучший багет в тетради отмечен белым полевым цветком.']],
+    ['master','furniture/39',60,66,12,2,'furniture/49',
+      ['라벤더 왈츠','Lavender waltz','Лавандовый вальс'],
+      ['휘핑도 세 박자로, 하나 둘 셋!','Whisk in three. One, two, three!','Сбиваем в ритме вальса!'],
+      ['무도회에서 길을 잃은 루루를 주방까지 이끈 건 거품기 소리였어요. 지금도 크림을 올릴 땐 발끝으로 왈츠를 춰요.',
+       'Lost at a ball, Lulu followed the sound of a whisk into the kitchen. Even now, those tiny feet waltz while the cream whips.',
+       'Заблудившись на балу, Лулу вышла к кухне на звук венчика. С тех пор она взбивает сливки, тихонько танцуя вальс.']],
+    ['mantle','icons/watch',62,70,14,-8,'icons/coffee',
+      ['골목 시계방','Old town time','Старые часы'],
+      ['세 시엔 사과 파이 어때?','Apple pie at three?','В три часа — пирог?'],
+      ['옛 시계방을 고쳐 빵집을 연 체스넛. 오후 세 시 종이 울리면 단골들이 약속한 듯 따뜻한 파이 앞으로 모여요.',
+       'Chestnut turned the old clock shop into a bakery. At the three o’clock chime, the regulars gather for warm pie without ever making plans.',
+       'Каштан открыл пекарню в старой часовой мастерской. Стоит часам пробить три, как соседи сами собираются к горячему пирогу.']],
+    ['mantle','icons/globe',65,49,10,9,'branches/3',
+      ['바람길 지도','Map of the winds','Карта ветров'],
+      ['다음 역은 어디로 할까?','Which stop is next?','Куда поедем дальше?'],
+      ['마일로의 지도엔 도시 이름 대신 그곳에서 만난 빵이 그려져 있어요. 우리 마을 옆에는 동그란 베이글이 두 개예요.',
+       'On Milo’s map, every town is named after a bread tasted there. Two little bagels mark our village.',
+       'Вместо названий городов на карте Майло нарисован местный хлеб. Нашу деревню отмечают два круглых бейгла.']],
+    ['master','furniture/35',39,27,12,-14,'furniture/17',
+      ['이슬꽃 정원','Garden at dawn','Сад на рассвете'],
+      ['꽃이 피면 같이 보러 가자.','Let’s visit when the flowers open.','Пойдём смотреть, как цветёт сад?'],
+      ['릴리는 문을 닫은 온실에서 딸기 모종 한 포기를 돌봤어요. 첫 열매로 만든 케이크는 정원에 찾아온 친구들과 나눴답니다.',
+       'Lily tended a single strawberry plant in an abandoned greenhouse. The friends who came to see the garden shared a cake made with its first berries.',
+       'Лили вырастила кустик клубники в заброшенной теплице. Из первых ягод получился торт для всех, кто заглянул в сад.']],
+    ['mantle','icons/milk-loaf',51,41,11,0,'tools/0',
+      ['구름 반죽 공방','Cloud dough','Облачное тесто'],
+      ['손바닥으로 살짝 눌러 봐!','Give the dough a gentle pat!','Слегка прижми тесто ладошкой!'],
+      ['비 오는 날마다 빵이 납작해져 속상했던 찰떡은 반죽 곁에서 밤을 새웠어요. 이제는 손끝만으로 밀가루에 필요한 물의 양을 알아요.',
+       'Rainy days used to leave Mochi with flat loaves. After many long nights beside the dough, one touch is enough to tell how much water the flour needs.',
+       'В дождь хлеб у Моти никак не поднимался. После многих ночей у миски с тестом Моти на ощупь определяет, сколько нужно воды.']],
+    ['master','furniture/41',44,19,12,-18,'furniture/71',
+      ['초승달 마법사','Crescent spell','Чары полумесяца'],
+      ['별 하나를 쿠키에 담았어.','I tucked a star into a cookie.','В печенье спряталась звезда.'],
+      ['녹스는 별이 뜰 때마다 쿠키에 작은 구멍을 하나씩 내요. 불빛에 비춰 보면 어젯밤 밤하늘이 그대로 나타나요.',
+       'Nox pricks each rising star into the cookie dough. Hold the biscuit up to a lamp and last night’s sky shines through.',
+       'Когда загорается звезда, Нокс делает в тесте крошечную дырочку. Поднеси печенье к лампе, и увидишь вчерашнее небо.']],
+    ['master','icons/cupcake',40,60,10,-4,'furniture/13',
+      ['꿀빛 티타임','Honey tea','Чай с мёдом'],
+      ['마지막 컵케이크는 네 몫이야.','The last cupcake is yours.','Последний кекс тебе.'],
+      ['허니의 찻상엔 늘 의자가 하나 더 있어요. 낯선 마을에서 누군가 내어 준 작은 자리와 꿀차 한 잔을 기억하거든요.',
+       'Honey keeps an extra chair at the tea table, remembering the stranger who once offered a seat and a cup of honey tea in an unfamiliar town.',
+       'За столом Хани всегда есть лишний стул. Однажды в незнакомом городе кто-то так же уступил Хани место и налил чаю с мёдом.']],
+    ['master','icons/crown',54,76,12,0,'furniture/63',
+      ['왕관과 벨벳','Velvet crown','Бархатная корона'],
+      ['오늘의 시식은 그대에게 맡기지.','Will you be my royal taster?','Доверяю тебе первую пробу!'],
+      ['레오가 가장 아끼는 보물은 삐뚤빼뚤한 쿠키 틀이에요. 궁전 담장 너머의 친구가 직접 구부려 만든 첫 왕관이랍니다.',
+       'Leo’s dearest treasure is a crooked cookie cutter. A friend from beyond the palace wall bent it by hand into Leo’s very first crown.',
+       'Главное сокровище Лео — кривая формочка для печенья. Друг из-за дворцовой стены согнул её вручную, и это была первая корона Лео.']],
+    ['mantle','furniture/35',59,46,9,17,'furniture/61',
+      ['자정의 부토니에','Midnight bloom','Ночная бутоньерка'],
+      ['마지막 곡에 맞춰 차를 내릴게.','Tea for the final song?','Чаю под последнюю мелодию?'],
+      ['극장 옆에서 일하던 페퍼는 막이 내릴 무렵에 맞춰 베이글을 구웠어요. 배우들은 커튼콜이 끝나면 흰 꽃 한 송이를 두고 갔어요.',
+       'Pepper timed each batch of bagels to the closing curtain next door. After their final bow, the actors always left a white flower on the counter.',
+       'Пеппер пёк бейглы к концу спектакля в соседнем театре. После поклонов актёры оставляли у него на прилавке белый цветок.']]
+  ]
+  const bread = [
+    ['크루아상','Croissant','Круассан'],['바게트','Baguette','Багет'],['프레첼','Pretzel','Крендель'],
+    ['우유 식빵','Milk bread','Молочный хлеб'],['딸기 도넛','Strawberry donut','Клубничный пончик'],
+    ['컵케이크','Cupcake','Капкейк'],['베이글','Bagel','Бейгл'],['버터 쿠키','Butter cookie','Масляное печенье'],
+    ['사과 파이','Apple pie','Яблочный пирог'],['딸기 케이크','Strawberry cake','Клубничный торт']
+  ]
+  function read(id,locale){
+    const [name,personality,recipe,title,outfit] = growth.bakers[id]
+    const [state,accessory,x,y,size,angle,keepsake,style,greeting,story] = looks[id]
+    return {id,state,accessory,x,y,size,angle,keepsake,recipe,name:name[locale],personality:personality[locale],
+      title:title[locale],outfit:outfit[locale],style:style[locale],greeting:greeting[locale],story:story[locale],food:bread[recipe][locale]}
+  }
+  function pin(el,f,src='../assets/v50/'+f.accessory+'.webp'){
+    el.src=src
+    el.style.left=f.x+'%'
+    el.style.top=f.y+'%'
+    el.style.width=f.size+'%'
+    el.style.transform='translate(-50%,-50%) rotate('+f.angle+'deg)'
+  }
+  return {read,pin,count:looks.length}
+})()

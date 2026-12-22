@@ -1,0 +1,199 @@
+/* Cozy Edition · shared surfaces. Keep the existing interaction and focus rules. */
+:root{--berry:#ae3659;--rose:#f5b2ba;--petal:#ffe7e6;--paper:#fffbf2;--cocoa:#603930;--line:#e7bdab;--sage:#3c6445}
+body{background-color:#fcf0e7;background-image:linear-gradient(90deg,#fff6 50%,transparent 50%),linear-gradient(#fff6 50%,transparent 50%),radial-gradient(ellipse at top,#ffd8df,#f9edda 73%);background-size:26px 26px,26px 26px,cover;background-attachment:fixed;color:var(--cocoa)}
+body main,body #frontDoor{background:linear-gradient(#ffedea,#fff8ea 51%,#ffefe4);box-shadow:0 8px 35px #78493421;min-height:100dvh}
+body main{padding-inline:10px;padding-top:max(6px,env(safe-area-inset-top))}
+main button,main select,#frontDoor button,#welcome button{touch-action:manipulation}
+body main button:not(:disabled):active,#frontDoor button:active{filter:brightness(.96);scale:.98}
+:focus-visible{outline:3px solid #4e84ad;outline-offset:2px}
+body :is(.shop,.tile,.energycard,.art-tile,.marketcard,.luxurycard,.friendCard,.trophy,.rankbox,.compbox,.modal-card,.dialog-card,.guestCard){background:linear-gradient(152deg,#fffefa,#fff7e9);border-color:var(--line);box-shadow:0 3px 0 #a8705012,0 4px 12px #854c2712}
+body main :is(.shop h2,.shop h3),#friendProfile h2{color:#773945;letter-spacing:-.025em}
+body main .shop{border-radius:19px}
+main .line{border-color:#efd3c4}
+body main :is(button.buy,#sell,#freeBake,#signatureQuick,#goalAct,#roomUp,#checkin,.friendAction):not(:disabled),body #gateForm #authenticate,#welcome #welcomeDone,body #tutorialNext,body #orders #orderList .acceptOrder:not(:disabled),body #cozySlots button{
+ color:white;background:linear-gradient(176deg,#ed899d,#ca4666 85%);border:1px solid #ba4360;box-shadow:0 2px 0 #9b3450,inset 0 1px #ffd4db; text-shadow:0 1px 2px #71173055;font-weight:760;border-radius:13px
+}
+body main button.quiet:not(:disabled):not(#orderList button),#welcome button,#welcome summary,body main .roomRow button,#frontDoor #gateHelp{background:#fff8eb;color:#804338;border:1px solid #e4b8a2}
+body main button[disabled]{opacity:.73}
+body :is(.meter,progress){accent-color:#c95672}
+body #energyBar,body #xpBar{background:linear-gradient(90deg,#95b780,#568f75)}
+body #welcome,body #friendProfile,body #gateForm,body #frontDoor{background-color:#fffaf0;border-color:#e8bcac;color:#673a30}
+body #welcome{box-shadow:0 15px 52px #681d2f60,inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #ebc0aa}
+body #welcome::backdrop,body #friendProfile::backdrop{background:#49251b75;backdrop-filter:blur(5px)}
+body #gateForm button[aria-pressed=true]{background:#ffe0e3;color:#972943}
+body #gateForm #trial{font-weight:720;text-decoration:none;background:#e6efd9;color:#365a3a}
+.coverArt{background:linear-gradient(#692f33b0,#fecbcb16 56%),url(assets/v50/backgrounds/atelier-2.webp) center/cover;box-shadow:0 4px 0 #efc3b0}
+.coverArt strong{font-size:11px;letter-spacing:2px}
+.coverArt h1{color:#fffaf0}
+body #gateForm{padding-block-start:18px}
+body #gateLanguage{z-index:2}
+body #trialJoin,body #accountLink{background:#9d455b;color:#fff}
+body main>header .header-actions{gap:6px}
+body main>header .header-actions>*{border-radius:18px}
+body main #stats{gap:7px}
+body main #stats .stat{position:relative;border-radius:16px;background:#fffaf0;border:1px solid #e7b8a4;padding:4px 10px 4px 40px;box-shadow:inset 0 2px 4px #ad664111,0 2px #fff}
+#stats .stat>img{position:absolute;width:36px;left:1px;top:50%;transform:translateY(-50%);filter:drop-shadow(0 2px 1px #95682c44)}
+body #stats .stat strong{color:#713626}
+body main #stats .stat small{color:#80513c;font-weight:600}
+#pageBar{border:1px solid #e4b699;background:#ffe5df;box-shadow:0 2px 0 #c68a661f}
+#pageBar button{background:transparent;color:#944054}
+#pageBar select{background:#fffaf2;border-radius:16px;color:#6e392f;font-size:15px;letter-spacing:-.01em}
+body #pager,body #dock{background:#fff8ef;border-color:#e6bcaa}
+body #pager{border-top:1px solid #ecbca6}
+body #pager #beads{flex:1;justify-content:center}
+body #beads button:before{border-color:#cc8b7e}
+body #beads button[aria-current=page]:before{background:#bf4a67;border-color:#ab4055;box-shadow:0 0 0 3px #ffdfe1}
+body #dock{gap:2px;box-shadow:0 -2px 10px #a3583014}
+body #dock button{color:#6c3d33;font-weight:725}
+body #dock button[aria-pressed=true]{background:linear-gradient(#ffecdf,#ffd7db);color:#a33354;box-shadow:inset 0 0 0 1px #ebb1a6}
+body #dock img{filter:drop-shadow(0 2px 2px #69291138)}
+body #bottomBar{border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -4px 15px #63331919}
+/* Bakery */
+body #bakery:not(.subpage){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7px}
+body #bakery:not(.subpage)>#scene{order:-6;border:1px solid #d8a086;border-radius:20px;background:#ffefdc;overflow:hidden;box-shadow:0 3px 0 #85552922}
+body #bakery #bake{display:block;background:#fbe6cf;border-radius:18px 18px 0 0}
+body #bakery #scene #bake svg{display:block;width:100%;height:auto;max-height:35dvh;object-fit:cover}
+#scene #heroPortrait{filter:drop-shadow(0 4px 3px #57392250)}
+#scene #heroBread{filter:drop-shadow(0 4px 3px #53291a65)}
+#scene svg>rect[stroke],#scene svg>rect[fill^="url"]{display:none}
+#windowFlowers{position:absolute;bottom:2%;left:-2%;width:22%;height:33%;object-fit:contain;filter:drop-shadow(0 4px 3px #53291a60);pointer-events:none}
+#cozyLine{position:absolute;top:8%;left:50%;transform:translateX(-50%);border:1px solid #d69e73;border-radius:30px;padding:.4em .95em;font-size:clamp(12px,3.55vw,16px);background:#fffbf1;color:#634030;font-weight:700;box-shadow:0 3px 5px #48262335;white-space:nowrap;letter-spacing:-.02em;pointer-events:none}
+#cozyLine:after{content:"";position:absolute;bottom:-.36em;left:49%;background:#fffbf1;transform:rotate(45deg);width:.6em;height:.6em;border:solid #d69e73;border-width:0 1px 1px 0}
+#scene:not([data-state=ready]) #cozyLine{display:none}
+.awning{position:absolute;display:flex;inset:0 0 auto;height:7%;pointer-events:none;filter:drop-shadow(0 3px 4px #61302245)}
+.awning i{flex:1;border-radius:0 0 50% 50%;background:linear-gradient(#f39dac,#ffc2c5 55%,#ed97a7);border-bottom:2px solid #ffe8dc}
+.awning i:nth-child(even){background:linear-gradient(#f8d3be,#fff8e6 64%,#ffe4cc)}
+body #scene .counter{background:linear-gradient(#ffe6d5,#fff5e8);color:#653527;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;flex-wrap:wrap}
+body #scene .counter .hint{color:#773d34;text-shadow:none;font-size:13px;font-weight:740}
+body #displayShelf .placed{background:transparent!important;border:0;min-height:0;padding:1px;box-shadow:none}
+body #displayShelf .placed .itemArt{width:29px;height:29px;max-height:29px}
+#scene #displayShelf:empty,#scene #helpers:empty{display:none}
+#bakery #journeyLinks{order:-5}
+body #journeyLinks button{background:#fff9e9;color:#7b4d38;border-color:#e6b59e;font-size:12px}
+body #journeyLinks #fastOrders{background:#a63f5a;color:#fff;flex:.72}
+body #journeyLinks #openDaily{background:#eaf1dd;color:#405f32}
+body #bakery .energycard{order:-4}
+body #bakery :is(#freeBake,#sell){order:-3}
+body #bakery #signatureQuick{order:2}
+body #bakery #goalCard{order:1;background:#fff4d8}
+#cozyBoard{grid-column:1/-1;min-width:0}
+.boardHeading{display:flex;justify-content:space-between;align-items:center;padding-left:6px;color:#7d3943}
+.boardHeading strong{display:flex;align-items:center;gap:8px;font-size:18px}
+.boardHeading strong:before{content:"";width:24px;height:24px;background:url(assets/v50/icons/ribbon.webp) center/contain no-repeat}
+body main .boardHeading #showOrders{border:0;background:transparent;font-size:13px;min-height:44px;padding:4px;color:#8e344b}
+#cozySlots,.lookActions,.villageLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cozyTicket{display:grid;grid-template-rows:auto 1fr auto;padding:9px;gap:6px;background:#fffdf6;box-shadow:0 3px 0 #d9bfa680,0 4px 8px #a8573a16;outline:1px dashed #e8b79e;outline-offset:-5px;border:1px solid #e0af97;border-radius:18px}
+.cozyTicket .visitor,.ticketDish{display:flex;align-items:center;gap:5px}
+.cozyTicket .visitor{font-size:14px;color:#794734;line-height:1.3}
+.cozyTicket .visitor img{width:32px;background:#fff0db;border-radius:50%}
+.ticketDish{flex-direction:column;justify-content:center;font-size:13px}
+.ticketDish img{width:70px;height:70px;filter:drop-shadow(0 2px 2px #75421a44)}
+.cozyTicket button,.villageLinks button,.lookActions button{font-size:14px;min-height:44px;padding:5px;width:100%}
+.cozyTicket,.lookActions button,.villageLinks button{overflow-wrap:anywhere}
+/* Customers, diary, collection and wardrobe */
+#orders #orderList .ordercard{background:#fffdfa;border:1px solid #e3b69d;box-shadow:0 2px 4px #81461612;border-radius:15px}
+#orders #orderList .ordercard.vip{background:linear-gradient(140deg,#fff6cb,#fff8ef);border-color:#d6a256}
+#orders #orderList .specialGuest{background:linear-gradient(140deg,#ffe7ea,#fff8ee)}
+#orders #orderList .orderGuest{float:left;width:42px;height:42px;object-fit:contain;background:#fdeade;border-radius:50%;margin:0 6px 2px 0}
+#orders #orderList .dualbtns button:not(.acceptOrder):not(:disabled){background:var(--sage);color:white}
+body .friendCard[data-selected=true],body #roomItems button[aria-pressed=true]{border-color:var(--berry);background:#ffe7e6;box-shadow:inset 0 0 0 1px #c45c6a}
+body .friendCard .portrait{background:linear-gradient(#ffe1e8,#fff5df);border-radius:24px}
+.friendCard:nth-child(3n) .portrait{background:linear-gradient(#e9e3ff,#fff6ef)}
+.friendCard:nth-child(3n + 2) .portrait{background:linear-gradient(#dfecd7,#fff6ef)}
+.friendStory{background:#ffede6;border-radius:14px;padding:0 12px;margin-top:8px}
+.friendStory summary{cursor:pointer;font-weight:750;line-height:44px}
+.friendStory p{padding-bottom:12px;margin:0;line-height:1.5}
+.villageLinks{margin-bottom:8px}
+#cozyCloset{text-align:center}
+#cozyCloset>h2{display:none}
+#friendProfile .bioTop{background:linear-gradient(145deg,#ffe2e5,#fff6de)}
+#friendProfile .bioQuote{background:#f1e9fb;color:#5e4263}
+#daily #dailyPick,.villageLinks button{background:#fff0ec}
+#daily #stampBook{border-color:#e9acb5}
+#daily #checkin:before{content:"";display:inline-block;width:21px;height:21px;vertical-align:middle;background:url(assets/v50/icons/ribbon.webp) center/contain no-repeat;margin-right:5px}
+body .villageLinks button:before{content:"";display:inline-block;vertical-align:middle;width:25px;height:25px;background:url(assets/v50/icons/trophy.webp) center/contain no-repeat;margin-right:5px}
+body .villageLinks button:last-child:before{background-image:url(assets/v50/icons/office.webp)}
+#cozyLook h3{margin:7px 0}
+.lookFrame{background:url(assets/v50/backgrounds/atelier-2.webp) center/cover;border-radius:18px;display:flex;justify-content:center;padding:10px 0}
+.lookModel{position:relative;width:min(60%,33dvh);aspect-ratio:1;filter:drop-shadow(0 4px 4px #44200c66)}
+.lookModel img:first-child{width:100%;height:100%;object-fit:contain}
+.lookModel .cozyPin{position:absolute;object-fit:contain;aspect-ratio:1}
+#cozyLook>strong{display:block;margin:10px 0;font-size:15px}
+.lookList{display:flex;gap:6px;overflow-x:auto;padding:12px 2px}
+.lookList button{min-width:84px;padding:5px;font-size:13px}
+.lookList img{display:block;width:70px}
+.lookList button[aria-pressed=true]{box-shadow:0 0 0 2px var(--berry)}
+#titleShelf select{min-height:44px;border-radius:12px;background:white;color:var(--cocoa);border:1px solid var(--line)}
+body #workshop .stagepill.on{color:#fff;background:#a63f5a}
+/* The home counter shares a row with the page selector. Long balances get the full row. */
+body.inBakery main{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(95px,29vw,145px);align-content:start;column-gap:5px
+}
+body.inBakery main>*{grid-column:1/-1;min-width:0}
+body.inBakery main>header{order:-5}
+body.inBakery main>#stats:not(.largeTotals){grid-column:1;order:-4;align-self:center;margin:4px 0}
+body.inBakery main:not(:has(.largeTotals))>#pageBar{grid-column:2;order:-4;padding:0;background:transparent;border:0;position:static;box-shadow:none}
+body.inBakery main:not(:has(.largeTotals))>#pageBar button{display:none}
+body.inBakery main:not(:has(.largeTotals))>#pageBar select{border:1px solid var(--line);width:100%;font-size:13px;padding:0 3px}
+body.inBakery main #stats:not(.largeTotals) .stat{padding:3px 5px 3px 32px;display:flex;align-items:center;min-height:36px;justify-content:center}
+body.inBakery main #stats:not(.largeTotals) .stat img{width:32px}
+body.inBakery main #stats:not(.largeTotals) small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.inBakery main #stats:not(.largeTotals) .stat strong{font-size:clamp(13px,3.8vw,18px)}
+body.inBakery main #status{margin:0 0 4px}
+body.inBakery #scene .counter{display:flex;flex-flow:row wrap;padding:2px 4px;min-height:30px}
+body.inBakery #scene .counter #displayShelf{width:auto;flex:0 1 auto;min-height:0;padding:0;border:0;background:none;box-shadow:none;margin:0}
+body.inBakery #scene #bakeHint{width:auto;font-size:12px;margin:0;flex:0 1 auto}
+body.inBakery #scene #helpers{width:auto;margin:0}
+body.inBakery #bakery #scene svg{background:url(assets/v50/backgrounds/REAL_BACKGROUND.webp) center/cover}
+body.inBakery #bakery #scene .counter #displayShelf .itemArt{height:24px;width:24px}
+body.inBakery main .boardHeading #showOrders{background:none;border:0;color:#9e3653}
+@media(min-height:760px) and (max-width:899px){
+ body.inBakery #bakery #scene #bake svg{max-height:30dvh}
+ body.inBakery .boardHeading{display:none}
+ body.inBakery #cozySlots{margin-top:5px}
+ .cozyTicket{gap:3px}
+ .cozyTicket .visitor{font-size:13px}
+ .ticketDish{flex-direction:row;gap:4px;font-size:12px;text-align:left}
+ .ticketDish img{width:42px;height:42px}
+}
+@media(max-height:759px){
+ #orders #orderList .orderGuest{display:none}
+ body #bakery #scene #bake svg{max-height:30dvh}
+ body #bakery #scene #cozyLine{font-size:12px;top:7%;padding:3px 10px}
+ body #bakery #scene .counter{padding:2px;min-height:25px}
+ body.inBakery #scene .counter #bakeHint{display:block;font-size:11px}
+ body #displayShelf .placed .itemArt{width:22px;height:22px}
+}
+@media(min-width:900px){
+ body main,body #bottomBar{max-width:780px;width:min(100%,780px)}
+ body main{padding-inline:20px}
+ body #bakery:not(.subpage){grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ body #bakery:not(.subpage)>:is(#scene,#journeyLinks,.energycard,#signatureQuick){grid-column:1/3}
+ body #bakery:not(.subpage)>#cozyBoard{grid-column:3/5;grid-row:1}
+ body #bakery:not(.subpage)>#goalCard{grid-column:3/5;grid-row:2/4;align-self:start}
+ body #bakery:not(.subpage)>#signatureQuick{grid-column:3/5;grid-row:4}
+ body #bakery:not(.subpage)>#freeBake{grid-column:1}
+ body #bakery:not(.subpage)>#sell{grid-column:2}
+ body #bakery:not(.subpage)>#scene{grid-row:1}
+ body #bakery:not(.subpage)>#journeyLinks{grid-row:2}
+ body #bakery:not(.subpage)>.energycard{grid-row:3}
+ body #bakery:not(.subpage)>:is(#freeBake,#sell){grid-row:4}
+ body .friendGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body .collection:has(.art-tile){grid-template-columns:repeat(3,minmax(0,1fr))}
+ body #pageBar{margin-block:10px}
+ body #dock img{width:46px;height:46px}
+ .ticketDish img{width:100px;height:100px}
+}
+@media(prefers-reduced-motion:no-preference){
+ main .panel:not([hidden]){animation:cozyEnter .19s ease-out}
+ @keyframes cozyEnter{from{opacity:.55;transform:translateY(3px)}}
+}
+#storefront,#storeReturn{display:none}
+body.shopFront.shopTools #bakery #storeReturn{display:block;order:5;grid-column:1/-1}
+body.shopFront:not(.shopTools):has(#lesson[hidden]) main{
+ display:block;padding:0;background:none;box-shadow:none;max-width:none;width:100%
+}
+body.shopFront:not(.shopTools):has(#lesson[hidden]) main> :not(#storefront,#tutorialModal,#celebrate,#notice,#recoveryCard,#legacyPrompt){
+ display:none!important
+}
+body.shopFront:not(.shopTools):has(#lesson[hidden]) #storefront{display:block}
