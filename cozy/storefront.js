@@ -5,6 +5,21 @@ const storefront=(()=>{
  const find=q=>root.querySelector(q)
  const picture=key=>'<img alt="" src="'+window.v50Files[key]+'">'
  const update=(el,value)=>{if(el.textContent!==value)el.textContent=value}
+ let payoutTimer
+ function payout(paid){
+   if(!root)return
+   const label='+'+fmt(paid)+' G'
+   const targets=[find('.payout'),$('batchReward')]
+   clearTimeout(payoutTimer)
+   for(const el of targets){
+     update(el,label)
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+       el.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none',offset:.12},
+         {opacity:1,transform:'translateY(-5px)',offset:.72},{opacity:0,transform:'translateY(-17px)'}],
+         {duration:1200,easing:'ease-out',fill:'none'})
+   }
+   payoutTimer=setTimeout(()=>targets.forEach(el=>update(el,'')),1200)
+ }
  function mode(open){
    tools=open
    document.body.classList.toggle('shopTools',tools)
@@ -30,6 +45,11 @@ const storefront=(()=>{
       :lang(ko) .guest p{max-width:18cqw}
       .character .speech{max-width:98%}
       .hero{pointer-events:none}
+      .payout{position:absolute;z-index:5;bottom:24%;left:50%;translate:-50% 0;pointer-events:none;
+       padding:.24em .8em;border:2px solid #eab35c;border-radius:2em;background:linear-gradient(#fffef5,#ffedb7);
+       color:#874008;font-size:clamp(18px,5.6cqw,28px);font-weight:850;white-space:nowrap;
+       text-shadow:0 1px white;box-shadow:0 3px 8px #66300955}
+      .payout:empty{display:none}
       @container(min-width:481px) and (min-height:950px){
        .guest b,.summary{font-size:3.48cqw}.guest p{font-size:3.15cqw}
        .accept{height:5.35cqh;font-size:3.83cqw}.name,.speech{font-size:3.95cqw}
@@ -47,6 +67,7 @@ const storefront=(()=>{
       <div class="props">${['furniture/1','breads/signature/9','ingredients/4','breads/signature/5'].map(picture).join('')}</div>
       <div class="canopy">${'<i></i>'.repeat(13)}</div><div class="motes">${'<i></i>'.repeat(9)}</div>
       <button class="character"><span class="speech"></span><img class="hero" alt=""></button>
+      <span class="payout" role="status" aria-live="polite"></span>
       <button class="name"><svg viewBox="0 0 24 24"><path d="M12 22 3.2 13.3C-4.1 6 5.6-2.4 12 5.4 18.4-2.4 28.1 6 20.8 13.3Z"/></svg><span></span></button>
      </section>
      <section class="orders"><button class="heading"></button><div class="tickets"></div></section>
@@ -132,5 +153,5 @@ const storefront=(()=>{
      if(o.state==='ACCEPTED')update(find('.tickets').children[k].lastElementChild,$('cozySlots').children[k].lastElementChild.textContent)
    })
  }
- return {init,draw,visitor}
+ return {init,draw,visitor,payout}
 })()

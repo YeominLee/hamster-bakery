@@ -1,8 +1,9 @@
 const previewArt = (() => {
   const files = window.v50Files || {}
   let result, skin, images = {}
-  function finish(job, amount) {
-    result = {skin:s.skin, recipe:job.i, amount, until:Date.now()+1150}
+  function finish(job, paid) {
+    result = {skin:s.skin, recipe:job.i, until:Date.now()+1150}
+    if(paid)storefront.payout(paid)
   }
   function portrait(fallback) {
     const changed=skin!==s.skin
@@ -27,9 +28,6 @@ const previewArt = (() => {
     const state = s.job ? 'baking' : result ? 'celebrate' : 'idle'
     const button = $('bake')
     if (button.dataset.phase !== state) button.dataset.phase = state
-    const reward = $('batchReward')
-    const label = result?.amount ? '+'+fmt(result.amount) : ''
-    if (reward.textContent !== label) reward.textContent = label
     const image = images[state]
     return image?.naturalWidth ? image.src : fallback
   }

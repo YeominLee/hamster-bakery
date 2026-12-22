@@ -93,9 +93,11 @@ const growth=(()=>{
   el.hidden=false
   noticeTimer=setTimeout(()=>{el.hidden=true},2600)
  }
- function sale(){
-  const base=saleValue()
-  const amount=power(3)?s.stock[0]*price(0)*[0,8,12,16][power(3)]:base*[0,3,5,7][power(8)]
+ function sale(batch){
+  const base=batch?batch.qty*price(batch.i):saleValue()
+  const croissants=batch?(batch.i===0?batch.qty:0):s.stock[0]
+  const baker=batch?.baker??s.skin
+  const amount=power(3,baker)?croissants*price(0)*[0,8,12,16][power(3,baker)]:base*[0,3,5,7][power(8,baker)]
   return Math.min(LIMIT,base+Math.floor(amount/100))
  }
  function ingredients(need){
