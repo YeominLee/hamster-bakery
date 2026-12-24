@@ -93,7 +93,18 @@ const friendAlbum = (() => {
        node('span','',tr('친밀도','Bond','Дружба')+' '+(s.path.bond[id]||0)+'/30'))
       const meter=node('progress','bioProgress')
       meter.max=goal||1;meter.value=goal?xp:1;meter.setAttribute('aria-label','XP')
-      body.append(line,meter,node('div','bioQuote','“'+growth.message(id)+'”'))
+      body.append(node('div','bioQuote','“'+memories.recall(id)+'”'))
+      const actions=node('div','bondActions')
+      const cuddle=node('button','',tr('쓰다듬기','Pet','Погладить'))
+      cuddle.onclick=()=>{
+       if(id===0&&s.skin===0)act(memories.pet)
+       portrait.src=window.v50Files['hamsters/'+id+'/celebrate']
+       body.querySelector('.bioQuote').textContent=tr('네 손은 참 따뜻해!','Your hands are so warm!','У тебя такие тёплые руки!')
+       setTimeout(()=>{if(portrait.isConnected)portrait.src=regalia.src(id)},1500)
+      }
+      const album=node('button','',tr('추억 보기','Memories','Воспоминания'))
+      album.onclick=()=>{panel.close();home.navigate('collect',6)}
+      actions.append(cuddle,album);body.append(actions,line,meter)
     }else{
       const met=ready(s,r)
       body.append(node('strong','',r.labels[li()]+' · '+(met?r.target:Math.min(r.count(s),r.target))+' / '+r.target),
@@ -130,7 +141,13 @@ const friendAlbum = (() => {
     const story=node('details','friendStory')
     const f=cozyCast.read(id,li())
     story.append(node('summary','',tr('친구 이야기','Baker’s story','История друга')),node('p','',f.story))
+    if(owned){
+     const info=node('details','letter')
+     info.append(node('summary','',tr('성장과 능력','Growth & skills','Рост и навыки')),passive,body.querySelector('.bioHint'))
+     body.append(info)
+    }
     body.append(select,story)
+    if(id===0)memories.mail(body)
     panel.replaceChildren(close,top,body)
     if(!panel.open)panel.showModal()
   }

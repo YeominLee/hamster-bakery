@@ -1,0 +1,188 @@
+// A bake is stored as a short recipe, never a screenshot or translated HTML.
+const bakebook=(()=>{
+ const tr=(...a)=>a[li()]
+ const src=id=>'assets/renewal/'+id+'.webp'
+ const clamp=(n,l,h)=>Math.max(l,Math.min(h,Math.round(n)))
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)?
+  [clamp(p[0],70,290),clamp(p[1],62,284)]:null
+ const cleanMarks=marks=>Array.isArray(marks)?marks.slice(0,10).map(point).filter(Boolean):[]
+ const slot=r=>r.card>=7?r.card+3:r.i
+ const count=bits=>[1,2,4,8].filter(bit=>bits&bit).length
+ const steps=()=>[t('stage1'),tr('발효','Proof','Расстойка'),tr('불 조절','Heat','Нагрев'),tr('토핑','Finish','Декор')]
+ function restore(rows){
+  const book={}
+  for(let k=0;k<14;k++){
+   const a=rows?.[k]
+   if(!a||!Number.isInteger(a.i)||a.i<0||a.i>=10||!Number.isInteger(a.card)||a.card< -1||a.card>10||
+     slot(a)!==k||typeof a.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(a.date))continue
+   book[k]={i:a.i,card:a.card,date:a.date,baker:int(a.baker,0,15),top:int(a.top,-1,2),
+    flavor:int(a.flavor,-1,7),grade:int(a.grade,0,2),marks:cleanMarks(a.marks),drop:point(a.drop),
+    bits:int(a.bits,0,15),best:int(a.best,0,4),times:int(a.times,1,99999)}
+  }
+  return book
+ }
+ function current(){
+  const d=s.fest.batch
+  return {i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
+   marks:cleanMarks(d.marks),drop:point(d.drop),grade:d.grade,bits:(d.beats===2?1:0)|(d.proof?2:0)|(s.fest.heat===2?4:0)|(d.onTime?8:0)}
+ }
+ function record(){
+  if(activeSignature())return
+  const r=current(),k=slot(r),old=s.memories.book[k]
+  r.best=Math.max(old?.best||0,count(r.bits))
+  r.times=Math.min(99999,(old?.times||0)+1)
+  s.memories.book[k]=r
+ }
+ function base(r){
+  if(r.i===7&&r.marks.length)return src('cookie')
+  if(r.i===9&&r.marks.length)return src('shortcake')
+  return r.i===0&&r.flavor===5?src('choco'):BREAD_ART[r.i]
+ }
+ function print(r,product){
+  const frame=node('span','keptPastry')
+  const image=artImage(product||base(r))
+  image.className='keptBase'
+  image.onerror=()=>{
+   image.onerror=null
+   if(image.getAttribute('src')!==BREAD_ART[r.i])image.src=BREAD_ART[r.i]
+  }
+  frame.append(image)
+  const add=(id,x,y,w,cls)=>{
+   const img=itemArt('ingredients',id);img.className=cls;img.onerror=()=>img.remove()
+   Object.assign(img.style,{left:x/3.6+'%',top:y/3.6+'%',width:w/3.6+'%'})
+   frame.append(img)
+  }
+  if(!product&&[7,9].includes(r.i))for(const [x,y] of r.marks){
+   const cake=r.i===9,scale=cake?1.17:1.33
+   add(cake?4:5,180+(x-180)*scale,180+(y-180)*scale,cake?64:43,'keptMark')
+  }
+  if(r.top>=0){
+   const [x,y]=r.drop||[178,124]
+   add([7,4,5][r.top],x,y,65,'icingDrop')
+  }
+  return frame
+ }
+ function plate(st){
+  const art=$('workArt'),prior=art.querySelector('.keptPastry')
+  const pin=$('workshop').querySelector('.pinBake')
+  if(st!==5||!$('lesson').hidden)pin?.remove()
+  if(st<4){prior?.remove();return}
+  const r=current(),product=activeSignature()?$('finishedPic').getAttribute('href'):''
+  const key=JSON.stringify([r,product])
+  if(st===5&&!product&&$('lesson').hidden){
+   const saved=s.memories.book[slot(r)]
+   if(saved&&(!pin||pin.dataset.key!==key)){
+    pin?.remove()
+    const choice=pinButton(saved);choice.dataset.key=key
+    $('repeatBake').before(choice)
+   }
+  }
+  if(prior?.dataset.key===key)return
+  const frame=print(r,product)
+  frame.dataset.key=key
+  prior?.remove();art.append(frame)
+ }
+ function scorecard(r){
+  const el=node('div','craftScore')
+  steps().forEach((label,i)=>{
+   const earned=r.bits&(1<<i)
+   const chip=node('span',earned?'earned':'',(earned?'✓ ':'')+label)
+   el.append(chip)
+  })
+  return el
+ }
+ const title=r=>tastingMenu.label(r.card)||((r.flavor>=0?iname(r.flavor)+' ':'')+name(RECIPES[r.i]))
+ function pinButton(r,close){
+  const b=node('button','pinBake')
+  function update(){
+   const chosen=s.memories.display===slot(r)
+   b.textContent=chosen?tr('기본 진열로 돌아가기','Restore original display','Вернуть витрину'):tr('내 빵집에 진열하기','Display in my bakery','Поставить на витрину')
+   b.setAttribute('aria-pressed',String(chosen))
+  }
+  b.onclick=()=>{
+   if(s.memories.book[slot(r)]!==r)return
+   act(()=>{s.memories.display=s.memories.display===slot(r)?-1:slot(r)})
+   close?.();home.navigate('bakery')
+  }
+  update();return b
+ }
+ function showcase(root){
+  const selected=s.memories.book[s.memories.display],stand=root.querySelector('.displayBake')
+  const key=JSON.stringify([selected,lang])
+  if(stand.dataset.recipe===key)return
+  stand.dataset.recipe=key
+  stand.hidden=!selected
+  root.querySelector('.props img:nth-child(2)').hidden=!!selected
+  stand.replaceChildren()
+  if(selected){
+   stand.append(print(selected))
+   stand.ariaLabel=title(selected)+' · '+tr('앨범 보기','Open album','Открыть альбом')
+   stand.onclick=()=>home.navigate('collect',6)
+  }
+ }
+ function album(host){
+  const rows=Object.values(s.memories.book).sort((a,b)=>b.date.localeCompare(a.date))
+  if(!rows.length)return
+  const shelf=node('section','bakeShelf')
+  const h=node('h3','',tr('함께 구운 빵','Our bakes','Мы испекли')+' · '+rows.length+'/14')
+  const grid=node('div','bakeGrid')
+  for(const r of rows){
+   const b=node('button','bakePrint')
+   b.append(print(r),node('b','',title(r)),node('small','',tr('최고 ','Best ','Лучший ')+r.best+'/4'))
+   b.onclick=()=>{
+    const viewer=node('dialog','bakeViewer'),close=node('button','quiet',tr('닫기','Close','Закрыть'))
+    const label=node('h3','',title(r))
+    const byline=growth.nickname(r.baker)+' · '+r.date+' · ×'+r.times
+    viewer.setAttribute('aria-label',title(r))
+    viewer.append(label,node('small','',byline),print(r),scorecard(r),pinButton(r,()=>viewer.close()),close)
+    close.onclick=()=>viewer.close()
+    viewer.onclose=()=>viewer.remove()
+    document.body.append(viewer);viewer.showModal()
+   }
+   if(s.memories.display===slot(r))b.append(node('strong','onDisplay',tr('진열 중','On display','На витрине')))
+   grid.append(b)
+  }
+  shelf.append(h,grid);host.append(shelf)
+ }
+ function clearReceipt(){
+  $('celebrate').classList.remove('breadReceipt')
+  $('celebrate').querySelectorAll('.receiptBody,.receiptNext').forEach(e=>e.remove())
+ }
+ function receipt(o,earned,details){
+  if(!$('lesson').hidden)return
+  const modal=$('celebrate'),r=current(),saved=s.memories.book[slot(r)]
+  modal.classList.add('breadReceipt')
+  if(modal.dataset.effect!=='fever'){
+   if(count(r.bits)===4)set('celebrateTitle',tr('네 기술 모두 성공!','All four mastered!','Все четыре готовы!'))
+   else if(r.grade===2)set('celebrateTitle',tr('불 조절과 토핑 성공!','Perfect heat & topping!','Нагрев и декор удались!'))
+  }
+  $('celebrateIcon').append(print(r))
+  const line=$('celebrateText')
+  line.replaceChildren()
+  const guest=storefront.visitor(o)
+  const words=(o.story||guest.name+' · '+tr('잘 먹을게요!','Thank you!','Спасибо!')).split('\n')
+  line.append(node('b','',words.shift()))
+  for(const [j,word] of words.entries())line.append(node('span',j?'returnLine':'',word))
+  const body=node('div','receiptBody')
+  const summary=node('div','payLine')
+  summary.append(node('b','',bakerPath.dish(o)+' × '+o.qty),node('strong','','+'+fmt(earned)+' G'))
+  body.append(summary)
+  const milestone=memories.milestone(s.orders)
+  if(milestone)body.append(node('strong','receiptGift',milestone))
+  body.append(scorecard(r))
+  const label=saved?.times===1?tr('앨범에 저장','In album','В альбоме'):
+   tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
+  const note=node('details','receiptDetails')
+  note.append(node('summary','',tr('제빵 기술 ','Skills ','Навыки ')+count(r.bits)+'/4 · '+label+' · '+tr('정산','Details','Итоги')),
+   node('div','',[...details,$('feverLabel').textContent,tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
+  body.append(note);line.after(body)
+  const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
+  next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
+  $('celebrateClose').before(next)
+  set('celebrateClose',tr('완성한 빵 보기','See my bake','Моя выпечка'))
+  const card=modal.querySelector('.celebrate-card')
+  card.scrollTop=0
+  next.focus({preventScroll:true})
+ }
+ return {restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src}
+})()

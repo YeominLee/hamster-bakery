@@ -52,8 +52,8 @@ const cozyUI=(()=>{
    $('journeyLinks').prepend(open)
    for(const [idx,k] of ['coin','croissant'].entries())$('stats').children[idx].prepend(art('icons/'+k))
    const visits=node('div','villageLinks')
-   visits.append(button('',()=>home.navigate('contest')),button('',()=>home.navigate('finance')))
-   $('attic').prepend(visits)
+   visits.append(button('',()=>home.navigate('contest')))
+   $('journeyLinks').append(visits)
  }
  function drawBoard(){
    if([0,1].some(k=>!RECIPES[s.orderRecipe[k]]||!s.orderQty[k])){
@@ -61,30 +61,34 @@ const cozyUI=(()=>{
      $('cozySlots').replaceChildren()
      return
    }
-   const orders=[order(0),order(1)]
-   const key=JSON.stringify([lang,s.skin,s.tools[2],growth.power(9),s.path.flavor,orders.map(o=>[o.id,o.state,o.i,o.qty,o.type])])
+   const slots=tastingMenu.front(),orders=slots.map(k=>order(k))
+   const key=JSON.stringify([lang,s.skin,s.tools[2],growth.power(9),s.path.flavor,orders.map(o=>[o.id,o.state,o.i,o.qty,o.type,o.card,o.regular])])
    if(boardKey!==key){
      boardKey=key
      set('cozyHeading',tr('오늘의 주문','Today’s orders','Заказы на сегодня'))
      set('showOrders',tr('전체 주문 ›','All orders ›','Все заказы ›'))
      set('fastOrders',tr('전체 주문','Orders','Заказы'))
-     $('cozySlots').replaceChildren(...orders.map((o,k)=>{
-       const customer=storefront.visitor(o),waiting=o.state==='WAITING'
+     $('cozySlots').replaceChildren(...orders.map((o,index)=>{
+       const k=slots[index],customer=storefront.visitor(o),waiting=o.state==='WAITING'
        const card=node('article','cozyTicket')
        const intro=node('div','visitor')
        intro.append(art('customers/'+customer.id),node('small','',customer.line))
        const dish=node('div','ticketDish')
-       dish.append(art('breads/'+o.i),node('strong','',bakerPath.dish(o)+' × '+o.qty))
+       dish.append(bakerPath.dishArt(o),node('strong','',bakerPath.dish(o)+' × '+o.qty))
        const action=button('',()=>{
          if(s.orderIds[k]!==o.id)return
-         if(waiting){
-           act(()=>acceptOrder(k,o.id))
-           return
-         }
+         let bake=false
+         act(()=>{
+           if(waiting&&!acceptOrder(k,o.id))return
+           if(s.orderState[k]!=='ACCEPTED'||o.card<7&&s.stock[o.i]>=o.qty)return
+           const busy=s.kitchenRecipe>=0&&s.kitchenStage<5
+           bake=busy?s.activeOrder===k&&s.kitchenOrderId===o.id:initKitchen(o.i,k)
+         })
+         if(bake)return home.navigate('orders',1)
          home.navigate('orders')
          requestAnimationFrame(()=>$('orderList').children[k]?.scrollIntoView({block:'center'}))
        },'buy')
-       if(waiting)action.textContent=tr('수락','Accept','Принять')+' · '+Math.ceil(orderLimit(k,o.id)/1000)+tr('초','s',' с')
+       if(waiting)action.textContent=tr('주문 받기','Accept','Принять')
        card.append(intro,dish,action)
        return card
      }))
@@ -93,7 +97,7 @@ const cozyUI=(()=>{
      if(o.state!=='ACCEPTED')return
      const seconds=Math.ceil(o.remain/1000)
      const btn=$('cozySlots').children[k].lastElementChild
-     const text=tr('주문 보기','View','Открыть')+' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+     const text=tr('주문 보기','View','Открыть')+(s.calm[k]?'':' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'))
      if(btn.textContent!==text)btn.textContent=text
    })
  }
@@ -143,10 +147,10 @@ const cozyUI=(()=>{
    }
    storefront.draw(tab==='bakery'&&n===0)
    if(tab==='collect'&&n===5)drawCloset()
-   if(tab==='attic'){
-     const [cups,business]=document.querySelectorAll('.villageLinks button')
+   if(tab==='bakery'){
+     const [cups]=document.querySelectorAll('.villageLinks button')
      cups.textContent=tr('대회와 랭킹','Cups & ranks','Турниры и рейтинг')
-     business.textContent=tr('빵집 경영','Business','Бизнес')
+
    }
  }
  return {init,draw}

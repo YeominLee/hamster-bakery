@@ -1,7 +1,7 @@
 const coach=(()=>{
  const tr=(...a)=>a[li()]
  const awards=[20,60,30,20,20]
- const ids=['bakery','orders','attic','contest','finance']
+ const ids=['bakery','orders','attic','contest','collect']
  let stage=-1,sub=0,target=null,action=null,player=null,earned=0,notice=''
  function clear(){
   target?.classList.remove('guided')
@@ -83,9 +83,9 @@ const coach=(()=>{
    const words=[
     tr('빵집으로 돌아가세요.','Go to Bakery.','В пекарню.'),
     tr('주문에서 손님의 빵을 만들어 봐요.','Open Orders to bake for a customer.','Откройте заказы.'),
-    tr('마을의 다락방에 가구를 놓아 봐요.','Place furniture in the village attic.','Расставьте мебель в мансарде в деревне.'),
+    tr('내 방에 가구를 놓아 봐요.','Place furniture in your room.','Расставьте мебель в комнате.'),
     tr('대회에서 메달과 순위를 확인해요.','Open Cups for medals and ranks.','Откройте кубки.'),
-    tr('경영에서 가게 수익을 확인해요.','Open Business to review income.','Откройте бизнес.')
+    tr('앨범에서 손님들을 만나요.','Meet visitors in Album.','Откройте альбом гостей.')
    ][stage]
    if(stage===0)return point($('dock').children[0],words)
    return next(tr('이동','Open','Перейти'),words,()=>home.navigate(id,stage===1&&s.kitchenRecipe>=0&&s.kitchenStage<5?1:0))
@@ -98,11 +98,11 @@ const coach=(()=>{
   }
   if(stage===1){
    if(page!=='orders:1'){
-    if(s.kitchenStage===4||s.job?.mode==='special'||s.activeOrder>=0&&s.kitchenStage<5)return point('#nextPage',tr('작업대로 이동해요.','Go to the workbench.','Перейдите к тесту.'))
-    if(!s.orderState.includes('ACCEPTED'))return point('#orderList .acceptOrder',tr('수락하면 시간이 시작돼요.','Accept to start the timer.','Примите заказ, чтобы запустить таймер.'))
+    if(s.kitchenStage===4||s.job?.mode==='special'||s.activeOrder>=0&&s.kitchenStage<5)return point('#forwardDot',tr('작업대로 이동해요.','Go to the workbench.','Перейдите к тесту.'))
+    if(!s.orderState.includes('ACCEPTED'))return point('#orderList .acceptOrder',tr('여유롭게 받으면 시간 제한이 없어요.','Choose No timer to take your time.','Выберите «Без таймера».'))
     return point('#orderList .quiet:not(.acceptOrder):not(:disabled)',tr('첫 주문을 선택해요. 수제 납품은 추가 골드를 줘요.','Select an order for extra handmade pay.','Выберите заказ. За ручную работу платят больше.'))
    }
-   if(s.kitchenRecipe<0||s.kitchenStage===5)return point('#prevPage',tr('주문을 골라 볼까요?','Choose an order.','Выберите заказ.'))
+   if(s.kitchenRecipe<0||s.kitchenStage===5)return point('#backDot',tr('주문을 골라 볼까요?','Choose an order.','Выберите заказ.'))
    if(s.kitchenStage===0){
     const need=kitchenNeeds(),i=need.findIndex((n,j)=>s.mix[j]<n)
     if(s.mix.some((n,j)=>n>need[j]))return point('#undoMix',s.mixHistory.length?tr('마지막 재료를 하나 빼요.','Undo the last ingredient.','Отмените последний ингредиент.'):tr('초과 재료를 하나 빼요.','Remove an extra ingredient.','Уберите лишний ингредиент.'))
@@ -122,12 +122,11 @@ const coach=(()=>{
    return next(tr('배치 완료','Done','Готово'),tr('집을 확장하면 자리가 늘어요. 도감에서 목표 달성 후 골드로 햄찌를 열어요.','Expand for more spots. Album bakers require a goal and gold.','Расширяйте дом. Для хомячков нужны цель и золото.'),()=>complete(2))
   }
   if(stage===3){
-   if(page==='contest:0')return point('#nextPage',tr('대회 조건을 살펴보고 순위로 넘겨요.','Check entry conditions, then open ranks.','Проверьте условия и откройте рейтинг.'))
+   if(page==='contest:0')return point('#forwardDot',tr('대회 조건을 살펴보고 순위로 넘겨요.','Check entry conditions, then open ranks.','Проверьте условия и откройте рейтинг.'))
    return next(tr('확인','Got it','Понятно'),tr('트로피와 순위는 여기서 확인해요. 새 메달에 상금이 있어요.','Check trophies and ranks here. New medals earn prizes.','Здесь кубки и рейтинг. Медали дают награды.'),()=>complete(3))
   }
-  if(page==='finance:0')return point('#nextPage',tr('순수익을 확인하고 부동산으로 넘겨요.','Review net income, then open properties.','Проверьте доход и откройте недвижимость.'))
-  if(page==='finance:1')return point('#nextPage',tr('부동산은 임대 수익이 있어요. 증권 화면도 살펴봐요.','Property earns rent. Next, see stocks.','Недвижимость даёт ренту. Теперь акции.'))
-  next(tr('수료하기','Finish','Завершить'),tr('주가는 변동돼요. 기업은 마을에서, 전시실은 옷장에서 찾아보세요.','Prices vary. Find companies in Village and the gallery in Closet.','Цены меняются. Компании ищите в деревне, галерею — в разделе «Наряды».'),()=>complete(4))
+  if(page!=='collect:4')return next(tr('손님 수첩','Guests','Гости'),tr('손님이 좋아하는 빵을 찾아봐요.','Find a favourite bread.','Найдите любимый хлеб.'),()=>home.navigate('collect',4))
+  next(tr('수료하기','Finish','Завершить'),tr('다음 방문에도 좋아하는 빵을 기억해요.','Remember their favourites for next time.','Запомните их любимую выпечку.'),()=>complete(4))
  }
  function run(){const fn=action;action=null;if(fn){fn();render()}}
  return {intro,stop,start,refresh,run,began,baked,decorated,delivery}

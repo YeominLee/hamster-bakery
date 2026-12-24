@@ -8,7 +8,7 @@ const festival=(()=>{
   ['황금 손길','Golden touch','Золотые руки'],['새벽의 단골','Early bird','Ранняя пташка'],
   ['일곱 빛깔 파티셰','Seven-star pâtissier','Кондитер семи звёзд'],['햄찌의 단짝','Baker’s best friend','Лучший друг']
  ]
- const batch=()=>({start:0,beats:0,cycle:-1,rise:0,proof:false,secret:false,temp:0,grade:-1,extra:0,found:false})
+ const batch=()=>({marks:[],start:0,beats:0,cycle:-1,rise:0,proof:false,secret:false,temp:0,grade:-1,extra:0,found:false})
  const fresh=()=>({tickets:0,festivalDay:false,title:-1,trim:false,gift:0,heat:0,chain:0,fever:0,batch:batch()})
  function restore(a,b){
   const v=a.fest||{}
@@ -23,11 +23,12 @@ const festival=(()=>{
     d.beats=int(q.beats,0,2)
     d.cycle=Number.isInteger(q.cycle)?int(q.cycle,-1,1e8):-1
    }
-   if(b.kitchenStage>=2)d.rise=int(q.rise,0,Date.now())
+   if(b.kitchenStage>=2){d.rise=int(q.rise,0,Date.now());d.marks=bakebook.cleanMarks(q.marks)}
    if(b.kitchenStage>=3){d.proof=q.proof===true;d.temp=int(q.temp,0,300)}
    if(b.kitchenStage===5&&Number.isInteger(q.grade)){
-    d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
+    d.topping=Number.isInteger(q.topping)?int(q.topping,-1,2):-1;d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
     d.earnedXP=int(q.earnedXP,0,11)
+    d.onTime=q.onTime===true;d.drop=bakebook.point(q.drop)
    }
   }
   return b
@@ -194,12 +195,22 @@ const festival=(()=>{
   const next=s.fest.heat!==2?tr('다음엔 초록 구간에서 불 조절!','Tap in green next time!','Ловите зелёную зону!'):
    !perfect?tr('다음엔 토핑을 시간 안에 맞혀요!','Match the topping on time!','Успейте выбрать декор!'):''
   const lines=[
+   o.story,memories.milestone(s.orders),
    bakerPath.dish(o)+' × '+o.qty+' · +'+fmt(earned)+' G',
    tr('기본 ','Base ','База ')+fmt(o.reward)+tr(' + 보너스 ',' + bonus ',' + бонус ')+fmt(earned-o.reward)+' G',
    tip&&tr('VIP 팁 포함 ','Includes VIP tip ','Включая чаевые VIP ')+fmt(tip)+' G',
    [skilled&&bakerPath.badge(o.i),quality(!skilled)].filter(Boolean).join(' · '),next
   ]
   showCelebrate(perfect?'🏆':'🥐',title,lines.filter(Boolean).join('\n'),hot?'fever':skilled?'perfect':'')
+   if(!$('celebrate').hidden){
+    const portrait=itemArt('customers',storefront.visitor(o).id)
+    portrait.loading='eager'
+    portrait.className='deliveryGuest'
+    $('celebrateIcon').replaceChildren(portrait)
+    drawChain()
+    bakebook.receipt(o,earned,lines.slice(3))
+    home.offerInstall()
+   }
  }
  function timing(now){
   const box=$('timingZone'),d=s.fest.batch
@@ -245,11 +256,15 @@ const festival=(()=>{
  function finishPanel(){
   const panel=$('finishChoices'),ready=s.kitchenReadyAt
   panel.hidden=s.kitchenStage!==4
+  const key=lang+':'+ready
+  if(!panel.hidden&&panel.dataset.key===key&&panel.childElementCount)return
+  panel.dataset.key=key
   panel.replaceChildren()
   if(panel.hidden)return
   toppings.forEach((key,i)=>{
    const b=node('button','quiet',t(key))
-   b.onclick=()=>act(()=>{if(s.kitchenReadyAt===ready)finishWork(Date.now(),i)})
+   b.onclick=e=>act(()=>{if(s.kitchenReadyAt===ready)finishWork(Date.now(),i,e?.drop)})
+   workbench.topping(b,i)
    panel.append(b)
   })
  }

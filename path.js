@@ -54,7 +54,7 @@ const bakerPath=(()=>{
  }
  function details(i){
   if(i===0&&!s.workers)return tr('초대 비용 ','Cost ','Цена ')+fmt(workerCost())+' G'+(funds(workerCost())?' · '+short(workerCost()):'')
-  if(i===4&&s.home.level<2)return funds(800)?short(800):'800 G'
+  if(i===4&&s.home.level<2)return funds(memories.roomCost())?short(memories.roomCost()):fmt(memories.roomCost())+' G'
   if(i===5&&s.unlockedSkins.length===1)return tr('첫 목표 · 주문 ','First goal · Orders ','Заказы ')+Math.min(5,s.orders)+'/5 · '+fmt(Math.min(s.gold,1000))+'/1,000 G'
   return Math.min(progress(i),targets[i])+'/'+targets[i]
  }
@@ -63,7 +63,7 @@ const bakerPath=(()=>{
   document.body.classList.toggle('inAttic',tab==='attic')
   document.body.classList.toggle('inBakery',tab==='bakery'&&!$('bakery').classList.contains('subpage'))
   if(tab==='attic'){
-   const amt=800*s.home.level
+   const amt=memories.roomCost()
    set('roomBudget',s.home.level<3&&funds(amt)?short(amt):'')
    const points=s.path.bond[s.skin]||0
    set('bondLabel',tr('친밀도 ','Bond ','Дружба ')+points+'/30 · '+tr('수제','Craft','Вручную')+' +'+Math.floor(points/10)*5+'%')
@@ -119,6 +119,7 @@ const bakerPath=(()=>{
   area.append(pet)
   pet.onclick=()=>{
    if(ham.dataset.play)return
+   if(s.skin===0)act(memories.pet)
    ham.dataset.play='yes';ham.dataset.bond=String(Math.floor((s.path.bond[s.skin]||0)/10))
    const reward=window.v50Files['hamsters/'+s.skin+'/celebrate']
    const idle=ham.src
@@ -130,7 +131,7 @@ const bakerPath=(()=>{
  }
  // Only fresh handmade VIP orders earn a tip. No penalty on expiry.
  function tip(slot,now){
-  if(s.orderKind[slot]!==2||s.orderState[slot]!=='ACCEPTED'||s.orderDue[slot]<=now)return 0
+  if(s.orderKind[slot]!==2||s.orderState[slot]!=='ACCEPTED'||!s.calm[slot]&&s.orderDue[slot]<=now)return 0
   return Math.max(0,Math.ceil((s.acceptedAt[slot]+45000-now)/1000))
  }
  const tipGold=o=>Math.round(o.reward*.5)
@@ -153,6 +154,7 @@ const bakerPath=(()=>{
   }
   btn.id='cupRoute';card.prepend(btn)
  }
+ const techniques=['roll','cut','twist','fold','circle','hold','circle','dot','grid','dot']
  function motion(){
   if(s.kitchenRecipe<0||s.kitchenStage<1||s.kitchenStage>2)return ''
   if(s.kitchenStage===1)return tr('그림을 좌우로 밀어 반죽하거나 버튼을 눌러요.','Swipe across the dough or tap.','Проведите по тесту или нажмите.')
@@ -160,6 +162,12 @@ const bakerPath=(()=>{
   const verbs=[
    ['말기','Roll','Свернуть'],['칼집 내기','Score','Надрезать'],['꼬기','Twist','Скрутить'],['접기','Fold','Сложить'],['글레이즈','Glaze','Глазурь'],['크림 짜기','Pipe','Крем'],['고리 만들기','Shape ring','Кольцо'],['칩 얹기','Add chips','Посыпать'],['격자 엮기','Weave','Сплести'],['딸기 얹기','Add berries','Ягоды']
   ]
+  const special={
+   dot:tr('그림을 톡톡 눌러 올려요','Tap the picture to decorate','Касайтесь рисунка для украшения'),
+   hold:tr('꾹 눌렀다 떼어 크림을 짜요','Hold and release to pipe cream','Зажмите и отпустите для крема'),
+   circle:tr('그림에 동그라미를 그려요','Trace a circle on the picture','Нарисуйте круг на картинке')
+  }[techniques[s.kitchenRecipe]]
+  if(special)return tr(...verbs[s.kitchenRecipe])+' · '+special
   return tr(...verbs[s.kitchenRecipe])+' · '+(trainingBatch()?'↔':cue())+' '+(trainingBatch()?tr('밀거나 눌러요','Swipe or tap','Проведите или нажмите'):tr('밀면 2칸 · 버튼 1칸','Swipe +2 · Tap +1','Жест +2 · Кнопка +1'))
  }
  function track(){
@@ -177,19 +185,48 @@ const bakerPath=(()=>{
   let start=null
   art.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||![1,2].includes(s.kitchenStage)||s.job)return
-   start={id:e.pointerId,x:e.clientX,y:e.clientY,stage:s.kitchenStage}
+   const box=art.getBoundingClientRect()
+   start={id:e.pointerId,x:e.clientX,y:e.clientY,threshold:Math.max(40,box.width*.23),direction:0,batch:s.fest.batch,stage:s.kitchenStage,time:performance.now(),arc:0,cx:box.left+box.width/2,cy:box.top+box.height/2}
    art.setPointerCapture(e.pointerId)
+  })
+  art.addEventListener('pointermove',e=>{
+   const a=start
+   if(!a||a.id!==e.pointerId||a.batch!==s.fest.batch||s.kitchenStage!==a.stage)return
+   if(a.stage===1){
+    // One push per change of direction. A long push never repeats on release.
+    const dx=e.clientX-a.x,dy=e.clientY-a.y,dir=Math.sign(dx)
+    if(dir===a.direction){a.x=e.clientX;a.y=e.clientY;return}
+    if(Math.abs(dx)<a.threshold||Math.abs(dx)<=Math.abs(dy))return
+    a.x=e.clientX;a.y=e.clientY;a.direction=dir
+    act(kitchenAction)
+    return
+   }
+   if(a.stage!==2||techniques[s.kitchenRecipe]!=='circle')return
+   const x=e.clientX-a.cx,y=e.clientY-a.cy
+   if(Math.hypot(x,y)<18){a.angle=undefined;return}
+   const angle=Math.atan2(y,x)
+   if(a.angle!==undefined){
+    const diff=angle-a.angle
+    a.turn=(a.turn||0)+Math.atan2(Math.sin(diff),Math.cos(diff))
+    a.arc=Math.abs(a.turn)
+   }
+   a.angle=angle
   })
   art.addEventListener('pointercancel',()=>start=null)
   art.addEventListener('pointerup',e=>{
    if(!start||start.id!==e.pointerId)return
    const a=start;start=null
-   if(s.kitchenStage!==a.stage||s.job||a.stage===2&&s.kitchenHits>=shapeGoal())return
+   if(s.kitchenStage!==a.stage||a.batch!==s.fest.batch||s.job||a.stage===2&&s.kitchenHits>=shapeGoal())return
 
-   if(stroke(e.clientX-a.x,e.clientY-a.y)){
-    act(()=>{if(a.stage===2&&!trainingBatch()&&s.kitchenHits+1<shapeGoal())s.kitchenHits++;kitchenAction()});sound('tap')
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{scale:'.96'},{scale:'1'}],{duration:210})
-   }
+   const dx=e.clientX-a.x,dy=e.clientY-a.y
+   const technique=a.stage===2?techniques[s.kitchenRecipe]:''
+   const length=Math.hypot(dx,dy)
+   const precise=technique==='dot'?length<16:technique==='hold'?length<22&&performance.now()-a.time>=350:technique==='circle'?a.arc>3.5:false
+   if(a.stage===1&&a.direction!==0)return
+   if(precise||stroke(dx,dy)){
+    act(()=>{workbench.stamp(e);if(a.stage===2&&!trainingBatch()&&s.kitchenHits+1<shapeGoal())s.kitchenHits++;kitchenAction()});sound('tap')
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{scale:'.98'},{scale:'1'}],{duration:210})
+   }else workbench.hint(technique)
   })
  }
  const milestones=[0,1,5,10,20]
@@ -225,7 +262,7 @@ const bakerPath=(()=>{
   }else msg('decorDone')
   return true
  }
- const special=o=>tier()>0&&o.id%10===8
+ const special=o=>!(o.card>=0)&&tier()>0&&o.id%10===8
  // The first three indices also identify pre-P2 guests in saved orders.
  const customers=[
   {title:['일반 손님','Visitor','Гость'],line:['따뜻할 때 먹고 싶어요.','I love it warm.','Люблю тёплую выпечку.'],bread:[0,3],qty:3,seconds:90,pay:1},
@@ -239,8 +276,11 @@ const bakerPath=(()=>{
  function customer(kind){return customers[kind]}
  function guestBook(){
   const book=$('guestAlbum')
-  if(book.lang===lang)return
+  const marker=JSON.stringify(s.memories.visits);if(book.lang===lang&&book.dataset.marker===marker)return;book.dataset.marker=marker
   book.lang=lang
+  let tales=$('tales')
+  if(!tales){tales=node('div','');tales.id='tales';book.before(tales)}
+  tales.replaceChildren();memories.history(tales)
   book.replaceChildren(...customers.map((c,id)=>{
    const card=node('article','guestCard')
    const copy=node('div','')
@@ -326,12 +366,21 @@ const bakerPath=(()=>{
   const o=order(k,now),el=row.querySelector('.estimate')
   if(!el)return
   const waiting=o.state==='WAITING'
-  if(waiting)o.remain=orderLimit(k,o.id)
+  if(waiting)o.remain=0
   const amount=quote(o,true,true,!!s.fest.fever||s.fest.chain===2,(waiting?o.type===2:tip(k,now))?tipGold(o):0)
   const line=tr('재고 납품 ','Stock now ','Сейчас ')+fmt(quote(o))+' G · '+tr('완벽 예상 ','Perfect ~','Идеально ~')+fmt(amount)+' G'
   if(el.textContent!==line)el.textContent=line
  }
- function taste(o){return special(o)?flavor():o.i===0&&o.id===1?5:o.i===0&&o.id===2?4:-1}
- function dish(o){const k=taste(o);return (k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
- return {customer,guestBook,guestKind,request,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ function taste(o){return o.card>=0?tastingMenu.taste(o.card):special(o)?flavor():o.i===0&&o.id===1?5:o.i===0&&o.id===2?4:-1}
+ function dishArt(o){
+  const flavor=taste(o)
+  if(o.i===0&&flavor===5)return artImage('assets/renewal/choco.webp')
+  const bread=artImage(BREAD_ART[o.i])
+  if(flavor<0)return bread
+  const group=node('span','flavored')
+  group.append(bread,itemArt('ingredients',flavor))
+  return group
+ }
+ function dish(o){const k=taste(o);return tastingMenu.label(o.card)||(k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
+ return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()

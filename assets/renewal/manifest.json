@@ -1,0 +1,270 @@
+{
+  "assets": [
+    {
+      "id": "bed",
+      "source": "originals/renewal/bed.png",
+      "path": "assets/renewal/bed.webp",
+      "reference": "hamsters/0/idle",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "alpha": true,
+      "hash": "3db1a26b654469707385b3b5ac0b2434cd750306e8158b3e889e5f4f16297a17",
+      "sourceHash": "4c1fc182c21a7f2eea37821e2b05561c636f8f3bc5f7a650d2842ef92ca2cfea",
+      "review": "approved"
+    },
+    {
+      "id": "blink",
+      "source": "originals/renewal/blink.png",
+      "path": "assets/renewal/blink.webp",
+      "reference": "hamsters/0/idle",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "alpha": true,
+      "hash": "6e5396f97e9ea94f38f5c333754a2b17412f38038375acce247fbc93188c04ef",
+      "sourceHash": "175fedc813f2ae8396ac554965c65e063f883f92cd1e72eada6bfb957b7a2366",
+      "review": "approved"
+    },
+    {
+      "id": "choco",
+      "source": "originals/renewal/choco.png",
+      "path": "assets/renewal/choco.webp",
+      "reference": "breads/0",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "alpha": true,
+      "hash": "95c95fcca0169cd0149f2bf7c9c39062cef68463753030aaf35fba55caa2e7e7",
+      "sourceHash": "36f5d0feb08e558abda45364f8e9f06f2ab3186c4ab08392ffb7cbede9145eff",
+      "review": "approved"
+    },
+    {
+      "id": "sofa",
+      "source": "originals/renewal/sofa.png",
+      "path": "assets/renewal/sofa.webp",
+      "reference": "hamsters/0/idle",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "alpha": true,
+      "hash": "c4a46bf1a69b2c8afce9bf8f00f0fb9da1117b56de9b30eeaf878f60e35975e1",
+      "sourceHash": "9d47589f0cb6d620859b8b33fa3cf9630d675a3435642a794f63537d5cbc1e57",
+      "review": "approved"
+    },
+    {
+      "id": "tea",
+      "source": "originals/renewal/tea.png",
+      "path": "assets/renewal/tea.webp",
+      "reference": "hamsters/0/idle",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "alpha": true,
+      "hash": "366ca080e18a0d50fa7355ee4938f9bf8b8fcac77f8c0b5265febdfbfd04c397",
+      "sourceHash": "ff957b9bcb37c406a97ae63583847bd52052225bb8e63a748e60010ef21191b4",
+      "review": "approved"
+    },
+    {
+      "id": "bench",
+      "source": "originals/renewal/bench.png",
+      "path": "assets/renewal/bench.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": false,
+      "hash": "c57aa536a3a3525bfce78761cc9cb1c11b379003dca89cac1814d7c76dcaba84",
+      "sourceHash": "e54264b80986f21bcafaa9aaf4ebaf102085f16d1ab79a71f3fa6f792b8526a2",
+      "review": "approved"
+    },
+    {
+      "id": "dough",
+      "source": "originals/renewal/dough.png",
+      "path": "assets/renewal/dough.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": true,
+      "hash": "0127ec3abd9c5e6bd63f24045ef571dbd6c8b58b7cc910558a911b77b7687228",
+      "sourceHash": "065186950513766fc0b900f80ff5e3f1c6030592940fb336d1c556105be5b8dd",
+      "review": "approved"
+    },
+    {
+      "id": "oven",
+      "source": "originals/renewal/oven.png",
+      "path": "assets/renewal/oven.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": false,
+      "hash": "117a3e7ee77bd1e6c5462e26af09fa3a7bcf0f6c80157629b0f49f187a1769e2",
+      "sourceHash": "894e437f1501e639900f63468eadfe296182915fe5add5c173cb1f56ca9ab47b",
+      "review": "approved"
+    },
+    {
+      "id": "laminated",
+      "source": "originals/renewal/laminated.png",
+      "path": "assets/renewal/laminated.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1261,
+        1247
+      ],
+      "size": [
+        900,
+        890
+      ],
+      "alpha": true,
+      "hash": "3c37e4805efad78cb9d09a4d4bec0f253d29dfa25c8730d9ba0c605fb787134a",
+      "sourceHash": "1175d0955a5a957f61d1a92c2c493d33b57055d70ad8b4425ef5b4cdc3cd0ca6",
+      "review": "approved"
+    },
+    {
+      "id": "cookie",
+      "source": "originals/renewal/cookie.png",
+      "path": "assets/renewal/cookie.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": true,
+      "hash": "57d5a08658734332225ba6c36db22f1cc03776bf38a70ebf06d8d125d214e7fb",
+      "sourceHash": "5f51986f6c83ecf9330b4c4b3c39a5d74f77598317408f967f9377b9d6090fdd",
+      "review": "approved"
+    },
+    {
+      "id": "shortcake",
+      "source": "originals/renewal/shortcake.png",
+      "path": "assets/renewal/shortcake.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": true,
+      "hash": "1f457a8654e9b52edbc82b98ce8513d26ba56f6918de86639f1cc04ba2087ac9",
+      "sourceHash": "39fe6d9338e3f1bc2b69a1fb2637c84c9335788c33dba7d67a9d9c0767a31178",
+      "review": "approved"
+    },
+    {
+      "id": "starter",
+      "source": "originals/renewal/starter.png",
+      "path": "assets/renewal/starter.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": true,
+      "hash": "7e9a94e6f891a3863195daf0c9b13c22a0b8503c8d3970843f6bfd167e54b7b7",
+      "sourceHash": "4ef5cf763ec8e0900426b804849542e4e587bbc886a060c5da765a6422c84d38",
+      "review": "approved"
+    },
+    {
+      "id": "milk-pan",
+      "source": "originals/renewal/milk-pan.png",
+      "path": "assets/renewal/milk-pan.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": true,
+      "hash": "6da53a336e0908847350bb65a1b879732c578d5c2937a813f5ee05692d282876",
+      "sourceHash": "a5916b7ed922a8dec32b6130ec04942ada7000ab78a6b716e79c9d7e39e05f27",
+      "review": "approved"
+    },
+    {
+      "id": "orchard",
+      "source": "originals/renewal/orchard.png",
+      "path": "assets/renewal/orchard.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        900,
+        900
+      ],
+      "alpha": true,
+      "hash": "2b1b087f2d4e7d4876a616a17390ede676ce1a9861f84039ececba405ae91b61",
+      "sourceHash": "f4e64f28123cb012a25d72621b2ed4e2d6350532703f550806a330bb385cdef4",
+      "review": "approved"
+    }
+  ]
+}

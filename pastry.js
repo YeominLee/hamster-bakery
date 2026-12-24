@@ -1,0 +1,88 @@
+// A tasting card borrows a recipe for one customer. It never changes the oven unlocks.
+const tastingMenu=(()=>{
+ const tr=(...labels)=>labels[li()]
+ const specials=[
+  [0,-1], [7,-1,'초코칩 쿠키','Chocolate chip cookie','Печенье с шоколадом'],
+  [9,-1], [3,-1], [4,-1], [8,-1],
+  [5,5,'축하 컵케이크','Celebration cupcake','Праздничный капкейк'],
+  [3,5,'눈꽃 초코 식빵','Snowflake cocoa loaf','Снежный хлеб с какао'],
+  [5,4,'봄꽃 딸기 컵케이크','Blossom cupcake','Весенний капкейк'],
+  [6,4,'여름 베리 베이글','Summer berry bagel','Летний бейгл с ягодами'],
+  [8,2,'단풍 버터 파이','Autumn butter pie','Осенний пирог с маслом']
+ ]
+ const visitors=[
+  [6,'눈꽃 우체부','Snow postie','Зимний почтальон','눈길을 걸어온 친구랑 나눌게요.','For a friend who walked through the snow.','Угощу друга с мороза.'],
+  [2,'꽃집 주인','Florist','Цветочница','첫 꽃다발에 곁들일래요.','For the first bouquet.','К первому букету.'],
+  [4,'바다 여행자','Beachcomber','Морской гость','바닷가에서 먹을 거예요.','A treat for the beach!','Возьму на пляж!'],
+  [5,'숲속 화가','Forest artist','Художник','단풍을 그리며 먹을래요.','For painting the leaves.','Перекушу на пленэре.']
+ ]
+ const fresh=()=>({next:0,cards:[-1,-1,-1],seasonDay:'',regulars:[-1,-1,-1],batch:-1})
+ function restore(a){
+  const data=fresh(),v=a.tasting
+  if(!v){data.next=-1;return data}
+  const valid=(n,i)=>Number.isInteger(n)&&specials[n]&&specials[n][0]===i?n:-1
+  data.cards=data.cards.map((_,k)=>valid(v.cards?.[k],a.orderRecipe?.[k]))
+  data.batch=valid(v.batch,a.kitchenRecipe)
+  data.next=int(v.next,-1,7)
+  data.seasonDay=/^\d{4}-\d\d-\d\d$/.test(v.seasonDay)?v.seasonDay:''
+  data.regulars=data.regulars.map((_,k)=>[0,1,3].includes(v.regulars?.[k])?v.regulars[k]:-1)
+  return data
+ }
+ function assign(k,n){
+  s.tasting.cards[k]=n
+  s.orderRecipe[k]=specials[n][0]
+  s.orderQty[k]=3
+ }
+ function welcome(){
+  // Never replace an existing queue, even a partially completed tutorial.
+  if(s.tasting.next||s.baked||s.orders||s.job||s.kitchenRecipe>=0||s.ovenLevel!==1||
+     !s.orderIds.every((id,k)=>id===k&&s.orderState[k]==='WAITING'&&s.orderRecipe[k]===0))return
+  assign(0,0);assign(1,1);s.tasting.next=2
+  seasonal(2,new Date())
+ }
+ function seasonal(k,date){
+  assign(k,7+Math.floor(((date.getMonth()+1)%12)/3))
+  s.tasting.seasonDay=day(date)
+ }
+ function refill(k,now,completed){
+  const v=s.tasting,prior=v.cards[k],date=new Date(now)
+  v.cards[k]=v.regulars[k]=-1
+  if(prior>=0&&prior<7&&v.next<7)assign(k,completed?v.next++:prior)
+  else if(completed&&![2,6].includes(s.orderKind[k])&&v.seasonDay!==day(date)&&!v.cards.some(n=>n>=7))seasonal(k,date)
+ }
+ function label(n){const item=specials[n];return item?.length>2?item[2+li()]:''}
+ const taste=n=>specials[n]?.[1]??-1
+ function thanks(o){
+  if(o.card<7||!visitors[o.card-7])return ''
+  return visitor(o).name+' · '+tr(...[
+   ['장갑을 벗었는데도 손이 따뜻해요.','Even without mittens, my paws are warm!','Как тепло лапкам даже без варежек!'],
+   ['꽃다발보다 더 향긋한데요!','It smells sweeter than my bouquet!','Ароматнее моего букета!'],
+   ['파도 소리 들으며 나눠 먹을게요.','We’ll share it by the waves.','Разделим под шум прибоя.'],
+   ['이 노릇한 빛을 그림에 담고 싶어요.','I want to paint that golden crust.','Хочу нарисовать эту золотистую корочку.']
+  ][o.card-7])
+ }
+ function visitor(o){
+  const row=visitors[o.card-7]
+  if(row)return {id:row[0],name:row[1+li()],line:row[4+li()]}
+ }
+ // Schedule return visits on ordinary tickets, never change a ticket's quantity,
+ // timing, reward, recipe or accepted customer when the date changes.
+ function invite(){
+  const v=s.tasting, today=day()
+  const waiting=[0,3,1].filter(id=>{
+   const log=s.memories.visits[id]
+   return log.length&&log.length<3&&log.at(-1).date<today&&!v.regulars.includes(id)
+  }).sort((a,b)=>s.memories.visits[a].at(-1).date.localeCompare(s.memories.visits[b].at(-1).date))
+  for(const k of [0,1,2]){
+   if(!waiting.length)break
+   if(v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING'&&![2,6].includes(s.orderKind[k]))
+    v.regulars[k]=waiting.shift()
+  }
+ }
+ function front(){
+  const rank=k=>s.activeOrder===k?-3:s.orderState[k]==='ACCEPTED'?-2:
+   s.tasting.regulars[k]>=0?-1:s.tasting.cards[k]<0?99:s.tasting.cards[k]
+  return [0,1,2].sort((a,b)=>rank(a)-rank(b)).slice(0,2)
+ }
+ return {fresh,restore,welcome,refill,thanks,visitor,invite,front,label,taste}
+})()

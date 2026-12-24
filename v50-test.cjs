@@ -16,7 +16,11 @@ async function checkArtwork(){
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   p.setDefaultTimeout(8500)
   await p.goto('http://127.0.0.1:'+server.address().port+'/')
+  if(await p.isVisible('#installOffer'))await p.click('#offerLater')
   const tap=selector=>p.locator(selector).first().tap()
+  assert.equal(await p.evaluate(()=>lang),'ko')
+  assert(await p.locator('#welcome').isHidden())
+  await tap('#gateHelp');await tap('#welcomeBack')
   for(const locale of ['en','ru','ko']){
    await tap('#pickLanguage button[lang="'+locale+'"]')
    assert.equal(await p.evaluate(()=>lang),locale)
@@ -31,7 +35,7 @@ async function checkArtwork(){
   await tap('#gateHelp')
   await tap('#welcomeDone')
   await tap('#trial')
-  await tap('#tutorialSkip')
+  assert(await p.locator('#tutorialModal').isHidden())
   await tap('#storefront .menu')
   for(const [width,height] of [[320,568],[390,844]]){
    await p.setViewportSize({width,height})
@@ -42,7 +46,7 @@ async function checkArtwork(){
    }))
   }
   await p.evaluate(()=>{s.gold=2400;render()})
-  await tap('#dock button:nth-child(4)')
+  await tap('#dock button:nth-child(3)')
   const checkResident=async()=>assert.ok(await p.evaluate(()=>{
    const room=$('roomScene').getBoundingClientRect()
    const ham=document.querySelector('#roomScene .resident').getBoundingClientRect()
@@ -62,7 +66,7 @@ async function checkArtwork(){
   await p.reload()
   assert(await p.locator('#frontDoor').isVisible())
   await tap('#trial')
-  await tap('#tutorialSkip')
+  assert(await p.locator('#tutorialModal').isHidden())
   await tap('#storefront .menu')
   assert.equal(await p.evaluate(()=>s.home.level),1)
   await p.evaluate(()=>{
@@ -74,7 +78,8 @@ async function checkArtwork(){
   })
   assert.equal(await p.evaluate(()=>$('pagePick').selectedIndex),1)
   await tap('#backDot')
-  for(let i=1;i<=5;i++){
+  assert.equal(await p.locator('#dock button').count(),4)
+  for(let i=1;i<=4;i++){
    if(i<=2)await tap('#storefront .menu')
    await tap('#dock button:nth-child('+i+')')
    if(i===1)await tap('#storefront .menu')
@@ -89,13 +94,13 @@ async function checkArtwork(){
   }
   console.log('guest isolation, room expansion and swipe passed')
   await p.reload()
-  await tap('#trial')
+  await tap('#trial');await tap('#storefront .menu');await tap('#tutorialOpen')
   await tap('#tutorialNext')
   await tap('#bake')
   await p.waitForFunction(()=>s.lesson===1)
   await tap('#lessonSkip')
   assert.deepEqual(await p.evaluate(()=>[s.gold,s.sold,total()]),[22,1,0])
-  await tap('#storefront .menu')
+  if(await p.locator('#storefront .menu').isVisible())await tap('#storefront .menu')
   await tap('#tutorialOpen')
   await tap('#tutorialNext')
   await tap('#orderList .acceptOrder')
@@ -132,7 +137,7 @@ async function checkArtwork(){
   console.log('guided taps, resume, completion and reward replay guard passed')
   await p.reload()
   await tap('#trial')
-  await tap('#tutorialSkip')
+  assert(await p.locator('#tutorialModal').isHidden())
   for(const [width,height] of [[320,568],[393,696],[390,844]]){
    await p.setViewportSize({width,height})
    for(const [id,k,sel] of [['bakery',3,'#renovationButton'],['contest',0,'#cupRoute'],['orders',0,'#orderList .ordercard:last-child .quiet']]){
@@ -146,13 +151,16 @@ async function checkArtwork(){
   }
   assert.equal(await p.evaluate(()=>new Set([...$('orderList').querySelectorAll('strong')].map(x=>x.innerText.split(' ×')[0])).size),3)
   await checkOrderLayouts(p)
-  await tap('#dock button:nth-child(4)')
+  await tap('#dock button:nth-child(3)')
+  assert(!await p.isVisible('#attic .villageLinks'))
+  await tap('#dock button:first-child')
+  await tap('#storefront .menu')
   await tap('.villageLinks button')
   await tap('#cupRoute')
   assert.equal(await p.evaluate(()=>!!activeSignature()),true)
   await p.reload()
   await tap('#trial')
-  await tap('#tutorialSkip')
+  assert(await p.locator('#tutorialModal').isHidden())
   await p.evaluate(()=>{s.workers=10;s.gold=1234567;render()})
   for(const id of ['bakery','orders','collect','contest','gallery','interior','finance','empire']){
    await p.evaluate(id=>home.navigate(id),id)
@@ -217,7 +225,7 @@ async function checkP2(p){
     kinds.add(o.type)
     check(o.state==='WAITING'&&o.remain===0,'customer waiting')
     check(id<3||c.bread.includes(o.i),'preferences')
-    check(acceptOrder(0,id,now)&&s.orderDue[0]===now+c.seconds*1000,'customer deadline')
+    check(acceptOrder(0,id,now,true)&&s.orderDue[0]===now+c.seconds*1000,'customer deadline')
     s=roundtrip()
     check(s.orderKind[0]===o.type&&order(0,now).reward===o.reward,'customer save')
     s.stock[o.i]=o.qty
@@ -321,7 +329,8 @@ async function checkP2Controls(p){
      if(document.documentElement.scrollWidth>innerWidth+1)return 'width'
      for(const btn of document.querySelectorAll(btns)){
       const r=btn.getBoundingClientRect()
-      if(r.height<44||r.bottom>$('bottomBar').getBoundingClientRect().top||document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')!==btn)return btn.id||btn.textContent
+      const edge=$('bottomBar').offsetHeight?$('bottomBar').getBoundingClientRect().top:innerHeight
+      if(r.height<44||r.bottom>edge||document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')!==btn)return btn.id||btn.textContent
      }
      return null
     },phase)
@@ -376,7 +385,7 @@ async function checkP3(p){
     verify(growth.sale()===(id===3?232:id===8?214:200)&&saleValue()===200,'sales '+id)
     verify(startBake(now)&&s.job.end-now===(id===0?1440:1600)&&s.energy===(id===1?93:90),'basic '+id)
     s.job=null;s.energy=100
-    newOrder(0);acceptOrder(0,0,now)
+    newOrder(0);acceptOrder(0,0,now,true)
     verify(s.orderDue[0]-now===bakerPath.customer(0).seconds*1000+(id===9?15000:0),'deadline '+id)
     initKitchen(4)
     const need=kitchenNeeds()
@@ -403,7 +412,7 @@ async function checkP3(p){
    verify(s.crew[0].xp===2&&!s.crew[5].xp&&!s.path.bond[0],'basic owner once')
    verify(s.sold===1&&s.daily.sell===1&&s.stock[0]===0,'resumed tap batch sold once')
    roster(0,0);s.path.bond[0]=9;s.path.bond[5]=30
-   newOrder(0);acceptOrder(0,0,now);initKitchen(0,0)
+   newOrder(0);acceptOrder(0,0,now,true);initKitchen(0,0)
    s.skin=5;s=reload()
    s.kitchenStage=4;s.kitchenQty=3;s.kitchenReadyAt=now;s.fest.heat=2
    const quote=bakerPath.quote(order(0,now),true,true)
@@ -531,7 +540,7 @@ async function checkP3Controls(p){
   await p.tap('#dock button:first-child')
   await p.tap('#storefront .menu')
   await p.waitForFunction(()=>$('heroPortrait').getAttribute('href').endsWith('/0/master.webp')&&$('wornTitle').textContent===growth.title(0))
-  await p.tap('#dock button:nth-child(4)')
+  await p.tap('#dock button:nth-child(3)')
   await p.waitForFunction(()=>document.querySelector('#roomScene .resident')?.src.endsWith('/0/master.webp'))
   await p.tap('#roomScene .pet')
   assert(await p.evaluate(()=>document.querySelector('.petNote').textContent===growth.message(0)&&
@@ -730,7 +739,8 @@ async function checkP4Controls(p){
   await p.tap('[data-mission=pick] button')
   assert(await p.evaluate(()=>tab==='orders'&&s.mix[0]===1))
  }
- await p.tap('#dock button:first-child')
+ await p.tap('#leaveBench')
+ assert(await p.isVisible('#storefront .character'))
   await p.tap('#storefront .menu')
  await p.tap('#openDaily')
  await p.tap('#awaySummary .buy')
@@ -810,9 +820,10 @@ async function check(){
  await pc.goto(base+'cache-fixture.html')
  await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25')})
  await pc.goto(base)
+ if(await pc.isVisible('#installOffer'))await pc.click('#offerLater')
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-04'])
- for(const selector of ['#pickLanguage button[lang="ko"]','#welcomeDone','#trial','#tutorialSkip'])await pc.click(selector)
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-10'])
+ await pc.click('#trial');assert(await pc.locator('#tutorialModal').isHidden())
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
  assert.equal(await pc.evaluate(()=>s.orderState[0]),'ACCEPTED')
@@ -820,11 +831,12 @@ async function check(){
  await pc.close()
  for(const mode of ['signup','login','signup']){
   await authPage.goto(base)
+  if(await authPage.isVisible('#installOffer'))await authPage.click('#offerLater')
   if(await authPage.locator('#welcome').isVisible()){
    await authPage.locator('#pickLanguage button[lang="ko"]').tap()
    await authPage.locator('#welcomeDone').tap()
   }
-  if(mode==='login')await authPage.locator('#loginTab').tap()
+  await authPage.selectOption('#gateLanguage','ko');await authPage.locator(mode==='login'?'#loginTab':'#joinTab').tap()
   await authPage.fill('#gateMail','baker@example.invalid')
   await authPage.fill('#gatePass','sample123')
   await authPage.locator('#authenticate').tap()
@@ -894,13 +906,14 @@ async function check(){
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller)
  await p.evaluate(()=>{s.gold=43210;save()})
  await p.goto(new URL('/',p.url()).href)
+ if(await p.isVisible('#installOffer'))await p.click('#offerLater')
  if(await p.locator('#welcome').isVisible()){
   await p.locator('#pickLanguage button[lang="ko"]').tap()
   await p.locator('#welcomeDone').tap()
  }
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).gold),43210)
  await p.locator('#trial').tap()
- await p.locator('#tutorialSkip').tap()
+ assert(await p.locator('#tutorialModal').isHidden())
  await checkOrderLayouts(p)
  assert(await p.evaluate(()=>{s.gold=900;save();return JSON.parse(localStorage.getItem(KEY)).gold===43210}))
  await p.reload()
@@ -920,7 +933,7 @@ async function check(){
   const paid=s.gold
   ok(!deliverOrder(0)&&!acceptOrder(0,o.id)&&s.gold===paid,'replay')
   const k=1
-  acceptOrder(k,s.orderIds[k],now)
+  acceptOrder(k,s.orderIds[k],now,true)
   ok(initKitchen(s.orderRecipe[k],k),'kitchen')
   const legacy=JSON.parse(JSON.stringify(s))
   delete legacy.orderState;delete legacy.acceptedAt
@@ -949,7 +962,7 @@ async function check(){
     ok(!storageOK&&$('saveStatus').textContent.includes('저장 실패'),'save failure')
    }finally{Storage.prototype.setItem=original}
   }finally{s=prior}
-  acceptOrder(2,s.orderIds[2]);save()
+  acceptOrder(2,s.orderIds[2],Date.now(),true);save()
   return s.orderDue[2]
  })
  await p.reload()
@@ -1215,12 +1228,28 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-04')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-10')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
- await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))await (await fetch(path)).blob()})
+ const materials=JSON.parse(fs.readFileSync('assets/renewal/manifest.json','utf8')).assets.filter(a=>a.reference==='workbench')
+ assert.equal(materials.length,9)
+ for(const row of materials){
+  assert(Math.min(...row.original)>=1024)
+  for(const [file,digest] of [[row.source,row.sourceHash],[row.path,row.hash]])
+   assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex'),digest)
+ }
+ assert.equal(new Set(materials.map(a=>a.hash)).size,9)
+ await p.evaluate(async files=>{for(const path of [...Object.values(window.v50Files),...files])await (await fetch(path)).blob()},materials.map(a=>a.path))
  await context.setOffline(true)
  await p.reload()
  assert(await p.evaluate(()=>typeof growth==='object'&&typeof regalia==='object'&&growth.bakers.length===16))
+ assert(await p.evaluate(async rows=>{
+  for(const row of rows){
+   const img=new Image();img.src=row.path;await img.decode()
+   if(img.naturalWidth!==row.size[0]||img.naturalHeight!==row.size[1])return false
+  }
+  return typeof bakebook==='object'
+ },materials))
+ console.log('9 workbench originals, unique hashes, offline WebP decode and dimensions passed')
  assert(await p.evaluate(async()=>{for(const path of Object.values(window.v50Files))if(!(await fetch(path)).ok)return false;return !!$('bake')}))
  assert.deepEqual(errors,[])
  await checkFonts(p)

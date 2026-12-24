@@ -1,0 +1,98 @@
+body #pageBar{display:flex;justify-content:center}
+body #pagePick{width:100%;max-width:100%;background:#fff9ed;color:#57361e}
+body #pageBar #prevPage,body #pageBar #nextPage{display:none}
+body #dock button[aria-pressed=true]{background:#e2edd7;color:#385636}
+body #pager{background:#fff7eb}
+body #pager button{min-height:44px}
+body #pager #beads{min-width:0}
+body:has(#orders:not([hidden])) #stats{display:none!important}
+#gateForm #trial{background:#456844;color:white;font-size:17px;text-decoration:none;min-height:48px;border-radius:18px}
+#gateForm #trialNote{order:0}
+#gateForm>div:has(#loginTab){display:flex}
+#orderList .timed{background:#e2eef9;min-height:44px}
+.flavored{position:relative;display:inline-grid}
+.flavored img+img{width:42%!important;height:42%!important;position:absolute;right:0;bottom:0}
+
+#routineBar{display:flex;gap:6px;justify-content:center;align-items:center;margin:7px auto}
+#routineBar button{flex:1;padding:5px 1px;min-height:44px;font-size:13px}
+#routineBar button[aria-pressed=true]{background:#dae9cf;border-color:#809e6b}
+#roomScene[data-activity] :is(.resident,.pet,.petNote,.roomSpot){visibility:hidden}
+#roomScene img.routine{height:auto;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+@media(prefers-reduced-motion:no-preference){
+ #roomScene .routine{animation:living 3.8s ease-in-out infinite}
+ #roomScene[data-activity=bed] .routine{animation-duration:6s}
+ @keyframes living{50%{translate:0 -1.5%;scale:1.006}}
+}
+.letter{background:#fff7e6;color:#64391f;border:1px solid #ead1b3;border-radius:16px;padding:0 12px;margin:6px 0;line-height:1.55}
+.letter summary{cursor:pointer;min-height:44px;line-height:1.4;padding:12px 0;font-weight:700}
+.letter .gift{width:62px;height:62px;object-fit:contain;vertical-align:middle}
+#photoMode{display:block;margin:4px auto 8px;min-height:44px;background:#e5f0f5;color:#3b5059}
+#roomScene:after{content:"";position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:5;transition:background 2s}
+body:has(.photoView){overflow:hidden}
+body #roomScene.photoView{position:fixed;inset:0;margin:auto;width:min(100vw,100dvh);height:min(100vw,100dvh);border-radius:0;outline:0;z-index:9999;box-shadow:0 0 0 150vmax #291c18}
+#roomScene.photoView>*{pointer-events:none}
+#roomScene.photoView :is(.petNote,.pet,.roomSpot:empty){display:none}
+#roomScene.photoView .roomSpot{outline:none;color:transparent}
+.photoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:10px}
+.photoGrid figure{margin:0;padding:8px;background:#fff;border:1px solid #efddc4;border-radius:14px;box-shadow:0 2px 4px #6331}
+.photoGrid img{width:100%;max-height:205px;object-fit:contain;aspect-ratio:1;background:linear-gradient(#f4dfcc,#fef6da);border-radius:10px}
+.photoGrid figcaption{font-size:13px;line-height:1.45;text-align:center;font-weight:650;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#roomScene:after{transition:none}}
+#roomScene .keepsakeToken{width:15%;aspect-ratio:1;object-fit:contain;top:97%;pointer-events:none}
+#roomScene .keepsakeToken.cherished{filter:drop-shadow(0 0 6px #fff3a0)}
+#roomScene .keepsakeToken{z-index:1}
+#roomScene .roomSpot{z-index:2}
+#celebrateIcon .deliveryGuest{display:block;width:min(104px,15dvh);height:min(104px,15dvh);object-fit:contain;margin:auto}
+
+#installOffer{width:min(340px,90vw);padding:24px 20px 12px;border:1px solid #e7caa3;border-radius:26px;background:#fff8ea;color:#52301c;text-align:center;box-shadow:0 14px 50px #38230d44;overflow-wrap:anywhere}
+#installOffer::backdrop{background:#301b1099}
+#installOffer img{border-radius:20px}
+#installOffer h2{margin:12px 0 8px;font-size:21px}
+#installOffer p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#714a33;word-break:keep-all}
+#installOffer button{font:inherit;font-weight:700;color:#704c38;background:transparent;border:0;border-radius:14px;min-height:48px;width:100%;cursor:pointer}
+#installOffer #offerInstall,#welcome #installNow{background:#356044;color:white}
+#installOffer [hidden],#welcome #installNow[hidden]{display:none!important}
+/* Use the storefront palette and spacing throughout the inner pages. */
+body #gateForm.compactGate>:is(input,#authenticate,#gateReset,#gateBenefit){display:none}
+body #gateForm.compactGate #trial{background:#456844;color:white}
+body #gateForm.compactGate :is(#loginTab,#joinTab){background:transparent;color:#815043}
+body #gateForm.compactGate>div{border-block-start:1px solid #efdccd}
+body :is(#pageBar,.shop,#keepsakes,#workshop){border-radius:20px;border-color:#e9c7b9}
+body #pagePick{font-size:16px;color:#603724;background-color:#fffaf2}
+body #pager{box-shadow:none;background:#fff9f2}
+body :is(#roomUp,#keepBakery,.bondActions button){background:#426846;color:white;border-radius:15px;font:inherit;font-weight:700;border:none;min-height:44px}
+body #keepBakery{display:block;width:100%;margin:8px auto}
+body #keepBakery[hidden],#plateLabel[hidden]{display:none!important}
+body #orderList .ordercard button{min-height:44px;overflow-wrap:anywhere}
+body .villageLinks{display:block}
+body .villageLinks button:last-child:before{background-image:url(assets/v50/icons/trophy.webp)}
+body .bioTop{background:linear-gradient(125deg,#ffe2e4,#fff6df)}
+body .bioBody .bioQuote{background:#f7eddd;font-size:15px;padding:12px;border-radius:14px;line-height:1.5}
+.bondActions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body .bondActions button+button{background:#f7dfdd;color:#693740}
+body :is(#keepsakes,#workshop,#staffAlbum) .letter{background:#fff8ec;border-color:#ecd0bd}
+body #keepsakes .nextVisit{color:#396045;font-weight:bold}
+body #workshop #workArt:is([data-stage="4"],[data-stage="5"]){background:radial-gradient(ellipse,#fffdf7 48%,#f1d3b3);border-color:#ebcda8}
+#workArt:is([data-stage="4"],[data-stage="5"]) svg>rect:first-child{opacity:0}
+#workArt:is([data-stage="4"],[data-stage="5"]) svg #workPhoto{transform-origin:center;transform:translateY(-6%) scale(.8)}
+#plateLabel{display:flex;position:absolute;inset:auto 0 0;align-items:center;justify-content:center;background:#fff8eef2;gap:4px;padding:4px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+#plateLabel img{height:26px;width:26px;object-fit:contain;margin:0}
+#workArt[data-stage="0"] #plateLabel{display:none}
+body #roomScene[data-activity] .roomSpot{visibility:visible}
+#roomScene[data-activity] .roomSpot[aria-pressed=true]{outline:0}
+body #roomScene[data-activity] .roomSpot:not(:has(img)){visibility:hidden}
+body #roomScene .routine{pointer-events:none}
+.openPrint,.printViewer{border:0;padding:0;background:#fff8ec;border-radius:16px;overflow:hidden;cursor:pointer}
+.openPrint{display:block;width:100%}
+.printViewer{width:min(92vw,75dvh,560px)}
+.printViewer::backdrop{background:#321b16b8}
+.printViewer button{width:100%;min-height:46px}
+.roomPrint{position:relative;isolation:isolate;aspect-ratio:1;overflow:hidden;background:url(attic.webp) center/cover}
+.roomPrint:after{content:"";position:absolute;inset:0;background:var(--sky)}
+body .roomPrint img{position:absolute;display:block;max-height:none;height:auto;aspect-ratio:1;object-fit:contain;background:none;float:none;margin:0;filter:drop-shadow(1px 2px 2px #48220d66)}
+#roomItems .roomGift{background:#fff4dc;border:1px solid #dabc82}
+body #roomItems .roomGift[aria-pressed=true]{background:#e2edd7;border-color:#60875c}
+#roomItems .roomGift span{font-size:12px}
+#nextCustomer{min-height:46px;margin:6px 0}
+#nextCustomer:not([hidden])+#repeatBake{border:0;box-shadow:none;background:transparent}
+body #workshop:has(#nextCustomer:not([hidden])) #workArt{max-width:min(100%,32dvh)}
