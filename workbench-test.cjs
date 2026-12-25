@@ -5,7 +5,8 @@ const {pathToFileURL}=require('node:url')
 const wk=process.argv.includes('--webkit')
 const preview=process.env.BAKERY_PREVIEW
 const url=preview||pathToFileURL(process.cwd()+'/index.html').href
-const label=wk?'webkit':'chrome'
+const artisan=process.argv.includes('--artisan')
+const label=artisan?'artisan':wk?'webkit':'chrome'
 async function layouts(p){
  let checks=0
  for(const [width,height] of [[320,568],[360,740],[390,844]])for(const locale of ['ko','en','ru']){
@@ -82,6 +83,25 @@ async function layouts(p){
    assert.equal(await p.evaluate(()=>s.kitchenHits),1)
    for(let j=1;j<await p.evaluate(()=>kneadGoal());j++)await tap(next)
    assert.equal(await p.evaluate(()=>s.kitchenStage),2)
+   if(artisan){
+    // Match the visible targets in the first seven tickets, without changing state.
+    const unit=box.width/360
+    const swipe=(a,b,u,v)=>drag(x+a*unit,y+b*unit,u*unit,v*unit)
+    for(let j=0;j<6&&await p.evaluate(()=>s.kitchenHits<shapeGoal());j++){
+     if(i===0)await swipe(0,85-55*j,0,-106)
+     if(i===3)await swipe((j%3-1)*79,77,(1-j%3)*30,-112)
+     if(i===8)await (j%2?swipe(-52+Math.floor(j/2)*52,-90,0,180):swipe(-90,-52+Math.floor(j/2)*52,180,0))
+     if(i===4){
+      await p.mouse.move(x,y-82*unit);await p.mouse.down()
+      for(let k=1;k<=18;k++)await p.mouse.move(x+82*unit*Math.sin(k*.34),y-82*unit*Math.cos(k*.34))
+      await p.mouse.up()
+     }
+     if(i===5)await p.mouse.click(x+40*Math.cos(2.4*j),y-15+30*Math.sin(2.4*j),{delay:420})
+     if(i===7||i===9)await p.touchscreen.tap(x+45*unit*Math.cos(2.4*j),y+(i===9?-33:0)*unit+35*unit*Math.sin(2.4*j))
+    }
+    assert(await p.evaluate(()=>s.kitchenHits===shapeGoal()&&s.fest.batch.hand>=shapeGoal()),'no assist '+i)
+    await pic('hand-'+i)
+   }else{
    if(n===0)await drag(x+48,y,-95,0)
    if(i===9||i===7){
     await p.touchscreen.tap(x-46,y-23);await p.touchscreen.tap(x+36,y+28)
@@ -96,6 +116,7 @@ async function layouts(p){
    assert(await p.evaluate(()=>s.kitchenHits>0),'shape gesture '+i)
    const left=await p.evaluate(()=>shapeGoal()-s.kitchenHits)
    for(let j=0;j<left;j++)await tap(next)
+   }
    if(!n)await pic('rolled')
    await tap(next)
    assert(await p.evaluate(()=>{
@@ -119,6 +140,7 @@ async function layouts(p){
     await pic('letter')
     assert((await p.textContent('#celebrateText')).includes('내일'))
    }
+   if(artisan){assert(await p.evaluate(i=>s.memories.book[i].ribbon,i));await pic('receipt-'+i)}
    assert.equal(await p.evaluate(()=>s.orders),n+1)
    assert(await p.evaluate(()=>!finishWork(Date.now(),0)&&s.fest.heat===2&&s.kitchenStage===5&&!!document.querySelector('.icingDrop')))
    console.log(n+1,await p.textContent('#benchRecipe'),await p.evaluate(()=>s.gold))

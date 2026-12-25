@@ -223,8 +223,15 @@ const bakerPath=(()=>{
    const length=Math.hypot(dx,dy)
    const precise=technique==='dot'?length<16:technique==='hold'?length<22&&performance.now()-a.time>=350:technique==='circle'?a.arc>3.5:false
    if(a.stage===1&&a.direction!==0)return
-   if(precise||stroke(dx,dy)){
-    act(()=>{workbench.stamp(e);if(a.stage===2&&!trainingBatch()&&s.kitchenHits+1<shapeGoal())s.kitchenHits++;kitchenAction()});sound('tap')
+   const custom=a.stage===2&&studio.action(e,a,art)
+   if(custom||precise||stroke(dx,dy)){
+    act(()=>{
+     workbench.stamp(e)
+     const extra=a.stage===2&&![2,3,6,8].includes(s.kitchenRecipe)&&!trainingBatch()&&s.kitchenHits+1<shapeGoal()
+     if(custom)s.fest.batch.hand=(s.fest.batch.hand||0)+(extra?2:1)
+     if(extra)s.kitchenHits++
+     kitchenAction()
+    });sound('tap')
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{scale:'.98'},{scale:'1'}],{duration:210})
    }else workbench.hint(technique)
   })

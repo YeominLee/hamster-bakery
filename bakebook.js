@@ -15,7 +15,7 @@ const bakebook=(()=>{
    const a=rows?.[k]
    if(!a||!Number.isInteger(a.i)||a.i<0||a.i>=10||!Number.isInteger(a.card)||a.card< -1||a.card>10||
      slot(a)!==k||typeof a.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(a.date))continue
-   book[k]={i:a.i,card:a.card,date:a.date,baker:int(a.baker,0,15),top:int(a.top,-1,2),
+   book[k]={hand:a.hand===true,ribbon:a.ribbon===true,i:a.i,card:a.card,date:a.date,baker:int(a.baker,0,15),top:int(a.top,-1,2),
     flavor:int(a.flavor,-1,7),grade:int(a.grade,0,2),marks:cleanMarks(a.marks),drop:point(a.drop),
     bits:int(a.bits,0,15),best:int(a.best,0,4),times:int(a.times,1,99999)}
   }
@@ -23,12 +23,14 @@ const bakebook=(()=>{
  }
  function current(){
   const d=s.fest.batch
-  return {i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
+  return {hand:(d.hand||0)>=shapeGoal(),i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
    marks:cleanMarks(d.marks),drop:point(d.drop),grade:d.grade,bits:(d.beats===2?1:0)|(d.proof?2:0)|(s.fest.heat===2?4:0)|(d.onTime?8:0)}
  }
  function record(){
   if(activeSignature())return
   const r=current(),k=slot(r),old=s.memories.book[k]
+  keepsake.record(r)
+  r.ribbon=r.hand||!!old?.ribbon
   r.best=Math.max(old?.best||0,count(r.bits))
   r.times=Math.min(99999,(old?.times||0)+1)
   s.memories.book[k]=r
@@ -47,6 +49,7 @@ const bakebook=(()=>{
    if(image.getAttribute('src')!==BREAD_ART[r.i])image.src=BREAD_ART[r.i]
   }
   frame.append(image)
+  if(!product&&r.i===4)frame.append(studio.drizzle())
   const add=(id,x,y,w,cls)=>{
    const img=itemArt('ingredients',id);img.className=cls;img.onerror=()=>img.remove()
    Object.assign(img.style,{left:x/3.6+'%',top:y/3.6+'%',width:w/3.6+'%'})
@@ -122,12 +125,13 @@ const bakebook=(()=>{
  }
  function album(host){
   const rows=Object.values(s.memories.book).sort((a,b)=>b.date.localeCompare(a.date))
-  if(!rows.length)return
+  host.classList.toggle('goldFrame',s.memories.studio.stamps.length>=7)
   const shelf=node('section','bakeShelf')
   const h=node('h3','',tr('함께 구운 빵','Our bakes','Мы испекли')+' · '+rows.length+'/14')
   const grid=node('div','bakeGrid')
   for(const r of rows){
    const b=node('button','bakePrint')
+   b.classList.toggle('mastered',r.best===4)
    b.append(print(r),node('b','',title(r)),node('small','',tr('최고 ','Best ','Лучший ')+r.best+'/4'))
    b.onclick=()=>{
     const viewer=node('dialog','bakeViewer'),close=node('button','quiet',tr('닫기','Close','Закрыть'))
@@ -140,9 +144,13 @@ const bakebook=(()=>{
     document.body.append(viewer);viewer.showModal()
    }
    if(s.memories.display===slot(r))b.append(node('strong','onDisplay',tr('진열 중','On display','На витрине')))
+   if(r.ribbon)b.append(node('small','ribbon',tr('손맛 인증','Hand-shaped','Вручную')))
    grid.append(b)
   }
-  shelf.append(h,grid);host.append(shelf)
+  const missing=node('details','missingBakes')
+  missing.append(node('summary','',tr('아직 안 구운 빵','Still to bake','Ещё не испекли')+' · '+(14-rows.length)))
+  for(let k=0;k<14;k++)if(!s.memories.book[k])missing.append(node('span','',k<10?name(RECIPES[k]):tastingMenu.label(k-3)))
+  shelf.append(h,grid);if(rows.length<14)shelf.append(missing);host.append(shelf)
  }
  function clearReceipt(){
   $('celebrate').classList.remove('breadReceipt')
@@ -150,8 +158,21 @@ const bakebook=(()=>{
  }
  function receipt(o,earned,details){
   if(!$('lesson').hidden)return
-  const modal=$('celebrate'),r=current(),saved=s.memories.book[slot(r)]
+  const modal=$('celebrate'),active=current(),saved=s.memories.book[slot(active)],r=saved||active
   modal.classList.add('breadReceipt')
+  // The topping finishes on pointerup. WebKit/Chrome can target the new dialog
+  // with the corresponding click. A new pointerdown or keyboard input is always valid.
+  const cancel=()=>{
+   modal.removeEventListener('click',guard,true)
+   window.removeEventListener('pointerdown',cancel,true)
+  }
+  const guard=e=>{
+   cancel()
+   if(e.detail){e.preventDefault();e.stopImmediatePropagation()}
+  }
+  modal.addEventListener('click',guard,true)
+  window.addEventListener('pointerdown',cancel,true)
+  setTimeout(cancel,700)
   if(modal.dataset.effect!=='fever'){
    if(count(r.bits)===4)set('celebrateTitle',tr('네 기술 모두 성공!','All four mastered!','Все четыре готовы!'))
    else if(r.grade===2)set('celebrateTitle',tr('불 조절과 토핑 성공!','Perfect heat & topping!','Нагрев и декор удались!'))
@@ -170,12 +191,15 @@ const bakebook=(()=>{
   const milestone=memories.milestone(s.orders)
   if(milestone)body.append(node('strong','receiptGift',milestone))
   body.append(scorecard(r))
+  const notes=[r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня')].filter(Boolean)
+  if(notes.length)body.append(node('small','craftNotes',notes.join(' · ')))
   const label=saved?.times===1?tr('앨범에 저장','In album','В альбоме'):
    tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
   const note=node('details','receiptDetails')
   note.append(node('summary','',tr('제빵 기술 ','Skills ','Навыки ')+count(r.bits)+'/4 · '+label+' · '+tr('정산','Details','Итоги')),
    node('div','',[...details,$('feverLabel').textContent,tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
-  body.append(note);line.after(body)
+  body.append(note);tori.reward(body);line.after(body)
+  if(home.guest&&s.orders===1)body.append(pocket.button())
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
   next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
   $('celebrateClose').before(next)

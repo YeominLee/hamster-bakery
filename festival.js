@@ -16,6 +16,7 @@ const festival=(()=>{
   if(!owns(b,b.fest.title))b.fest.title=-1
   const q=v.batch||{},d=b.fest.batch=batch()
   d.baker=q.baker
+  d.quick=q.quick===true&&[2,3].includes(b.kitchenStage)&&b.activeOrder>=0&&b.calm[b.activeOrder]&&b.tasting.batch<7&&b.tasting.regulars[b.activeOrder]<0&&!!b.memories.book[b.kitchenRecipe]
   if(b.kitchenRecipe>=0){
    d.secret=q.secret===true&&b.activeOrder===-1&&!b.signatureTarget&&b.path.mastery[b.kitchenRecipe]>0
    if(b.kitchenStage>=1){
@@ -23,7 +24,7 @@ const festival=(()=>{
     d.beats=int(q.beats,0,2)
     d.cycle=Number.isInteger(q.cycle)?int(q.cycle,-1,1e8):-1
    }
-   if(b.kitchenStage>=2){d.rise=int(q.rise,0,Date.now());d.marks=bakebook.cleanMarks(q.marks)}
+   if(b.kitchenStage>=2){d.rise=int(q.rise,0,Date.now());d.hand=int(q.hand,0,6);d.marks=bakebook.cleanMarks(q.marks)}
    if(b.kitchenStage>=3){d.proof=q.proof===true;d.temp=int(q.temp,0,300)}
    if(b.kitchenStage===5&&Number.isInteger(q.grade)){
     d.topping=Number.isInteger(q.topping)?int(q.topping,-1,2):-1;d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
@@ -317,7 +318,7 @@ const festival=(()=>{
   const heat=$('heatControl'),meter=$('workProgress')
   if(!frame&&document.body.classList.contains('bakingPage')&&!document.hidden&&
     (stage===3||(!$('timingZone').hidden&&!$('timingMeter').hidden)))frame=requestAnimationFrame(refreshCue)
-  heat.hidden=stage!==3
+  heat.hidden=stage!==3||!!s.fest.batch.quick
   meter.classList.toggle('timedBake',stage===3)
   if(stage===3&&s.job?.mode==='special'){
    const [start,end]=heatZone(s.job)
@@ -332,7 +333,8 @@ const festival=(()=>{
    set('heatControl',temp+'°C · '+(s.fest.heat===2?tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1'):s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):tr('불 조절 ','Set heat ','Нагрев ')+range))
   }
   const box=$('freshTiming')
-  box.hidden=stage!==3&&stage!==4
+  box.hidden=stage!==4||!!s.fest.batch.quick
+  if(stage===4&&tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
   if(box.hidden)return
   const ms=stage===3?s.job?.end:s.kitchenReadyAt
   const pick=(s.kitchenRecipe+Math.floor(ms/1000))%3

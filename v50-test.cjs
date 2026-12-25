@@ -790,7 +790,14 @@ async function check(){
    url.endsWith('firebase-auth.js')?`
     export function getAuth(){return {}}
     export function onAuthStateChanged(auth,cb){auth.notify=cb;cb(null)}
-    export async function createUserWithEmailAndPassword(a){a.notify({uid:'signup'})}
+    export async function createUserWithEmailAndPassword(a,email){
+     if(email.startsWith('fail'))throw {code:'auth/email-already-in-use'}
+     const user={uid:email.startsWith('new')?'joined':email.startsWith('skip')?'skipped':'signup'}
+     a.currentUser=user
+     a.notify(user)
+     await new Promise(r=>setTimeout(r,70))
+     return {user}
+    }
     export async function signInWithEmailAndPassword(a){a.notify({uid:'login'})}
     export async function signOut(a){a.notify(null)}
    `:`
@@ -822,7 +829,7 @@ async function check(){
  await pc.goto(base)
  if(await pc.isVisible('#installOffer'))await pc.click('#offerLater')
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-10'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-13'])
  await pc.click('#trial');assert(await pc.locator('#tutorialModal').isHidden())
  await checkOrderLayouts(pc,[[1920,1080]])
  await pc.click('#orderList .acceptOrder')
@@ -895,6 +902,48 @@ async function check(){
   await authPage.evaluate(()=>$('socialLogout').click())
   await authPage.waitForSelector('#frontDoor')
  }
+ // Real gate and storage, mocked auth callback deliberately arrives before the promise.
+ const key='hb.studio.local.1'
+ const submit=async email=>{
+  await authPage.fill('#gateMail',email+'@example.invalid')
+  await authPage.fill('#gatePass','example-only')
+  await authPage.tap('#authenticate')
+ }
+ await authPage.tap('#trial')
+ await authPage.tap('#storefront .accept')
+ await authPage.tap('#ingredientButtons button:first-child')
+ assert.equal(await authPage.evaluate(k=>JSON.parse(localStorage.getItem(k)).mix[0],key),1)
+ await authPage.reload();await authPage.tap('#resumeBakery')
+ assert(await authPage.evaluate(()=>s.mix[0]===1&&s.orderState[0]==='ACCEPTED'))
+ await authPage.evaluate(()=>{
+  s.gold=4567;s.home.level=2;s.home.items=[0,2,4,-1];s.crew[0].xp=125
+  home.ledger.set('daily-all',day());save()
+ })
+ await authPage.tap('#storefront .menu')
+ await authPage.tap('#trialJoin')
+ await authPage.waitForSelector('#carryRow')
+ assert(await authPage.isChecked('#carryBakery'))
+ assert((await authPage.textContent('#carryText')).includes('4,567'))
+ await submit('fail')
+ await authPage.waitForFunction(()=>!$('authenticate').disabled)
+ assert.equal(await authPage.evaluate(k=>JSON.parse(localStorage.getItem(k)).gold,key),4567)
+ await authPage.tap('#loginTab');await submit('existing')
+ await authPage.waitForFunction(()=>scopeUid==='login')
+ assert(await authPage.evaluate(k=>s.gold!==4567&&JSON.parse(localStorage.getItem(k)).gold===4567,key))
+ await authPage.evaluate(()=>$('socialLogout').click());await authPage.waitForSelector('#frontDoor')
+ await authPage.tap('#joinTab');await authPage.uncheck('#carryBakery');await submit('skip')
+ await authPage.waitForFunction(()=>scopeUid==='skipped')
+ assert(await authPage.evaluate(k=>s.gold!==4567&&JSON.parse(localStorage.getItem(k)).gold===4567,key))
+ await authPage.evaluate(()=>$('socialLogout').click());await authPage.waitForSelector('#frontDoor')
+ await authPage.tap('#joinTab');await authPage.check('#carryBakery');await submit('new')
+ await authPage.waitForFunction(()=>scopeUid==='joined'&&s.syncRev)
+ assert(await authPage.evaluate(k=>{
+  const copy=JSON.parse(localStorage.getItem(saveScope)),cloud=JSON.parse(testDocs['saves/joined'].payload)
+  return !localStorage.getItem(k)&&s.gold===4567&&copy.gold===4567&&cloud.gold===4567&&s.home.level===2&&s.crew[0].xp===125&&
+   s.mix[0]===1&&scopeLedger('daily-all')===day()&&cloud.syncRev===s.syncRev
+ },key))
+ console.log('autosave, resume, signup failure, login isolation, decline, transfer before first sync and reward ledger passed')
+ await authPage.evaluate(()=>$('socialLogout').click());await authPage.waitForSelector('#frontDoor')
  await authPage.close()
  console.log('mock Firebase sign-up, login, logout and account-specific rooms passed')
  const p=await context.newPage(),errors=[]
@@ -1228,7 +1277,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-10')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-13')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  const materials=JSON.parse(fs.readFileSync('assets/renewal/manifest.json','utf8')).assets.filter(a=>a.reference==='workbench')
  assert.equal(materials.length,9)

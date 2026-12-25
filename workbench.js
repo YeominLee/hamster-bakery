@@ -98,15 +98,21 @@ const workbench=(()=>{
   }
   if(i===4||i===6||i===2){
    ctx.save();shadow(5)
-   ctx.lineWidth=57;ctx.lineCap='round'
-   ctx.strokeStyle=gradient(ctx.createLinearGradient(90,90,200,290),['#fff4d4','#ffd591','#be7331'])
-   ctx.beginPath()
    if(i===2){
-    ctx.moveTo(242,245);ctx.bezierCurveTo(166,189,84,36,64,152)
-    ctx.bezierCurveTo(43,281,319,286,294,152);ctx.bezierCurveTo(278,36,208,178,118,245)
-   }else ctx.arc(180,180,82,-1.57,(.45+p*.55)*tau-1.57)
-   ctx.stroke()
-   if(i===4){ctx.lineWidth=38;ctx.strokeStyle='#f89ba3';ctx.beginPath();ctx.arc(180,178,82,-1.57,p*tau-1.57);ctx.stroke()}
+    // Cross the two arms in opposite directions with the player's swipe.
+    const t=hand?Math.min(1,Math.abs(hand.x-hand.ox)/145):0
+    ctx.translate(180,180);ctx.rotate((1-p)*.18*(n%2?1:-1)+t*(n%2?-.16:.16))
+    ctx.scale(.84+.16*p,1-.11*t);drawImg(BREAD_ART[2],0,0,270)
+   }else if(i===4){
+    drawImg(BREAD_ART[4],180,180,280)
+    studio.icing(ctx,p)
+   }else if(p>=1)drawImg(BREAD_ART[6],180,180,265)
+   else{
+    ctx.translate(180,180);ctx.rotate(n*Math.PI/2)
+    ctx.scale(1+p*.12,1-p*.08)
+    ctx.beginPath();ctx.rect(-160,-160,320,320);ctx.moveTo(10+p*43,0);ctx.arc(0,0,10+p*43,0,tau)
+    ctx.clip('evenodd');drawImg(bakebook.src('dough'),0,0,243)
+   }
    ctx.restore();return
   }
   ctx.save();shadow(7)
@@ -116,13 +122,13 @@ const workbench=(()=>{
    drawImg(bakebook.src('dough'),0,0,286)
   }
   ctx.restore()
-  ctx.save();ctx.translate(180,180);ctx.rotate(-.26)
   for(let j=0;j<n;j++){
-   const x=(j%3-1)*52
-   if(i===1)bun((j-1.5)*50,0,6,32,.65)
-   else bun(j<3?x:0,j<3?0:x,10,101-x*x*.005,j<3?0:Math.PI/2)
+   const [[x,y],[u,v]]=studio.line(i,j)
+   if(i===1){
+    ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(.55)
+    dot(1,2,7,31,'#ffecc4');dot(0,0,5,29,'#97501e');ctx.restore()
+   }else bun((x+u)/2,(y+v)/2,10,97,j%2?0:Math.PI/2)
   }
-  ctx.restore()
  }
  function wake(){
   if(!frame&&canvas&&!document.hidden)frame=requestAnimationFrame(paint)
@@ -134,8 +140,9 @@ const workbench=(()=>{
   if(i<0||st<1||st>3)return
   if(st===3&&now-lastPaint<(quiet.matches?300:40)){wake();return}
   lastPaint=now
-  const material=st===1?'dough':st===2?({0:hits>=shapeGoal()?'laminated':'starter',1:'dough',3:hits>=shapeGoal()?'milk-pan':'dough',7:'cookie',8:'orchard',9:'shortcake'})[i]:null
+  const material=st===1?'dough':st===2?({6:'dough',0:hits>=shapeGoal()?'laminated':'starter',1:'dough',3:hits>=shapeGoal()?'milk-pan':'dough',7:'cookie',8:'orchard',9:'shortcake'})[i]:null
   const necessary=[bakebook.src(st===3?'oven':'bench')]
+  if(st===2&&[2,4,6].includes(i))necessary.push(BREAD_ART[i])
   if(material)necessary.push(bakebook.src(material))
   if(st===3)necessary.push(!activeSignature()&&[7,9].includes(i)?bakebook.src(i===7?'cookie':'shortcake'):$('finishedPic').getAttribute('href'))
   const missing=necessary.some(src=>{const img=picture(src);return img.complete&&!img.naturalWidth})
@@ -144,7 +151,7 @@ const workbench=(()=>{
   backdrop(st===3?'oven':'bench')
   const kick=quiet.matches?0:clamp(1-(now-change)/350)
   const dx=hand?clamp((hand.x-hand.ox)/120,-1,1):0
-  const turn=hand?Math.min(1,Math.hypot(hand.x-hand.ox,hand.y-hand.oy)/100):0
+  const turn=hand?(i===4?Math.min(1,Math.abs(hand.turn||0)/3.5):Math.min(1,Math.hypot(hand.x-hand.ox,hand.y-hand.oy)/100)):0
   const p=st===3?1:clamp((hits+turn*.94)/shapeGoal())
   if(st===1){
    // Compression and lateral travel follow the pointer. Elastic recovery
@@ -171,6 +178,7 @@ const workbench=(()=>{
     const size=12+clamp((now-hand.time)/350)*22
     bun(hand.x,hand.y,size,size*.85);if(size<34)wake()
    }
+   studio.guide(ctx,i,hits,hand,now)
    if(puff<1&&s.fest.batch.rise&&!quiet.matches)wake()
   }else if(s.job){
    const ratio=clamp((Date.now()-s.job.start)/(s.job.end-s.job.start))
@@ -181,6 +189,7 @@ const workbench=(()=>{
    ctx.save();shadow(12)
    const product=$('finishedPic').getAttribute('href')||BREAD_ART[i]
    if((i===7||i===9)&&!activeSignature())shape(i,1,shapeGoal())
+   else if(i===4&&!activeSignature())shape(i,1,shapeGoal())
    else drawImg(product,180,180,270)
    ctx.restore();ctx.restore()
    ctx.fillStyle=gradient(ctx.createLinearGradient(0,0,0,360),['#ffb44130','#ff8b1c00','#ff9b240e'])
@@ -249,6 +258,7 @@ const workbench=(()=>{
  }
  function hint(technique){
   if(s.kitchenStage===1)return feedback(tr('손을 떼지 말고 좌우로 밀어 보세요','Slide back and forth in one touch','Водите пальцем туда и обратно'))
+  if(s.kitchenStage===2)return feedback(studio.task())
   const hints={
    dot:['가볍게 한 번 톡!','Tap lightly once','Коснитесь один раз'],
    hold:['조금 더 꾹 눌러 주세요','Hold a little longer','Удерживайте чуть дольше'],
@@ -316,7 +326,13 @@ const workbench=(()=>{
    const {x,y}=point(e)
    hand={x,y,ox:x,oy:y,time:performance.now()};wake()
   })
-  art.addEventListener('pointermove',e=>{if(hand&&e.isPrimary){Object.assign(hand,point(e));wake()}})
+  art.addEventListener('pointermove',e=>{if(hand&&e.isPrimary){
+   const next=point(e)
+   const angle=v=>Math.atan2(v.y-180,v.x-180)
+   const delta=angle(next)-angle(hand)
+   hand.turn=(hand.turn||0)+Math.atan2(Math.sin(delta),Math.cos(delta))
+   Object.assign(hand,next);wake()
+  }})
   for(const key of ['pointercancel','pointerup'])art.addEventListener(key,e=>{
    if(e.isPrimary){hand=null;wake()}
   })
@@ -370,9 +386,10 @@ const workbench=(()=>{
    else if(!sameMix(s.mix,need))set('kitchenStatus',tr('재료를 누르거나 볼에 끌어 놓아요.','Tap ingredients or drag them to the bowl.','Нажмите на продукты или перетащите в миску.'))
    else set('specialBakeButton',tr('반죽 시작','Start kneading','Замесить тесто'))
   }
+  if(st===1)set('specialBakeButton',tr('반죽하기','Knead','Месить')+' '+s.kitchenHits+'/'+kneadGoal())
   if(st===1)set('kitchenStatus',tr('손을 떼지 않고 좌우로 밀어 보세요.','Slide back and forth without lifting.','Водите пальцем из стороны в сторону.'))
   if(st===2&&s.kitchenHits>=shapeGoal())set('kitchenStatus',tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
-  if(st===2&&s.kitchenHits<shapeGoal()&&s.kitchenRecipe===0)set('kitchenStatus',tr('반죽을 말아요 ','Roll the dough ','Сверните тесто ')+(trainingBatch()?'↔':bakerPath.cue()))
+  if(st===2&&s.kitchenHits<shapeGoal())set('kitchenStatus',studio.task())
   if(st===3&&prevHeat!==s.fest.heat&&s.fest.heat===2)feedback(tr('노릇노릇, 딱 좋아요!','Golden and delicious!','Румяная корочка!'),true)
   if(beats<lastBatch.beats)feedback(tr('좋은 박자! ','On beat! ','В такт! ')+lastBatch.beats+'/2',true)
   beats=lastBatch.beats;prevHeat=s.fest.heat
@@ -396,17 +413,20 @@ const workbench=(()=>{
     if(id)picture(bakebook.src(id))
     if(i===7||i===9)picture(window.v50Files['ingredients/'+(i===7?5:4)])
    }
-   if(st===2){picture(bakebook.src('oven'));picture($('finishedPic').getAttribute('href'))}
+   if(st===2){if([2,4,6].includes(i))picture(BREAD_ART[i]);picture(bakebook.src('oven'));picture($('finishedPic').getAttribute('href'))}
    if(document.body.classList.contains('bakingPage')&&$('lesson').hidden)scrollTo(0,0)
   }
   if(s.kitchenHits!==previousHits){change=performance.now();previousHits=s.kitchenHits}
   const o=s.activeOrder>=0?order(s.activeOrder):null,v=o&&storefront.visitor(o)
   set('leaveBench',tr('‹ 빵집','‹ Home','‹ Домой'))
   set('benchRecipe',st===5?$('plateLabel').querySelector('span').textContent:o?bakerPath.dish(o)+' × '+o.qty:$('activeOrderTitle').textContent)
-  set('benchGuest',v?v.name+' · '+t('stage'+Math.min(4,st)):growth.nickname(growth.worker()))
+  const daily=keepsake.challenge()
+  const focus=[2,2,3,4][daily[0]]
+  set('benchGuest',st===focus&&!s.memories.studio.stamps.includes(day())?
+   tr('오늘의 도장 · ','Daily stamp · ','Печать дня · ')+daily[1]:v?v.name+' · '+t('stage'+Math.min(4,st)):growth.nickname(growth.worker()))
   const src=window.v50Files[v?'customers/'+v.id:'hamsters/'+growth.worker()+'/idle']
   if($('benchPortrait').getAttribute('src')!==src)$('benchPortrait').src=src
-  bakebook.plate(st)
+  bakebook.plate(st);tori.panel()
   guide(st)
   if(st===4&&$('lesson').hidden)set('kitchenStatus',tr('토핑을 빵 위에 끌어 놓거나 눌러요.','Drag a topping onto the bread or tap it.','Перетащите декор на выпечку или нажмите.'))
   if(!canvas.hidden)wake()

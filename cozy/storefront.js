@@ -159,7 +159,7 @@ const storefront=(()=>{
    const c=bakerPath.customer(id)
    return {id,
     name:id===0?tr('토리','Tori','Тори'):id===3?tr('곰돌이','Bruno','Бруно'):tr(...c.title),
-    line:memories.nextVisit(id)||(id===0?tr('언니랑 나눠 먹을래요.','It’s for my sister and me.','Мы с сестрой поделим.'):id===3?tr('소풍에 가져갈 거예요.','For our picnic!','Возьму на пикник!'):tr(...c.line))}
+    line:tori.invitation(o)||memories.nextVisit(id)||(id===0?tr('언니랑 나눠 먹을래요.','It’s for my sister and me.','Мы с сестрой поделим.'):id===3?tr('소풍에 가져갈 거예요.','For our picnic!','Возьму на пикник!'):tr(...c.line))}
  }
  function draw(active){
    document.body.classList.toggle('shopFront',active)
@@ -189,6 +189,7 @@ const storefront=(()=>{
    if(icon.getAttribute('src')!==src)icon.src=src
    update(find('.target b'),goal.title)
    update(find('.target strong'),goal.progress)
+   update(find('.heading span'),tori.todayCount()===3?tr('오늘 완료 · 더 굽기','Done · Bake more','Готово · Ещё'):tr('오늘의 손님 ','Guests ','Гости ')+tori.todayCount()+'/3 ›')
    const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')
    update(goldButton.lastElementChild,balance)
    goldButton.classList.toggle('compact',balance.length>15)
@@ -197,7 +198,7 @@ const storefront=(()=>{
    const resting=s.restUntil>Date.now()
    const happy=find('.character').classList.contains('nuzzle')
    if(happy&&!find('.smile').getAttribute('src'))find('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
-   update(find('.speech'),happy?tr('한 번 더 쓰다듬어 줘!','One more cuddle!','Погладь ещё!'):resting?t('resting'):s.job?t('baking'):s.skin===2?
+   update(find('.speech'),happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):s.skin===2?
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
    if($('cozySlots').children.length!==2)return
    const slots=tastingMenu.front(),orders=slots.map(k=>order(k))
@@ -210,7 +211,7 @@ const storefront=(()=>{
         '<div class="dish">'+bakerPath.dishArt(o).outerHTML+'<b>×'+o.qty+'</b></div>'+
         '<div class="summary"><strong>'+bakerPath.dish(o)+'</strong><span>'+picture('icons/coin')+amount(o.reward)+'</span></div><button class="accept"></button>'
        const btn=el.lastElementChild
-       btn.textContent=o.card>=7?tr('계절 한정 굽기','Seasonal bake','Печь по сезону'):tr('주문 받기','Accept order','Принять')
+       btn.textContent=tori.invitation(o)?tr('빵 골라 주기','Choose bread','Выбрать хлеб'):o.card>=7?tr('계절 한정 굽기','Seasonal bake','Печь по сезону'):tr('주문 받기','Accept order','Принять')
        btn.classList.toggle('running',o.state==='ACCEPTED')
        btn.onclick=()=>{if(s.orderIds[slots[k]]===o.id)$('cozySlots').children[k].lastElementChild.click()}
        return el

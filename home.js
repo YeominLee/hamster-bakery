@@ -12,10 +12,10 @@ const home=(()=>{
  const labels=[['빵집','Bakery','Пекарня'],['햄찌','Bakers','Хомячки'],['내 방','My room','Комната'],['앨범','Album','Альбом']]
  const locations=[[15,68],[85,81],[25,93],[64,95]]
  // Floor anchors and scale are shared by the interactive room and saved prints.
- function furnishing(i,item){
+ function furnishing(i,item,layout){
   const model=[15,25,35,45].includes(item)
   const width=[19,21,24,25][i]*(model?.85:1)
-  return {x:locations[i][0],y:locations[i][1],width,model}
+  const [x,y,w]=layout?.[i]||[...locations[i],100];return {x,y,width:width*w/100,model}
  }
  let guest=false,active=false,signup=false,slot=0,section=0,lastTab='',lastLang='',roomKey='',mounted=false
  let closePhoto,offerInstall=()=>{}
@@ -27,7 +27,7 @@ const home=(()=>{
    const k=a.home?.items?.[i]
    if(Number.isInteger(k)&&DECORS[k]&&(k<5||b.owned.includes(k)||memories.gifts(b.orders).includes(k))&&!items.includes(k))items[i]=k
   }
-  b.home=a.home?{level,items}:{level:1,items:[0,2,-1,-1]}
+  b.home=a.home?{level,items,layout:atticStudio.layout(a.home.layout),visit:b.unlockedSkins?.includes(a.home.visit)?a.home.visit:-1}:{level:1,items:[0,2,-1,-1]}
   return b
  }
  function authLabels(){
@@ -41,14 +41,11 @@ const home=(()=>{
   $('gatePass').placeholder=t('onlinePassword')
   $('gatePass').autocomplete=signup?'new-password':'current-password'
   set('authenticate',signup?text('가입하고 시작하기','Sign up and play','Создать аккаунт'):t('onlineLogin'))
-  set('trial',text('바로 놀러 가기','Play now','Играть сразу'))
-  set('trialNote',text('체험은 종료하거나 새로고침하면 사라져요.','Trial progress resets on exit or reload.','При выходе или обновлении прогресс исчезнет.'))
   set('gateReset',t('onlineReset'));$('gateReset').hidden=signup
   set('gateBenefit',text('로그인 시 빵집·점수 자동 공개 · 비공개 백업','Sign in to publish bakery & score · Private backup','Вход публикует пекарню и счёт · Личная копия'))
-  set('trialJoin',text('저장 안 됨 · 회원가입','Unsaved · Sign up','Без сохранения · Войти'))
   set('accountLink',t('onlineTab')||'Online')
   for(const id of ['gateHelp','settingsHelp'])set(id,text('홈 화면 추가','Add to Home','На экран домой'))
-  $('gateLanguage').value=lang
+  $('gateLanguage').value=lang;pocket.label(signup)
  }
  async function authenticate(reset=false){
   const email=$('gateMail').value.trim(),pass=$('gatePass').value,join=signup
@@ -62,7 +59,8 @@ const home=(()=>{
    if(active)return
    const A=social.sdk.A
    if(reset){await A.sendPasswordResetEmail(social.auth,email);set('gateMessage',t('onlineResetSent'));return}
-   await (join?A.createUserWithEmailAndPassword:A.signInWithEmailAndPassword)(social.auth,email,pass)
+   if(join)await pocket.register(()=>A.createUserWithEmailAndPassword(social.auth,email,pass))
+   else await A.signInWithEmailAndPassword(social.auth,email,pass)
   }catch(err){
    const msgs={'auth/email-already-in-use':['이미 가입한 이메일이에요. 로그인해 주세요.','Email already registered. Please sign in.','Адрес занят. Войдите.'],'auth/weak-password':['비밀번호는 6자 이상 입력하세요.','Use at least 6 characters.','Минимум 6 символов.'],'auth/invalid-credential':['이메일과 비밀번호를 확인하세요.','Check email and password.','Проверьте адрес и пароль.']}
    set('gateMessage',text(...(msgs[err.code]||['연결과 입력 내용을 확인 후 다시 시도하세요.','Check your connection and try again.','Проверьте соединение и повторите.'])))
@@ -76,16 +74,16 @@ const home=(()=>{
   }
   enter(false)
  }
- function enter(trial){
+ function enter(trial,restored){
   if(active)return
-  if(trial){guest=true;s=fresh();offlineNotice=0;advance()}
+  if(trial){guest=true;s=restored||fresh();offlineNotice=0;advance()}
   ensureOrders();tastingMenu.welcome()
   active=true
   $('gatePass').value='';$('gateMail').value=''
   $('frontDoor').hidden=true;main.hidden=false
   $('trialJoin').hidden=!guest;$('accountLink').hidden=guest
   document.body.classList.toggle('noSave',guest)
-  applyLanguage();navigate('bakery')
+  applyLanguage();navigate('bakery');if(guest)save()
   if(!guest&&guestAvailable()){
    const old=$('v4Migrate')
    $('legacyPrompt').hidden=false
@@ -94,9 +92,7 @@ const home=(()=>{
   }
   // The guide remains available on demand.
  }
- function exitTrial(){
-  if(confirm(text('체험 기록을 지우고 가입 화면으로 이동할까요?','Discard trial progress and return to sign-up?','Сбросить прогресс и перейти к регистрации?')))location.reload()
- }
+ function exitTrial(){pocket.account()}
  function navigate(id,n=0){
   if(guest&&id==='social'){showPage();return exitTrial()}
   section=n;lastTab=''
@@ -132,6 +128,7 @@ const home=(()=>{
  }
  function showPage(){
   closePhoto?.()
+  if(statusKey==='wrongMix'&&tab!=='orders')msg('welcome')
   set('keepsakeTitle',text('추억 앨범','Memories','Воспоминания'))
   set('photoMode',text('사진 남기기 · 탭해서 돌아오기','Save portrait · Tap to return','Сделать фото · Коснитесь для выхода'))
   if(tab==='collect'&&section===6)memories.album()
@@ -194,7 +191,7 @@ const home=(()=>{
  function drawRoom(){
   const a=s.home
   slot=Math.min(slot,a.level)
-  const next=JSON.stringify([a,memories.gifts(s.orders),s.memories.visits,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
+  const next=JSON.stringify([a,memories.gifts(s.orders),s.memories.tori,s.memories.visits,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
   if(next===roomKey)return
   roomKey=next
   const area=$('roomScene'),list=$('roomItems')
@@ -203,7 +200,7 @@ const home=(()=>{
   set('roomTitle',text('햇살 다락방','Sunny attic','Мансарда')+' · Lv. '+a.level)
   set('roomSpot',text('자리','Spot','Место')+' '+(slot+1)+' / '+(a.level+1))
   locations.slice(0,a.level+1).forEach((_,i)=>{
-   const {x,y,width,model}=furnishing(i,a.items[i])
+   const {x,y,width,model}=furnishing(i,a.items[i],a.layout)
    const b=node('button','roomSpot'+(model?' miniature':''))
    b.style.width=width+'%'
    b.style.left=x+'%';b.style.top=y+'%'
@@ -211,7 +208,7 @@ const home=(()=>{
    b.setAttribute('aria-label',text('자리 ','Spot ','Место ')+(i+1))
    if(a.items[i]!==-1)b.append(itemArt('furniture',a.items[i]))
    else b.textContent='+'
-   b.onclick=()=>{slot=i;drawRoom()};area.append(b)
+   atticStudio.drag(b,i,x,y,()=>{slot=i});b.onclick=()=>{slot=i;drawRoom()};area.append(b)
   })
   for(const i of new Set([0,1,2,3,4,...memories.gifts(s.orders),...s.owned])){
    if(!DECORS[i]||[7,8].includes(DECOR_META[i].cat))continue
@@ -231,7 +228,7 @@ const home=(()=>{
    })
    list.append(b)
   }
-  memories.room(area)
+  memories.room(area);atticStudio.tools(area,slot);tori.room(area)
   set('roomClear',text('치우기','Remove','Убрать'))
   set('roomShop',text('가구점','Shop','Магазин'))
   $('roomUp').disabled=a.level===3
@@ -264,7 +261,7 @@ const home=(()=>{
   }
   offerInstall=()=>{
    const b=$('keepBakery')
-   b.hidden=installed||seen||!supported()||s.orders<1||!$('lesson').hidden
+   b.hidden=installed||seen||!supported()||s.orders<1||b.closest('.breadReceipt')&&guest&&s.orders===1||!$('lesson').hidden
    b.textContent=text('홈 화면에 보리 데려가기','Add Barley to Home Screen','Добавить Колоска на главный экран')
   }
   $('keepBakery').onclick=()=>{
@@ -355,7 +352,13 @@ const home=(()=>{
   for(const [i,id] of ['loginTab','joinTab'].entries())$(id).onclick=()=>{signup=!!i;$('gateForm').classList.remove('compactGate');authLabels();set('gateMessage','')}
   $('gateForm').onsubmit=e=>{e.preventDefault();authenticate()}
   $('gateReset').onclick=()=>authenticate(true)
-  $('trial').onclick=()=>enter(true)
+  function localGame(resume){
+   if(active||pocket.pending)return
+   const data=pocket.start(resume)
+   if(data)enter(true,data.value)
+  }
+  $('trial').onclick=()=>localGame(false)
+  $('resumeBakery').onclick=()=>localGame(true)
   $('trialJoin').onclick=exitTrial
   $('accountLink').onclick=()=>navigate('social')
   $('nextCustomer').onclick=()=>navigate('bakery')
@@ -396,7 +399,7 @@ const home=(()=>{
   }
   main.addEventListener('touchstart',e=>{
    resetDrag()
-   if(document.body.classList.contains('bakingPage')||e.touches.length!==1||e.target.closest('input,select,textarea,#roomItems,[role=dialog],#contestArena,#workshop,#dock'))return
+   if(document.body.classList.contains('bakingPage')||e.touches.length!==1||e.target.closest('input,select,textarea,.roomSpot,#roomItems,[role=dialog],#contestArena,#workshop,#dock'))return
    const p=e.touches[0]
    start={x:p.clientX,y:p.clientY,panel:$(tab)}
   },{passive:true,capture:true})
@@ -419,7 +422,7 @@ const home=(()=>{
    start.panel.style.translate='';start=null
    cycle(dx<0?1:-1)
   },{passive:false,capture:true})
-  authLabels();welcome()
+  authLabels();welcome();if(pocket.returning())$('joinTab').click()
   window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
  }
  return {offerInstall:()=>offerInstall(),locations,furnishing,init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}

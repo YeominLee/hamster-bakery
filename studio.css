@@ -1,0 +1,94 @@
+/* Counter, order book, room and album share the storefront palette. */
+:root{--jam:#a1314c;--ink:#613428;--petal:#ffdee0;--edge:#efbead;--leaf:#42694c;--china:#fffdf7}
+body:not(.shopFront) main{color:var(--ink);background:linear-gradient(180deg,#fff7ef,#fff1e7 68%,#fff8f0)}
+body main :is(.shop,.friendCard,.ordercard,.stat,#keepsakes,#workshop,.recovery-card){
+ border:1px solid var(--edge);border-radius:19px;background:linear-gradient(#fffefa,#fff6ed);box-shadow:0 3px 0 #f6dacc,0 6px 14px #823c2210}
+body main :is(.shop,.friendCard) :is(h2,h3){color:#833244;letter-spacing:-.025em}
+body main :is(.shop,.header-actions,.roomRow) :is(button.quiet,select),body main #roomItems button{background:var(--china);color:#753847;border:1px solid var(--edge);border-radius:15px}
+body main :is(.shop,.header-actions,.roomRow) button:active:not(:disabled){filter:brightness(.94)}
+body main :is(.shop,.roomRow) button.buy:not(:disabled),body main #trialJoin{
+ background:linear-gradient(#e97a87,#bd425d);color:white;border:1px solid #b73d53;box-shadow:inset 0 1px #ffffff80,0 3px #a43247;border-radius:15px}
+body main #stats .stat{border-radius:18px;box-shadow:0 2px #f6dacc;padding-right:10px;padding-left:39px}
+body main #stats strong{font-variant-numeric:tabular-nums;color:#863d37}
+body main #pageBar{background:#fff8ef;border:1px solid var(--edge);border-radius:18px;padding:0 8px;box-shadow:0 3px 8px #97382b10}
+body main #pageBar #pagePick{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#7c3340;min-height:44px;font-weight:750;cursor:pointer;text-align-last:center}
+body main #pageBar::before,body main #pageBar::after{content:"";width:22px;height:18px;flex:none}
+body main #pageBar::before{background:url(assets/v50/icons/crown.webp) center/contain no-repeat}
+body main #pageBar::after{width:8px;height:8px;border:solid var(--jam);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 7px 4px;pointer-events:none}
+body main #bottomBar :is(#dock,#pager),body #bottomBar :is(#dock,#pager){background:#fff8ef;border-color:var(--edge)}
+body #bottomBar #dock button[aria-pressed=true],body #roomItems button[aria-pressed=true]{background:var(--petal);color:#8b2c44;box-shadow:inset 0 0 0 1px #ea8493}
+body #bottomBar #dock button{color:#783542;border-radius:15px}
+body #bottomBar #dock img{filter:drop-shadow(0 2px 1px #7631142a)}
+body #bottomBar #pager button{color:var(--jam)}
+body main #roomScene{box-shadow:0 0 0 3px #fffdf7,0 5px 15px #8c482936;border-radius:24px}
+#roomScene .roomSpot img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+#roomScene button.roomSpot{touch-action:none;cursor:grab}
+#roomScene button.roomSpot.dragging{z-index:8;cursor:grabbing;outline:2px dashed #fffbcf}
+body main #roomScene .resident{transition:translate .62s ease}
+#studioRoom{display:flex;gap:6px;margin:8px 0;align-items:center}
+#studioRoom button{min-height:44px;flex:1;font-size:13px;padding:4px}
+#studioRoom small{flex:2;line-height:1.4}
+#roomScene .roomVisitor{left:77%;top:76%;width:29%;height:30%;object-fit:contain;pointer-events:none}
+#roomScene[data-activity] .roomVisitor{display:none}
+#pages :is(.postBook,.missingBakes,.guestPages){background:#fff8ed;border:1px solid #efccba;border-radius:16px;margin:9px 0;padding:0 12px;font-size:14px}
+#pages summary{min-height:44px;padding-block:12px;cursor:pointer;color:#883747}
+#pages .missingBakes span{display:inline-block;background:#f5e6d9;border-radius:12px;padding:5px 9px;margin:2px 3px 6px;color:#754735}
+#pages .stampRow{display:flex;justify-content:space-around;margin:12px 0}
+#pages .stampRow span{width:11%;aspect-ratio:1;border-radius:50%;border:1px dashed #cc9066;display:grid;place-items:center}
+#pages .stampRow .ink{color:white;background:var(--jam);border:2px double white}
+#pages .bakePrint.mastered,#pages.goldFrame .bakePrint{border:2px solid #d59a35;box-shadow:inset 0 0 0 3px #fff1b9,0 3px 6px #905c2933}
+.ribbon,.craftNotes{color:#8e3152;font-weight:700}
+#pages button.keepLocal,.receiptBody button.keepLocal{margin-bottom:7px;min-height:44px;border-radius:14px;width:100%;background:#fff6df;border:1px solid #e9b578;color:#813e21}
+#gateForm #resumeBakery:not([hidden]){display:block;order:-2;min-height:44px;width:100%;background:var(--leaf);color:white}
+#gateForm:has(#resumeBakery:not([hidden])) #trial{background:#fff3ea;color:#87354b}
+#celebrate.breadReceipt #confetti{height:95px;overflow:hidden;pointer-events:none}
+#celebrate.breadReceipt .celebrate-card{isolation:isolate;background:linear-gradient(#fffdfa,#fff2dc);border:2px solid #e6a974}
+#celebrate.breadReceipt .receiptBody{position:relative;z-index:1}
+#celebrate.breadReceipt .receiptNext{background:var(--leaf);color:white}
+#celebrate.breadReceipt .receiptGift{color:#8b3449}
+#celebrate.breadReceipt .payLine strong{color:#934808;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ #celebrate.breadReceipt .deliveryGuest{animation:customerSmile .55s .24s both}
+ #celebrate.breadReceipt .keptPastry{animation:plateIn .38s both}
+ #celebrate.breadReceipt .payLine strong{animation:tipPop .48s .35s both}
+ #roomScene .roomVisitor{animation:plateIn .45s both}
+}
+@keyframes customerSmile{0%,100%{transform:none}50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes plateIn{from{opacity:.3;scale:.74}to{opacity:1;scale:1}}
+@keyframes tipPop{50%{scale:1.12;color:#ba4251}}
+@media(max-height:700px){
+ #celebrate.breadReceipt .celebrate-card{padding-block:7px}
+ #celebrate.breadReceipt #celebrateIcon{max-height:85px}
+ #celebrate.breadReceipt #celebrateText{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){body main #roomScene .resident{transition:none}}
+
+#gateForm #carryRow:not([hidden]){display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;line-height:1.4;color:#743643;padding:8px 10px;border:1px solid #ecbeae;background:#fff4e9;border-radius:14px;min-height:48px;cursor:pointer}
+#gateForm #carryRow input{width:22px;height:22px;min-height:0;flex:none;accent-color:#41694c}
+#localWarning{position:fixed;top:env(safe-area-inset-top,0);left:50%;transform:translateX(-50%);z-index:12000;background:#842e42;color:white;border-radius:14px;padding:10px;width:min(94%,430px);pointer-events:none;text-align:center;font-size:14px}
+
+#toriChoice:not([hidden]){display:grid;gap:6px;text-align:left;margin:2px 0 6px;background:#fffaf1;border:1px solid #efc6a7;border-radius:17px;padding:9px 10px;font-size:14px;color:#734130;overflow-wrap:anywhere}
+#toriChoice p,.toriLog p{white-space:pre-line;line-height:1.42;margin:0 0 5px;color:#48694d}
+.toriBreads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#toriChoice button,.dayGift,#toriGiftButton{min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;width:100%;border-radius:14px;font-size:14px}
+#toriChoice button img{width:42px;height:40px;object-fit:contain;float:none;margin:0}
+#toriChoice button[aria-pressed=true]{background:#ffe2df;border:2px solid #c44962;color:#853142}
+#toriChoice button:disabled{opacity:.85}
+body.bakingPage:has(#lesson[hidden]) #orders #workshop.storyPrep #workArt[data-stage="0"]{width:min(100%,clamp(80px,calc(100dvh - 633px),250px))}
+body.bakingPage #workshop.storyPrep #guestLine{display:none!important}
+body #workshop #toriChoice .toriBreads button[aria-pressed=true]{border:2px solid #c44962;background:#ffe2df;color:#74203c}
+#roomScene .toriPot{width:17%;height:19%;left:32%;top:59%;object-fit:contain;pointer-events:none;margin:0}
+#toriGiftButton,.dayGift{color:#395b40;background:#e0eed5;margin-block:6px}
+#pages .toriLog p{margin:4px 0 15px}
+@media(max-height:735px){#toriChoice:not([hidden]){font-size:13px;padding:6px 8px}}
+
+#toriTomorrow{margin:6px 0 8px;color:#623323;font-size:14px;line-height:1.4;text-align:center;border-radius:14px;background:#fff8e9;padding:7px 10px}
+
+@media(max-height:620px){
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.storyPrep #workArt[data-stage="0"]{width:56px;border-radius:13px}
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.storyPrep #kitchenStatus{font-size:12px;line-height:1.15;min-height:15px;margin:1px 0}
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.storyPrep #ingredientButtons{gap:3px}
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.storyPrep #ingredientButtons button{font-size:11px;line-height:1.1}
+ body #workshop #toriChoice .toriBreads button{font-size:12px;min-height:44px;padding:2px;gap:2px}
+ #toriChoice button img{height:32px;width:32px}
+}

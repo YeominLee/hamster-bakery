@@ -69,7 +69,13 @@ const tastingMenu=(()=>{
  // timing, reward, recipe or accepted customer when the date changes.
  function invite(){
   const v=s.tasting, today=day()
-  const waiting=[0,3,1].filter(id=>{
+  if((s.memories.tori.rows.length||home.active&&s.orders>0&&!v.cards.includes(0))&&tori.due()&&!v.regulars.includes(0)){
+   // A VIP can be Tori too. Keep its quantity, premium, tip window and ID.
+   const free=[0,1,2].filter(k=>v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING')
+   const slot=free.find(k=>![2,6].includes(s.orderKind[k]))??free[0]
+   if(slot!==undefined)v.regulars[slot]=0
+  }
+  const waiting=[3,1].filter(id=>{
    const log=s.memories.visits[id]
    return log.length&&log.length<3&&log.at(-1).date<today&&!v.regulars.includes(id)
   }).sort((a,b)=>s.memories.visits[a].at(-1).date.localeCompare(s.memories.visits[b].at(-1).date))
@@ -81,7 +87,7 @@ const tastingMenu=(()=>{
  }
  function front(){
   const rank=k=>s.activeOrder===k?-3:s.orderState[k]==='ACCEPTED'?-2:
-   s.tasting.regulars[k]>=0?-1:s.tasting.cards[k]<0?99:s.tasting.cards[k]
+   s.tasting.regulars[k]===0?-1.5:s.tasting.regulars[k]>=0?-1:s.tasting.cards[k]<0?99:s.tasting.cards[k]
   return [0,1,2].sort((a,b)=>rank(a)-rank(b)).slice(0,2)
  }
  return {fresh,restore,welcome,refill,thanks,visitor,invite,front,label,taste}

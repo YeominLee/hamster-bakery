@@ -1,0 +1,175 @@
+// One chapter per local calendar day. A choice is committed only on paid delivery.
+const tori=(()=>{
+ const tr=(...a)=>a[li()]
+ const today=(now=Date.now())=>day(new Date(now))
+ const titles=[
+ ['언니의 첫 야근','Her first night shift','Первая ночная смена'],
+ ['언니의 답장','A reply from my sister','Ответ сестры'],
+ ['창가의 화분','A pot on the sill','Горшочек на окне'],
+ ['이름 없는 봉투','An unsigned bag','Пакет без имени'],
+ ['새벽의 손님','Before sunrise','До рассвета'],
+ ['두 개의 의자','Two chairs','Два стула'],
+ ['함께 먹는 아침','Breakfast together','Завтрак вместе']
+ ]
+ const wishes=[
+ ['언니가 밤새 일하고 와요. 속이 편한 아침을 골라 줄래요?','My sister worked all night. What would make a gentle breakfast?','Сестра работала всю ночь. Что выбрать для лёгкого завтрака?'],
+ ['오늘은 가방에 쏙 넣을 간식이 필요해요.','Something that fits in her bag today?','Сегодня нужно что-то для перекуса в дороге.'],
+ ['빈 봉투에 꽃을 그렸대요. 어떤 향이 어울릴까요?','She drew a flower on the bag. What would it smell like?','На пакете она нарисовала цветок. Чем бы он пах?'],
+ ['현관에 빈 봉투가 하나 더 있어요. 누가 두고 갔을까요?','Another empty bag by the door. Who left it?','У двери ещё один пакет. Кто его оставил?'],
+ ['언니랑 새벽에 누가 오는지 기다려 보려고요.','We’re staying up to meet our mystery guest.','Будем ждать таинственного гостя до рассвета.'],
+ ['언니가 내일은 쉰대요. 둘이 나눠 먹고 싶어요.','She’s off tomorrow. Could we share something?','Завтра у неё выходной. Что разделить на двоих?'],
+ ['오늘은 언니가 저랑 같이 왔어요. 우리 첫 아침을 부탁해요.','She came with me today! Will you make us breakfast?','Сегодня мы вместе! Приготовишь нам завтрак?']
+ ]
+ const answers=[
+ [['언니가 반쪽을 남겨 뒀어요. “토리 일어나면 같이 먹자.”','She saved half. “Let’s wait until Tori wakes up.”','Она оставила половину. «Подождём, пока Тори проснётся».'],['언니가 봉투에 해를 그렸어요. 밤에도 아침을 만났대요.','She drew a sun on the bag. She found morning in the night.','Она нарисовала солнце. В темноте наступило утро.']],
+ [['주머니 속 부스러기를 참새들이 따라왔어요.','Sparrows followed the crumbs in her pocket.','Воробьи полетели за крошками из кармана.'],['달콤한 냄새에 동료가 제 이름을 물어봤대요.','A colleague caught the sweet scent and asked my name.','Коллега услышал сладкий аромат и спросил моё имя.']],
+ [['언니가 들꽃 한 포기를 심었어요. 창가에 놓아 주세요.','She planted a wildflower for your window.','Она посадила полевой цветок для вашего окна.'],['그림이 진짜 튤립이 됐어요! 이 화분을 받아 주세요.','Her drawing became a tulip! This pot is yours.','Рисунок стал тюльпаном! Примите этот горшок.']],
+ [['봉투 안에 작은 발자국이 있어요. 밀가루가 묻었네요.','Tiny floury paw prints inside the bag!','В пакете маленькие мучные следы!'],['봉투 귀퉁이에 작은 리본이 묶여 있었어요.','There was a little bow on one corner of the bag.','К уголку пакета привязали бантик.']],
+ [['새벽 청소부 아주머니였어요. 언니가 늘 빵을 나눠 드렸대요.','It was the dawn cleaner. My sister shares breakfast with her.','Это была уборщица. Сестра делится с ней завтраком.'],['문 앞에 청소부 아주머니가 서 계셨어요. 답례로 리본을 주셨어요!','The cleaner came to our door with a thank-you bow!','Уборщица принесла бантик в подарок!']],
+ [['창가에 의자 두 개를 붙였어요. 하나는 제 거예요.','We pushed two chairs together. One is mine.','Мы сдвинули два стула. Один мой.'],['둘이 앉을 자리에 꽃잎으로 작은 길을 만들었어요.','I made a trail of petals to our two seats.','Я проложила дорожку из лепестков к нашим стульям.']],
+ [['반쪽을 건네고 나니 아침이 두 배가 됐어요. 다음엔 네 자리도 비워 둘게요.','Half a loaf gave us twice the morning. We’ll save you a seat.','Полбуханки подарили нам два утра. Оставим место и тебе.'],['언니가 봉투에 우리 셋을 그렸어요. 저랑 언니랑, 빵을 만든 너요.','She drew the three of us on the bag. My sister, me, and you.','Она нарисовала нас троих. Сестру, меня и тебя.']]
+ ]
+ const pairs=[[0,1],[3,5],[2,4],[0,3],[1,6],[4,5],[0,2]]
+ const recipes=[0,7,9,3,4,8,5]
+ const dish=r=>r.i===7?tr('초코칩 쿠키','Chocolate chip cookie','Печенье с шоколадом'):name(RECIPES[r.i])
+ const topping=k=>t(['toppingSugar','toppingBerry','toppingChoc'][k])
+ function clean(m){
+  const v=m?.tori||{},rows=[]
+  for(const r of (Array.isArray(v.rows)?v.rows:Array.isArray(m?.visits?.[0])?m.visits[0]:[])){
+   if(rows.length===7||!/^\d{4}-\d\d-\d\d$/.test(r?.date)||!Number.isInteger(r.i)||!RECIPES[r.i]||rows.at(-1)?.date>=r.date)break
+   rows.push({date:r.date,i:r.i,top:[0,1,2].includes(r.top)?r.top:0})
+  }
+  return {rows,date:typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',count:int(v.count,0,3),
+   gift:[0,1].includes(v.gift)?v.gift:-1,show:v.show!==false}
+ }
+ const data=()=>s.memories.tori
+ function due(now=Date.now()){
+  const a=data().rows
+  return a.length<7&&(!a.length||a.at(-1).date<today(now))
+ }
+ const chapter=o=>!!o&&(o.regular===0||o.id===0&&o.card===0&&o.regular<0)
+ function active(){
+  const k=s.activeOrder
+  return k>=0&&s.calm[k]&&s.orderIds[k]===s.kitchenOrderId&&chapter(order(k))&&due()&&$('lesson').hidden
+ }
+ function branch(row){
+  const bright=[7,9,4,5].includes(row.i)
+  return Number(row.top===1?bright:row.top===2)
+ }
+ function reply(j){
+  const r=data().rows[j]
+  if(!r)return ''
+  return dish(r)+' · '+topping(r.top)+'\n'+tr(...answers[j][branch(r)])
+ }
+ function invitation(o){
+  if(!chapter(o)||!due())return ''
+  const n=data().rows.length
+  return n?tr('답장이 왔어요','A letter arrived','Вам письмо')+' · '+(n+1)+'/7':tr('언니가 밤새 일했어요.','She worked all night.','Сестра работала всю ночь.')
+ }
+ function settle(o,pick,now){
+  const d=data(),date=today(now)
+  if(!chapter(o)||!due(now))return ''
+  const j=d.rows.length
+  d.rows.push({date,i:o.i,top:[0,1,2].includes(pick)?pick:0})
+  if(j===2){d.gift=branch(d.rows[j]);d.show=true}
+  const intro=tr('토리 · ','Tori · ','Тори · ')+(j+1)+'/7'
+  const next=j<6?tr('내일 · ','Tomorrow · ','Завтра · ')+tr(...titles[j+1]):tr('일곱 아침을 앨범에 담았어요.','Seven mornings in your album.','Семь утр в вашем альбоме.')
+  return [intro,j===6?tr(...answers[j][branch(d.rows[j])]):tr('언니에게 꼭 전할게요.','I’ll bring it straight to her.','Передам сестре.'),next].join('\n')
+ }
+ function delivery(now){
+  const d=data(),date=today(now)
+  if(d.date!==date){d.date=date;d.count=0}
+  if(d.count>=3)return
+  if(++d.count===3){d.gift=d.gift===1?0:1;d.show=true}
+ }
+ function todayCount(){return data().date===today()?data().count:0}
+ function familiar(){
+  const k=s.activeOrder
+  if(k<0||!s.calm[k]||!validKitchenOrder(Date.now())||s.kitchenStage!==0||s.job||s.mix.some(Boolean)||!$('lesson').hidden)return false
+  const o=order(k)
+  return o.card<7&&o.regular<0&&!chapter(o)&&!!s.memories.book[o.i]&&(s.path.mastery[o.i]>0||s.memories.book[o.i].times>=2)
+ }
+ function quick(){
+  if(!familiar())return
+  if(s.restUntil>Date.now()||s.energy<growth.cost()){msg('needRest');return}
+  s.fest.batch.quick=true;s.kitchenStage=2;s.kitchenHits=0
+ }
+ function panel(){
+  let el=$('toriChoice')
+  if(!el){el=node('section','');el.id='toriChoice';$('workArt').before(el)}
+  const k=s.activeOrder,d=data(),n=d.rows.length,story=active()
+  const offer=s.kitchenStage===0&&(story||familiar())
+  el.hidden=!offer
+  $('workshop').classList.toggle('storyPrep',!!offer)
+  if(!offer)return
+  const key=[lang,k,s.kitchenOrderId,s.kitchenRecipe,n,story].join(':')
+  if(el.dataset.key===key){for(const b of el.querySelectorAll('.toriBreads button'))b.disabled=s.mix.some(Boolean);return}
+  el.dataset.key=key;el.replaceChildren()
+  if(!story){
+   const b=node('button','quiet',tr('익숙한 빵 · 성형 한 번으로 굽기','Familiar bake · shape once','Знакомый рецепт · одним жестом'))
+   b.onclick=()=>act(quick);el.append(b);return
+  }
+  if(n)el.append(node('p','reply',tr('언니의 답장 · ','Her reply · ','Ответ · ')+reply(n-1)))
+  el.append(node('strong','',tr(...wishes[n])))
+  const picks=node('div','toriBreads')
+  const base=recipes.indexOf(s.kitchenRecipe)
+  const choices=pairs[n].includes(base)?pairs[n]:[base,pairs[n][0]]
+  for(const card of choices){
+   const i=card<0?s.kitchenRecipe:recipes[card]
+   const b=node('button','quiet')
+   b.append(artImage(BREAD_ART[i]),node('span','',dish({i})))
+   b.disabled=s.mix.some(Boolean);b.setAttribute('aria-pressed',String(i===s.kitchenRecipe))
+   b.onclick=()=>act(()=>{
+    if(!active()||k!==s.activeOrder||s.mix.some(Boolean)||s.kitchenStage!==0||s.job||s.kitchenRecipe===i)return
+    s.tasting.regulars[k]=0;s.tasting.cards[k]=card;s.orderRecipe[k]=i
+    initKitchen(i,k)
+   })
+   picks.append(b)
+  }
+  el.append(picks)
+ }
+ function archive(el){
+  const d=data(),n=d.rows.length
+  if(!n)return
+  const box=node('details','postBook toriLog')
+  box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7'))
+  d.rows.forEach((r,i)=>{
+   box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('답장을 기다리고 있어요.','Waiting for a letter.','Ждём письмо.')))
+  })
+  el.append(box)
+ }
+ function reward(body){
+  if(todayCount()!==3||!s.fest.batch.third)return
+  const b=node('button','quiet dayGift',tr('세 손님 완료 · 선물 화분 보러 가기','Three guests · See your flower pot','Три гостя · Забрать цветы'))
+  b.onclick=()=>{$('celebrateClose').click();home.navigate('attic')}
+  body.append(b)
+ }
+ function room(area){
+  const d=data(),prev=$('toriGiftButton')
+  prev?.remove()
+  area.parentElement.querySelector('#toriTomorrow')?.remove()
+  if(d.gift<0)return
+  const label=()=>d.show?tr('화분 치우기','Put pot away','Убрать цветы'):tr('선물 화분 놓기','Place flower pot','Поставить цветы')
+  const b=node('button','quiet',label());b.id='toriGiftButton'
+  $('studioRoom').after(b)
+  if(todayCount()===3){
+   const preview=node('p','')
+   preview.id='toriTomorrow'
+   const n=d.rows.length
+   preview.textContent=tr('세 손님에게 빵을 건넸어요. ','Three guests served. ','Три гостя ушли с хлебом. ')+
+    (n>0&&n<7?tr('내일 토리의 편지 · ','Tomorrow’s letter · ','Завтра письмо · ')+tr(...titles[n]):tr('보리와 잠시 쉬어요.','Rest with Barley.','Отдохните с Колоском.'))
+   $('roomScene').before(preview)
+  }
+  b.onclick=()=>act(()=>{d.show=!d.show})
+  if(d.show){
+   const pot=itemArt('furniture',d.gift);pot.className='toriPot'
+   area.append(pot)
+   area.querySelector('.pet')?.addEventListener('click',()=>{
+    if(s.skin!==0)return
+    const note=area.querySelector('.petNote')
+    if(note)note.textContent=tr('같이 물 줄까?','Let’s water it!','Польём вместе?')
+   })
+  }
+ }
+ return {clean,active,chapter,due,invitation,settle,delivery,todayCount,panel,archive,reward,room}
+})()

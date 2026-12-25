@@ -80,7 +80,7 @@ const cozyUI=(()=>{
          let bake=false
          act(()=>{
            if(waiting&&!acceptOrder(k,o.id))return
-           if(s.orderState[k]!=='ACCEPTED'||o.card<7&&s.stock[o.i]>=o.qty)return
+           if(s.orderState[k]!=='ACCEPTED'||o.card<7&&!tori.invitation(o)&&s.stock[o.i]>=o.qty)return
            const busy=s.kitchenRecipe>=0&&s.kitchenStage<5
            bake=busy?s.activeOrder===k&&s.kitchenOrderId===o.id:initKitchen(o.i,k)
          })

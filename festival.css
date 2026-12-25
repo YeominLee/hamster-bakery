@@ -69,8 +69,8 @@ body .ordercard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;pa
 #celebrate[data-effect=fever] .celebrate-card{background:linear-gradient(#ffce86,#fff4df)}
 #celebrate[data-effect]:not([data-effect=""]) .sparkles{color:var(--accent)}
 #celebrate .confetti b{position:absolute;left:calc(50% + var(--x));top:calc(73px + var(--y));line-height:1;color:var(--accent);opacity:0;text-shadow:0 0 5px white;animation:cupRise 1.6s ease-out both}
-#celebrate[data-effect=silver] b{animation-name:cupDrift}
-#celebrate:is([data-effect=gold],[data-effect=fever]) b{animation:cupFlash 1.25s ease-out 2 both}
+#celebrate[data-effect=silver] .confetti b{animation-name:cupDrift}
+#celebrate:is([data-effect=gold],[data-effect=fever]) .confetti b{animation:cupFlash 1.25s ease-out 2 both}
 #celebrate[data-effect=gold] #celebrateIcon{animation:cupLift .65s ease-out}
 #celebrate .icon,#celebrateClose{position:relative}
 @keyframes cupRise{0%{transform:translateY(24px) scale(.3);opacity:0}35%{opacity:1}100%{transform:translateY(-26px) rotate(80deg);opacity:0}}

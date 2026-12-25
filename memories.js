@@ -70,14 +70,14 @@ const memories=(()=>{
   }
   const scenes=Object.fromEntries(['bed','sofa','tea'].map(id=>[id,validDay(m?.scenes?.[id])]))
   const photos=(Array.isArray(m?.photos)?m.photos:[]).slice(0,24).filter(p=>Number.isInteger(p?.id)&&p.id>=0&&p.id<16&&validDay(p.date)).map(p=>({
-   layout:Array.isArray(p.layout)?p.layout.slice(0,4).map(i=>Number.isInteger(i)&&DECORS[i]?i:-1):null,
+   flower:[0,1].includes(p.flower)?p.flower:-1,positions:atticStudio.layout(p.positions),visitor:Number.isInteger(p.visitor)&&p.visitor>=0&&p.visitor<16?p.visitor:-1,layout:Array.isArray(p.layout)?p.layout.slice(0,4).map(i=>Number.isInteger(i)&&DECORS[i]?i:-1):null,
    gifts:[0,3,1].filter(i=>Array.isArray(p.gifts)&&p.gifts.includes(i)),crown:p.crown===true,
    tint:['#33347152','#ffc16b36'].includes(p.tint)?p.tint:'transparent',
    date:p.date,id:p.id,scene:p.id===0&&['bed','sofa','tea'].includes(p.scene)?p.scene:'',
    look:['idle','pin','mantle','honor','master'].includes(p.look)?p.look:'idle'
   }))
   const book=bakebook.restore(m?.book)
-  return {book,display:Number.isInteger(m?.display)&&book[m.display]?m.display:-1,photos,scenes,visits,guest:[0,3,1].includes(m?.guest)?m.guest:-1,crew:Array.from({length:16},(_,i)=>pastry(m?.crew?.[i])),last:pastry(m?.last),choice:pastry(m?.choice),perfect:pastry(m?.perfect),
+  return {tori:tori.clean(m),studio:keepsake.clean(m?.studio),book,display:Number.isInteger(m?.display)&&book[m.display]?m.display:-1,photos,scenes,visits,guest:[0,3,1].includes(m?.guest)?m.guest:-1,crew:Array.from({length:16},(_,i)=>pastry(m?.crew?.[i])),last:pastry(m?.last),choice:pastry(m?.choice),perfect:pastry(m?.perfect),
    letters:[0,1,2].map(i=>validDay(m?.letters?.[i])),pet:validDay(m?.pet)}
  }
  function note(i,top,baker,perfect=false,flavor=-1){
@@ -113,6 +113,8 @@ const memories=(()=>{
   if((hour>=22||hour<6)&&Math.floor(+now/8500)%2)return tr('졸려… 같이 쉴까?','Sleepy… a little rest?','Хочется спать… Отдохнём?')
   const lines=[hour<11?tr('아침 빵 냄새야!','Fresh morning bread!','Пахнет свежим хлебом!'):fallback]
   lines.push(tr(...seasons[season(now)]))
+  if(m.studio.first>=0&&m.studio.days>1)lines.push(tr('우리 첫 빵, ','Our first bake: ','Первая выпечка — ')+name(RECIPES[m.studio.first])+'!')
+  if(m.studio.lastDay&&m.studio.lastDay<day(now)&&(+now-Date.parse(m.studio.lastDay))>172800000)lines.unshift(tr('다시 와 줬네! 보고 싶었어.','I missed you!','Я скучал по тебе!'))
   if(r.i>=0){
    const yesterday=new Date(now);yesterday.setDate(now.getDate()-1)
    const when=r.date===day(yesterday)?tr('어제 만든 ','Yesterday’s ','Вчерашний '):''
@@ -134,7 +136,7 @@ const memories=(()=>{
  function bind(root){
   const button=root.querySelector('.character'),hero=root.querySelector('.hero')
   const still=()=>!s.job&&s.restUntil<=Date.now()&&$('bake').dataset.phase==='idle'
-  let held=false
+  let held=false,spot=0
   button.addEventListener('pointerdown',()=>{held=false})
   button.addEventListener('click',e=>{
    if(held&&e.detail){e.stopImmediatePropagation();held=false}
@@ -143,7 +145,7 @@ const memories=(()=>{
    if(!still())return
    root.querySelector('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
    button.classList.remove('blinking');button.classList.add('nuzzle')
-   act(pet)
+   act(pet);button.dataset.petSpot=spot
    setTimeout(()=>button.classList.remove('nuzzle'),1500)
   }
   let turn=0
@@ -164,7 +166,7 @@ const memories=(()=>{
   button.addEventListener('pointerdown',()=>{delete button.dataset.mood;button.classList.remove('blinking')})
   const petButton=root.querySelector('.name')
   let timer
-  button.addEventListener('pointerdown',()=>{clearTimeout(timer);timer=setTimeout(()=>{held=true;react()},450)})
+  button.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();spot=(e.clientY-r.top)/r.height<.34?1:(e.clientY-r.top)/r.height>.73?2:0;clearTimeout(timer);timer=setTimeout(()=>{held=true;react()},450)})
   for(const event of ['pointermove','pointercancel','pointerup','pointerleave'])button.addEventListener(event,()=>clearTimeout(timer))
   petButton.title=tr('햄찌 정보','Baker profile','Профиль')
   setInterval(()=>{
@@ -332,11 +334,11 @@ const memories=(()=>{
    const m=s.memories
    act(()=>{
     const photo={id:s.skin,scene:scene.dataset.activity||'',date:day(),look:regalia.src(s.skin).split('/').pop().split('.')[0]}
-    photo.layout=s.home.items.slice(0,s.home.level+1)
+    photo.flower=s.memories.tori.show?s.memories.tori.gift:-1;photo.positions=atticStudio.layout(s.home.layout);photo.visitor=scene.querySelector(".roomVisitor")?s.home.visit:-1;photo.layout=s.home.items.slice(0,s.home.level+1)
     photo.gifts=tales.filter(t=>m.visits[t.id].length===3&&!photo.layout.includes(t.gift)).map(t=>t.id)
     photo.crown=s.path.step>=5
     photo.tint=scene.dataset.tint
-    const key=p=>JSON.stringify([p.id,p.scene,p.look,p.layout,p.tint,p.gifts,p.crown,p.date])
+    const key=p=>JSON.stringify([p.id,p.scene,p.look,p.layout,p.positions,p.flower,p.visitor,p.tint,p.gifts,p.crown,p.date])
     m.photos=[photo,...m.photos.filter(p=>key(p)!==key(photo))].slice(0,24)
    })
    scene.classList.add('photoView')
@@ -357,10 +359,12 @@ const memories=(()=>{
   }
   if(p.crown)place(itemArt('icons','crown'),73,36,15)
   if(!p.scene)place(artImage(window.v50Files['hamsters/'+p.id+'/'+p.look]),49,78,39)
+  if(p.flower>=0)place(itemArt('furniture',p.flower),32,59,17)
+  if(p.visitor>=0&&!p.scene)place(artImage(window.v50Files['hamsters/'+p.visitor+'/idle']),77,76,29)
   for(const id of p.gifts)place(itemArt('furniture',tales.find(t=>t.id===id).gift),id===0?11:id===1?50:89,97,15)
   p.layout.forEach((k,i)=>{
    if(k<0)return
-   const {x,y,width,model}=home.furnishing(i,k)
+   const {x,y,width,model}=home.furnishing(i,k,p.positions)
    const el=node('span',model?'printProp miniature':'printProp')
    el.append(itemArt('furniture',k));place(el,x,y,width)
   })
@@ -396,12 +400,15 @@ const memories=(()=>{
   const perfect=m.perfect
   if(perfect.i>=0&&!Object.values(m.book).some(r=>r.grade===2&&r.date===perfect.date&&r.i===perfect.i))entry(perfect.i===0&&perfect.flavor===5?asset('choco'):BREAD_ART[perfect.i],tr('완벽한 한 판','Perfect batch','Идеальная выпечка')+' · '+bread(perfect)+' '+topping(perfect.top)+' · '+perfect.date)
   if(!images.children.length&&!Object.keys(m.book).length)pages.append(node('p','sub',tr('내 방에서 사진을 남기거나 보리와 완벽한 빵을 구워 보세요.','Take a room portrait or make a perfect bake with Barley.','Сделайте фото в комнате или испеките идеальный хлеб с Колоском.')))
-  bakebook.album(pages)
+  tori.archive(pages);bakebook.album(pages)
+  keepsake.album(pages)
+  if(home.guest)pages.append(pocket.button())
   pages.append(images,node('h3','',tr('손편지','Letters','Письма')))
   if(!m.letters.some(Boolean))pages.append(node('small','',tr('보리를 길게 눌러 쓰다듬어 주세요.','Hold Barley to pet him.','Удерживайте Колоска, чтобы погладить.')))
   mail(pages)
   pages.append(node('h3','',tr('단골의 이야기','Regulars’ stories','Истории гостей')))
   history(pages)
  }
- return {goal,gifts,roomCost,milestone,plate,recall,nextVisit,init,album,light,room,clean,note,pet,line,bind,mail,history,story,visit}
+ function chapter(id,j){const part=tales.find(t=>t.id===id)?.chapters[j];return part?tr(...part):''}
+ return {chapter,goal,gifts,roomCost,milestone,plate,recall,nextVisit,init,album,light,room,clean,note,pet,line,bind,mail,history,story,visit}
 })()
