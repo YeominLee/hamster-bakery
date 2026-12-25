@@ -36,6 +36,20 @@ async function run(engine){
   }
   await p.goto(pathToFileURL(process.cwd()+'/index.html').href)
   await tap('#trial')
+  const checkArrows=async selector=>{
+   const rail=p.locator(selector)
+   assert(await rail.isVisible(),selector)
+   assert(await rail.evaluate(el=>{
+    const arrows=Array.from(el.querySelectorAll('.navArrow'))
+    return arrows.length===2&&arrows.every(a=>{
+     const box=a.getBoundingClientRect()
+     const parent=a.parentElement
+     return box.width>=22&&box.height>=10&&box.x>=0&&box.right<=innerWidth+1&&
+      parent.scrollWidth<=parent.clientWidth+1&&a.getAttribute('aria-hidden')==='true'
+    })
+   }),selector+' arrow alignment')
+  }
+  await checkArrows('#storefront .frontRail')
   const which=()=>p.evaluate(()=>$('pagePick').value)
   await swipe(28)
   await swipe(63,93)
@@ -45,6 +59,7 @@ async function run(engine){
    assert.equal(await which(),dest,id+' swipe '+k)
    if(dest!=='bakery:0'){
     assert(await p.isVisible('#pager.tabRail'))
+    await checkArrows('#pager')
     assert.equal(await p.locator('#beads button').count(),4)
     assert.equal(await p.evaluate(()=>[...$('dock').children].findIndex(el=>el.ariaPressed==='true')===[...$('beads').children].findIndex(el=>el.ariaCurrent==='page')),true)
    }
@@ -66,6 +81,7 @@ async function run(engine){
   await tap('#storefront .accept')
   await p.waitForSelector('.startGuestBake')
   await snap('hall')
+  await checkArrows('.serviceWay')
   const ledger=()=>p.evaluate(()=>[s.gold,s.orders,s.memories.counter.rep,s.orderIds,s.sold])
   const wait=await ledger()
   await swipe(-160)
@@ -79,9 +95,11 @@ async function run(engine){
   await tap('#plainFinish')
   await handOver(p)
   await snap('receipt')
+  await checkArrows('.receiptWay')
   const paid=await ledger()
   await tap('#celebrateClose')
   await snap('plate')
+  await checkArrows('.benchWay')
   await swipe(-156)
   assert(await p.isVisible('.receiptHome'))
   await tap('.receiptHome')
@@ -102,6 +120,7 @@ async function run(engine){
       document.documentElement.scrollWidth<=innerWidth+1,root.querySelector('.accept').getBoundingClientRect().bottom<=rail.getBoundingClientRect().top+1]
     })
     assert.deepEqual(sizes,['3,491,484,997,649',true,true,true,true],lang+' '+width+': '+JSON.stringify(sizes))
+    await checkArrows('#storefront .frontRail')
     if(width===390&&lang==='ko')await snap('gold')
     await tap('#storefront .menu')
     await p.waitForTimeout(360)

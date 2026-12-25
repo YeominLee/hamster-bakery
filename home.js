@@ -153,8 +153,6 @@ const home=(()=>{
   $('pager').setAttribute('aria-label',tabs?text('좌우로 밀어 탭 이동','Swipe to change tabs','Смахните для смены вкладки'):text('메뉴 이동','Pages','Страницы'))
   $('backDot').ariaLabel=text('이전','Previous','Назад')
   $('forwardDot').ariaLabel=text('다음','Next','Далее')
-  $('backDot').textContent='←'
-  $('forwardDot').textContent='→'
   if(beads.children.length!==items.length){
    beads.replaceChildren(...items.map((_,j)=>{
     const dot=node('button','')

@@ -7,6 +7,22 @@ const cozyNav=(()=>{
  const shop=()=>tr('빵집 홈','Bakery home','В пекарню')
  const back=()=>tr('이전 화면','Back','Назад')
  const swipeHome=()=>tr('밀어서 빵집 홈','Swipe home','Смахнуть домой')
+ // A single mirrored mark keeps the arrow and its gilded tail aligned in both DOM trees.
+ function arrow(left=false){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('class','navArrow')
+  svg.setAttribute('viewBox','0 0 36 18')
+  svg.setAttribute('aria-hidden','true')
+  svg.setAttribute('focusable','false')
+  svg.innerHTML=`<g stroke="none" transform="${left?'translate(36 0) scale(-1 1)':'translate(0 0)'}">
+   <path fill="#dc9943" d="M4.5 4.8Q5.1 8.4 8.4 9.1Q5.1 9.9 4.5 13.4Q3.9 9.9.6 9.1Q3.9 8.4 4.5 4.8Z"/>
+   <path fill="#ffd995" d="M4.5 6.8 5.4 9 4.5 10.1 3.6 9Z"/>
+   <path fill="#a23e50" d="M10 9.3Q10 7.8 12.2 7.8L25.6 7.5 22.2 4.4C20.6 2.8 22.6.5 24.6 1.7L34 7.6Q36.1 9.1 34 10.7L24.6 16.6C22.6 17.8 20.6 15.5 22.2 13.9L25.6 10.9 12.2 10.7Q10 10.6 10 9.3Z"/>
+   <path fill="#df6878" d="M10.7 8.9Q11.1 8 12.7 8L27.4 7.8 22.8 3.9C21.8 2.9 23 1.4 24.4 2.3L33.7 8.1Q34.7 8.9 33.6 9.5L24 15.2Q22.6 16 22.6 14.6L27.3 9.8 12.4 9.7Q10.9 9.7 10.7 8.9Z"/>
+   <path d="m23.7 3.3 4.5 2.9" stroke="#ffb8ae" stroke-width="1.2" stroke-linecap="round"/>
+  </g>`
+  return svg
+ }
  function button(cls,name,fn){
   const b=node('button',cls,name)
   b.type='button';b.onclick=fn
@@ -90,8 +106,11 @@ const cozyNav=(()=>{
    if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()
   })
   document.body.append(drawer)
-  const start=button('routeHome','‹',()=>{$('dock').firstElementChild.click()})
+  $('backDot').replaceChildren(arrow(true))
+  $('forwardDot').replaceChildren(arrow())
+  const start=button('routeHome','',()=>{$('dock').firstElementChild.click()})
   start.id='routeHome'
+  start.append(arrow(true))
   titleNode=node('strong','routeTitle')
   trigger=button('routeMenu','☰',open)
   trigger.setAttribute('aria-haspopup','dialog')
@@ -126,6 +145,7 @@ const cozyNav=(()=>{
   track.setAttribute('aria-hidden','true')
   for(let i=0;i<count;i++)track.append(node('i',index===i?'here':''))
   const l=node('span','wayLeft',left),r=node('span','wayRight',right)
+  l.prepend(arrow(true));r.append(arrow())
   el.replaceChildren(l,track,r)
  }
  function service(scene){
@@ -209,5 +229,5 @@ const cozyNav=(()=>{
    now.go(Math.sign(dx))
   },{passive:false,capture:true})
  }
- return {init,title,open,bind,stage,service,receipt}
+ return {init,title,open,bind,stage,service,receipt,arrow}
 })()

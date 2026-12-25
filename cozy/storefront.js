@@ -98,6 +98,7 @@ const storefront=(()=>{
       #bakery .gold img{width:clamp(32px,9.4vw,48px);left:-5px}
       #bakery .gold.compact img{width:clamp(29px,8.5vw,44px)}
       #bakery .frontRail{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;line-height:1;color:#a96058;background:var(--nav)}
+      .frontRail .navArrow{width:34px;height:17px;pointer-events:none}
       .frontRail i{width:7px;height:7px;border-radius:50%;border:1px solid #b68770}
       .frontRail i:first-of-type{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
       @media(max-height:640px){:host #bakery[data-theme]{min-height:0;grid-template-rows:54px minmax(0,1fr) 118px 20px 58px}}
@@ -145,9 +146,11 @@ const storefront=(()=>{
       <button class="name"><svg viewBox="0 0 24 24"><path d="M12 22 3.2 13.3C-4.1 6 5.6-2.4 12 5.4 18.4-2.4 28.1 6 20.8 13.3Z"/></svg><span></span></button>
      </section>
      <section class="orders"><div class="welcomeHeading"><button class="heading"><span></span><small></small></button><button class="target"><img alt=""><b></b><strong></strong></button></div><div class="tickets"></div></section>
-     <div class="frontRail" aria-hidden="true">←<i></i><i></i><i></i><i></i>→</div>
+     <div class="frontRail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
      <nav></nav>
     </div>`
+   const rail=find('.frontRail')
+   rail.prepend(cozyNav.arrow(true));rail.append(cozyNav.arrow())
    back=node('button','quiet')
    back.id='storeReturn'
    back.onclick=()=>mode(false)

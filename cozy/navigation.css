@@ -61,7 +61,13 @@ body main #pageBar :is(.routeHome,.routeMenu){
  display:grid!important;flex:none;place-items:center;width:44px;height:44px;background:#fffaf1;border:1px solid #e6beaa;
  color:#8a4444;box-shadow:0 2px 0 #c8785b21;border-radius:50%;font-size:20px;line-height:1;padding:0
 }
-body main #pageBar #routeHome{font-size:27px}
+body .navArrow{display:block;flex:none;width:34px;height:17px;pointer-events:none}
+body #routeHome .navArrow{width:27px}
+@media(prefers-reduced-motion:no-preference){
+ :is(#pager,#pageBar) button .navArrow{transition:transform .18s ease-out}
+ :is(#backDot,#routeHome):is(:hover,:focus-visible) .navArrow{transform:translateX(-2px)}
+ #forwardDot:is(:hover,:focus-visible) .navArrow{transform:translateX(2px)}
+}
 body.cozyVisit main>#language{display:none}
 body #bottomBar #pager{display:flex!important;gap:7px;padding:0 6px;border:0;background:#fff9ef}
 body #bottomBar #pager #beads{flex:0 1 auto}
@@ -79,11 +85,10 @@ body main #stats .stat:has(#gold){container-type:inline-size}
 body main #stats .stat #gold{font-size:min(17px,calc(160cqw / var(--digits,10)));white-space:nowrap}
 .wayStrip{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;
  width:min(100%,510px);margin-inline:auto;min-height:26px;color:#874945;font-size:12px;line-height:1.2;font-weight:650}
-.wayStrip .wayLeft{text-align:right}
+.wayStrip :is(.wayLeft,.wayRight){display:flex;align-items:center;gap:5px}
+.wayStrip .wayLeft{justify-content:flex-end;text-align:right}
 .wayStrip .wayRight{text-align:left}
-.wayLeft:before,.wayRight:after{font-size:16px;vertical-align:middle;line-height:1}
-.wayLeft:before{content:'← ';white-space:pre}
-.wayRight:after{content:' →';white-space:pre}
+.wayStrip .navArrow{width:clamp(23px,7.4vw,31px);height:auto}
 .wayDots{display:flex;justify-content:center;align-items:center;gap:8px}
 .wayDots i{width:7px;height:7px;border-radius:50%;border:1px solid #b68770}
 .wayDots .here{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
