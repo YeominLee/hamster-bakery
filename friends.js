@@ -153,6 +153,7 @@ const friendAlbum = (() => {
     panel.replaceChildren(close,top,body)
     if(!panel.open)panel.showModal()
   }
+  const expanded=new WeakSet()
   function draw() {
     const root=$('staffAlbum')
     const grid=node('div','friendGrid')
@@ -211,7 +212,7 @@ const friendAlbum = (() => {
       card.append(button)
       grid.append(card)
     }
-    const intro=count===1&&s.skin===0&&s.orders<3
+    const intro=count===1&&s.skin===0&&s.orders<3&&!expanded.has(s)
     root.parentElement.classList.toggle('firstFriend',intro)
     if(!intro){root.replaceChildren(bar,grid);return}
     const hero=node('div','firstBaker')
@@ -220,7 +221,7 @@ const friendAlbum = (() => {
     const greet=node('button','buy',tr('보리와 교감하기','Spend time with Barley','Побыть с Колоском'))
     greet.onclick=()=>inspect(starter)
     const more=node('button','quiet',tr('다른 친구들 보기','Meet the others','Другие друзья'))
-    more.onclick=()=>{root.parentElement.classList.remove('firstFriend');root.replaceChildren(bar,grid);toggle.focus()}
+    more.onclick=()=>{expanded.add(s);root.parentElement.classList.remove('firstFriend');root.replaceChildren(bar,grid);toggle.focus()}
     hero.append(node('strong','',growth.nickname(0)),pic,node('p','',memories.recall(0)),greet,more)
     root.replaceChildren(hero,bar,grid)
   }

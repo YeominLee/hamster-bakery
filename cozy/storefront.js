@@ -21,8 +21,10 @@ const storefront=(()=>{
    payoutTimer=setTimeout(()=>targets.forEach(el=>update(el,'')),1200)
  }
  function mode(open){
+   if(tools===open)return
    tools=open
    document.body.classList.toggle('shopTools',tools)
+   home.paintPager()
    scrollTo(0,0)
  }
  function init(){
@@ -80,16 +82,25 @@ const storefront=(()=>{
       .flavored{position:absolute;inset:0}
       .dish .flavored img+img{width:42%;height:48%;inset:auto 7% 0 auto}
       :host{font-family:var(--game-font);line-height:normal;text-align:left}
-      #bakery{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:var(--shop-height,100dvh);
-       grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(120px,17%,168px) max(64px,9.8%)}
+      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:var(--shop-height,100dvh);
+       grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(120px,17%,168px) 22px max(64px,9.8%)}
       @media(max-width:480px){
-       #bakery{width:100%;border:0}
+       :host #bakery[data-theme]{width:100%;border:0}
        #bakery .heading{position:relative}
        #bakery .heading:after{content:'';display:block;position:absolute;inset:-6px 0;background:none;width:100%;height:auto}
       }
       .heading{width:100%;font-weight:820;font-size:clamp(17px,min(5.4cqw,2.8cqh),31px);letter-spacing:-.035em}
-      .purse.gold{flex:1;min-width:0;margin:0 3cqw 0 5cqw;font-variant-numeric:tabular-nums}
-      .purse.compact{font-size:3.2cqw}
+      .purse.gold{flex:1;min-width:0;margin:0 1.5cqw 0 3cqw;font-variant-numeric:tabular-nums}
+      #bakery .purse.gold{container-type:inline-size;grid-template-columns:minmax(0,1fr)}
+      #bakery .gold span{white-space:nowrap;font-size:min(18px,calc(164cqw / var(--digits)));letter-spacing:-.035em}
+      #bakery header{padding-inline:2cqw}
+      #bakery header .compact{margin:0 1.5cqw 0 3cqw;padding:0 1.6cqw 0 8.5cqw}
+      #bakery .gold img{width:clamp(32px,9.4vw,48px);left:-5px}
+      #bakery .gold.compact img{width:clamp(29px,8.5vw,44px)}
+      #bakery .frontRail{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;line-height:1;color:#a96058;background:var(--nav)}
+      .frontRail i{width:7px;height:7px;border-radius:50%;border:1px solid #b68770}
+      .frontRail i:first-of-type{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
+      @media(max-height:640px){:host #bakery[data-theme]{min-height:0;grid-template-rows:54px minmax(0,1fr) 118px 20px 58px}}
       #bakery header .menu{width:44px;min-width:44px;margin-left:6px}
       #bakery header .menu:before{inset:0}
       #bakery header .audioMenu{flex:none}
@@ -134,6 +145,7 @@ const storefront=(()=>{
       <button class="name"><svg viewBox="0 0 24 24"><path d="M12 22 3.2 13.3C-4.1 6 5.6-2.4 12 5.4 18.4-2.4 28.1 6 20.8 13.3Z"/></svg><span></span></button>
      </section>
      <section class="orders"><div class="welcomeHeading"><button class="heading"><span></span><small></small></button><button class="target"><img alt=""><b></b><strong></strong></button></div><div class="tickets"></div></section>
+     <div class="frontRail" aria-hidden="true">←<i></i><i></i><i></i><i></i>→</div>
      <nav></nav>
     </div>`
    back=node('button','quiet')
@@ -141,7 +153,7 @@ const storefront=(()=>{
    back.onclick=()=>mode(false)
    $('bakery').prepend(back)
    find('.audioMenu').onclick=bakeryAudio.open
-   find('.menu').onclick=find('.gold').onclick=()=>mode(true)
+   find('.menu').onclick=find('.gold').onclick=cozyNav.open
    find('.heading').onclick=counterHall.documentPage
    find('.target').onclick=counter.goal
    find('.profile').onclick=find('.name').onclick=()=>friendAlbum.inspect({id:s.skin})
@@ -156,9 +168,6 @@ const storefront=(()=>{
    $('dock').addEventListener('click',e=>{
      if(e.target.closest('button')===$('dock').firstElementChild)mode(false)
    },true)
- }
- function amount(n){
-   return n<1000000?n.toLocaleString('en-US'):new Intl.NumberFormat(lang,{notation:'compact',maximumFractionDigits:1}).format(n)
  }
  // Both introductory orders use the regular rate. Give the second visitor a distinct portrait.
  function visitor(o){
@@ -189,7 +198,8 @@ const storefront=(()=>{
      back.textContent=tr('‹ 빵집 홈으로','‹ Bakery home','‹ В пекарню')
      find('nav').replaceChildren(...Array.from($('dock').children,(el,i)=>{
        const copy=el.cloneNode(true)
-       copy.onclick=()=>i?el.click():mode(true)
+       copy.setAttribute('aria-pressed',String(i===0))
+       copy.onclick=()=>el.click()
        return copy
      }))
    }
@@ -201,8 +211,11 @@ const storefront=(()=>{
    update(find('.heading span'),(bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')
    update(find('.heading small'),bakeryDays.progress())
    const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')
-   update(goldButton.lastElementChild,balance.length>12?amount(Math.floor(s.gold)):balance)
-   goldButton.classList.toggle('compact',balance.length>15)
+   if(goldButton.lastElementChild.textContent!==balance){
+    update(goldButton.lastElementChild,balance)
+    goldButton.classList.toggle('compact',balance.length>12)
+    goldButton.style.setProperty('--digits',Math.max(9,balance.length))
+   }
    const goldLabel=tr('빵집','Bakery','Пекарня')+' Lv. '+level()+' · '+tr('골드','Gold','Золото')+' '+balance
    if(goldButton.title!==goldLabel)goldButton.title=goldButton.ariaLabel=goldLabel
    const resting=s.restUntil>Date.now()
@@ -212,5 +225,5 @@ const storefront=(()=>{
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
    counter.draw(find('.tickets'),true)
  }
- return {init,draw,visitor,payout}
+ return {init,draw,visitor,payout,manage:mode}
 })()

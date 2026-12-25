@@ -1,0 +1,113 @@
+/* The same cream paper and berry ink as the shop, including system safe areas. */
+body:has(#menuDrawer[open]){overflow:hidden}
+#menuDrawer{
+ position:fixed;inset:0 0 0 auto;margin:0;width:min(92vw,402px);max-width:none;height:100dvh;max-height:none;
+ border:none;border-left:1px solid #ebc4b4;border-radius:25px 0 0 25px;padding:0 0 max(12px,env(safe-area-inset-bottom));
+ background:#fff8ee;color:#65382d;overflow-y:auto;overscroll-behavior:contain;box-shadow:-12px 0 40px #5a272331;text-align:left
+}
+#menuDrawer::backdrop{background:#381b1d64;backdrop-filter:blur(4px)}
+@media(prefers-reduced-motion:no-preference){
+ #menuDrawer[open]{animation:menuSlide .31s cubic-bezier(.22,.88,.27,1.04)}
+ #menuDrawer[open]::backdrop{animation:menuShade .23s ease-out}
+ @keyframes menuSlide{from{transform:translateX(100%)}to{transform:none}}
+ @keyframes menuShade{from{opacity:0}}
+}
+#menuDrawer .menuHead{
+ display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px 10px;
+ background:linear-gradient(90deg,#fffcf436 50%,transparent 50%),linear-gradient(#fffcf436 50%,transparent 50%),#fbdcd5;
+ background-size:22px 22px;border-bottom:1px solid #ecc2aa
+}
+#menuDrawer .menuHead img{width:62px;height:70px;object-fit:contain;filter:drop-shadow(0 3px 2px #7b393520)}
+#menuDrawer h2{flex:1;line-height:1.2;font-size:22px;color:#71363a;margin:0;letter-spacing:-.035em}
+#menuDrawer :is(button,select,summary){touch-action:manipulation;cursor:pointer;min-height:44px;font-weight:700;margin:0;line-height:1.2;overflow-wrap:anywhere}
+#menuDrawer :is(button,select){min-width:0;border:1px solid #efccba;background:#fffaf2;color:#66372b;border-radius:14px;font-size:14px;box-shadow:0 2px 0 #b8755715;padding:6px}
+#menuDrawer button:active{background:#ffdbdf;scale:.98}
+#menuDrawer .dismissMenu{width:44px;height:44px;border-radius:50%;font-size:25px;padding:0;color:#923d50}
+.menuList,.menuExtras{display:grid;gap:9px;padding:14px}
+.menuGroup{background:#fffefa;border-radius:18px;overflow:hidden;border:1px solid #efd0be;box-shadow:0 3px 5px #803e2e09}
+.menuGroup summary{display:flex;align-items:center;gap:11px;padding:6px 16px 6px 10px;font-size:17px;list-style:none}
+.menuGroup summary::-webkit-details-marker{display:none}
+.menuGroup summary img{width:40px;height:39px;object-fit:contain}
+.menuGroup summary:after{content:'';width:8px;height:8px;border-right:2px solid #b26f5d;border-bottom:2px solid #b26f5d;transform:rotate(45deg);margin-left:auto}
+.menuGroup[open] summary:after{transform:rotate(225deg)}
+.menuGroup[open] summary{color:#972e49}
+.menuGroup[open]{border-color:#e6ac9b}
+.menuGrid,.menuExtras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.menuGrid{padding:0 10px 12px}
+#menuDrawer .menuItem{border:1px solid #f3e0cf;background:#fff6ea;font-size:14px;letter-spacing:-.015em}
+#menuDrawer [aria-current=page],#menuDrawer .menuAccount{background:#fddfe0;color:#922a48;border-color:#eda6ac}
+.menuExtras{padding-top:0}
+#menuDrawer .menuExtras :is(button,select){width:100%;font-size:13px;background-color:#fffdf8;text-align:center}
+#menuDrawer .menuExtras .menuAccount{background-color:#476e54;color:white;border-color:#476e54}
+#menuDrawer #menuLanguage{font-size:16px;text-align-last:center}
+@media(max-width:350px),(max-height:660px){
+ .menuList,.menuExtras{padding:8px;gap:6px}
+ .menuGroup summary img{width:32px;height:32px}
+ #menuDrawer .menuHead img{height:48px;width:46px}
+ #menuDrawer .menuItem{font-size:13px}
+}
+/* Replace the layered header and selector with one route title. */
+body:has(#lesson[hidden]) main>header,
+body:has(#lesson[hidden]) main>.topline,body:has(#lesson[hidden]) #xpMeter,
+body main #pageBar :is(#pagePick,#prevPage,#nextPage),
+body main #pageBar::before,body main #pageBar::after,
+body.shopTools #bakery #storeReturn{display:none!important}
+body main #pageBar,body.inBakery main:not(:has(.largeTotals))>#pageBar{
+ display:flex;align-items:center;justify-content:space-between;position:relative;top:0;grid-column:1/-1;gap:8px;
+ background:none;border:0;box-shadow:none;padding:0;margin:3px 0 9px
+}
+body main #pageBar .routeTitle{background:none;min-height:0;display:block;font-size:18px;text-align:center;color:#763744;line-height:1.18}
+body main #pageBar :is(.routeHome,.routeMenu){
+ display:grid!important;flex:none;place-items:center;width:44px;height:44px;background:#fffaf1;border:1px solid #e6beaa;
+ color:#8a4444;box-shadow:0 2px 0 #c8785b21;border-radius:50%;font-size:20px;line-height:1;padding:0
+}
+body main #pageBar #routeHome{font-size:27px}
+body.cozyVisit main>#language{display:none}
+body #bottomBar #pager{display:flex!important;gap:7px;padding:0 6px;border:0;background:#fff9ef}
+body #bottomBar #pager #beads{flex:0 1 auto}
+body #bottomBar #pager #beads button:before{width:7px;height:7px;border:1px solid #b68770;background:none}
+body #bottomBar #pager #beads button[aria-current=page]:before{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
+body #bottomBar #pager button{height:32px;min-height:0;font-size:17px;line-height:1;color:#a96058}
+body #bottomBar #pager.tabRail button{height:24px}
+body #bottomBar #pager.tabRail #beads button{flex-basis:18px;width:18px}
+body #bottomBar #dock{box-shadow:none}
+body #bottomBar{background:#fff9ef}
+#menuDrawer,.serviceFloor,.breadReceipt,#storefront{touch-action:pan-y pinch-zoom}
+body.cozyVisit main #pageBar{background:none;margin:3px 0 9px}
+body .stat #gold{font-size:clamp(12px,3.1vw,16px);font-variant-numeric:tabular-nums}
+body main #stats .stat:has(#gold){container-type:inline-size}
+body main #stats .stat #gold{font-size:min(17px,calc(160cqw / var(--digits,10)));white-space:nowrap}
+.wayStrip{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;
+ width:min(100%,510px);margin-inline:auto;min-height:26px;color:#874945;font-size:12px;line-height:1.2;font-weight:650}
+.wayStrip .wayLeft{text-align:right}
+.wayStrip .wayRight{text-align:left}
+.wayLeft:before,.wayRight:after{font-size:16px;vertical-align:middle;line-height:1}
+.wayLeft:before{content:'← ';white-space:pre}
+.wayRight:after{content:' →';white-space:pre}
+.wayDots{display:flex;justify-content:center;align-items:center;gap:8px}
+.wayDots i{width:7px;height:7px;border-radius:50%;border:1px solid #b68770}
+.wayDots .here{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
+.wayStrip.serviceWay{flex:none;order:9;margin-top:auto;padding-block:4px 7px}
+.serviceFloor:is([data-mode=paid],[data-mode=handoff],[data-mode=arrive],[data-mode=leave]) .serviceWay{visibility:hidden}
+.serviceFloor .serviceTop{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+.serviceFloor .serviceTop .till{font-size:clamp(11px,3.1vw,14px);white-space:nowrap;letter-spacing:-.02em}
+.serviceFloor .serviceTop .hallBack{padding-inline:11px}
+@media(max-width:470px){
+ .serviceFloor .serviceTop{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 8px}
+ .serviceTop .hallBack{grid-row:span 2}
+ .serviceFloor .serviceTop>div{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
+ .serviceFloor .serviceTop small{margin:0}
+ .serviceFloor .serviceTop .till{font-size:14px}
+}
+body main .benchWay{display:none}
+body.bakingPage:has(#lesson[hidden]):has(#workshop.hasBatch) main .benchWay{
+ display:grid;position:sticky;bottom:env(safe-area-inset-bottom);background:#fff6ebef;border-radius:20px;z-index:6;min-height:30px
+}
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]) main{display:flex;flex-direction:column}
+body.bakingPage:has(#workshop.hasBatch) main #saveStatus{margin-bottom:auto}
+body.bakingPage:has(#workshop.hasBatch) main>.panel:not([hidden]){flex:none}
+#celebrate.breadReceipt .receiptHome{
+ position:relative;width:100%;min-height:44px;background:#ffefe4;color:#8d3546;border:1px solid #e0aea3;border-radius:15px;font-size:15px;box-shadow:none;margin:0 0 5px;font-weight:750
+}
+#celebrate.breadReceipt .wayStrip{margin-top:3px}
+body #orders #orderList .ordercard button,body #daily .shop :is(button,summary){min-height:45px}

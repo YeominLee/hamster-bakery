@@ -55,6 +55,7 @@ const cozyUI=(()=>{
    $('journeyLinks').append(visits)
  }
  function drawBoard(){
+   set('fastOrders',tr('주문','Orders','Заказы'))
    set('cozyHeading',counter.label())
    set('showOrders',counter.label()+' ›')
  }

@@ -30,16 +30,20 @@ async function swipePlate(p){
  }
  const balance=()=>p.evaluate(()=>[s.gold,s.orders,s.memories.book[5].times,s.memories.display])
  const before=await balance()
- for(const gesture of [[114,0],[-25,0],[-80,96],[-114,0,true]]){
+ for(const gesture of [[24,0],[-25,0],[-80,96],[-114,0,true]]){
   await swipe(...gesture)
   assert(await p.isVisible('#nextCustomer'),'unintended navigation '+gesture)
  }
  await swipe(-114,5)
+ await p.waitForSelector('#celebrate .receiptHome')
+ assert.deepEqual(await balance(),before)
+ await p.tap('#celebrateClose')
+ await swipe(114,0)
  await p.waitForSelector('#storefront .accept')
  assert(await p.isHidden('#nextCustomer'))
  assert.deepEqual(await balance(),before)
  await cdp?.detach()
- console.log(label,'plate swipe, right/short/vertical/cancel guards and unchanged rewards OK')
+ console.log(label,'plate swipe back to receipt, right to home, short/vertical/cancel guards and unchanged rewards OK')
 }
 async function layouts(p){
  let checks=0

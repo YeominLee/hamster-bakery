@@ -100,6 +100,7 @@ const home=(()=>{
   scrollTo(0,0)
  }
  function choose(i){
+   if(i===0)storefront.manage(false)
    const [key,n]=groups[i][0].split(':')
    navigate(key,Number(n))
  }
@@ -107,7 +108,9 @@ const home=(()=>{
  const shortNames={"빵집 업그레이드":"직원과 오븐","빵집 확장과 꾸미기":"확장 · 리모델링","제빵 기구 강화":"제빵 도구","매일의 작은 선물":"출석 · 미션","주간 베이킹 시즌":"주간 도전","인테리어 스튜디오":"가구점","햄찌 친구 도감":"햄찌 해금","빵 수집 도감":"빵 숙련도","시그니처 빵 도감":"특별한 빵","랭킹 시스템":"순위","햄찌 월드 · 온라인 베타":"친구 · 대전","햄찌 글로벌 그룹":"기업","햄찌 부동산":"부동산","햄찌 증권거래소":"주식","사장님의 사치품":"사치품","사장님의 전시실":"전시실"}
  function choices(group){
   const names={
-   'orders:0':counter.label(),
+   'orders:0':text('주문 관리','Order options','Управление заказами'),
+   'orders:1':text('스피드 베이킹','Speed baking','Выпечка'),
+   'collect:6':text('추억 앨범','Memories','Воспоминания'),
    'bakery:0':text('빵집 홈','Bakery home','Пекарня'),
    'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
    'attic:0':text('햇살 다락방','Sunny attic','Мансарда'),
@@ -126,6 +129,44 @@ const home=(()=>{
    opts.push([key,n,names[route]||el?.querySelector('h2')?.textContent||key])
   }
   return opts
+ }
+ function categories(){
+  return groups.map((group,i)=>({label:text(...labels[i]),icon:keys[i],
+   items:choices(group).map(([id,n,title])=>({id,n:+n,label:shortNames[title]||title}))}))
+ }
+ function primary(){
+  return groups.some(group=>group[0]===tab+':'+section)&&!document.body.classList.contains('shopTools')
+ }
+ function changeTab(delta){
+  const i=groups.findIndex(g=>g.includes(tab+':'+section))
+  choose((i+delta+groups.length)%groups.length)
+  glide(pagePanel(),-delta*Math.min(100,innerWidth*.28))
+ }
+ function pagePanel(){
+  return primary()&&tab==='bakery'?$('storefront'):$(tab)
+ }
+ function paintPager(){
+  const tabs=primary(),box=$('pagePick'),beads=$('beads')
+  const idx=tabs?groups.findIndex(g=>g[0]===tab+':'+section):box.selectedIndex
+  const items=tabs?labels.map(a=>text(...a)):Array.from(box.options,a=>a.text)
+  $('pager').classList.toggle('tabRail',tabs)
+  $('pager').setAttribute('aria-label',tabs?text('좌우로 밀어 탭 이동','Swipe to change tabs','Смахните для смены вкладки'):text('메뉴 이동','Pages','Страницы'))
+  $('backDot').ariaLabel=text('이전','Previous','Назад')
+  $('forwardDot').ariaLabel=text('다음','Next','Далее')
+  $('backDot').textContent='←'
+  $('forwardDot').textContent='→'
+  if(beads.children.length!==items.length){
+   beads.replaceChildren(...items.map((_,j)=>{
+    const dot=node('button','')
+    dot.onclick=()=>primary()?choose(j):slide(j,Math.sign(j-box.selectedIndex))
+    return dot
+   }))
+  }
+  Array.from(beads.children).forEach((b,j)=>{
+   b.setAttribute('aria-label',(j+1)+' / '+items.length+' · '+items[j])
+   b.setAttribute('aria-current',j===idx?'page':'false')
+  })
+  cozyNav.title(box.selectedOptions[0]?.text||'')
  }
  function showPage(){
   closePhoto?.()
@@ -147,21 +188,7 @@ const home=(()=>{
   const opts=choices(groups[i]||[]),box=$('pagePick')
   box.replaceChildren(...opts.map(([id,n,label])=>new Option(shortNames[label]||label,id+':'+n)))
   box.value=tab+':'+section
-  const beads=$('beads')
-  if(beads.children.length!==box.length){
-   beads.replaceChildren(...Array.from(box.options,(_,i)=>{
-    const dot=document.createElement('button')
-    dot.onclick=()=>slide(i,Math.sign(i-box.selectedIndex))
-    return dot
-   }))
-  }
-  $('pager').setAttribute('aria-label',text('메뉴 이동','Pages','Страницы'))
-  $('backDot').setAttribute('aria-label',text('이전 메뉴','Previous','Назад'))
-  $('forwardDot').setAttribute('aria-label',text('다음 메뉴','Next','Далее'))
-  Array.from(beads.children).forEach((b,j)=>{
-   b.setAttribute('aria-label',(j+1)+' / '+box.length+' · '+box.options[j].text)
-   b.setAttribute('aria-current',j===box.selectedIndex?'page':'false')
-  })
+  paintPager()
   for(const [j,b] of [...$('dock').children].entries()){
    b.setAttribute('aria-pressed',String(i===j));b.lastChild.textContent=text(...labels[j])
   }
@@ -169,6 +196,8 @@ const home=(()=>{
  }
  function sync(){
   if(!mounted||!active)return
+  const digits=String(fmt(Math.floor(s.gold)).length)
+  if($('gold').style.getPropertyValue('--digits')!==digits)$('gold').style.setProperty('--digits',digits)
   if(!$('legacyPrompt').hidden&&!guestAvailable())$('legacyPrompt').hidden=true
   if(lastTab!==tab||lastLang!==lang){
    if(lastTab&&lastTab!==tab)section=tab==='orders'&&s.kitchenRecipe>=0?1:0
@@ -344,6 +373,7 @@ const home=(()=>{
  function init(){
   mounted=true
   cozyUI.init()
+  cozyNav.init()
   closePhoto=memories.init()
   $('orderList').after($('friendTrack'))
   for(const [i,ids] of [['orderHelp','orderFreshHint'],['speedBakeHelp']].entries()){
@@ -399,68 +429,18 @@ const home=(()=>{
   }).observe($('bottomBar'))
   $('pagePick').onchange=e=>{const [key,n]=e.target.value.split(':');navigate(key,Number(n))}
   function cycle(delta){
+   if(primary())return changeTab(delta)
    const box=$('pagePick')
    slide(box.selectedIndex+delta,delta)
   }
   $('backDot').onclick=$('prevPage').onclick=()=>cycle(-1)
   $('forwardDot').onclick=$('nextPage').onclick=()=>cycle(1)
-  let start=null
-  function canMeetNext(){
-   return document.body.classList.contains('bakingPage')&&s.kitchenStage===5&&
-    !$('nextCustomer').hidden&&$('celebrate').hidden&&$('lesson').hidden&&
-    !document.querySelector('dialog[open]')&&!(window.visualViewport?.scale>1.01)
-  }
-  function resetDrag(){
-   main.removeEventListener('touchmove',moveDrag,true)
-   if(start?.shift)glide(start.panel,start.shift)
-   start=null
-  }
-  main.addEventListener('touchstart',e=>{
-   resetDrag()
-   if(e.touches.length!==1||e.target.closest('input,select,textarea,.roomSpot,#roomItems,[role=dialog],#contestArena,#dock'))return
-   // Only a new gesture on the finished plate can advance to the next guest.
-   // A drag that started while choosing a topping must stay on the workbench.
-   const finished=document.body.classList.contains('bakingPage')
-   if(finished){
-    if(!canMeetNext()||e.target.closest('button:not(#nextCustomer)'))return
-   }else if(e.target.closest('#workshop'))return
-   const p=e.touches[0]
-   start={x:p.clientX,y:p.clientY,panel:$(tab),finished}
-   main.addEventListener('touchmove',moveDrag,{passive:!finished,capture:true})
-  },{passive:true,capture:true})
-  main.addEventListener('touchcancel',resetDrag,{passive:true,capture:true})
-  function moveDrag(e){
-   if(!start)return
-   if(e.touches.length!==1)return resetDrag()
-   const dx=e.touches[0].clientX-start.x,dy=e.touches[0].clientY-start.y
-   if(start.finished&&dx>10)return resetDrag()
-   if(Math.abs(dy)>10&&Math.abs(dx)<=2*Math.abs(dy))return resetDrag()
-   // A native horizontal fling can swallow the first tap back in the shop.
-   if(start.finished&&dx< -5&&-dx>2*Math.abs(dy)&&e.cancelable)e.preventDefault()
-   if(Math.abs(dx)>10&&!reduced.matches){
-    start.shift=Math.max(-120,Math.min(120,dx*.65))
-    start.panel.style.translate=start.shift+'px 0'
-   }
-  }
-  main.addEventListener('touchend',e=>{
-   if(!start)return
-   main.removeEventListener('touchmove',moveDrag,true)
-   if(!e.changedTouches[0])return resetDrag()
-   const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
-   if(Math.abs(dx)<=60||Math.abs(dx)<=2*Math.abs(dy))return resetDrag()
-   const {finished}=start
-   if(finished&&(dx>=0||!canMeetNext()))return resetDrag()
-   if(e.cancelable)e.preventDefault()
-   start.panel.style.translate='';start=null
-   if(finished){
-    $('nextCustomer').click()
-    glide($('storefront'),Math.min(120,innerWidth*.3))
-    return
-   }
-   cycle(dx<0?1:-1)
-  },{passive:false,capture:true})
+  cozyNav.bind(main,()=>({
+    panel:pagePanel(),route:tab+':'+section,primary:primary(),
+    go:direction=>cycle(primary()?direction:-direction)
+  }))
   authLabels();welcome();if(pocket.returning())$('joinTab').click()
   window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
  }
- return {offerInstall:()=>offerInstall(),locations,furnishing,init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}
+ return {categories,paintPager,offerInstall:()=>offerInstall(),locations,furnishing,init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}
 })()

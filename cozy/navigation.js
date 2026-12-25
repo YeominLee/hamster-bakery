@@ -1,0 +1,213 @@
+// Routing is owned by home. This layer only opens views, never settles an order.
+const cozyNav=(()=>{
+ const tr=(...a)=>a[li()]
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let drawer,trigger,titleNode,bench,shownReceipt
+ const label=()=>tr('전체 메뉴','All menus','Все меню')
+ const shop=()=>tr('빵집 홈','Bakery home','В пекарню')
+ const back=()=>tr('이전 화면','Back','Назад')
+ const swipeHome=()=>tr('밀어서 빵집 홈','Swipe home','Смахнуть домой')
+ function button(cls,name,fn){
+  const b=node('button',cls,name)
+  b.type='button';b.onclick=fn
+  return b
+ }
+ function title(name){
+  titleNode.textContent=document.body.classList.contains('shopTools')?tr('빵집 관리','Shop tools','Управление'):name
+  trigger.ariaLabel=label()
+  $('routeHome').ariaLabel=shop()
+  if(tab!=='orders'||s.kitchenStage!==5)shownReceipt=null
+ }
+ function open(){
+  if(drawer.open||!home.active)return
+  const active=[...$('dock').children].findIndex(b=>b.getAttribute('aria-pressed')==='true')
+  const head=node('div','menuHead')
+  const heading=node('h2','',label())
+  heading.id='drawerTitle'
+  const x=button('dismissMenu','×',()=>drawer.close())
+  x.ariaLabel=tr('닫기','Close','Закрыть')
+  head.append(artImage(regalia.src(s.skin)),heading,x)
+  const body=node('div','menuList')
+  const act=fn=>()=>{drawer.close();fn()}
+  const group=(name,icon,idx)=>{
+   const item=node('details','menuGroup')
+   const tag=node('summary','')
+   tag.append(artImage(window.v50Files['icons/'+icon]),node('strong','',name))
+   const grid=node('div','menuGrid')
+   item.append(tag,grid)
+   item.open=idx===active
+   item.addEventListener('toggle',()=>{
+    if(!item.open||!item.isConnected)return
+    for(const other of body.children)if(other!==item)other.open=false
+   })
+   body.append(item)
+   return grid
+  }
+  home.categories().forEach(({label,items,icon},i)=>{
+   const grid=group(label,icon,i)
+   for(const row of items){
+    const route=row.id+':'+row.n
+    const b=button('menuItem',row.label,act(()=>{
+     storefront.manage(false)
+     home.navigate(row.id,row.n)
+    }))
+    b.dataset.route=route
+    if(route===$('pagePick').value&&!document.body.classList.contains('shopTools'))b.setAttribute('aria-current','page')
+    grid.append(b)
+    if(route==='bakery:0'){
+     const tools=button('menuItem manageShop',tr('빵집 관리','Shop tools','Управление'),act(()=>{
+      home.navigate('bakery')
+      storefront.manage(true)
+     }))
+     if(document.body.classList.contains('shopTools'))tools.setAttribute('aria-current','page')
+     grid.append(tools)
+    }
+   }
+  })
+  const footer=node('div','menuExtras')
+  const account=home.guest?$('trialJoin'):$('accountLink')
+  const langSelect=$('language').cloneNode(true)
+  langSelect.id='menuLanguage'
+  langSelect.value=lang
+  langSelect.ariaLabel=tr('언어','Language','Язык')
+  langSelect.onchange=act(()=>{
+   $('language').value=langSelect.value
+   $('language').onchange()
+  })
+  footer.append(button('menuAccount',account.textContent,act(()=>account.click())),
+   button('menuGuide',$('tutorialOpen').textContent,act(()=>$('tutorialOpen').click())),langSelect,
+   button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
+  drawer.replaceChildren(head,body,footer)
+  drawer.showModal()
+  drawer.scrollTop=0
+  x.focus({preventScroll:true})
+ }
+ function init(){
+  drawer=node('dialog','')
+  drawer.id='menuDrawer'
+  drawer.setAttribute('aria-labelledby','drawerTitle')
+  drawer.addEventListener('click',e=>{
+   if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()
+  })
+  document.body.append(drawer)
+  const start=button('routeHome','‹',()=>{$('dock').firstElementChild.click()})
+  start.id='routeHome'
+  titleNode=node('strong','routeTitle')
+  trigger=button('routeMenu','☰',open)
+  trigger.setAttribute('aria-haspopup','dialog')
+  $('pageBar').append(start,titleNode,trigger)
+  bench=node('div','wayStrip benchWay')
+  $('saveStatus').after(bench)
+ }
+ // Keep only a reference to the receipt that is already on screen.
+ function receipt(){
+  shownReceipt={batch:s.fest.batch,owner:s}
+  const parent=$('celebrate').querySelector('.celebrate-card')
+  const main=button('receiptHome',tr('메인 메뉴로 돌아가기','Back to main menu','В главное меню'),toShop)
+  $('celebrateClose').after(main)
+  const rail=node('div','wayStrip receiptWay')
+  parent.append(rail)
+  hints(rail,shop(),tr('완성한 빵','My bake','Выпечка'),1,3)
+ }
+ function toShop(){
+  $('celebrate').hidden=true
+  shownReceipt=null
+  storefront.manage(false)
+  home.navigate('bakery')
+ }
+ function available(){
+  return shownReceipt?.owner===s&&shownReceipt.batch===s.fest.batch&&$('celebrate').classList.contains('breadReceipt')
+ }
+ function hints(el,left,right,index,count){
+  const key=[left,right,index,count].join('|')
+  if(el.dataset.key===key)return
+  el.dataset.key=key
+  const track=node('span','wayDots')
+  track.setAttribute('aria-hidden','true')
+  for(let i=0;i<count;i++)track.append(node('i',index===i?'here':''))
+  const l=node('span','wayLeft',left),r=node('span','wayRight',right)
+  el.replaceChildren(l,track,r)
+ }
+ function service(scene){
+  const rail=node('div','wayStrip serviceWay')
+  scene.append(rail)
+  hints(rail,back(),swipeHome(),1,2)
+ }
+ function stage(i,st){
+  if(!bench)return
+  if(st!==5||i<0)shownReceipt=null
+  const done=st===5
+  hints(bench,done&&available()?tr('정산표','Receipt','Итоги'):back(),swipeHome(),done?2:1,3)
+ }
+ function bind(main,route){
+  let start=null
+  function view(target){
+   if(!home.active||window.visualViewport?.scale>1.01||document.querySelector('dialog[open]')||
+     !$('lesson').hidden||!$('tutorialModal').hidden)return
+   const floor=$('serviceFloor')
+   if(floor){
+    if(!floor.contains(target)||!counterHall.canReturn())return
+    return {panel:floor,route:floor.dataset.mode,go:dir=>counterHall.returnFrom(dir>0)}
+   }
+   if(!$('celebrate').hidden){
+    if(!$('celebrate').contains(target)||!$('celebrate').classList.contains('breadReceipt'))return
+    return {panel:$('celebrate').querySelector('.celebrate-card'),route:'receipt',go:dir=>dir<0?toShop():$('celebrateClose').click()}
+   }
+   if(!main.contains(target))return
+   if(document.body.classList.contains('bakingPage')&&$('workshop').classList.contains('hasBatch')){
+    const done=s.kitchenStage===5
+    // Leave every part of a live recipe to the baking controls.
+    if(!done&&!bench.contains(target)&&!target.closest('#benchHead'))return
+    return {panel:$('orders'),route:'bench'+s.kitchenStage,go:dir=>{
+     if(done&&dir<0&&available()){
+      $('celebrate').hidden=false
+      $('celebrate').querySelector('.receiptNext')?.focus({preventScroll:true})
+     }else toShop()
+    }}
+   }
+   if(target.closest('#workshop'))return
+   return route()
+  }
+  function reset(){
+   if(start?.shift){
+    const {panel,shift}=start
+    panel.style.translate=''
+    if(!reduced.matches)panel.animate([{translate:shift+'px 0'},{translate:'0px 0'}],{duration:150})
+   }
+   start=null
+  }
+  document.addEventListener('touchstart',e=>{
+   reset()
+   if(e.touches.length!==1||!e.target.closest||e.target.closest('input,select,textarea,.roomSpot,#roomItems,#contestArena,.lookList,[contenteditable=true]'))return
+   const v=view(e.target)
+   if(!v)return
+   const p=e.touches[0]
+   start={...v,x:p.clientX,y:p.clientY,target:e.target}
+  },{passive:true,capture:true})
+  document.addEventListener('touchcancel',reset,{passive:true,capture:true})
+  document.addEventListener('touchmove',e=>{
+   if(!start)return
+   if(e.touches.length!==1)return reset()
+   const dx=e.touches[0].clientX-start.x,dy=e.touches[0].clientY-start.y
+   if(Math.abs(dy)>10&&Math.abs(dx)<=1.8*Math.abs(dy))return reset()
+   if(Math.abs(dx)<9||Math.abs(dx)<=1.8*Math.abs(dy))return
+   if(e.cancelable)e.preventDefault()
+   if(!reduced.matches){
+    start.shift=Math.max(-75,Math.min(75,dx*.45))
+    start.panel.style.translate=start.shift+'px 0'
+   }
+  },{passive:false,capture:true})
+  document.addEventListener('touchend',e=>{
+   if(!start)return
+   if(e.touches.length||!e.changedTouches[0])return reset()
+   const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
+   const now=view(start.target)
+   if(!now||now.panel!==start.panel||now.route!==start.route||Math.abs(dx)<54||Math.abs(dx)<=1.8*Math.abs(dy))return reset()
+   if(e.cancelable)e.preventDefault()
+   start.panel.style.translate=''
+   start=null
+   now.go(Math.sign(dx))
+  },{passive:false,capture:true})
+ }
+ return {init,title,open,bind,stage,service,receipt}
+})()

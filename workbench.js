@@ -491,6 +491,7 @@ const workbench=(()=>{
   if(!canvas)connect()
   const i=s.kitchenRecipe,st=s.kitchenStage
   $('workshop').classList.toggle('hasBatch',i>=0)
+  cozyNav.stage(i,st)
   $('workshop').classList.toggle('kneadingNow',st===1&&$('lesson').hidden)
   const decorating=cakeStudio.pending()||donutGlaze.pending(),active=decorating||i>=0&&(st===1||st===2&&s.kitchenHits<shapeGoal())
   const art=$('workArt')

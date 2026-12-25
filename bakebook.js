@@ -171,7 +171,7 @@ const bakebook=(()=>{
  }
  function clearReceipt(){
   $('celebrate').classList.remove('breadReceipt')
-  $('celebrate').querySelectorAll('.receiptBody,.receiptNext').forEach(e=>e.remove())
+  $('celebrate').querySelectorAll('.receiptBody,.receiptNext,.receiptHome,.receiptWay').forEach(e=>e.remove())
  }
  function receipt(o,earned,details){
   if(!$('lesson').hidden)return
@@ -224,6 +224,7 @@ const bakebook=(()=>{
   next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
   $('celebrateClose').before(next)
   set('celebrateClose',tr('완성한 빵 보기','See my bake','Моя выпечка'))
+  cozyNav.receipt()
   const card=modal.querySelector('.celebrate-card')
   card.scrollTop=0
   next.focus({preventScroll:true})

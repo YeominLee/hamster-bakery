@@ -80,7 +80,16 @@ const counterHall=(()=>{
   document.body.classList.remove('servingGuest')
   document.querySelector('main')?.removeAttribute('inert')
  }
+ let previous
+ function canReturn(){return !!scene&&!busy&&owner===s}
+ function returnFrom(first=false){
+  if(!canReturn())return
+  close()
+  if(!first&&previous==='orders:0')home.navigate('orders')
+  else home.navigate('bakery')
+ }
  function mount(){
+  if(!scene)previous=$('pagePick').value
   close()
   owner=s
   scene=node('section','serviceFloor')
@@ -92,9 +101,10 @@ const counterHall=(()=>{
   const back=button('hallBack closeChat',tr('‹ 빵집','‹ Shop','‹ Домой'),()=>{close();home.navigate('bakery')})
   const title=node('div','')
   title.append(node('strong','',bakeryDays.label()),node('small','',bakeryDays.progress()))
-  const till=node('b','till',fmt(s.gold)+' G')
+  const till=node('b','till',fmt(Math.floor(s.gold))+' G')
   bar.append(back,title,till)
   scene.append(bar)
+  cozyNav.service(scene)
   back.focus({preventScroll:true})
  }
  const request=()=>bakerPath.dish(ticket)+' × '+ticket.qty
@@ -298,7 +308,7 @@ const counterHall=(()=>{
     scene.querySelector('.guestBadge span').textContent='♥ '+counter.bond(ticket).heart
     scene.querySelector('.serviceTop strong').textContent=bakeryDays.label()
     scene.querySelector('.serviceTop small').textContent=bakeryDays.progress()
-    scene.querySelector('.till').textContent=fmt(s.gold)+' G'
+    scene.querySelector('.till').textContent=fmt(Math.floor(s.gold))+' G'
     body(tr('고마워요! 또 올게요!','Thank you! See you soon!','Спасибо! До встречи!')+'  +'+fmt(paid)+' G')
     for(let i=0;i<6;i++){
      const coin=img(window.v50Files['icons/coin'],'tenderCoin')
@@ -369,5 +379,5 @@ const counterHall=(()=>{
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&scene&&!busy){close();home.navigate('bakery')}
  })
- return {enter,strip,restore,hold,documentPage}
+ return {enter,strip,restore,hold,documentPage,canReturn,returnFrom}
 })()
