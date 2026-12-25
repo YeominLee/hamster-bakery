@@ -375,9 +375,14 @@ const bakerPath=(()=>{
   const angle=Math.atan2(dy,dx),target='→↘↓↙←↖↑↗'.indexOf(cue())*Math.PI/4
   return Math.cos(angle-target)>.85
  }
- function quote(o,hand=false,perfect=false,hot=false,tip=0,skilled=perfect){
+ function quote(o,hand=false,perfect=false,hot=false,tip=0,skilled=perfect,payout){
   const extra=Math.round(o.reward*(Math.min(10,s.combo)*.025+(o.remain>=20000?.1:0)))
-  const craft=hand?craftPay(o,perfect,skilled,hot):0
+  // Round combo and speed together as before, then attribute only the actual increase.
+  if(payout){
+   const combo=Math.round(o.reward*(Math.min(10,s.combo)*.025))
+   Object.assign(payout,{base:o.reward,combo,speed:extra-combo})
+  }
+  const craft=hand?craftPay(o,perfect,skilled,hot,payout):0
   return o.reward+extra+craft+tip
  }
  function estimate(row,k,now){

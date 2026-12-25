@@ -316,3 +316,11 @@ node v50-test.cjs --webkit
 - 언어 3종 × 화면 9종 × 브라우저 2종의 54개 배치 검사를 통과했다. 320×568 러시아어에서 하단 이동 표시와 겹친 문제를 수정했다. 오븐 버튼과 토핑의 영역 분리, 하단 버튼 가림, 가로 넘침을 확인했다.
 - 회귀 검사에서 `node workbench-test.cjs`, `node tori-test.cjs`, `node patisserie-test.cjs`, `node finish-test.cjs`, `node bakery-days-test.cjs`, `node v50-test.cjs`, `node v50-test.cjs --webkit`이 통과했다. 전체 WebKit 회귀 검사는 소형 화면 최종 여백 조정 전에 실행했고, 최종 배치는 두 엔진의 전용 검사로 재검증했다.
 - 이 기록은 입력 결함에 한정한다. AI 역할별 점수와 가상 재방문 의사는 실사용자의 재미, 유지율, 성별 차이 또는 경제 조정의 근거로 사용하지 않는다.
+
+## 첫 주문 발효 안내와 골드 정산 · codex/baking-feedback
+
+- 검수 기준은 원격 main `3f23081`에 대한 제보와 개발 브랜치 시작점 `92478f4`다. 개발본에는 오븐 입력 보호 `d5354e9`가 포함되어 있다. 로컬 파일 및 테스트용 루프백 서버를 사용했고, 운영 계정과 아이폰 실기기, 배포 URL은 시험하지 않았다.
+- `node tools/baking-feedback-test.cjs`에서 Chrome과 WebKit 각 4건을 통과했다. 신규 체험으로 토리의 크루아상 주문을 받고 재료 준비, 반죽, 성형, 굽기, 딸기 토핑, 포장, 전달까지 조작했다. 시간 조건 재현을 위해 성형 후 시계를 고정하고 오븐 완료를 앞당겼다. 한국어 390px에서 2초와 3.5초, 영어 320px에서 0.2초, 러시아어 360px에서 3.5초를 비교했다.
+- 타이밍에 따라 굽기 버튼 위치가 바뀌지 않았고 발효 성공 시 빵이 하나 더 늘었다. 같은 첫 주문의 지급액은 기본 36G, 수제 수당 36G, 토핑 18G로 합계 90G였다. 한도까지 41G만 남긴 경우에는 41G만 더해지고 한도 안내가 보였다. 접힌 평판과 가입 안내를 직접 열고 중복 정산이 차단되는 것도 확인했다. 로컬 캡처는 `output/feedback-{proof,green,receipt,details,late}.png`에 있다.
+- `92478f4`의 craftPay와 quote를 가져와 현재 로컬 게임에서 방 7단계, 연속 납품 4조건, 주문 이력 2조건, 레시피 10종, 기본 금액 5개, 남은 시간 2조건, 제작 방식 5조건을 조합했다. 팁 제외 견적 28,000건에서 변경 전후 견적과 새 세부 금액 합이 모두 일치했다. VIP 케이크는 팁까지 1,668G였다.
+- 최종 브라우저 테스트 명령 11개 통과, 실패 0개. `tools/baking-feedback-test.cjs`, `tools/oven-touch-test.cjs`, `review-test.cjs`, `tori-test.cjs`, `workbench-test.cjs`, `studio-test.cjs`, `counter-test.cjs`, `bakery-days-test.cjs`, `cake-test.cjs`, `cake-test.cjs --webkit`, `v50-test.cjs`를 각각 node로 실행했다. 초기 실패는 접힌 평판을 열지 않은 기존 검사와 새 테스트의 잔액 참조 오류였다. 둘 다 수정 후 재실행했다. 기존 세이브, 서비스 워커 캐시 34에서 35로의 교체, 오프라인 실행을 포함했다.

@@ -195,7 +195,8 @@ const festival=(()=>{
   const experience=d.earnedXP&&growth.nickname(baker)+' Lv.'+growth.level(baker)+' · +'+d.earnedXP+' XP'
   return [line,unlock,experience].filter(Boolean).join('\n')
  }
- function deliverySummary(o,earned,tip,perfect,skilled,hot){
+ function deliverySummary(o,payout,perfect,skilled,hot){
+  const {earned,tip}=payout
   const title=hot?tr('피버! 수제 수당 ×3','FEVER! Handmade ×3','ЖАР! Доплата ×3'):
    skilled?tr('완벽한 납품','Perfect delivery','Идеальный заказ'):t('orderDone')
   const next=s.fest.heat!==2?tr('다음엔 초록 구간에서 불 조절!','Tap in green next time!','Ловите зелёную зону!'):
@@ -214,7 +215,7 @@ const festival=(()=>{
     portrait.className='deliveryGuest'
     $('celebrateIcon').replaceChildren(portrait)
     drawChain()
-    bakebook.receipt(o,earned,lines.slice(3))
+    bakebook.receipt(o,payout,lines.slice(5))
     home.offerInstall()
    }
  }
@@ -235,12 +236,20 @@ const festival=(()=>{
   const ready=!done&&progress>=lo&&progress<=hi&&(!beat||cycle!==d.cycle)
   box.classList.toggle('onBeat',ready)
   box.dataset.phase=beat?'beat':'rise'
-  $('timingMeter').hidden=done
-  if(!done)$('timingNeedle').style.left=Math.max(0,Math.min(1,progress))*100+'%'
-  const hint=beat?tr('초록에 반죽 · 두 박자 +1','Knead in green · 2 beats +1','Месите на зелёном · 2 такта +1')+' ('+d.beats+'/2)':
-   [8,9].includes(s.kitchenRecipe)?tr('예열 중 · 초록에 오븐 시작 +1','Preheating · Bake in green +1','Разогрев · В печь на зелёном +1'):
-   tr('발효 중 · 초록에 오븐 시작 +1','Proofing · Bake in green +1','Расстойка · В печь на зелёном +1')
-  set('timingHint',done?(beat?tr('리듬 성공 · 빵 +1','On beat · +1 pastry','В такт · +1'):tr('바로 구워도 돼요','Bake whenever ready','Можно печь')):hint)
+  $('timingMeter').hidden=beat&&done
+  $('timingMeter').classList.toggle('elapsed',!beat&&done)
+  $('timingNeedle').style.left=(done?100:Math.max(0,Math.min(1,progress))*100)+'%'
+  if(beat){
+   const hint=tr('초록에 반죽 · 두 박자 +1','Knead in green · 2 beats +1','Месите на зелёном · 2 такта +1')+' ('+d.beats+'/2)'
+   set('timingHint',done?tr('리듬 성공 · 빵 +1','On beat · +1 pastry','В такт · +1'):hint)
+   return !done
+  }
+  const phase=[8,9].includes(s.kitchenRecipe)?tr('예열','Preheat','Разогрев'):tr('발효','Proofing','Расстойка')
+  const hint=done?tr('보너스 종료 · 그대로 구워요','Bonus over · bake anytime','Бонус окончен · можно печь'):
+   ready?tr('지금 구우면 빵 +1개!','Bake now for +1 pastry!','В печь сейчас за +1 шт.!'):
+   tr('초록 구간에 굽기를 누르면 빵 +1개','Bake in green for +1 pastry','В печь на зелёном за +1 шт.')
+  set('timingHint',phase+' · '+hint)
+  return !done
  }
  function results(){
   const d=s.fest.batch,i=s.kitchenRecipe,box=$('batchNote')
@@ -332,10 +341,10 @@ const festival=(()=>{
  }
  function timer(now){
   const stage=s.kitchenStage
-  timing(now)
+  const moving=timing(now)
   const heat=$('heatControl'),meter=$('workProgress')
   if(!frame&&document.body.classList.contains('bakingPage')&&!document.hidden&&
-    (stage===3||(!$('timingZone').hidden&&!$('timingMeter').hidden)))frame=requestAnimationFrame(refreshCue)
+    (stage===3||moving))frame=requestAnimationFrame(refreshCue)
   heat.hidden=stage!==3||!!s.fest.batch.quick
   meter.classList.toggle('timedBake',stage===3)
   if(stage===3&&s.job?.mode==='special'){

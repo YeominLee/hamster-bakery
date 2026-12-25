@@ -109,4 +109,20 @@ body.cozyVisit #staffAlbum:has(.firstBaker){display:block}
 .firstBaker img{width:100%;height:min(39dvh,340px);object-fit:contain;filter:drop-shadow(0 6px 6px #6e340e22)}
 .firstBaker p{margin:0 auto 6px;max-width:30ch;text-wrap:balance}
 .firstBaker button{width:100%;min-height:46px;border-radius:24px}
-#celebrate .receiptSplit{font-size:14px;font-weight:700;color:#774124;text-align:right;line-height:1.4}
+#celebrate .receiptSplit{
+ display:flex;flex-wrap:wrap;gap:1px;border:1px solid #eacda8;border-radius:14px;overflow:hidden;
+ background:#f2dabe;color:#774124;text-align:center;line-height:1.35;font-variant-numeric:tabular-nums
+}
+.receiptSplit span{display:grid;align-content:center;flex:1 0 84px;padding:6px 4px;background:#fff8e9}
+.receiptSplit small{font-size:12px;font-weight:620;color:#80563e}
+.receiptSplit b{font-size:15px;white-space:nowrap}
+.receiptSplit .capNote{width:100%;padding:5px}
+.receiptDetails .craftScore{display:flex;justify-content:center;flex-wrap:wrap;padding-top:5px}
+.receiptDetails .craftScore span{padding:5px 9px}
+.receiptDetails .riseResult{color:#68482b;font-weight:650}
+#celebrate .receiptBody .payLine{flex-wrap:wrap}
+#workshop #timingMeter.elapsed{opacity:.4}
+#workshop #timingZone[data-phase=rise] #timingHint{display:grid;align-content:center;min-height:1.35em}
+@media(max-width:380px){
+ #workshop #timingZone[data-phase=rise] #timingHint{min-height:2.65em}
+}

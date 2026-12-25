@@ -102,10 +102,11 @@ const bakebook=(()=>{
   frame.dataset.key=key
   prior?.remove();art.append(frame)
  }
- function scorecard(r){
+ function scorecard(r,earnedOnly=false){
   const el=node('div','craftScore')
   steps(r.i).forEach((label,i)=>{
    const earned=r.bits&(1<<i)
+   if(earnedOnly&&!earned)return
    const chip=node('span',earned?'earned':'',(earned?'✓ ':'')+label)
    el.append(chip)
   })
@@ -173,7 +174,33 @@ const bakebook=(()=>{
   $('celebrate').classList.remove('breadReceipt')
   $('celebrate').querySelectorAll('.receiptBody,.receiptNext,.receiptHome,.receiptWay').forEach(e=>e.remove())
  }
- function receipt(o,earned,details){
+ // Only the amount actually credited belongs here. Do not re-quote after
+ // a level, combo, daily gift or weekly reward has changed the player's state.
+ function breakdown(payout){
+  const split=node('div','receiptSplit')
+  const labels={
+   base:tr('기본','Base','Заказ'),hand:tr('수제 수당','Handmade','Вручную'),
+   topping:tr('토핑','Topping','Декор'),premium:tr('성장·특기','Mastery & skills','Мастерство'),
+   skill:tr('완벽 제빵','Perfect bake','Идеал'),fever:tr('피버','Fever','Жар'),
+   cake:tr('레어 케이크','Rare cake','Редкий торт'),combo:tr('연속 납품','Streak','Серия'),
+   speed:tr('빠른 납품','Speed','Скорость'),tip:tr('VIP 팁','VIP tip','Чаевые VIP')
+  }
+  let left=payout.earned,capped=false
+  for(const [key,label] of Object.entries(labels)){
+   const value=payout[key]||0
+   const amount=Math.min(left,value)
+   if(value>amount)capped=true
+   if(!amount)continue
+   const part=node('span','')
+   part.append(node('small','',label),node('b','',fmt(amount)+' G'))
+   split.append(part)
+   left-=amount
+  }
+  if(capped)split.append(node('small','capNote',tr('골드 보유 한도 적용','Gold limit reached','Достигнут лимит золота')))
+  return split
+ }
+ function receipt(o,payout,details){
+  const {earned}=payout
   if(!$('lesson').hidden)return
   const modal=$('celebrate'),active=current(),saved=s.memories.book[slot(active)],r=saved||active
   modal.classList.add('breadReceipt')
@@ -204,22 +231,25 @@ const bakebook=(()=>{
   const body=node('div','receiptBody')
   const summary=node('div','payLine')
   summary.append(node('b','',bakerPath.dish(o)+' × '+o.qty),node('strong','','+'+fmt(earned)+' G'))
-  const base=Math.min(o.reward,earned),extra=earned-base
-  const split=tr('기본 ','Base ','База ')+fmt(base)+' G'+(extra?' + '+tr('보너스 ','bonus ','бонус ')+fmt(extra)+' G':'')
-  body.append(summary,node('div','receiptSplit',split))
-  if(counter.note(o))body.append(node('small','friendNote',counter.note(o)))
+  body.append(summary,breakdown(payout))
+  const note=node('details','receiptDetails')
+  note.append(node('summary','',tr('제빵 기록과 보상 보기','Bake details & rewards','Выпечка и награды')))
+  if(counter.note(o))note.append(node('small','friendNote',counter.note(o)))
   const milestone=memories.milestone(s.orders)
-  if(milestone)body.append(node('strong','receiptGift',milestone))
-  body.append(scorecard(r))
-  const notes=[r.i===9&&cakeStudio.rare(),r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня')].filter(Boolean)
-  if(notes.length)body.append(node('small','craftNotes',notes.join(' · ')))
+  if(milestone)note.append(node('strong','receiptGift',milestone))
   const label=saved?.times===1?tr('앨범에 저장','In album','В альбоме'):
    tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
-  const note=node('details','receiptDetails')
-  note.append(node('summary','',tr('제빵 기술 ','Skills ','Навыки ')+count(r.bits)+'/4 · '+label+' · '+tr('정산','Details','Итоги')),
-   node('div','',[...details.slice(1),$('feverLabel').textContent,[8,9].includes(r.i)?tr('반죽과 예열에 성공할 때마다 파이가 하나 더 나와요.','Rhythm and preheating each earn an extra pie.','Ритм и разогрев приносят по пирогу.'):tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
+  const notes=[r.i===9&&cakeStudio.rare(),r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня'),label].filter(Boolean)
+  note.append(node('small','craftNotes',notes.join(' · ')))
+  if(r.bits)note.append(scorecard(r,true))
+  if(!s.fest.batch.quick){
+   const bonus=r.bits&2?tr('타이밍 보너스 성공','Timing bonus earned','Бонус за точность получен'):
+    tr('추가 빵 보너스 없음','No extra pastry bonus','Без дополнительной выпечки')
+   note.append(node('div','riseResult',steps(r.i)[1]+' · '+bonus))
+  }
+  note.append(node('div','',[...details,$('feverLabel').textContent].filter(Boolean).join('\n')))
+  if(home.guest&&s.orders===1)note.append(pocket.button())
   body.append(note);tori.reward(body);line.after(body)
-  if(home.guest&&s.orders===1)body.append(pocket.button())
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
   next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
   $('celebrateClose').before(next)
