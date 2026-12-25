@@ -144,6 +144,7 @@ const workbench=(()=>{
   const necessary=[bakebook.src(st===3?'oven':'bench')]
   if(st===2&&[2,4,6].includes(i))necessary.push(BREAD_ART[i])
   if(material)necessary.push(bakebook.src(material))
+  if(st===3&&i===0)necessary.push(bakebook.src('laminated'))
   if(st===3)necessary.push(!activeSignature()&&[7,9].includes(i)?bakebook.src(i===7?'cookie':'shortcake'):$('finishedPic').getAttribute('href'))
   const missing=necessary.some(src=>{const img=picture(src);return img.complete&&!img.naturalWidth})
   $('workArt').classList.toggle('artUnavailable',missing)
@@ -188,7 +189,11 @@ const workbench=(()=>{
    dot(180,256,136,24,gradient(ctx.createRadialGradient(180,256,0,180,256,136),['#501700c0','#541c0900']))
    ctx.save();shadow(12)
    const product=$('finishedPic').getAttribute('href')||BREAD_ART[i]
-   if((i===7||i===9)&&!activeSignature())shape(i,1,shapeGoal())
+   if(i===0){
+    const brown=clamp((ratio-.2)/.68)
+    if(brown<1)drawImg(bakebook.src('laminated'),180,180,250)
+    if(brown>0){ctx.globalAlpha=brown;drawImg(product,180,180,270)}
+   }else if((i===7||i===9)&&!activeSignature())shape(i,1,shapeGoal())
    else if(i===4&&!activeSignature())shape(i,1,shapeGoal())
    else drawImg(product,180,180,270)
    ctx.restore();ctx.restore()
@@ -391,17 +396,19 @@ const workbench=(()=>{
   if(st===2&&s.kitchenHits>=shapeGoal())set('kitchenStatus',tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
   if(st===2&&s.kitchenHits<shapeGoal())set('kitchenStatus',studio.task())
   if(st===3&&prevHeat!==s.fest.heat&&s.fest.heat===2)feedback(tr('노릇노릇, 딱 좋아요!','Golden and delicious!','Румяная корочка!'),true)
-  if(beats<lastBatch.beats)feedback(tr('좋은 박자! ','On beat! ','В такт! ')+lastBatch.beats+'/2',true)
+  if(st===1&&beats<lastBatch.beats)feedback(tr('좋은 박자! ','On beat! ','В такт! ')+lastBatch.beats+'/2',true)
   beats=lastBatch.beats;prevHeat=s.fest.heat
  }
  function draw(){
   if(!canvas)connect()
   const i=s.kitchenRecipe,st=s.kitchenStage
   $('workshop').classList.toggle('hasBatch',i>=0)
+  $('workshop').classList.toggle('kneadingNow',st===1&&$('lesson').hidden)
   canvas.hidden=i<0||st<1||st>3
   if(i<0){bakebook.plate(-1);return}
   const key=[i,st,s.kitchenOrderId,s.fest.batch.start].join(':')
   if(key!==stageKey){
+   $('bakerCue').hidden=true
    if(st===3&&s.fest.batch.proof&&lastBatch===s.fest.batch)feedback(tr('발효 성공!','Perfect proof!','Тесто подошло!'),true)
    stageKey=key;stamped=false;hand=null;previousHits=0
    if(st===0||st===1){

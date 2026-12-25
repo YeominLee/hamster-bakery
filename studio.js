@@ -308,6 +308,11 @@ const keepsake=(()=>{
   m.guestDays.forEach((a,i)=>{
    if(!a.length)return
    const row=node('details','guestPages')
+   if(i===0){
+    row.append(node('summary','',who(i)))
+    a.forEach((d,j)=>row.append(node('p','',d+' · '+chapter(i,j))))
+    visitors.append(row);return
+   }
    row.append(node('summary','',who(i)+' · '+a.length+'/7'))
    a.forEach((d,j)=>row.append(node('p','',d+' · '+chapter(i,j))))
    visitors.append(row)

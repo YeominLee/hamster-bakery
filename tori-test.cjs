@@ -29,6 +29,13 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   await p.waitForSelector('.receiptNext')
   assert.deepEqual(await p.evaluate(()=>[s.orders,s.memories.tori.rows[0].i,s.memories.tori.rows[0].top,s.fest.batch.onTime,tori.due()]),[1,7,1,true,false])
   await snap('first')
+  assert(await p.locator('.receiptSplit').isVisible())
+  assert(await p.evaluate(()=>{
+   const line=document.querySelector('.receiptSplit').textContent
+   const total=document.querySelector('.payLine strong').textContent
+   const digits=str=>str.replace(/,/g,'').match(/\d+/g).map(Number)
+   return digits(line).reduce((a,b)=>a+b,0)===digits(total)[0]
+  }))
   const result=await p.evaluate(()=>{
    const d=s.memories.tori,first=d.rows[0],out=[]
    for(const top of [0,2]){
@@ -41,6 +48,10 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   })
   assert.notEqual(...result)
   await tap('.receiptNext')
+  await tap('#storefront nav button:nth-child(4)')
+  assert.match(await p.locator('#pages .toriLog summary').first().innerText(),/1\/7/)
+  assert(!/토리 · \d\/3/.test(await p.locator('#pages').innerText()))
+  await tap('#dock button:first-child')
   // Age the saved calendar keys without running the clock or awarding offline income.
   for(let j=1;j<7;j++){
    const k=await p.evaluate(j=>{

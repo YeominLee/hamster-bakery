@@ -64,7 +64,7 @@ const friendAlbum = (() => {
   }
   let topFirst=false
   function key() {
-    return [s.unlockedSkins,s.crew,s.friendGoals,rules.map(r=>[Math.min(r.target,r.count(s)),s.gold>=r.price])]
+    return [s.orders<3,s.unlockedSkins,s.crew,s.friendGoals,rules.map(r=>[Math.min(r.target,r.count(s)),s.gold>=r.price])]
   }
   function dismiss(){
     if($('friendProfile').open)$('friendProfile').close()
@@ -209,7 +209,18 @@ const friendAlbum = (() => {
       card.append(button)
       grid.append(card)
     }
-    root.replaceChildren(bar,grid)
+    const intro=count===1&&s.skin===0&&s.orders<3
+    root.parentElement.classList.toggle('firstFriend',intro)
+    if(!intro){root.replaceChildren(bar,grid);return}
+    const hero=node('div','firstBaker')
+    const pic=regalia.portrait(0)
+    pic.loading='eager'
+    const greet=node('button','buy',tr('보리와 교감하기','Spend time with Barley','Побыть с Колоском'))
+    greet.onclick=()=>inspect(starter)
+    const more=node('button','quiet',tr('다른 친구들 보기','Meet the others','Другие друзья'))
+    more.onclick=()=>{root.parentElement.classList.remove('firstFriend');root.replaceChildren(bar,grid);toggle.focus()}
+    hero.append(node('strong','',growth.nickname(0)),pic,node('p','',memories.recall(0)),greet,more)
+    root.replaceChildren(hero,bar,grid)
   }
   function next(){
     let closest

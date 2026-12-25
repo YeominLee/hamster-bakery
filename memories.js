@@ -225,7 +225,23 @@ const memories=(()=>{
   return (log.at(-1).date===day()?tr('내일 · ','Tomorrow · ','Завтра · '):tr('다음 방문 · ','Next visit · ','Следующий визит · '))+hint
  }
  function history(host){
+  if(host.id==='tales')tori.archive(host)
   for(const tale of tales){
+   if(tale.id===0){
+    const archive=host.querySelector('.toriLog')
+    const past=s.memories.visits[0]
+    if(archive&&past.length){
+     const notes=node('details','letter')
+     notes.append(node('summary','',tr('토리의 지난 방문 기록','Tori’s past visits','Прошлые визиты Тори')))
+     past.forEach((r,i)=>notes.append(node('p','',r.date+' · '+tr(...tale.chapters[i]))))
+     if(past.length===3){
+      const gift=itemArt('furniture',tale.gift)
+      gift.className='gift';notes.append(gift)
+     }
+     host.append(notes)
+    }
+    continue
+   }
    const log=s.memories.visits[tale.id],d=node('details','letter')
    d.append(node('summary','',guest(tale.id)+' · '+log.length+'/3'))
    if(!log.length)d.append(node('p','',tr('수제 빵을 건네면 이야기가 시작돼요.','Deliver a handmade order to begin.','Приготовьте заказ вручную.')))

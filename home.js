@@ -139,6 +139,10 @@ const home=(()=>{
   if(tab==='social')$('socialWorld').classList.toggle('away',section!==1||!social.user)
   const i=groups.findIndex(g=>g.includes(tab+':'+section))
   document.body.classList.toggle('bakingPage',tab==='orders'&&section===1)
+  document.body.classList.toggle('cozyVisit',i>0)
+  const language=$('language')
+  if(i>0)$('saveStatus').after(language)
+  else if(language.parentElement===document.querySelector('main'))$('tutorialOpen').before(language)
   const opts=choices(groups[i]||[]),box=$('pagePick')
   box.replaceChildren(...opts.map(([id,n,label])=>new Option(shortNames[label]||label,id+':'+n)))
   box.value=tab+':'+section
@@ -167,10 +171,14 @@ const home=(()=>{
   if(!$('legacyPrompt').hidden&&!guestAvailable())$('legacyPrompt').hidden=true
   if(lastTab!==tab||lastLang!==lang){
    if(lastTab&&lastTab!==tab)section=tab==='orders'&&s.kitchenRecipe>=0?1:0
-   if(lastLang!==lang)authLabels()
+   if(lastLang!==lang){
+    authLabels()
+    if(guest)set('saveStatus',$('trialNote').textContent)
+   }
    showPage()
   }
   if(tab==='attic'){drawRoom();memories.light($('roomScene'))}
+  document.body.classList.toggle('cozyWelcome',statusKey==='welcome')
   cozyUI.draw(tab,section)
  }
  function page(n){

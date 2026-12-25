@@ -130,9 +130,9 @@ const tori=(()=>{
  }
  function archive(el){
   const d=data(),n=d.rows.length
-  if(!n)return
   const box=node('details','postBook toriLog')
   box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7'))
+  if(!n)box.append(node('p','',tr('토리에게 빵을 구워 주면 첫 편지가 도착해요.','Bake for Tori to start her story.','Испеките хлеб для Тори, чтобы начать историю.')))
   d.rows.forEach((r,i)=>{
    box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('답장을 기다리고 있어요.','Waiting for a letter.','Ждём письмо.')))
   })

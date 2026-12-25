@@ -92,3 +92,21 @@ body #workshop #toriChoice .toriBreads button[aria-pressed=true]{border:2px soli
  body #workshop #toriChoice .toriBreads button{font-size:12px;min-height:44px;padding:2px;gap:2px}
  #toriChoice button img{height:32px;width:32px}
 }
+/* One page picker and one dock for the three personal spaces. */
+body.cozyVisit main>#language{display:block;margin:8px auto;min-height:44px;border-radius:22px;background:#fff9ee;color:#723d31}
+body.cozyVisit main>header,body.cozyVisit #pager,
+body.cozyVisit main>.topline,body.cozyVisit main>#xpMeter,
+body.cozyVisit.cozyWelcome main>#status,
+body.cozyVisit:has(.firstFriend:not(.away)) main>#stats,
+.firstFriend>[data-t=staffAlbum],.firstFriend>[data-t=staffHelp],
+.firstFriend #staffAlbum>:not(.firstBaker),
+body.bakingPage #workshop.kneadingNow #timingHint{display:none!important}
+body.cozyVisit main #pageBar{margin:4px auto 10px;background:#ffe4d7;border-radius:24px}
+body.cozyVisit main .panel>.shop:not(.away){border-color:#edc9a8;border-radius:24px;background:linear-gradient(#fffcf4,#fff3e5);box-shadow:0 4px 14px #89471911}
+body.cozyVisit #staffAlbum:has(.firstBaker){display:block}
+.firstBaker{display:grid;gap:10px;text-align:center;color:#773b32}
+.firstBaker strong{font-size:22px}
+.firstBaker img{width:100%;height:min(39dvh,340px);object-fit:contain;filter:drop-shadow(0 6px 6px #6e340e22)}
+.firstBaker p{margin:0 auto 6px;max-width:30ch;text-wrap:balance}
+.firstBaker button{width:100%;min-height:46px;border-radius:24px}
+#celebrate .receiptSplit{font-size:14px;font-weight:700;color:#774124;text-align:right;line-height:1.4}

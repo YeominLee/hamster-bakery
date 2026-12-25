@@ -283,7 +283,7 @@ const bakerPath=(()=>{
  function customer(kind){return customers[kind]}
  function guestBook(){
   const book=$('guestAlbum')
-  const marker=JSON.stringify(s.memories.visits);if(book.lang===lang&&book.dataset.marker===marker)return;book.dataset.marker=marker
+  const marker=JSON.stringify([s.memories.visits,s.memories.tori.rows,day()]);if(book.lang===lang&&book.dataset.marker===marker)return;book.dataset.marker=marker
   book.lang=lang
   let tales=$('tales')
   if(!tales){tales=node('div','');tales.id='tales';book.before(tales)}

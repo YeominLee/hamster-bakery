@@ -187,7 +187,9 @@ const bakebook=(()=>{
   const body=node('div','receiptBody')
   const summary=node('div','payLine')
   summary.append(node('b','',bakerPath.dish(o)+' × '+o.qty),node('strong','','+'+fmt(earned)+' G'))
-  body.append(summary)
+  const base=Math.min(o.reward,earned),extra=earned-base
+  const split=tr('기본 ','Base ','База ')+fmt(base)+' G'+(extra?' + '+tr('보너스 ','bonus ','бонус ')+fmt(extra)+' G':'')
+  body.append(summary,node('div','receiptSplit',split))
   const milestone=memories.milestone(s.orders)
   if(milestone)body.append(node('strong','receiptGift',milestone))
   body.append(scorecard(r))
@@ -197,7 +199,7 @@ const bakebook=(()=>{
    tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
   const note=node('details','receiptDetails')
   note.append(node('summary','',tr('제빵 기술 ','Skills ','Навыки ')+count(r.bits)+'/4 · '+label+' · '+tr('정산','Details','Итоги')),
-   node('div','',[...details,$('feverLabel').textContent,tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
+   node('div','',[...details.slice(1),$('feverLabel').textContent,tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
   body.append(note);tori.reward(body);line.after(body)
   if(home.guest&&s.orders===1)body.append(pocket.button())
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
