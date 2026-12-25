@@ -36,7 +36,7 @@ nav button[aria-pressed=true] img{transform:translateY(-6%) scale(1.15)}
 [data-theme=B] .orders{background:radial-gradient(ellipse at 50% 0,#2b5c52,#113d3a 69%);border-top:3px double #deb976}
 [data-theme=B] .orders:before{display:none}
 [data-theme=B] .heading:before,[data-theme=B] .heading:after{background:linear-gradient(45deg,transparent 33%,#e5c889 34% 66%,transparent 67%) right center/7px 7px no-repeat,linear-gradient(90deg,transparent,#e5c889) left center/calc(100% - 8px) 1px no-repeat;width:16cqw}
-[data-theme=B] h1,[data-theme=B] h2{font-family:Georgia,"HY견명조","AppleMyungjo",Pretendard,serif;letter-spacing:.02em}
+[data-theme=B] h1,[data-theme=B] h2{font-family:Georgia,"HY견명조","AppleMyungjo",BakeryText,Pretendard,serif;letter-spacing:.02em}
 [data-theme=B] article{border-radius:2.1cqw;border:2px solid #d6ae68;box-shadow:0 3px 6px #071c1f88,inset 0 0 18px #d6ad5333;background:linear-gradient(115deg,#fff4d8,#fffcf3 55%,#f8e8c7)}
 [data-theme=B] article:before{border:1px solid #bf995a;border-radius:1cqw}
 [data-theme=B] .accept:not(.running){color:#532e0e;text-shadow:0 1px 1px #fff6ce;border-radius:1.6cqw}

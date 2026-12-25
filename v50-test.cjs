@@ -449,10 +449,12 @@ async function checkP3(p){
 }
 async function checkFonts(p){
  const issues=await p.evaluate(async()=>{
-  const faces=await document.fonts.load('600 16px Pretendard','햄찌 Bakery Пекарня 1,234')
+  const faces=await document.fonts.load('600 16px BakeryText','햄찌 Bakery Пекарня 1,234')
+  const fallback=await document.fonts.load('600 16px Pretendard','힣')
+  if(!fallback.length||fallback.some(f=>f.status!=='loaded'))return ['nickname fallback missing']
   if(!faces.length||faces.some(f=>f.status!=='loaded'))return ['font not loaded']
   return [...document.querySelectorAll('body,button,select,input,textarea,dialog,h1,h2,small,svg text')]
-   .filter(el=>!getComputedStyle(el).fontFamily.startsWith('Pretendard'))
+   .filter(el=>!getComputedStyle(el).fontFamily.replace(/\s/g,'').startsWith('BakeryText,Pretendard'))
    .map(el=>el.id||el.tagName).slice(0,10)
  })
  assert.deepEqual(issues,[])
@@ -832,11 +834,11 @@ async function check(){
  pc.on('pageerror',e=>pcErrors.push(e.message))
  pc.on('console',m=>{if(m.type()==='error')pcErrors.push(m.text())})
  await pc.goto(base+'cache-fixture.html')
- await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25');await caches.open('hamster-bakery-shell-v6-cozy-24');await caches.open('hamster-bakery-shell-v6-cozy-25');await caches.open('hamster-bakery-shell-v6-cozy-26');await caches.open('hamster-bakery-shell-v6-cozy-27');await caches.open('hamster-bakery-shell-v6-cozy-28')})
+ await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25');await caches.open('hamster-bakery-shell-v6-cozy-24');await caches.open('hamster-bakery-shell-v6-cozy-25');await caches.open('hamster-bakery-shell-v6-cozy-26');await caches.open('hamster-bakery-shell-v6-cozy-27');await caches.open('hamster-bakery-shell-v6-cozy-28');await caches.open('hamster-bakery-shell-v6-cozy-29')})
  await pc.goto(base)
  if(await pc.isVisible('#installOffer'))await pc.click('#offerLater')
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-29'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-30'])
  assert(await pc.evaluate(async()=>{
   const path='assets/sound/characters/0-joy.mp3'
   const response=await fetch(path)
@@ -1289,7 +1291,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-29')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-30')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  const materials=JSON.parse(fs.readFileSync('assets/renewal/manifest.json','utf8')).assets.filter(a=>a.reference==='workbench')
  assert.equal(materials.length,9)
@@ -1300,6 +1302,7 @@ async function check(){
  }
  assert.equal(new Set(materials.map(a=>a.hash)).size,9)
  await p.evaluate(async files=>{for(const path of [...Object.values(window.v50Files),...files])await (await fetch(path)).blob()},materials.map(a=>a.path))
+ await checkFonts(p)
  await context.setOffline(true)
  await p.reload()
  assert(await p.evaluate(()=>typeof guestStories==='object'&&typeof growth==='object'&&typeof regalia==='object'&&growth.bakers.length===16))

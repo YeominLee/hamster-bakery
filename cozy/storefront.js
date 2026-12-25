@@ -3,7 +3,7 @@ const storefront=(()=>{
  let root,tools=false,last='',back
  const tr=(...values)=>values[li()]
  const find=q=>root.querySelector(q)
- const picture=key=>'<img alt="" src="'+window.v50Files[key]+'">'
+ const picture=key=>'<img loading="lazy" alt="" src="'+window.v50Files[key]+'">'
  const update=(el,value)=>{if(el.textContent!==value)el.textContent=value}
  let payoutTimer
  function payout(paid){
@@ -43,8 +43,8 @@ const storefront=(()=>{
    window.visualViewport?.addEventListener('resize',fit)
    window.addEventListener('pageshow',fit)
    root.innerHTML=`
-    <link rel="stylesheet" href="./cozy/bakery.css?v=61">
-    <link rel="stylesheet" href="./cozy/orders.css?v=70">
+    <link rel="stylesheet" href="./cozy/bakery.css?v=93">
+    <link rel="stylesheet" href="./cozy/orders.css?v=93">
     <link rel="stylesheet" href="./counter.css?v=89">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}

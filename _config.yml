@@ -1,0 +1,35 @@
+# GitHub Pages serves the game. Keep source artwork and QA files in Git only.
+exclude:
+  - originals
+  - docs
+  - tools
+  - output
+  - node_modules
+  - artisan-test.cjs
+  - audio-test.cjs
+  - BACKLOG.md
+  - bakery-days-test.cjs
+  - cake-test.cjs
+  - counter-test.cjs
+  - croissant-test.cjs
+  - finish-test.cjs
+  - gesture-test.cjs
+  - glaze-test.cjs
+  - install-test.cjs
+  - p4-economy.cjs
+  - patisserie-test.cjs
+  - play-test.cjs
+  - QA_REPORT.md
+  - README.md
+  - renewal-test.cjs
+  - RENEWAL.md
+  - review-test.cjs
+  - stories-test.cjs
+  - studio-test.cjs
+  - tori-test.cjs
+  - v50-build.cjs
+  - V50-CHECKPOINT.md
+  - v50-test.cjs
+  - V50.md
+  - VOICE_GUIDE.md
+  - workbench-test.cjs

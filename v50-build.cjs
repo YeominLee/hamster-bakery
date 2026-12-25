@@ -41,7 +41,9 @@ const decor=table('DECORS')
 table('CATS').forEach((c,i)=>table('STYLES').forEach((s,j)=>decor.push([table('ICONS')[i][j],...s.map((v,k)=>v+' '+c[k+1])])))
 decor.forEach((r,i)=>add('furniture',i,r,null,r[0]))
 for(const file of fs.readdirSync('assets/v41').filter(x=>x.endsWith('.svg')))add('icons',file.slice(0,-4),['','',file.slice(0,-4)])
-for(const key of ['REAL_WORK','REAL_BUILDINGS'])table(key).forEach((_,i)=>add('backgrounds',key+i,['','',key+' '+i]))
+for(const [key,count] of [['REAL_WORK',table('WORK_STAGES')],['REAL_BUILDINGS',table('BUILDING_STAGES')]]){
+ for(let i=0;i<count;i++)add('backgrounds',key+i,['','',key+' '+i])
+}
 for(const key of ['REAL_BACKGROUND','REAL_SLEEP','REAL_GALLERY','app-icon'])add('backgrounds',key,['','',key])
 const classic=rows.length
 for(const [state,level] of Object.entries({pin:2,mantle:3,honor:5,master:8})){
@@ -52,14 +54,6 @@ for(const [state,level] of Object.entries({pin:2,mantle:3,honor:5,master:8})){
 }
 const customers=fs.readFileSync('path.js','utf8').match(/const customers=(\[[\s\S]*?\n \])/)
 require('node:vm').runInNewContext(customers[1]).forEach((c,id)=>add('customers',id,['',...c.title],null,c.line[1]))
-const embedded=[]
-for(const key of ['REAL_WORK','REAL_BUILDINGS','PORTRAITS','BREAD_ART','SIGNATURE_ART','LUXURY_ART','REAL_HERO','REAL_SLEEP','REAL_GALLERY','REAL_BACKGROUND']){
- const list=[].concat(table(key))
- list.forEach((url,id)=>{
-  const data=Buffer.from(url.split(',')[1],'base64')
-  embedded.push({key,id,data})
- })
-}
 async function checkCutout(buf){
  const image=sharp(buf),info=await image.metadata()
  if(!info.hasAlpha)return false
@@ -74,18 +68,14 @@ async function checkCutout(buf){
  return solid>data.length*.18&&solid<data.length*.9&&partial<data.length*.12&&edge<.03*(info.width+info.height)
 }
 async function run(){
- const legacy=[]
- for(const {key,id,data} of embedded){
-  const {width,height}=await sharp(data).metadata()
-  const hash=crypto.createHash('sha256').update(data).digest('hex')
-  const prior=legacy.find(a=>a.hash===hash)
-  legacy.push({key,id,width,height,hash,duplicateOf:prior&&[prior.key,prior.id]})
- }
+ // Preserve the historical checksums of the retired inline art.
+ const previousManifest=fs.existsSync(root+'manifest.json')?JSON.parse(fs.readFileSync(root+'manifest.json')):{}
+ const legacy=previousManifest.legacy||[]
  const incremental=process.argv.includes('--p5'),dir=incremental?'originals':process.argv.slice(2).find(x=>!x.startsWith('--'))
  const approve=new Set(process.argv.find(x=>x.startsWith('--approve='))?.slice(10).split(',')||[])
  const errors=[],sources=new Map()
  const prompts=fs.existsSync(root+'illustrations.json')?JSON.parse(fs.readFileSync(root+'illustrations.json')):{}
- const old=fs.existsSync(root+'manifest.json')?JSON.parse(fs.readFileSync(root+'manifest.json')).assets:[]
+ const old=previousManifest.assets||[]
  for(const [index,a] of rows.entries()){
   const key=a.path.slice(root.length,-5),extra=index>=classic
   const previous=old.find(x=>x.path===a.path)

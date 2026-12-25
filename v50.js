@@ -1,6 +1,27 @@
 const previewArt = (() => {
   const files = window.v50Files || {}
   let result, skin, images = {}
+  // Hidden SVG images ignore loading="lazy". Observe the persistent outer SVG,
+  // so rebuilding the level label cannot leave a detached image in the observer.
+  const pending = new WeakMap()
+  const visible = window.IntersectionObserver && new IntersectionObserver(entries=>{
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      const item = pending.get(target)
+      if (item) item.image.setAttribute('href', item.src)
+      pending.delete(target)
+      visible.unobserve(target)
+    }
+  },{rootMargin:'100px'})
+  function reveal(image,src) {
+    const svg=image.ownerSVGElement
+    if (!visible || !svg || image.hasAttribute('href')) {
+      if (image.getAttribute('href')!==src) image.setAttribute('href',src)
+      return
+    }
+    if (pending.get(svg)?.image!==image) visible.observe(svg)
+    pending.set(svg,{image,src})
+  }
   function finish(job, paid) {
     result = {skin:s.skin, recipe:job.i, until:Date.now()+1150}
     if(paid)storefront.payout(paid)
@@ -31,16 +52,5 @@ const previewArt = (() => {
     const image = images[state]
     return image?.naturalWidth ? image.src : fallback
   }
-  function install() {
-    for (const [key,list] of [['REAL_WORK',REAL_WORK],['REAL_BUILDINGS',REAL_BUILDINGS]]) {
-      list.forEach((old,i)=>{list[i]=files['backgrounds/'+key+i] || old})
-    }
-    for (const [group,list] of [['breads',BREAD_ART],['breads/signature',SIGNATURE_ART],['luxury',LUXURY_ART],['hamsters',PORTRAITS]]) {
-      list.forEach((src,i)=>{
-        const key = group==='hamsters' ? group+'/'+i+'/idle' : group==='luxury' && i===4 ? 'islands/4' : group+'/'+i
-        if (files[key]) list[i]=files[key]
-      })
-    }
-  }
-  return {install,finish,portrait,bread:()=>result?.recipe ?? s.selected}
+  return {finish,portrait,reveal,bread:()=>result?.recipe ?? s.selected}
 })()
