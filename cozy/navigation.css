@@ -115,4 +115,4 @@ body.bakingPage:has(#workshop.hasBatch) main>.panel:not([hidden]){flex:none}
  position:relative;width:100%;min-height:44px;background:#ffefe4;color:#8d3546;border:1px solid #e0aea3;border-radius:15px;font-size:15px;box-shadow:none;margin:0 0 5px;font-weight:750
 }
 #celebrate.breadReceipt .wayStrip{margin-top:3px}
-body #orders #orderList .ordercard button,body #daily .shop :is(button,summary){min-height:45px}
+body #orders #orderList button,body #daily .shop :is(button,summary){min-height:45px}

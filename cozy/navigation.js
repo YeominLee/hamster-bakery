@@ -34,9 +34,25 @@ const cozyNav=(()=>{
   $('routeHome').ariaLabel=shop()
   if(tab!=='orders'||s.kitchenStage!==5)shownReceipt=null
  }
+ let drawerKey
  function open(){
   if(drawer.open||!home.active)return
   const active=[...$('dock').children].findIndex(b=>b.getAttribute('aria-pressed')==='true')
+  const groups=home.categories()
+  const key=JSON.stringify([lang,home.guest,regalia.src(s.skin),groups])
+  if(drawerKey!==key){
+   build(groups)
+   drawerKey=key
+  }
+  const current=document.body.classList.contains('shopTools')?'.manageShop':'[data-route="'+$('pagePick').value+'"]'
+  drawer.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  drawer.querySelector(current)?.setAttribute('aria-current','page')
+  drawer.querySelectorAll('.menuGroup').forEach((item,i)=>{item.open=i===active})
+  drawer.showModal()
+  drawer.scrollTop=0
+  drawer.querySelector('.dismissMenu').focus({preventScroll:true})
+ }
+ function build(groups){
   const head=node('div','menuHead')
   const heading=node('h2','',label())
   heading.id='drawerTitle'
@@ -45,13 +61,12 @@ const cozyNav=(()=>{
   head.append(artImage(regalia.src(s.skin)),heading,x)
   const body=node('div','menuList')
   const act=fn=>()=>{drawer.close();fn()}
-  const group=(name,icon,idx)=>{
+  const group=(name,icon)=>{
    const item=node('details','menuGroup')
    const tag=node('summary','')
    tag.append(artImage(window.v50Files['icons/'+icon]),node('strong','',name))
    const grid=node('div','menuGrid')
    item.append(tag,grid)
-   item.open=idx===active
    item.addEventListener('toggle',()=>{
     if(!item.open||!item.isConnected)return
     for(const other of body.children)if(other!==item)other.open=false
@@ -59,8 +74,8 @@ const cozyNav=(()=>{
    body.append(item)
    return grid
   }
-  home.categories().forEach(({label,items,icon},i)=>{
-   const grid=group(label,icon,i)
+  groups.forEach(({label,items,icon})=>{
+   const grid=group(label,icon)
    for(const row of items){
     const route=row.id+':'+row.n
     const b=button('menuItem',row.label,act(()=>{
@@ -68,14 +83,12 @@ const cozyNav=(()=>{
      home.navigate(row.id,row.n)
     }))
     b.dataset.route=route
-    if(route===$('pagePick').value&&!document.body.classList.contains('shopTools'))b.setAttribute('aria-current','page')
     grid.append(b)
     if(route==='bakery:0'){
      const tools=button('menuItem manageShop',tr('빵집 관리','Shop tools','Управление'),act(()=>{
       home.navigate('bakery')
       storefront.manage(true)
      }))
-     if(document.body.classList.contains('shopTools'))tools.setAttribute('aria-current','page')
      grid.append(tools)
     }
    }
@@ -94,9 +107,6 @@ const cozyNav=(()=>{
    button('menuGuide',$('tutorialOpen').textContent,act(()=>$('tutorialOpen').click())),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
   drawer.replaceChildren(head,body,footer)
-  drawer.showModal()
-  drawer.scrollTop=0
-  x.focus({preventScroll:true})
  }
  function init(){
   drawer=node('dialog','')
@@ -189,7 +199,9 @@ const cozyNav=(()=>{
    return route()
   }
   function reset(){
-   if(start?.shift){
+   if(!start)return
+   document.removeEventListener('touchmove',move,true)
+   if(start.shift){
     const {panel,shift}=start
     panel.style.translate=''
     if(!reduced.matches)panel.animate([{translate:shift+'px 0'},{translate:'0px 0'}],{duration:150})
@@ -203,9 +215,10 @@ const cozyNav=(()=>{
    if(!v)return
    const p=e.touches[0]
    start={...v,x:p.clientX,y:p.clientY,target:e.target}
+   document.addEventListener('touchmove',move,{passive:false,capture:true})
   },{passive:true,capture:true})
   document.addEventListener('touchcancel',reset,{passive:true,capture:true})
-  document.addEventListener('touchmove',e=>{
+  function move(e){
    if(!start)return
    if(e.touches.length!==1)return reset()
    const dx=e.touches[0].clientX-start.x,dy=e.touches[0].clientY-start.y
@@ -216,13 +229,15 @@ const cozyNav=(()=>{
     start.shift=Math.max(-75,Math.min(75,dx*.45))
     start.panel.style.translate=start.shift+'px 0'
    }
-  },{passive:false,capture:true})
+  }
   document.addEventListener('touchend',e=>{
    if(!start)return
+   document.removeEventListener('touchmove',move,true)
    if(e.touches.length||!e.changedTouches[0])return reset()
    const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
+   if(Math.abs(dx)<54||Math.abs(dx)<=1.8*Math.abs(dy))return reset()
    const now=view(start.target)
-   if(!now||now.panel!==start.panel||now.route!==start.route||Math.abs(dx)<54||Math.abs(dx)<=1.8*Math.abs(dy))return reset()
+   if(!now||now.panel!==start.panel||now.route!==start.route)return reset()
    if(e.cancelable)e.preventDefault()
    start.panel.style.translate=''
    start=null

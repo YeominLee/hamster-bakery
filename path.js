@@ -251,7 +251,7 @@ const bakerPath=(()=>{
  const backdrop=()=>background(s.path.theme>=0&&s.path.theme<=tier()?s.path.theme:tier())
  function remodel(){
   const n=s.empire.renovations,j=tier(),next=milestones[j+1],cost=renovationCost(),btn=$('renovationButton')
-  btn.disabled=n>=20||s.gold<cost
+  btn.toggleAttribute('disabled',n>=20||s.gold<cost)
   set('renovationButton',n>=20?tr('완료','Max','Готово'):formatGold(cost))
   set('renovationCount',tr('직원 수익','Staff income','Доход персонала')+' +'+Math.min(n,20)+'%')
   set('renovationEffect',next?tr(...shops[j+1])+' · '+n+'/'+next+(s.gold<cost?' · '+short(cost):''):tr('모든 배경 해금','All interiors unlocked','Все интерьеры открыты'))

@@ -367,9 +367,12 @@ const counterHall=(()=>{
   const service=match()
   const box=button('welcomeStrip accept','',()=>enter())
   box.dataset.key=sig;box.dataset.slot=k
-  const guest=img(counter.portrait(o),'greeter')
+  const guest=artImage(counter.portrait(o),'greeter')
+  if(guest.getAttribute('src')===window.v50Files['customers/0'])previewArt.compact(guest,'customers/0')
   const food=node('span','counterBread')
   food.append(bakerPath.dishArt(o))
+  const pastry=food.querySelector('img')
+  if(pastry?.getAttribute('src')===window.v50Files['breads/0'])previewArt.compact(pastry,'breads/0')
   const text=node('span','guestName')
   text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):counter.label()),
    node('b','',storefront.visitor(o).name+' · '+bakerPath.dish(o)+' × '+o.qty+(o.i===9?' · ×3':'')))

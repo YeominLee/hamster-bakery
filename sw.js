@@ -1,10 +1,11 @@
 // V6 Cozy Edition shell and local artwork: no Firebase, authentication, ad or user data caching.
-const CACHE='hamster-bakery-shell-v6-cozy-32';
-const SHELL=['index.html','bakery-days.js?v=94','stories.js?v=87','counter.js?v=89','counter.css?v=89','bakery-audio.js?v=92','tori.js?v=89','studio.css?v=80','cake.js?v=85','studio.js?v=88','bakebook.js?v=94','pastry.js?v=86','glaze.js?v=88','workbench.js?v=94','workbench.css?v=88','memories.js?v=92','renewal.css?v=78','cozy-ui.css?v=62','cozy-ui.js?v=94','cozy/storefront.js?v=95','cozy/bakery.css?v=93','cozy/orders.css?v=93','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2','sync.js?v=26','home.css?v=32','cozy/navigation.js?v=95','cozy/navigation.css?v=95','home.js?v=95','guide.js?v=83','path.js?v=88','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=64','growth.js?v=63','regalia.js?v=31','friends.js?v=94','journal.js?v=62','journal.css?v=62','festival.js?v=89','festival.css?v=78','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
+const CACHE='hamster-bakery-shell-v6-cozy-33';
+const SHELL=['index.html','bakery-days.js?v=96','stories.js?v=87','counter.js?v=89','counter.css?v=89','bakery-audio.js?v=92','tori.js?v=89','studio.css?v=80','cake.js?v=85','studio.js?v=88','bakebook.js?v=94','pastry.js?v=86','glaze.js?v=88','workbench.js?v=94','workbench.css?v=88','memories.js?v=96','renewal.css?v=78','cozy-ui.css?v=62','cozy-ui.js?v=96','cozy/storefront.js?v=96','cozy/bakery.css?v=93','cozy/orders.css?v=93','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2','sync.js?v=26','home.css?v=32','cozy/navigation.js?v=96','cozy/navigation.css?v=96','home.js?v=95','guide.js?v=83','path.js?v=96','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=96','growth.js?v=63','regalia.js?v=31','friends.js?v=94','journal.js?v=62','journal.css?v=62','festival.js?v=96','festival.css?v=78','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('hamster-bakery-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 
 // Use URLs relative to the worker scope on localhost and on /hamster-bakery/.
+const staticFiles=new Set(SHELL.slice(1))
 const scopePath=new URL(self.registration.scope).pathname
 const optional=new Set(['attic.webp','icon-512.png','assets/fonts/PretendardVariable.woff2'])
 const art=['assets/v50/','assets/renewal/','assets/finish/','assets/cake/','assets/guests/','assets/glaze/','assets/shop/']
@@ -40,5 +41,5 @@ self.addEventListener('fetch',e=>{
   })())
   return
  }
- if(SHELL.slice(1).includes(u.href))e.respondWith(caches.match(r).then(x=>x||fetch(r)))
+ if(staticFiles.has(u.href))e.respondWith(caches.match(r).then(x=>x||fetch(r)))
 })

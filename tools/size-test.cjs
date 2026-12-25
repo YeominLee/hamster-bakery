@@ -1,4 +1,4 @@
-// node tools/size-test.cjs [directory from node tools/package-site.cjs --copy]
+// node tools/size-test.cjs [directory from node tools/package-site.cjs --copy] [--seasons]
 // Fresh mobile Chrome contexts. Measure compressed bodies, including worker requests.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -6,11 +6,11 @@ const http = require('node:http')
 const path = require('node:path')
 const {gzipSync} = require('node:zlib')
 const {chromium} = require('playwright')
-const root = path.resolve(process.argv[2] || '.')
+const root = path.resolve(process.argv.slice(2).find(arg=>!arg.startsWith('--')) || '.')
 const scope = '/hamster-bakery/'
 const mime = {js:'text/javascript',css:'text/css',html:'text/html',woff2:'font/woff2',
   mp3:'audio/mpeg',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json',svg:'image/svg+xml'}
-async function measure(browser,locale) {
+async function measure(browser,locale,month) {
   const errors = [], requests = []
   let total = 0
   const server = http.createServer((req,res)=>{
@@ -38,6 +38,7 @@ async function measure(browser,locale) {
   try {
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
     const page = await ctx.newPage()
+    if(month!=null)await page.clock.setFixedTime(new Date(2026,month,10,12))
     page.on('pageerror',err=>errors.push(err.message))
     page.setDefaultTimeout(20000)
     await page.goto('http://127.0.0.1:'+server.address().port+scope)
@@ -45,6 +46,7 @@ async function measure(browser,locale) {
     await page.waitForLoadState('networkidle')
     const start = total
     assert(!requests.some(x=>x.startsWith('assets/sound/')),'Sound before the first touch')
+    assert(!requests.some(x=>x.endsWith('/baking.webp')||x.endsWith('/celebrate.webp')),'Preloading while still at login')
     await page.locator('#trial').tap()
     await page.waitForSelector('#storefront .character')
     await page.waitForFunction(()=>document.querySelector('#storefront')?.shadowRoot?.querySelector('.blink')?.naturalWidth > 0)
@@ -52,14 +54,42 @@ async function measure(browser,locale) {
     const home = total, count = requests.length
     assert(requests.includes('assets/fonts/BakeryText.woff2'))
     assert(!requests.some(x=>/PretendardVariable|attic\.webp|^assets\/(sound\/characters|v41)\//.test(x)))
+    assert(!requests.some(x=>x.endsWith('/REAL_BACKGROUND.webp')))
+    for(const state of ['idle','baking','celebrate'])assert(requests.includes('assets/v50/hamsters/0/'+state+'.webp'))
+    const mini=requests.filter(x=>x.startsWith('assets/v50/mini/'))
+    assert(mini.length>=6&&mini.every(x=>!requests.includes(x.replace('/mini/','/'))),'Duplicate full art transfer')
+    assert(await page.evaluate(()=>[...document.querySelector('#storefront').shadowRoot.querySelectorAll('img')]
+      .filter(el=>el.currentSrc.includes('/mini/')).every(el=>el.naturalWidth>0)))
     await page.reload()
     await page.locator('#resumeBakery').tap()
     await page.waitForSelector('#storefront .character')
     await page.waitForLoadState('networkidle')
     const resume = total-home
-    console.log({locale,start,home,count,resume})
-    assert(start < 1800000 && home < 3500000 && resume < 350000,'Startup transfer budget exceeded')
-    const optional = ['attic.webp','assets/fonts/PretendardVariable.woff2','assets/sound/characters/0-joy.mp3']
+    const activity=await page.evaluate(()=>{
+      const root=$('storefront').shadowRoot
+      const watch=new MutationObserver(()=>{})
+      for(const el of [document.querySelector('main'),root]){
+        watch.observe(el,{subtree:true,attributes:true,childList:true,characterData:true})
+      }
+      for(let i=0;i<40;i++)render()
+      const writes=watch.takeRecords().length
+      watch.disconnect()
+      cozyNav.open()
+      const drawer=$('menuDrawer'),items=[...drawer.querySelectorAll('*')]
+      drawer.close()
+      cozyNav.open()
+      const replaced=items.filter(el=>!el.isConnected).length
+      drawer.close()
+      return {writes,replaced}
+    })
+    console.log({locale,month,start,home,count,resume,...activity})
+    assert(activity.writes<40&&activity.replaced===0,'Idle view mutated or menu rebuilt')
+    assert(start < 1300000 && home < 2250000 && resume < 150000,'Startup transfer budget exceeded')
+    await page.locator('#storefront .menu').tap()
+    await page.locator('.manageShop').tap()
+    await page.waitForFunction(()=>['heroBread','heroBackdrop'].every(id=>$(id).getAttribute('href')?.endsWith('.webp')))
+    await page.locator('#routeHome').tap()
+    const optional = [...mini,'attic.webp','assets/fonts/PretendardVariable.woff2','assets/sound/characters/0-joy.mp3']
     const check = files=>page.evaluate(async list=>Promise.all(list.map(async file=>{
       const response = await fetch(file)
       return response.ok && (await response.arrayBuffer()).byteLength>0 && !!(await caches.match(file))
@@ -80,6 +110,7 @@ async function main(){
   const browser = await chromium.launch({channel:'chrome'})
   try {
     for(const lang of ['ko-KR','en-US','ru-RU']) await measure(browser,lang)
+    if(process.argv.includes('--seasons'))for(const month of [0,3,6,9])await measure(browser,'ko-KR',month)
   } finally { await browser.close() }
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

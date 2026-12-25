@@ -106,8 +106,9 @@ const cozyUI=(()=>{
    storefront.draw(tab==='bakery'&&n===0)
    if(tab==='collect'&&n===5)drawCloset()
    if(tab==='bakery'){
-     const [cups]=document.querySelectorAll('.villageLinks button')
-     cups.textContent=tr('대회와 랭킹','Cups & ranks','Турниры и рейтинг')
+     const cups=document.querySelector('.villageLinks button')
+     const title=tr('대회와 랭킹','Cups & ranks','Турниры и рейтинг')
+     if(cups.textContent!==title)cups.textContent=title
 
    }
  }

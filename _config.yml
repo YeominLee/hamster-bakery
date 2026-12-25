@@ -33,3 +33,12 @@ exclude:
   - V50.md
   - VOICE_GUIDE.md
   - workbench-test.cjs
+  # Source provenance and QA data. The game uses assets/v50/ready.js.
+  - assets/cake/manifest.json
+  - assets/finish/manifest.json
+  - assets/glaze/manifest.json
+  - assets/guests/manifest.json
+  - assets/renewal/manifest.json
+  - assets/shop/manifest.json
+  - assets/v50/backgrounds/atelier.json
+  - assets/v50/manifest.json

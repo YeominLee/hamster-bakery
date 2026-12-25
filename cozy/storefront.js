@@ -138,7 +138,7 @@ const storefront=(()=>{
      </header>
      <section class="scene">
       <div class="room"></div><div class="counter"></div>
-      <div class="props"><img class="seasonal" alt="">${['breads/signature/9','ingredients/4','breads/signature/5'].map(picture).join('')}</div>
+      <div class="props"><img class="seasonal" alt="">${['breads/signature/9','ingredients/4','breads/signature/5'].map(key=>'<img loading="lazy" alt="" data-prop="'+key+'">').join('')}</div>
       <button class="displayBake" hidden></button>
       <div class="canopy">${'<i></i>'.repeat(13)}</div><div class="motes">${'<i></i>'.repeat(9)}</div>
       <button class="character"><span class="speech"></span><img class="hero" alt=""><img class="hero blink" alt=""><img class="hero smile" alt=""></button>
@@ -149,6 +149,7 @@ const storefront=(()=>{
      <div class="frontRail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
      <nav></nav>
     </div>`
+   for(const prop of root.querySelectorAll('[data-prop]'))previewArt.compact(prop,prop.dataset.prop)
    const rail=find('.frontRail')
    rail.prepend(cozyNav.arrow(true));rail.append(cozyNav.arrow())
    back=node('button','quiet')
@@ -207,8 +208,8 @@ const storefront=(()=>{
      }))
    }
    update(find('.profile b'),'Lv. '+growth.level(s.skin))
-   const goal=memories.goal(),icon=find('.target img'),src=window.v50Files[goal.icon]
-   if(icon.getAttribute('src')!==src)icon.src=src
+   const goal=memories.goal()
+   previewArt.compact(find('.target img'),goal.icon)
    update(find('.target b'),goal.title)
    update(find('.target strong'),goal.progress)
    update(find('.heading span'),(bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')

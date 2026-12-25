@@ -328,7 +328,7 @@ const memories=(()=>{
   }
   const prop=host.querySelector('.seasonal')
   if(prop&&prop.dataset.month!==String(m)){
-   prop.src=window.v50Files[['furniture/4','furniture/1','ingredients/4','ingredients/6'][m]]
+   previewArt.compact(prop,['furniture/4','furniture/1','ingredients/4','ingredients/6'][m],'32vw')
    prop.dataset.month=m
   }
  }

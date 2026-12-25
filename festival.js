@@ -123,7 +123,7 @@ const festival=(()=>{
   $('scene').classList.toggle('festivalFrame',f.festivalDay&&f.trim)
   const badge=$('wornTitle')
   const personal=growth.named(s.skin)
-  badge.hidden=!personal&&f.title<0
+  badge.toggleAttribute('hidden',!personal&&f.title<0)
   if(!badge.hidden)set('wornTitle',personal?growth.title(s.skin):label(f.title))
  }
  function wardrobe(){
