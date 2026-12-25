@@ -1,0 +1,86 @@
+{
+  "generator": "image_gen",
+  "referenceForSheet": "assets/renewal/shortcake.webp",
+  "images": [
+    {
+      "id": "batter",
+      "prompt": "Single 1024x1024 transparent-background cutout for a premium cozy mobile patisserie game, professional photorealistic miniature macro food photography, warm soft window light from upper left, high angle almost overhead looking down 60 degrees. Center the entire object, width 84% of frame with all edges fully visible and breathing room. No backdrop, shadows outside object, extra props, plate, hands, faces, lettering, illustration or collage. One cute round glazed pale mint ceramic mixing bowl full of pale yellow glossy fluffy aerated genoise cake batter in the middle of whisking. Finely rendered whipped ripples and air bubbles. One small stainless balloon whisk with a honey wooden handle partially submerged at the center pointing towards upper right, entirely in frame.",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "path": "assets/cake/batter.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 97994,
+      "sha256": "aa4f2ab42d07928328a294b3cf913b9b000ec462bed1e392d208ecbb68e7ab29"
+    },
+    {
+      "id": "pan",
+      "prompt": "Single 1024x1024 transparent-background cutout for a premium cozy mobile patisserie game, professional photorealistic miniature macro food photography, warm soft window light from upper left, high angle almost overhead looking down 60 degrees. Center the entire object, width 84% of frame with all edges fully visible and breathing room. No backdrop, shadows outside object, extra props, plate, hands, faces, lettering, illustration or collage. One round champagne-silver satin metal cake baking tin containing level, creamy pale vanilla sponge cake batter, tiny surface bubbles and a soft spiral in the liquid from pouring, metal rim catching light. The straight-sided pan has a thin neatly fitted parchment collar on the inside. No handles. No toppings, no utensils.",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "path": "assets/cake/pan.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 55324,
+      "sha256": "2b3a7dc4fce710dd3f166d5cb306ddf0b3a1661c4567a7b69d3035902b8a4667"
+    },
+    {
+      "id": "baked",
+      "prompt": "Single 1024x1024 transparent-background cutout for a premium cozy mobile patisserie game, professional photorealistic miniature macro food photography, warm soft window light from upper left, high angle almost overhead looking down 60 degrees. Center the entire object, width 84% of frame with all edges fully visible and breathing room. No backdrop, shadows outside object, extra props, plate, hands, faces, lettering, illustration or collage. A warm golden raised plain genoise sponge cake just finished baking, rising perfectly inside one round satin champagne silver metal cake tin with fine parchment collar. Flat very slightly domed golden porous surface of the cake right near rim of the tin. Metal rim catching light. No cream, icing, decoration or utensils.",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "path": "assets/cake/baked.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 145222,
+      "sha256": "14da4f28f9b4d8213e7a2d467a3959d16fdbc18029e671ad1ca9c0c9c1421753"
+    },
+    {
+      "id": "sheet",
+      "prompt": "Edit the single reference cake into the preceding preparation step. Show a plain cylindrical stack of two freshly baked golden sponge cake layers. Remove ALL white cream, piping and red strawberries from the entire cake, clearly visible delicate fine porous golden cake crumb over the top and sides, thin horizontal cut at halfway point, no filling, softly toasted golden flat top. Exactly preserve reference aspect, pose, size and perspective for a matching animation frame. Warm photorealistic cozy food photography, transparent background. No props, plate or shadow.",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "path": "assets/cake/sheet.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 150976,
+      "sha256": "03bf4db8be34ebc696e3a645cd1d3852e1dc7319d53f924bfc087842d313f229"
+    },
+    {
+      "id": "sandwich",
+      "prompt": "Edit only the top of the reference strawberry sponge shortcake. Maintain exact center, dimensions and angle of view of the whole reference cake and its entire side profile, original two golden layers with piped cream and sliced strawberries between them. Premium realistic miniature food photography, cozy soft light, isolated on a genuinely transparent background. Exactly one circular cake, no props, full silhouette. Remove the piped white border rosettes from the perimeter and remove the smooth white finished icing. Show the preceding step in preparation: the entire top surface is BARE golden tan genoise sponge with fine pores and sliced texture, flat, no white icing at all on top. The cream and berries sandwiched in the middle of the two layers remain undisturbed and clearly visible on the sides.",
+      "reference": "assets/renewal/shortcake.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "path": "assets/cake/sandwich.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 139858,
+      "sha256": "e99c86b51e5b49637fa60056bd7dc851c2abfe004970dd05293fe14f24033261"
+    },
+    {
+      "id": "spread",
+      "prompt": "Edit only the top of the reference strawberry sponge shortcake. Maintain exact center, dimensions and angle of view of the whole reference cake and its entire side profile, original two golden layers with piped cream and sliced strawberries between them. Premium realistic miniature food photography, cozy soft light, isolated on a genuinely transparent background. Exactly one circular cake, no props, full silhouette. Remove the piped white border rosettes from the perimeter and remove the smooth white finished icing. The top surface is a bare golden sponge layer now being frosted: a generous dollop of soft glossy white whipped Chantilly cream has been spread across the center of the top in broad curved swooping palette-knife strokes covering 65 percent of the surface. Thick rich sculpted cream with delicate ridges, wavy edges and a wide ring of bare golden sponge still clearly visible around the perimeter. Do NOT show the tool or hands. No piping on top yet.",
+      "reference": "assets/renewal/shortcake.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "path": "assets/cake/spread.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 98098,
+      "sha256": "385472ac89176001d2012b7e8c75da140bc8e04353bd94a137d09daad818e91a"
+    }
+  ]
+}

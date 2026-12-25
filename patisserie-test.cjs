@@ -30,7 +30,7 @@ async function run(){
   }
   await p.goto(url);await tap('#trial')
   await snap('shop')
-  await tap('#storefront .accept')
+  await require('./gesture-test.cjs').guestBake(p)
   const flour=await middle('#ingredientButtons button'),bowl=await middle('#workArt')
   await drag(flour,{x:flour.x+55,y:flour.y})
   assert.equal(await p.evaluate(()=>s.mix[0]),0,'cancelled drag')
@@ -54,7 +54,7 @@ async function run(){
   assert(await p.evaluate(()=>s.fest.batch.rise>0))
   await snap('raw')
   await tap('#leaveBench')
-  await tap('#storefront .accept')
+  await require('./gesture-test.cjs').guestBake(p)
   assert(await p.evaluate(()=>s.activeOrder===0&&s.kitchenStage===2&&s.kitchenHits===shapeGoal()))
   await p.evaluate(()=>{
    const now=Date.now()
@@ -64,14 +64,14 @@ async function run(){
   })
   const topping=await p.evaluate(()=>festival.target()+1),spot=await middle('#workArt')
   await drag(await middle('#finishChoices button:nth-child('+topping+')'),{x:spot.x+18,y:spot.y-23})
-  await p.waitForSelector('.receiptNext')
+  await require('./gesture-test.cjs').handOver(p);await p.waitForSelector('.receiptNext')
   await snap('card')
   const scores=await p.evaluate(()=>{
    const r=s.memories.book[0],b=normalize(JSON.parse(JSON.stringify(s)))
    return [r.bits,r.times,r.best,b.memories.book[0].drop[0]===r.drop[0],b.fest.batch.drop[0]===r.drop[0],finishWork(Date.now(),1)]
   })
   assert.deepEqual(scores,[15,1,4,true,true,false])
-  await tap('.receiptNext')
+  await tap('.receiptNext');await p.waitForSelector('.startGuestBake');await tap('.hallBack')
   await tap('#storefront nav button:nth-child(4)')
   await tap('.bakePrint')
   assert.equal(await p.locator('.bakeViewer .earned').count(),4)
@@ -82,12 +82,12 @@ async function run(){
    await p.setViewportSize({width:[390,360,320][j],height:[844,740,568][j]})
    await p.evaluate(l=>{
     $('language').value=l;$('language').onchange()
-    s.ovenLevel=10;initKitchen(9);s.kitchenStage=2
+    s.ovenLevel=10;initKitchen(9);s.kitchenStage=4;s.kitchenReadyAt=Date.now()-2000;s.kitchenQty=4;s.fest.batch.cream=3
     home.navigate('orders',1);render()
    },language)
    const c=await middle('#workArt')
-   await p.touchscreen.tap(c.x-32,c.y-28)
-   await p.touchscreen.tap(c.x+30,c.y-9)
+   const cakeBox=await p.locator('#workArt').boundingBox()
+   for(const offset of [-42,42])await p.touchscreen.tap(c.x+offset*cakeBox.width/360,c.y-58*cakeBox.height/360)
    assert(await p.evaluate(()=>{
     const d=s.fest.batch
     if(d.marks.length!==2)return false
@@ -96,20 +96,22 @@ async function run(){
     return JSON.stringify(d.marks)===JSON.stringify(s.fest.batch.marks)
    }))
    await snap('cake-'+language)
+   assert(await p.evaluate(()=>!finishWork(Date.now(),'plain')))
+   await p.touchscreen.tap(c.x,c.y+8*cakeBox.height/360)
    await p.evaluate(()=>{
-    s.kitchenStage=4;s.kitchenReadyAt=Date.now();s.kitchenQty=4
-    finishWork(Date.now(),'plain');render()
+    if(!finishWork(Date.now(),'plain'))throw Error('cake finish')
+    render()
     home.navigate('collect',6);memories.album()
    })
    assert.equal(await p.locator('.bakePrint').count(),2)
-   assert.equal(await p.locator('.bakePrint .keptMark').count(),2)
+   assert.equal(await p.locator('.bakePrint .keptMark').count(),3)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    if(!j){
     await snap('album')
     await tap('.bakePrint:has(.keptMark)')
     await tap('.bakeViewer .pinBake')
     await p.waitForSelector('#storefront .displayBake')
-    assert.equal(await p.locator('#storefront .displayBake .keptMark').count(),2)
+    assert.equal(await p.locator('#storefront .displayBake .keptMark').count(),3)
     assert(await p.evaluate(()=>normalize(JSON.parse(JSON.stringify(s))).memories.display===9))
     await snap('display')
     assert(await p.evaluate(()=>Math.abs($('storefront').offsetHeight-visualViewport.height)<2),'shop should fill resized viewport after leaving the album')

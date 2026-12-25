@@ -16,7 +16,7 @@ const festival=(()=>{
   if(!owns(b,b.fest.title))b.fest.title=-1
   const q=v.batch||{},d=b.fest.batch=batch()
   d.baker=q.baker
-  d.quick=q.quick===true&&[2,3].includes(b.kitchenStage)&&b.activeOrder>=0&&b.calm[b.activeOrder]&&b.tasting.batch<7&&b.tasting.regulars[b.activeOrder]<0&&!!b.memories.book[b.kitchenRecipe]
+  d.quick=b.kitchenRecipe!==9&&q.quick===true&&[2,3].includes(b.kitchenStage)&&b.activeOrder>=0&&b.calm[b.activeOrder]&&b.tasting.batch<7&&b.tasting.regulars[b.activeOrder]<0&&!!b.memories.book[b.kitchenRecipe]
   if(b.kitchenRecipe>=0){
    d.secret=q.secret===true&&b.activeOrder===-1&&!b.signatureTarget&&b.path.mastery[b.kitchenRecipe]>0
    if(b.kitchenStage>=1){
@@ -25,6 +25,9 @@ const festival=(()=>{
     d.cycle=Number.isInteger(q.cycle)?int(q.cycle,-1,1e8):-1
    }
    if(b.kitchenStage>=2){d.rise=int(q.rise,0,Date.now());d.hand=int(q.hand,0,6);d.marks=bakebook.cleanMarks(q.marks)}
+   cakeStudio.restore(q,b,d)
+   donutGlaze.restore(q,b,d)
+   counterHall.restore(q,b,d)
    if(b.kitchenStage>=3){d.proof=q.proof===true;d.temp=int(q.temp,0,300)}
    if(b.kitchenStage===5&&Number.isInteger(q.grade)){
     d.topping=Number.isInteger(q.topping)?int(q.topping,-1,2):-1;d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
@@ -144,8 +147,7 @@ const festival=(()=>{
   }
  }
  const target=()=>((s.kitchenRecipe+Math.floor(s.kitchenReadyAt/1000))%3)
- const toppings=['toppingSugar','toppingBerry','toppingChoc']
- const windowMs=()=>Math.max(1200,2200-s.kitchenRecipe*100)+growth.workPower(2)*150
+ const windowMs=()=>s.kitchenRecipe===9?5000:Math.max(1200,2200-s.kitchenRecipe*100)+growth.workPower(2)*150
  // The regular knead/oven controls always advance. A well-timed action adds
  // stock at the single finishWork settlement, never from an animation.
  function rhythm(now){
@@ -171,12 +173,15 @@ const festival=(()=>{
   const d=s.fest.batch,r=riseRatio(now),[lo,hi]=riseZone()
   d.proof=!!d.rise&&r>=lo&&r<=hi
  }
+ function bonusBread(correct){
+  const d=s.fest.batch
+  return Number(d.beats===2)+Number(d.proof)+(d.secret&&correct?2:0)
+ }
  function assess(correct,skilled,capacity){
   const d=s.fest.batch
   const heat=s.fest.heat===2
   d.grade=skilled?2:correct||heat||d.beats===2||d.proof?1:0
-  const bonus=Number(d.beats===2)+Number(d.proof)+(d.secret&&correct?2:0)
-  d.extra=Math.min(bonus,Math.max(0,capacity))
+  d.extra=Math.min(bonusBread(correct),Math.max(0,capacity))
   d.found=skilled&&!bakerPath.variant(s.kitchenRecipe)
   return d.extra
  }
@@ -204,7 +209,7 @@ const festival=(()=>{
   ]
   showCelebrate(perfect?'🏆':'🥐',title,lines.filter(Boolean).join('\n'),hot?'fever':skilled?'perfect':'')
    if(!$('celebrate').hidden){
-    const portrait=itemArt('customers',storefront.visitor(o).id)
+    const portrait=artImage(counter.portrait(o,true))
     portrait.loading='eager'
     portrait.className='deliveryGuest'
     $('celebrateIcon').replaceChildren(portrait)
@@ -233,6 +238,7 @@ const festival=(()=>{
   $('timingMeter').hidden=done
   if(!done)$('timingNeedle').style.left=Math.max(0,Math.min(1,progress))*100+'%'
   const hint=beat?tr('초록에 반죽 · 두 박자 +1','Knead in green · 2 beats +1','Месите на зелёном · 2 такта +1')+' ('+d.beats+'/2)':
+   [8,9].includes(s.kitchenRecipe)?tr('예열 중 · 초록에 오븐 시작 +1','Preheating · Bake in green +1','Разогрев · В печь на зелёном +1'):
    tr('발효 중 · 초록에 오븐 시작 +1','Proofing · Bake in green +1','Расстойка · В печь на зелёном +1')
   set('timingHint',done?(beat?tr('리듬 성공 · 빵 +1','On beat · +1 pastry','В такт · +1'):tr('바로 구워도 돼요','Bake whenever ready','Можно печь')):hint)
  }
@@ -256,14 +262,14 @@ const festival=(()=>{
  }
  function finishPanel(){
   const panel=$('finishChoices'),ready=s.kitchenReadyAt
-  panel.hidden=s.kitchenStage!==4
-  const key=lang+':'+ready
+  panel.hidden=s.kitchenStage!==4||cakeStudio.pending()||donutGlaze.pending()
+  const key=lang+':'+ready+':'+s.kitchenRecipe
   if(!panel.hidden&&panel.dataset.key===key&&panel.childElementCount)return
   panel.dataset.key=key
   panel.replaceChildren()
   if(panel.hidden)return
-  toppings.forEach((key,i)=>{
-   const b=node('button','quiet',t(key))
+  ;[0,1,2].forEach(i=>{
+   const b=node('button','quiet',bakebook.finishName(s.kitchenRecipe,i))
    b.onclick=e=>act(()=>{if(s.kitchenReadyAt===ready)finishWork(Date.now(),i,e?.drop)})
    workbench.topping(b,i)
    panel.append(b)
@@ -284,8 +290,9 @@ const festival=(()=>{
   return true
  }
  // Count completed batches rather than wall time so reading orders costs no fever.
- function finishChain(skill){
+ function finishChain(skill,preview=false){
   const f=s.fest
+  if(preview)return skill&&(f.fever>0||f.chain>=2)
   if(!skill){f.chain=f.fever=0;return false}
   if(f.fever){f.fever--;return true}
   if(++f.chain<3)return false
@@ -333,13 +340,13 @@ const festival=(()=>{
    set('heatControl',temp+'°C · '+(s.fest.heat===2?tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1'):s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):tr('불 조절 ','Set heat ','Нагрев ')+range))
   }
   const box=$('freshTiming')
-  box.hidden=stage!==4||!!s.fest.batch.quick
-  if(stage===4&&tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
+  box.hidden=stage!==4||!!s.fest.batch.quick||cakeStudio.pending()||donutGlaze.pending()
+  if(!box.hidden&&tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
   if(box.hidden)return
   const ms=stage===3?s.job?.end:s.kitchenReadyAt
   const pick=(s.kitchenRecipe+Math.floor(ms/1000))%3
   const left=Math.max(0,windowMs()-(now-ms))
-  set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+t(toppings[pick])+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
+  set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+bakebook.finishName(s.kitchenRecipe,pick)+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
  }
  const effects={
   timeout:[4,'·','#97776b'],
@@ -366,5 +373,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {batch,knead,proof,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
+ return {batch,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
 })()

@@ -42,6 +42,7 @@ const bakeryAudio=(()=>{
   bus.gain.setTargetAtTime(value,ctx.currentTime,.035)
  }
  function sync(){
+  if(!s.sound&&activeVoice)hush()
   if(!AudioEngine)return syncMedia()
   if(!ctx)return
   level(music,s.music?volumes.music*.006:0)
@@ -81,30 +82,90 @@ const bakeryAudio=(()=>{
    if(s.sound)for(const id of ['tap','dough','reward','sell','oven','letter'])clip(id)
   }catch{}
  }
- async function play(kind){
+ // Stable counter.key IDs: 7 shop guests, 4 seasonal visitors, 16 visiting bakers.
+ const moods=['hello','reply','joy','sad']
+ const cue=(id,mood)=>'characters/'+id+'-'+mood
+ const positive=['hello','reply','joy']
+ const rotations=new Map()
+ let voiceRevision=0,activeVoice
+ function hush(){
+  voiceRevision++
+  if(!activeVoice)return
+  if(!AudioEngine)activeVoice.pause()
+  else{
+   const {source,gain}=activeVoice
+   gain.gain.setTargetAtTime(0,ctx.currentTime,.008)
+   source.stop(ctx.currentTime+.04)
+  }
+  activeVoice=null
+ }
+ function prepare(id){
+  unlock()
+  if(ctx&&s.sound)for(const key of ['bell','paws',...moods.map(mood=>cue(id,mood))])clip(key)
+ }
+ // A small shuffle bag per baker. Use all three reactions before refilling,
+ // and don't repeat the last sound across refills or after a long press.
+ function tapBaker(id){
+  if(!s.sound||hidden())return
+  const turn=rotations.get(id)||{left:[],last:null}
+  if(!turn.left.length)turn.left=positive.slice()
+  const choices=turn.left.filter(m=>m!==turn.last)
+  const next=choices[Math.floor(Math.random()*choices.length)]
+  turn.left.splice(turn.left.indexOf(next),1)
+  turn.last=next
+  rotations.set(id,turn)
+  voice(id,next)
+  if(ctx)for(const mood of turn.left)clip(cue(id,mood))
+ }
+ function petBaker(id){
+  rotations.set(id,{left:[],last:'joy'})
+  voice(id,'joy')
+ }
+ function voice(id,mood='hello'){
+  if(!Number.isInteger(id)||id<0||id>=27||!moods.includes(mood)||!s.sound||hidden())return
+  const key=cue(id,mood)
+  hush()
+  return play(key,1,voiceRevision)
+ }
+ async function play(kind,rate=1,revision=null){
   if(!s.sound||hidden())return
   unlock()
-  const id=['tap','dough','sell','oven','letter'].includes(kind)?kind:
+  const talking=revision!==null
+  const id=talking||['tap','dough','sell','oven','letter','bell','paws'].includes(kind)?kind:
     ['timeout','practice'].includes(kind)?'tap':'reward'
+  // The guest thanks us first. The till plays its own payment cue just afterwards.
+  if(id==='reward'&&document.querySelector('.serviceFloor[data-mode="handoff"]'))return
   const now=performance.now()
-  if(now-(recent.get(id)??-Infinity)<(id==='reward'?320:75))return
+  if(!talking&&now-(recent.get(id)??-Infinity)<(id==='reward'?320:75))return
   recent.set(id,now)
   if(!AudioEngine){
    const a=track(id)
    syncMedia()
-   a.currentTime=0
+   if(talking)activeVoice=a
+   a.currentTime=0;a.playbackRate=rate
    await a.play().catch(()=>{})
    return
   }
   if(!ctx)return
   const buffer=await clip(id)
-  if(!buffer||!s.sound||hidden()||playing.size>=5||performance.now()-now>550)return
+  if(!buffer||!s.sound||hidden()||(talking?revision!==voiceRevision:playing.size>=5)||performance.now()-now>550)return
   const n=ctx.createBufferSource()
-  n.buffer=buffer
+  n.buffer=buffer;n.playbackRate.value=rate
   if(id==='dough'||id==='tap')n.playbackRate.value=.96+Math.random()*.08
-  n.connect(fx);playing.add(n);n.onended=()=>playing.delete(n);n.start()
+  if(talking){
+   const gain=ctx.createGain()
+   n.connect(gain);gain.connect(fx)
+   activeVoice={source:n,gain}
+  }else n.connect(fx)
+  playing.add(n)
+  n.onended=()=>{
+   playing.delete(n)
+   if(activeVoice?.source===n)activeVoice=null
+  }
+  n.start()
  }
  function visibility(){
+  if(hidden())hush()
   if(!AudioEngine)return hidden()?syncMedia():unlock()
   if(!ctx)return
   if(hidden()){
@@ -147,5 +208,5 @@ const bakeryAudio=(()=>{
   dialog.append(close);dialog.onclose=()=>dialog.remove()
   document.body.append(dialog);dialog.showModal()
  }
- return {play,unlock,sync,open}
+ return {play,unlock,sync,open,voice,prepare,hush,tapBaker,petBaker}
 })()

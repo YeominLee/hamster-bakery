@@ -1,0 +1,373 @@
+// The shop calendar counts customers. Real-date streaks, quests and stories keep their own clock.
+const bakeryDays=(()=>{
+ const tr=(...a)=>a[li()]
+ const state=()=>s.memories.counter
+ const week=()=>state().week
+ const weekdays=[
+  ['월요일','Monday','Понедельник'],['화요일','Tuesday','Вторник'],['수요일','Wednesday','Среда'],
+  ['목요일','Thursday','Четверг'],['금요일','Friday','Пятница'],['토요일','Saturday','Суббота'],['일요일','Sunday','Воскресенье']
+ ]
+ const quota=rep=>Math.min(7,3+Math.floor(Math.max(0,rep-20)/20))
+ const blank=()=>Array.from({length:10},()=>[0,0])
+ function clean(v,rep){
+  const a=v?.report
+  const report=a&&Number.isInteger(a.day)&&a.day>=7&&a.day%7===0?{
+   day:a.day,best:int(a.best,-1,9),rep:int(a.rep,0,100),visits:int(a.visits,0,49),
+   points:int(a.points,0,147),paid:int(a.paid,0,3000),unread:!!a.unread
+  }:null
+  const max=Number.isInteger(v?.max)?int(v.max,3,7):quota(rep)
+  const rows=blank().map((_,i)=>{
+   const n=int(v?.rows?.[i]?.[0],0,49)
+   return [n,int(v?.rows?.[i]?.[1],0,3*n)]
+  })
+  return {day:int(v?.day,1,10000000),visits:int(v?.visits,0,max-1),max,rows,report}
+ }
+ function label(day=week().day){
+  return tr('Day ','Day ','День ')+day+' · '+tr(...weekdays[(day-1)%7])
+ }
+ function progress(){
+  const w=week()
+  return tr('평판 ','Rep ','Реп. ')+state().rep+' · '+tr('손님 ','Guests ','Гости ')+w.visits+'/'+w.max
+ }
+ // Called only from validated delivery or refusal. No payout is attached to a screen or animation.
+ function visit(o,score=0){
+  const w=week()
+  if(o){const r=w.rows[o.i];r[0]++;r[1]+=score}
+  if(++w.visits<w.max)return
+  if(w.day%7===0){
+   let best=-1,visits=0,points=0
+   w.rows.forEach(([n,p],i)=>{
+    if(!n)return
+    points+=p;visits+=n
+    const old=w.rows[best]
+    if(!old||p*old[0]>old[1]*n||p*old[0]===old[1]*n&&n>old[0])best=i
+   })
+   const rep=state().rep
+   const paid=visits?gold(rep*2+points*12):0
+   w.report={day:w.day,best,rep,visits,points,paid,unread:true}
+   w.rows=blank()
+  }
+  w.day++;w.visits=0;w.max=quota(state().rep)
+ }
+ return {clean,week,visit,label,progress}
+})()
+
+// The counter is a page. Only the existing kitchen and delivery functions settle a sale.
+const counterHall=(()=>{
+ const tr=(...a)=>a[li()]
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const asset=id=>'assets/shop/'+id+'.webp'
+ const front=()=>tastingMenu.front()[0]
+ let scene,owner,slot,ticket,visitor,face,deck,timers=[],busy=false
+ const button=(cls,label,fn)=>{
+  const el=node('button',cls,label)
+  el.type='button'
+  el.onclick=()=>{if(el.isConnected&&!busy&&(!scene||owner===s))fn()}
+  return el
+ }
+ const img=(src,cls)=>{const el=artImage(src,cls);el.className=cls;el.loading='eager';el.alt='';return el}
+ const live=()=>owner===s&&scene?.isConnected&&s.orderIds[slot]===ticket.id
+ const match=()=>s.fest.batch.parcel&&s.kitchenStage===4&&validKitchenOrder()&&s.activeOrder===front()
+ const snd=id=>bakeryAudio.play(id)
+ function later(ms,fn){
+  const target=scene
+  timers.push(setTimeout(()=>{if(scene===target&&owner===s&&target.isConnected)fn()},ms))
+ }
+ function close(){
+  if(scene&&scene.dataset.mode!=='paid')bakeryAudio.hush()
+  timers.forEach(clearTimeout);timers=[]
+  scene?.remove();scene=null;busy=false
+  document.body.classList.remove('servingGuest')
+  document.querySelector('main')?.removeAttribute('inert')
+ }
+ function mount(){
+  close()
+  owner=s
+  scene=node('section','serviceFloor')
+  scene.id='serviceFloor';scene.setAttribute('aria-label',counter.label())
+  document.body.classList.add('servingGuest')
+  document.querySelector('main')?.setAttribute('inert','')
+  document.body.append(scene)
+  const bar=node('header','serviceTop')
+  const back=button('hallBack closeChat',tr('‹ 빵집','‹ Shop','‹ Домой'),()=>{close();home.navigate('bakery')})
+  const title=node('div','')
+  title.append(node('strong','',bakeryDays.label()),node('small','',bakeryDays.progress()))
+  const till=node('b','till',fmt(s.gold)+' G')
+  bar.append(back,title,till)
+  scene.append(bar)
+  back.focus({preventScroll:true})
+ }
+ const request=()=>bakerPath.dish(ticket)+' × '+ticket.qty
+ function body(text){
+  deck.replaceChildren()
+  const log=node('div','chatLog')
+  log.setAttribute('role','log');log.tabIndex=0
+  const line=node('div','utterance guest')
+  line.append(node('div','',text))
+  log.append(line);deck.append(log)
+ }
+ function speak(mood='hello'){
+  const i=counter.key(ticket)
+  bakeryAudio.voice(i,mood)
+  if(!reduced.matches)face.animate([{rotate:'0deg'},{rotate:'-3deg',translate:'0 -3%'},{rotate:'2deg'},{rotate:'0deg'}],{duration:470})
+ }
+ function enter(k=front(),mode='arrive'){
+  if(!s.orderQty[k])return
+  if(mode==='arrive'&&bakeryDays.week().report?.unread)return documentPage()
+  if(match()){k=s.activeOrder;mode='parcel'}
+  mount()
+  slot=k;ticket=order(k);visitor=storefront.visitor(ticket)
+  const stage=node('div','hallView')
+  stage.append(img(asset('entry'),'shopInside'),img(asset('door'),'shopDoor'))
+  face=img(counter.portrait(ticket),'walkIn')
+  face.alt=visitor.name;face.onerror=()=>{face.onerror=null;face.src=counter.portrait(ticket,false)}
+  const profile=node('div','guestBadge')
+  profile.append(node('b','',visitor.name),node('span','', '♥ '+counter.bond(ticket).heart))
+  const bill=node('div','guestBill'),bread=node('span','counterBread')
+  bread.append(bakerPath.dishArt(ticket))
+  bill.append(bread,node('strong','',request()),node('b','',fmt(ticket.reward)+' G'))
+  const lane=node('div','walkLane')
+  lane.append(face)
+  stage.append(lane,profile,bill)
+  if(!s.sound){
+   const enable=button('enableGuestAudio',tr('소리 켜기','Sound on','Вкл. звук'),()=>{
+    if(!s.sound)$('sfx').click()
+    enable.remove();speak(scene.dataset.mode==='paid'?'joy':'hello')
+   })
+   stage.append(enable)
+  }
+  deck=node('div','serviceDeck')
+  scene.append(stage,deck)
+  scene.dataset.mode=mode
+  bakeryAudio.prepare(counter.key(ticket))
+  if(mode==='parcel'){wrap();return}
+  if(mode==='refuse'){refuse();return}
+  if(mode==='arrive'){
+   busy=true
+   body(tr('딸랑, 손님이 왔어요!','The bell rings. A guest!','Дзинь! Пришёл гость!'))
+   snd('bell');later(340,()=>snd('paws'))
+   later(reduced.matches?300:1730,()=>{
+    busy=false
+    if(!live())return enter()
+    scene.dataset.mode='talk';chat()
+   })
+  }else chat()
+ }
+ function chat(){
+  if(!live())return enter()
+  const o=order(slot),b=counter.bond(o),id=counter.key(o),f=counter.profile(o)
+  b.chat??=guestStories.clean()
+  const view=guestStories.script(id,o,b,f)
+  scene.dataset.turn=view.step
+  scene.dataset.mode='talk'
+  if(view.step>=2)face.src=counter.portrait(o,true)
+  speak(view.step?'reply':'hello')
+  deck.replaceChildren()
+  const log=node('div','chatLog')
+  log.tabIndex=0;log.setAttribute('role','log')
+  const header=node('div','guestDetail')
+  header.append(node('span','',f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food))
+  if(view.history.length>1){
+   const history=button('history earlier',tr('지난 대화','History','Беседа'),()=>{
+    log.scrollTop=log.scrollTop>4?0:log.scrollHeight
+   })
+   header.append(history)
+  }
+  if(o.arrival&&!s.unlockedSkins.includes(o.arrival.friend))
+   header.append(button('showGoals',tr('해금 조건','Unlock','Открыть'),()=>{close();friendAlbum.inspect({id:o.arrival.friend})}))
+  for(const line of view.history){
+   const row=node('div','utterance '+line.role)
+   if(line.role==='memory'||line.role==='letter')row.append(node('small','',line.role==='memory'?tr('지난번 이야기','Last visit','В прошлый раз'):tr('언니의 답장','Her sister’s letter','Ответ сестры')))
+   if(line.choice)row.append(node('q','',line.choice))
+   row.append(node('div','',line.text));log.append(row)
+  }
+  const answers=node('div','chatActions')
+  view.options.forEach((text,i)=>answers.append(button('response',text,()=>{
+   if(!live())return enter()
+   act(()=>guestStories.choose(slot,o,b,view,i))
+   chat()
+  })))
+  if(!view.options.length)answers.append(node('small','chatEnd',tr('빵을 건네면 다음 만남에 이야기가 이어져요.','Serve this guest to continue next time.','Угостите гостя, чтобы продолжить в следующий раз.')))
+  const opts=node('div','hallChoices')
+  if(o.state==='WAITING')opts.append(button('turnAway',tr('거절하기','Decline','Отказать')+' −2',refuse))
+  if(s.activeOrder!==slot&&!tori.invitation(o)&&o.card<7&&s.stock[o.i]>=o.qty)
+   opts.append(button('serveStock',tr('재고 전달','From stock','Из запаса'),stock))
+  const again=s.activeOrder===slot&&s.kitchenOrderId===o.id&&s.kitchenStage<5
+  const go=button('buy startGuestBake',again?tr('이어서 굽기','Resume','Продолжить'):tr('빵 만들기','Start baking','Испечь'),bake)
+  if(o.i===9)go.append(node('small','',cakeStudio.rare()))
+  opts.append(go)
+  deck.append(header,log,answers,opts)
+  requestAnimationFrame(()=>{if(log.isConnected)log.scrollTop=log.scrollHeight})
+ }
+ function refuse(){
+  const farewell=ticket.arrival?counter.portrait(ticket,false):asset('sad-'+visitor.id)
+  const preview=new Image();preview.src=farewell
+  const rep=s.memories.counter.rep
+  body(tr('이번 주문을 거절할까요?','Decline this order?','Отказать гостю?')+' · '+tr('평판 ','Reputation ','Репутация ')+rep+' → '+Math.max(0,rep-2))
+  const row=node('div','hallChoices')
+  row.append(button('quiet',tr('다시 생각하기','Go back','Назад'),chat),button('buy confirmDecline',tr('거절하기','Decline','Отказать'),()=>{
+   if(!live())return enter()
+   let done=false
+   act(()=>{done=counter.decline(slot,ticket.id)})
+   if(!done)return enter()
+   busy=true
+   face.src=farewell
+   body(tr('힝… 알겠어요… 다음에 올게요…','Aww… okay… I’ll come back later…','Эх… ладно… Загляну в другой раз…'))
+   scene.dataset.mode='leaving';speak('sad')
+   later(1040,()=>snd('paws'));later(1920,()=>snd('bell'))
+   later(2450,()=>{busy=false;next()})
+  }))
+  deck.append(row)
+ }
+ function bake(){
+  if(!live())return enter()
+  if((s.kitchenRecipe>=0&&s.kitchenStage<5&&s.activeOrder!==slot)||(s.job&&s.job.mode!=='special')){
+   close();home.navigate('orders',1);return
+  }
+  close()
+  counter.bake(slot,ticket)
+ }
+ function stock(){
+  if(!live())return enter()
+  if(s.stock[ticket.i]<ticket.qty)return chat()
+  act(()=>{if(ticket.state==='WAITING')acceptOrder(slot,ticket.id)})
+  if(s.orderState[slot]!=='ACCEPTED')return enter()
+  wrap(true)
+ }
+ // Freeze the topping judgement at selection. Stock and gold only move on handover.
+ function restore(q,b,d){
+  if(!q.front||b.activeOrder<0||b.orderIds[b.activeOrder]!==b.kitchenOrderId||b.kitchenStage>=5)return
+  d.front=true
+  const p=q.parcel
+  if(b.kitchenStage===4&&p&&[0,1,2,'plain'].includes(p.pick)){
+   d.parcel={pick:p.pick,drop:bakebook.point(p.drop),at:int(p.at,b.kitchenReadyAt,Date.now()),packed:p.packed===true}
+   d.quick=q.quick===true
+  }
+ }
+ function hold(now,pick,drop){
+  const batch=s.fest.batch
+  batch.parcel={at:now,pick,drop:bakebook.point(drop),packed:false}
+  const saved=s,k=s.activeOrder
+  queueMicrotask(()=>{
+   if(s===saved&&s.fest.batch===batch&&match())enter(k,'parcel')
+  })
+ }
+ function wrap(stockOnly=false){
+  const p=stockOnly?{packed:false}:s.fest.batch.parcel
+  if(!p)return enter()
+  const hall=scene.querySelector('.hallView')
+  const bake=stockOnly?bakerPath.dishArt(ticket):bakebook.print({...bakebook.current(),top:p.pick})
+  const pack=button('packing','',()=>p.packed?hand():tie())
+  const food=node('span','packingFood')
+  food.append(bake)
+  pack.append(food,img(asset('parcel'),'ribbonBox'))
+  hall.append(pack)
+  const tie=()=>{
+   if(!live()||p.packed)return
+   if(stockOnly)p.packed=true
+   else act(()=>{p.packed=true})
+   snd('letter')
+   show()
+  }
+  function show(){
+   scene.dataset.mode=p.packed?'give':'parcel'
+   const label=p.packed?tr('손님에게 건네기','Hand it over','Передать гостю'):tr('상자에 담고 리본 묶기','Box it and tie a bow','Упаковать и завязать бант')
+   pack.setAttribute('aria-label',label)
+   body(p.packed?tr('리본까지 예쁘게 묶어 주셨네요!','What a lovely bow!','Какой красивый бант!'):tr('와, 고소한 냄새! 선물처럼 포장해 주실래요?','That smells lovely! Could you wrap it like a gift?','Как вкусно пахнет! Упакуете как подарок?'))
+   deck.append(button('buy wrapAction',label,()=>pack.click()))
+  }
+  function hand(){
+   if(!live()||!p.packed||!stockOnly&&(!match()||s.fest.batch.parcel!==p))return enter()
+   busy=true;scene.dataset.mode='handoff'
+   later(reduced.matches?20:520,()=>{
+    let delivered=false,before
+    const old=bakeryDays.week().report
+    act(()=>{
+     if(!live())return
+     before=s.gold
+     if(stockOnly)delivered=deliverOrder(slot)
+     else if(match()&&s.fest.batch.parcel===p)
+      delivered=finishWork(Date.now(),p.pick,p.drop,p)
+    })
+    if(!delivered||s.lastOrder[slot]?.state!=='COMPLETED'||s.lastOrder[slot].id!==ticket.id){
+     busy=false;close();home.navigate('orders',stockOnly?0:1);return
+    }
+    const paid=s.gold-before-(bakeryDays.week().report!==old?bakeryDays.week().report.paid:0)
+    face.src=counter.portrait(ticket,true)
+    scene.dataset.mode='paid';speak('joy')
+    scene.querySelector('.guestBadge span').textContent='♥ '+counter.bond(ticket).heart
+    scene.querySelector('.serviceTop strong').textContent=bakeryDays.label()
+    scene.querySelector('.serviceTop small').textContent=bakeryDays.progress()
+    scene.querySelector('.till').textContent=fmt(s.gold)+' G'
+    body(tr('고마워요! 또 올게요!','Thank you! See you soon!','Спасибо! До встречи!')+'  +'+fmt(paid)+' G')
+    for(let i=0;i<6;i++){
+     const coin=img(window.v50Files['icons/coin'],'tenderCoin')
+     coin.style.setProperty('--j',i);hall.append(coin)
+    }
+    later(reduced.matches?450:1140,()=>snd('sell'))
+    later(reduced.matches?500:1430,()=>{
+     busy=false
+     if(!stockOnly&&!$('celebrate').hidden){
+      home.navigate('orders',1)
+      const btn=document.querySelector('.receiptNext')
+      if(btn)btn.onclick=()=>{$('celebrate').hidden=true;next()}
+      if(bakeryDays.week().report?.unread){
+       $('celebrateClose').addEventListener('click',()=>{if(bakeryDays.week().report?.unread)documentPage()},{once:true})
+      }
+      close()
+     }else{
+      deck.append(node('small','',counter.note(ticket)),button('buy nextCustomer',tr('다음 손님','Next guest','Следующий гость'),next))
+     }
+    })
+   })
+  }
+  show()
+ }
+ function next(){
+  close();home.navigate('bakery')
+  if(bakeryDays.week().report?.unread)return documentPage()
+  enter()
+ }
+ function documentPage(){
+  mount()
+  const w=bakeryDays.week(),r=w.report
+  scene.dataset.mode='report'
+  const box=node('article','association')
+  box.append(img(window.v50Files['icons/crown'],'seal'),
+   node('b','issuer',tr('햄스터 베이킹 진흥협회','Hamster Baking Association','Ассоциация пекарей-хомячков')),
+   node('h2','',r?tr('주간 중간점검','Weekly review','Итоги недели'):tr('이번 주 영업일지','This week','На этой неделе')))
+  if(r){
+   scene.querySelector('.serviceTop strong').textContent=bakeryDays.label(r.day)
+   scene.querySelector('.serviceTop small').textContent=tr('제 ','Week ','Неделя ')+r.day/7+tr('주차','','')
+   if(r.best>=0){
+    box.append(img(BREAD_ART[r.best],'winnerArt'),node('small','',tr('손님이 가장 맛있게 먹은 빵','Guest favorite','Любимая выпечка гостей')),
+     node('strong','',name(RECIPES[r.best])))
+   }else box.append(node('p','',tr('이번 주에는 납품 기록이 없어요.','No orders served this week.','На этой неделе нет заказов.')))
+   box.append(node('p','',tr('납품 ','Served ','Заказы ')+r.visits+' · '+tr('평판 ','Reputation ','Репутация ')+r.rep+' · '+tr('제빵 실력 ','Craft ','Мастерство ')+r.points),
+    node('strong','award','+'+fmt(r.paid)+' G'),
+    node('small','',r.visits?tr('평판 × 2 + 실력 × 12 · 지급 완료','Reputation × 2 + craft × 12 · Paid','Репутация × 2 + мастерство × 12 · Выплачено'):tr('빵을 한 번 이상 건네면 보상을 받아요.','Serve at least one guest to earn a reward.','Для награды выполните хотя бы один заказ.')))
+   if(r.unread)act(()=>{r.unread=false})
+  }else box.append(node('p','',tr('일요일 영업을 마치면 최고의 빵과 보상을 알려 드려요.','Finish Sunday to see your best bake and reward.','В воскресенье после закрытия назовём лучшее изделие и награду.')))
+  box.append(node('p','',bakeryDays.label()+' · '+bakeryDays.progress()),
+   button('buy returnCounter',counter.label(),()=>enter()),
+   button('quiet openOrders',tr('주문 관리','Order options','Управление заказами'),()=>{close();home.navigate('orders')}))
+  scene.append(box)
+ }
+ function strip(host,k,o,sig){
+  const service=match()
+  const box=button('welcomeStrip accept','',()=>enter())
+  box.dataset.key=sig;box.dataset.slot=k
+  const guest=img(counter.portrait(o),'greeter')
+  const food=node('span','counterBread')
+  food.append(bakerPath.dishArt(o))
+  const text=node('span','guestName')
+  text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):counter.label()),
+   node('b','',storefront.visitor(o).name+' · '+bakerPath.dish(o)+' × '+o.qty+(o.i===9?' · ×3':'')))
+  box.append(guest,text,food)
+  host.replaceChildren(box)
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&scene&&!busy){close();home.navigate('bakery')}
+ })
+ return {enter,strip,restore,hold,documentPage}
+})()

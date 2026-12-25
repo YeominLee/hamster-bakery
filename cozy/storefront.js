@@ -1,6 +1,6 @@
 // The same stylesheet and artwork as concept A, isolated from the legacy tool panels.
 const storefront=(()=>{
- let root,tools=false,last='',cards='',back
+ let root,tools=false,last='',back
  const tr=(...values)=>values[li()]
  const find=q=>root.querySelector(q)
  const picture=key=>'<img alt="" src="'+window.v50Files[key]+'">'
@@ -45,6 +45,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=61">
     <link rel="stylesheet" href="./cozy/orders.css?v=70">
+    <link rel="stylesheet" href="./counter.css?v=89">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}
       .blink,.smile{display:none}
@@ -80,7 +81,7 @@ const storefront=(()=>{
       .dish .flavored img+img{width:42%;height:48%;inset:auto 7% 0 auto}
       :host{font-family:var(--game-font);line-height:normal;text-align:left}
       #bakery{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:var(--shop-height,100dvh);
-       grid-template-rows:max(54px,8.8%) minmax(0,1fr) max(226px,36%) max(64px,9.8%)}
+       grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(120px,17%,168px) max(64px,9.8%)}
       @media(max-width:480px){
        #bakery{width:100%;border:0}
        #bakery .heading{position:relative}
@@ -104,7 +105,7 @@ const storefront=(()=>{
       .displayBake img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;aspect-ratio:1;
        object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px #632c1380)}
       .displayBake:before{content:'';position:absolute;inset:64% -2% 1%;border-radius:50%;background:radial-gradient(#ecddbd 50%,#fff3d7 58%,#c78443 61%,#ffeac1 67%,#8c541e 69%);box-shadow:0 4px 4px #52190080}
-      .displayBake .keptMark,.displayBake .icingDrop{filter:drop-shadow(0 1px 1px #7139174d)}
+      .displayBake .keptMark{filter:drop-shadow(0 1px 1px #7139174d)}
       .payout{position:absolute;z-index:5;bottom:24%;left:50%;translate:-50% 0;pointer-events:none;
        padding:.24em .8em;border:2px solid #eab35c;border-radius:2em;background:linear-gradient(#fffef5,#ffedb7);
        color:#874008;font-size:clamp(18px,5.6cqw,28px);font-weight:850;white-space:nowrap;
@@ -132,7 +133,7 @@ const storefront=(()=>{
       <span class="payout" role="status" aria-live="polite"></span>
       <button class="name"><svg viewBox="0 0 24 24"><path d="M12 22 3.2 13.3C-4.1 6 5.6-2.4 12 5.4 18.4-2.4 28.1 6 20.8 13.3Z"/></svg><span></span></button>
      </section>
-     <section class="orders"><button class="heading"><span></span><small class="target"><img alt=""><b></b><strong></strong></small></button><div class="tickets"></div></section>
+     <section class="orders"><div class="welcomeHeading"><button class="heading"><span></span><small></small></button><button class="target"><img alt=""><b></b><strong></strong></button></div><div class="tickets"></div></section>
      <nav></nav>
     </div>`
    back=node('button','quiet')
@@ -141,7 +142,8 @@ const storefront=(()=>{
    $('bakery').prepend(back)
    find('.audioMenu').onclick=bakeryAudio.open
    find('.menu').onclick=find('.gold').onclick=()=>mode(true)
-   find('.heading').onclick=()=>home.navigate('orders')
+   find('.heading').onclick=counterHall.documentPage
+   find('.target').onclick=counter.goal
    find('.profile').onclick=find('.name').onclick=()=>friendAlbum.inspect({id:s.skin})
    memories.bind(root)
    find('.character').onclick=()=>$('bake').click()
@@ -160,6 +162,7 @@ const storefront=(()=>{
  }
  // Both introductory orders use the regular rate. Give the second visitor a distinct portrait.
  function visitor(o){
+   if(o.arrival)return counter.visitor(o.arrival)
    if(o.card>=7)return tastingMenu.visitor(o)
    const id=o.regular>=0?o.regular:o.type===0&&o.id===1?3:o.type
    const c=bakerPath.customer(id)
@@ -183,7 +186,6 @@ const storefront=(()=>{
      find('.audioMenu').ariaLabel=tr('음악과 효과음','Music and sound','Музыка и звуки')
      find('.menu').ariaLabel=tr('빵집 메뉴','Bakery menu','Меню пекарни')
      find('.character').ariaLabel=t('bakeLabel')
-     find('.heading span').textContent=tr('오늘의 주문 ›','Orders ›','Заказы ›')
      back.textContent=tr('‹ 빵집 홈으로','‹ Bakery home','‹ В пекарню')
      find('nav').replaceChildren(...Array.from($('dock').children,(el,i)=>{
        const copy=el.cloneNode(true)
@@ -196,7 +198,8 @@ const storefront=(()=>{
    if(icon.getAttribute('src')!==src)icon.src=src
    update(find('.target b'),goal.title)
    update(find('.target strong'),goal.progress)
-   update(find('.heading span'),tori.todayCount()===3?tr('오늘 완료 · 더 굽기','Done · Bake more','Готово · Ещё'):tr('오늘의 손님 ','Guests ','Гости ')+tori.todayCount()+'/3 ›')
+   update(find('.heading span'),(bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')
+   update(find('.heading small'),bakeryDays.progress())
    const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')
    update(goldButton.lastElementChild,balance.length>12?amount(Math.floor(s.gold)):balance)
    goldButton.classList.toggle('compact',balance.length>15)
@@ -207,26 +210,7 @@ const storefront=(()=>{
    if(happy&&!find('.smile').getAttribute('src'))find('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
    update(find('.speech'),happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):s.skin===2?
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
-   if($('cozySlots').children.length!==2)return
-   const slots=tastingMenu.front(),orders=slots.map(k=>order(k))
-   const sig=JSON.stringify([lang,day(),s.memories.visits,orders.map(o=>[o.id,o.type,o.i,o.qty,o.reward,o.state,o.card,o.regular])])
-   if(cards!==sig){
-     cards=sig
-     find('.tickets').replaceChildren(...orders.map((o,k)=>{
-       const el=node('article',''),{id,name,line}=visitor(o)
-       el.innerHTML='<div class="guest">'+picture('customers/'+id)+'<div><b>'+name+'</b><p>'+line+'</p></div></div>'+
-        '<div class="dish">'+bakerPath.dishArt(o).outerHTML+'<b>×'+o.qty+'</b></div>'+
-        '<div class="summary"><strong>'+bakerPath.dish(o)+'</strong><span>'+picture('icons/coin')+amount(o.reward)+'</span></div><button class="accept"></button>'
-       const btn=el.lastElementChild
-       btn.textContent=tori.invitation(o)?tr('빵 골라 주기','Choose bread','Выбрать хлеб'):o.card>=7?tr('계절 한정 굽기','Seasonal bake','Печь по сезону'):tr('주문 받기','Accept order','Принять')
-       btn.classList.toggle('running',o.state==='ACCEPTED')
-       btn.onclick=()=>{if(s.orderIds[slots[k]]===o.id){sound('letter');$('cozySlots').children[k].lastElementChild.click()}}
-       return el
-     }))
-   }
-   orders.forEach((o,k)=>{
-     if(o.state==='ACCEPTED')update(find('.tickets').children[k].lastElementChild,$('cozySlots').children[k].lastElementChild.textContent)
-   })
+   counter.draw(find('.tickets'),true)
  }
  return {init,draw,visitor,payout}
 })()

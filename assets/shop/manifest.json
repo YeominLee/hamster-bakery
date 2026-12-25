@@ -1,0 +1,129 @@
+[
+  {
+    "path": "assets/shop/entry.webp",
+    "width": 1060,
+    "height": 1060,
+    "source": [
+      1254,
+      1254
+    ],
+    "bytes": 321694,
+    "method": "ImageGen",
+    "prompt": "Square high-end cozy storybook mobile game bakery interior background, realistic miniature diorama, from the point of view of the tiny baker standing behind their counter, looking straight out at the pastel village through the OPEN entrance door. Symmetrical composition with straight verticals, central line of sight. A gorgeous carved oak and blush pink doorway trimmed in brass stands exactly dead centre. Its rectangular opening occupies horizontally the middle 32 percent of the image, from y=15% down to the threshold y=62%. Fully open door hidden out of sight. A tiny shiny brass shop bell under the lintel. Beyond is a bright sunlit, slightly defocused European flower-lined cobblestone lane in spring with a soft blue sky. Honey oak parquet floor down the centre leads from doorway to viewer. Both side walls lined with rows of detailed golden breads and croissants in rounded wooden display cabinets, pink-and-cream scalloped awnings, ivory plaster, butter-colored pendant lamps, flowers, climbing ivy, sunny, pastel. A broad smooth flat honey oak countertop goes horizontally across ONLY THE BOTTOM 15 percent of the frame from edge to edge, empty so the player can set down a package. Beautiful soft cinematic shafts of morning light, tactile baking simulation textures, realistic miniature materials. No animals, no people, no characters, no writing, no signs or logos, no UI, no text."
+  },
+  {
+    "path": "assets/shop/door.webp",
+    "width": 384,
+    "height": 765,
+    "source": [
+      1024,
+      1536
+    ],
+    "bytes": 63818,
+    "method": "ImageGen",
+    "prompt": "Create an independent game prop CUTOUT for this existing illustration. A single RECTANGULAR door LEAF alone, absolutely straight on front elevation, 2:3 width:height. It will be mounted as a hinged door in the empty central entrance of this exact patisserie, so match carving, material and warm sunlight exactly. A rosy pale blush pink painted wood bakery door with honey oak mouldings, a small ornate golden knob near right edge, inset upper frosted glass window with a soft glow of blurred cherry blossoms behind the frosted glass, diamond grid brass muntins, and a lower rectangular inset with golden carved wheat design. Outside contour is a perfect unbroken rectangle with square corners. No frame, no surroundings, no hinges protruding, no bell, no perspective tilt, no door jamb, no letters, no characters, no cast shadow, no text. Standalone on transparent background. Whole door visible edge to edge."
+  },
+  {
+    "path": "assets/shop/parcel.webp",
+    "width": 560,
+    "height": 560,
+    "source": [
+      1254,
+      1254
+    ],
+    "bytes": 71186,
+    "method": "ImageGen",
+    "prompt": "Create one premium collectible mobile game item CUTOUT to match this bakery's interiors and cozy lighting. A single exquisite CLOSED bakery takeaway pastry box, low wide blush pink square box with cream scalloped lid, tied with a large very tactile rose pink silk ribbon and a plump bow on top. A tiny golden embossed wheat sheaf on a paper medallion glued to front face. Slight 3/4 perspective with top visible, viewed from just above the counter, warm cinematic light from upper left, rich fine detailing and playful cute proportions, photorealistic miniature object. Fill most of the square frame, full contour, no floor or other objects, no writing, no letters, real transparent background."
+  },
+  {
+    "path": "assets/shop/sad-0.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 58964,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/0.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/sad-1.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 78766,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/1.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/sad-2.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 84084,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/2.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/sad-3.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 58986,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/3.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/sad-4.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 76122,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/4.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/sad-5.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 73864,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/5.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/sad-6.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 80910,
+    "source": [
+      1254,
+      1254
+    ],
+    "reference": "assets/v50/customers/6.webp",
+    "method": "ImageGen",
+    "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  }
+]

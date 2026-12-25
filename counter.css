@@ -1,0 +1,254 @@
+/* Shared by the storefront shadow tree and the full counter. */
+#bakery .orders{gap:4px;padding:5px 3cqw 1.45cqh}
+.welcomeHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#bakery .welcomeHeading button{min-height:44px;line-height:1.15}
+#bakery .welcomeHeading .heading{width:auto;flex:auto;max-width:51%;display:grid;justify-items:start;align-content:center;gap:1px}
+#bakery .welcomeHeading .heading small{font-weight:600;font-size:clamp(11px,3cqw,15px);letter-spacing:0;color:#835043}
+#bakery .welcomeHeading .heading span{flex-shrink:1}
+#bakery .welcomeHeading .target{max-width:52%}
+#bakery .tickets{display:flex}
+.welcomeCard{position:relative;display:flex;flex-direction:column;gap:7px;padding:9px;min-height:0;width:100%;min-width:0;box-sizing:border-box;
+ background:#fffaf1;border-radius:22px;border:1px solid #e3bd9d;box-shadow:0 3px 6px #8c433222,inset 0 0 0 3px #fff;color:#633831;text-align:left}
+.welcomeCard *{box-sizing:border-box;min-width:0}
+.guestStage{position:relative;display:grid;grid-template-columns:41% minmax(0,1fr);gap:1%;flex:1;min-height:0;isolation:isolate}
+.guestStage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffd5a42e,#fff6e5c7 43%,#fff8ed 76%),url("assets/v50/backgrounds/REAL_BACKGROUND.webp") center 73%/cover;border-radius:16px}
+.welcomeCard img.greeter{display:block;position:absolute;bottom:2%;left:0;width:42%;height:96%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 2px #793f292f)}
+.guestRequest{grid-column:2;display:flex;flex-direction:column;justify-content:center;padding:4px 5px 2px 2px;line-height:1.15;overflow-wrap:anywhere}
+.guestName{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(14px,4vw,20px)}
+.guestName span{color:#a53451;font-size:.83em;font-weight:740}
+.remark{position:relative;background:#fff;border:1px solid #f1d5b9;border-radius:14px 14px 14px 3px;padding:7px;margin:5px 0;line-height:1.23;color:#784d3c;font-size:clamp(13px,3.7vw,17px);text-wrap:pretty}
+.counterBread{position:relative;display:grid;grid-template-columns:43% 1fr;align-items:center;gap:4px;min-height:0;flex:1;max-height:125px}
+.counterBread>img,.counterBread>.flavored{position:absolute;inset:0;width:43%;height:100%;object-fit:contain;display:block}
+.counterBread>.flavored img{width:100%;height:100%;object-fit:contain}
+.counterBread>.flavored img+img{position:absolute;right:0;bottom:5%;width:37%;height:37%}
+.counterBill{grid-column:2;display:flex;flex-direction:column;gap:4px;align-items:flex-start;line-height:1.13;font-size:clamp(13px,3.6vw,17px)}
+.counterBill span{color:#99621b;font-size:.9em;font-weight:760;overflow-wrap:anywhere}
+.counterActions{display:grid;grid-template-columns:.9fr 1.3fr 1fr;gap:6px}
+.welcomeCard .counterActions button,.parlor button{border-radius:14px;min-height:44px;padding:4px 6px;line-height:1.16;overflow-wrap:anywhere;font-weight:760;touch-action:manipulation}
+.counterActions button.talkGuest,.parlor .quiet{background:#fff0e6;border:1px solid #e5b999;color:#854634;font-size:inherit}
+.counterActions button:active,.parlor button:active{transform:translateY(1px)}
+.miniature .counterActions{grid-template-columns:38% 1fr}
+.miniature .guestName{font-size:clamp(14px,4cqw,21px)}
+.miniature .counterBill,.miniature .remark{font-size:clamp(12px,3.55cqw,17px)}
+.miniature .talkGuest{font-size:clamp(14px,4cqw,20px)}
+@media(max-height:700px){
+ :host #bakery[data-theme]{grid-template-rows:max(54px,8.8%) minmax(0,1fr) max(242px,36%) max(64px,9.8%)}
+}
+@container (max-height:700px){
+ #bakery .orders{padding-top:1px;gap:2px}
+ .miniature{padding:5px;gap:4px}
+ .miniature .guestRequest{padding:0 3px 0 0}
+ .miniature .remark{margin:2px 0;padding:3px 5px;font-size:12px}
+ .miniature .counterBill{font-size:12px;gap:2px;align-self:center}
+ .miniature .counterBread{flex-shrink:0;min-height:min-content}
+ .miniature .guestName{font-size:13px}
+ .miniature .guestStage{grid-template-columns:39% minmax(0,1fr)}
+ .miniature .counterBread{grid-template-columns:37% 1fr}
+ .miniature .counterBread>img,.miniature .counterBread>.flavored{width:37%}
+ .miniature .guestName span{font-size:11px}
+}
+#orders #orderList{display:block;width:100%;margin:0;padding:0;min-width:0}
+#orders .shop:has(#orderList){background:none;border:0;box-shadow:none;padding:0;margin-top:6px}
+#orders .shop:has(#orderList)>h2,#orders .shop:has(#orderList)>.foldHelp{display:none}
+#orderList .guestStage{flex:none;height:clamp(142px,30svh,300px)}
+#orderList .guestStage:before{background-image:linear-gradient(90deg,#ffd5a421,#fff6e5d8 48%,#fff5e8 90%),url("assets/v50/backgrounds/REAL_BACKGROUND.webp")}
+#orderList .counterInfo{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:clamp(12px,3.5vw,16px);color:#91502d;padding:2px 5px}
+#orderList .ordertimer{font-size:inherit;color:#345842;line-height:1.1;text-align:center}
+#orderList .counterActions button{height:auto;font-size:clamp(13px,3.6vw,17px)}
+#orderList .counterActions :is(.acceptOrder,.bakeNow){color:white;background:linear-gradient(#dc7784,#bb425d);border:1px solid #bc475d}
+#orderList .extraNotes{display:grid;gap:3px;color:#456447;text-align:center;font-weight:660;line-height:1.14}
+#orderList .extraNotes small:empty{display:none}
+#orderList .extraNotes small{font-size:clamp(12px,3.5vw,16px)}
+@media(max-height:650px){
+ #orderList .guestStage{height:135px}
+ #orderList .welcomeCard{padding:5px;gap:4px}
+ #orderList .remark{margin:3px 0;padding:4px 5px}
+}
+.parlor{box-sizing:border-box;width:min(91vw,380px);max-height:90vh;max-height:90dvh;border:2px solid #f4ce9c;border-radius:26px;padding:16px;background:#fff9ed;color:#673831;text-align:center;box-shadow:0 14px 46px #40201555;overscroll-behavior:contain}
+.parlor::backdrop{background:#36191499}
+.parlor>img{display:block;margin:auto;width:90%;height:clamp(84px,22svh,184px);object-fit:contain}
+.parlor h2{font-size:1.14rem;margin:8px auto;line-height:1.2}
+.parlor p{border-radius:17px;background:#ffede2;padding:13px;line-height:1.45;margin:10px 0;color:#724035}
+.parlor button{width:100%;margin:4px auto;font-size:1rem}
+#orderList .turnAway,.parlor .turnAway{min-height:44px;touch-action:manipulation;background:transparent;box-shadow:none;color:#a5384a;border:0;font-size:.9rem}
+.friendNote{display:block;text-align:center;color:#963b58;font-weight:720}
+@media(prefers-reduced-motion:no-preference){
+ .greeter{animation:guestArrive .35s ease-out}
+ @keyframes guestArrive{from{opacity:.6;transform:translateY(4px)}}
+}
+/* The dialogue log scrolls independently, leaving the baker's replies in reach. */
+.parlor.conversation[open]{display:flex;flex-direction:column;width:min(94vw,444px);height:fit-content;max-height:min(88dvh,720px);padding:0;background:#fff9ef;border:1px solid #efc99f;overflow:hidden}
+.chatHeader,.chatFooter{display:flex;align-items:center;gap:10px;flex:none}
+.chatHeader{padding:9px 12px;text-align:left;border-bottom:1px solid #edcfb5;background:linear-gradient(115deg,#ffe0cb,#fff3de 65%,#ffece1)}
+.chatHeader .intro{flex:1;min-width:0;overflow-wrap:anywhere}
+.chatHeader img{width:clamp(58px,10svh,88px);height:clamp(58px,10svh,88px);object-fit:contain;filter:drop-shadow(0 3px 3px #975d2826)}
+.chatHeader h2{font-size:1.2rem;margin:0 0 4px}
+.chatHeader small{color:#924355;font-weight:650}
+.parlor .closeChat{width:44px;height:44px;border-radius:50%;background:#fffaed;border:1px solid #edc5aa;box-shadow:none;color:#84432c;font-size:23px;line-height:1}
+.parlor .earlier:not([hidden]){min-height:44px;margin:0;padding:0;font-size:.88rem;text-align:left;background:none;color:#924355;box-shadow:none;border:0}
+.chatHeader .intro:has(.earlier:not([hidden])) .favorite{display:none}
+.chatHeader .favorite{display:block;margin-top:3px;color:#705142;font-weight:550}
+.parlor.conversation[data-turn="0"] .chatHeader img{height:clamp(65px,16svh,144px);width:clamp(65px,27vw,132px)}
+.chatLog{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:12px;padding:14px;text-align:left;scrollbar-width:thin}
+.utterance{align-self:flex-start;width:fit-content;max-width:90%;flex:none;overflow-wrap:anywhere;color:#503327;line-height:1.4;text-wrap:pretty;word-break:keep-all}
+.utterance small{display:block;margin:0 4px 4px;color:#885134;font-size:.81rem;font-weight:720}
+.utterance div{border:1px solid #efd5b6;border-radius:4px 17px 17px 17px;background:#fffefa;padding:10px 13px;white-space:pre-line}
+.utterance.me{align-self:flex-end}
+.utterance.me small{text-align:right;color:#8e354b}
+.utterance.me div{border-color:#f1bbc3;border-radius:17px 4px 17px 17px;background:#ffe1df;color:#722e40}
+.utterance:is(.memory,.letter){background:#f4eee0;border-radius:15px;max-width:none;padding:10px 12px;font-size:.92rem}
+.utterance:is(.memory,.letter) div{padding:0;border:0;background:none}
+.utterance q{color:#875741;display:block;margin-bottom:4px;font-style:italic}
+.chatActions{border-top:1px dashed #e1bc9c;padding:7px 12px 3px;max-height:42%;overflow:auto;flex:none}
+.chatActions .response{font-size:.96rem;border:1px solid #dfa3a7;color:#89354c;background:linear-gradient(#fffaf8,#ffebe6);line-height:1.28;padding:10px;box-shadow:0 2px 0 #e7b6af;white-space:normal}
+.chatActions .response:active{background:#ffdbd0}
+.chatEnd{display:block;color:#82513c;padding:5px}
+.chatFooter{gap:7px;padding:4px 12px 10px}
+.chatFooter button{margin:0;min-width:0;flex:1}
+.chatFooter .turnAway{font-size:.79rem}
+@media(max-height:610px){
+ .chatHeader{padding:4px 10px}
+ .chatHeader img{width:48px;height:48px}
+ .chatLog{gap:7px;padding:10px}
+ .utterance div{padding:7px 10px}
+ .chatActions .response{font-size:.9rem;padding:6px}
+ .chatFooter{padding-bottom:5px}
+}
+
+/* The home ticket sits below the larger portrait and leads into the shop. */
+:host #bakery[data-theme]{grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(121px,17%,166px) max(64px,9.8%)}
+#bakery .scene .character{inset:0 6%;width:88%}
+#bakery .scene .character .hero{width:110%;height:73%;bottom:10%;object-fit:contain}
+#bakery .scene .speech{top:9%;z-index:1}
+#bakery .welcomeHeading .heading:before,#bakery .welcomeHeading .heading:after{display:none}
+#bakery .welcomeHeading .heading{font-size:clamp(14px,4.1cqw,20px)}
+#bakery .tickets .welcomeStrip{
+ margin:0;display:grid;grid-template-columns:20% 1fr 20%;gap:1%;align-items:center;
+ padding:0 1.6%;width:100%;height:100%;min-height:49px;border-radius:22px;color:white;
+ background:linear-gradient(#f28a98,#ce465e);border:1px solid #ae374e;
+ box-shadow:0 3px 0 #9b374b,inset 0 0 0 3px #ffffff47,0 5px 8px #78413838;
+ text-shadow:0 1px 2px #7c203b73;letter-spacing:0;line-height:1.13;overflow:hidden
+}
+#bakery .welcomeStrip:before,#bakery .welcomeStrip:after{display:none}
+#bakery .welcomeStrip .greeter,#bakery .welcomeStrip .counterBread{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;max-height:9cqh;animation:none}
+#bakery .welcomeStrip .greeter,#bakery .welcomeStrip .counterBread img{object-fit:contain;filter:drop-shadow(0 2px 3px #5f180b66)}
+#bakery .welcomeStrip .counterBread>*,.guestBill .counterBread>*{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain}
+#bakery .welcomeStrip .guestName{display:grid;justify-content:center;gap:3px;text-align:center;overflow-wrap:anywhere}
+#bakery .welcomeStrip .guestName strong{font-size:clamp(17px,5cqw,24px)}
+#bakery .welcomeStrip .guestName b{font-size:clamp(11px,3.2cqw,15px);font-weight:600;color:#fff5dc}
+body.servingGuest{overflow:hidden}
+body.servingGuest #celebrate{visibility:hidden;pointer-events:none}
+.serviceFloor{
+ position:fixed;inset:0;margin:auto;z-index:100005;width:100%;height:100dvh;background:#fff7e9;
+ display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);color:#5a3429;
+ background:radial-gradient(ellipse at top,#ffede0,#fff7ed 70%);text-align:center
+}
+.serviceFloor *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.serviceFloor button{cursor:pointer;min-height:44px;touch-action:manipulation;line-height:1.22;font-weight:720}
+.serviceFloor button:active{scale:.97}
+.serviceTop,.hallView,.serviceDeck{width:min(100%,510px);flex:none}
+.serviceTop{padding:5px 10px;display:grid;align-items:center;grid-template-columns:1fr 1.95fr 1fr;min-height:60px;gap:4px}
+.serviceTop strong,.serviceTop small{display:block}
+.serviceTop small{font-size:12px;color:#855342;margin-top:2px}
+.serviceTop .till{background:transparent;border:none;box-shadow:none;padding:2px;font-size:14px;color:#99601d;font-variant-numeric:tabular-nums}
+.serviceTop .hallBack{border-radius:20px;font-size:14px;padding:3px 5px;background:#fff9ed;color:#8c463f;border:1px solid #dbaf90;box-shadow:none}
+.hallView{position:relative;isolation:isolate;aspect-ratio:1;width:min(100%,510px,53dvh);overflow:hidden;border-radius:20px;box-shadow:0 4px 10px #9259373d;container-type:inline-size;background:#facf9c}
+.hallView img{pointer-events:none;object-fit:contain}
+.shopInside,.shopDoor,.walkIn{position:absolute;display:block}
+.shopInside{inset:0;width:100%;height:100%}
+.hallView .shopDoor{left:33.8%;top:17.3%;width:32.7%;height:48.7%;object-fit:fill;transform-origin:left center;box-shadow:2px 3px 8px #4c28044a}
+.walkLane{position:absolute;inset:0;clip-path:inset(0 0 18.8% 0);pointer-events:none}
+.walkIn{bottom:12%;left:15%;width:70%;height:73%;object-position:bottom center;transform-origin:center bottom;filter:drop-shadow(0 6px 5px #401d155c)}
+.guestBadge{position:absolute;left:50%;top:3%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fffaf0f5;padding:6px 14px;border:1px solid #f1c898;box-shadow:0 2px 5px #68371e47;border-radius:30px;font-size:clamp(13px,4.2cqw,21px);white-space:nowrap}
+.guestBadge span{font-size:.82em;color:#b13853}
+.guestBill{position:absolute;bottom:1.6%;width:93%;height:16%;left:3.5%;background:#fff9edef;border-radius:16px;display:flex;align-items:center;padding:2px 4%;gap:3%;line-height:1.1;box-shadow:0 2px 3px #7e46213d;border:1px solid #d8aa75;font-size:clamp(12px,4cqw,18px)}
+.guestBill .counterBread{display:block;position:relative;height:100%;width:21%;flex:none}
+.guestBill strong{flex:1;text-align:left}
+.guestBill b{color:#9d580b;max-width:30%;font-size:.94em}
+.serviceDeck{display:flex;flex-direction:column;gap:7px;padding:8px 13px 12px;min-height:0;flex:1 0 auto;max-height:440px}
+.guestDetail,.hallChoices{display:flex;align-items:center;gap:6px}
+.guestDetail{font-size:13px;color:#895445;text-align:left;font-weight:620;min-height:24px}
+.guestDetail span{flex:1}
+.guestDetail button,.hallChoices .turnAway,.hallChoices .serveStock{font-size:13px;padding:4px 8px;color:#90453d;background:#fff9ef;border:1px solid #e5b997;box-shadow:none;border-radius:15px}
+.serviceDeck .chatLog{min-height:70px;max-height:clamp(80px,calc(100dvh - min(100vw,510px,53dvh) - 328px),166px);padding:0 1px 2px;gap:6px;flex:auto;scrollbar-width:thin}
+.serviceDeck .utterance{font-size:clamp(14px,3.9vw,17px);font-weight:570;max-width:98%}
+.serviceDeck .chatActions{display:flex;flex-direction:column;padding:0;gap:6px;border:0;max-height:none;overflow:visible}
+.serviceDeck .chatActions .response{margin:0;width:100%;padding:8px 13px;background:#ffede9;border:1px solid #e8b3a7;color:#7b3438;border-radius:15px;font-size:clamp(14px,3.7vw,16px);box-shadow:0 2px 0 #dfaca0;text-align:left}
+.serviceDeck .chatActions .response:before{content:'›';margin-right:8px;color:#be4058}
+.serviceDeck .buy,.hallChoices .quiet,.association button{margin:0;min-height:50px;border-radius:17px;padding:8px}
+.serviceDeck .buy,.association .buy{background:linear-gradient(#eb778c,#c5455d);color:#fff;border:1px solid #b33853;box-shadow:0 3px 0 #973e47}
+.hallChoices>*{flex:1}
+.hallChoices .buy{flex:1.8}
+.hallChoices small{display:block;font-size:11px}
+.serviceFloor:not([data-mode=talk]) .guestBill{display:none}
+.serviceFloor:is([data-mode=parcel],[data-mode=give],[data-mode=paid]) .serviceDeck .chatLog{flex:none;min-height:0;max-height:124px}
+.serviceFloor .packing{position:absolute;bottom:0;left:28%;width:44%;height:40%;background:none;box-shadow:none;border:0;padding:0;filter:drop-shadow(1px 4px 3px #51280561)}
+.packingFood,.ribbonBox,.packingFood>*{position:absolute;bottom:0;left:0;width:100%;height:100%;object-fit:contain}
+.packingFood .keptPastry{width:100%;position:absolute}
+.packingFood .keptBase{width:100%;height:100%;object-fit:contain}
+[data-mode=parcel] .ribbonBox,.serviceFloor:not([data-mode=parcel]) .packingFood{display:none}
+.tenderCoin{position:absolute;width:11%;bottom:13%;left:44%;opacity:0}
+.serviceFloor[data-mode=report]{background:#f3e1cd}
+.association{width:min(93%,443px);margin:1.5vh auto;background:linear-gradient(115deg,#fff8e7,#fffdf6 60%,#ffedc6);padding:20px;display:grid;justify-items:center;gap:10px;color:#714629;border:4px double #bc8a4e;border-radius:12px;box-shadow:0 7px 23px #4c210c29}
+.association .seal{height:48px}
+.association h2{margin:0;color:#7d4339;text-align:center}
+.association p{margin:0}
+.association .winnerArt{width:45%;height:min(145px,18dvh);object-fit:contain}
+.association .award{font-size:1.6rem;color:#986315}
+.association button{width:100%}
+@media(max-height:700px){
+ .serviceTop{min-height:50px;padding:3px 8px}
+ .hallView{width:min(100%,max(215px,calc(100dvh - 338px)))}
+ .serviceDeck{gap:5px;padding:5px 10px 10px}
+ .serviceDeck .chatLog{max-height:79px}
+ .serviceDeck .utterance div{padding:7px 10px}
+ .guestDetail{font-size:12px}
+ .serviceDeck .chatActions .response{padding:5px 10px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .serviceFloor{animation:crossShop .34s ease-out}
+ [data-mode=arrive] .shopDoor{animation:openShop 1.65s ease-in-out}
+ [data-mode=arrive] .walkIn{animation:forward 1.73s linear}
+ [data-mode=arrive] .guestBadge{animation:crossShop .25s 1.45s backwards}
+ [data-mode=talk] .guestBill,[data-mode=give] .ribbonBox{animation:placeOrder .32s ease-out}
+ [data-mode=leaving] .walkIn{animation:goodbye 2.4s both}
+ [data-mode=leaving] .shopDoor{animation:openShop 1.3s 1.14s ease-in-out}
+ [data-mode=handoff] .packing,[data-mode=paid] .packing{transition:transform .56s;transform:translateY(-61%) scale(.63)}
+ [data-mode=paid] .tenderCoin{animation:payment .79s calc(.075s * var(--j)) both}
+ @keyframes crossShop{from{opacity:.1;translate:0 8px}}
+ @keyframes placeOrder{from{scale:.83;opacity:.25}60%{scale:1.04}}
+ @keyframes openShop{0%,100%{transform:perspective(650px) rotateY(0)}32%,74%{transform:perspective(650px) rotateY(-105deg)}}
+ @keyframes forward{
+  0%,17%{opacity:0;transform:translateY(-32%) scale(.28)}
+  24%{opacity:1;transform:translate(-1%,-31%) scale(.32) rotate(-4deg)}
+  33%{transform:translate(2%,-29%) scale(.4) rotate(4deg)}
+  42%{transform:translate(-2%,-24%) scale(.5) rotate(-4deg)}
+  52%{transform:translate(2%,-22%) scale(.59) rotate(4deg)}
+  63%{transform:translate(-1%,-15%) scale(.72) rotate(-3deg)}
+  75%{transform:translate(1%,-12%) scale(.82) rotate(3deg)}
+  88%{transform:translate(-1%,-4%) scale(.96) rotate(-2deg)}
+  100%{transform:none}
+ }
+ @keyframes goodbye{
+  18%,41%{transform:translateY(4%) rotate(-8deg) scale(.94)}
+  54%{transform:translate(5%,-4%) rotate(7deg) scale(.85)}
+  64%{transform:translate(-4%,-9%) rotate(-6deg) scale(.72)}
+  75%{transform:translate(4%,-16%) rotate(5deg) scale(.55)}
+  84%{opacity:1;transform:translate(-3%,-24%) rotate(-4deg) scale(.4)}
+  94%,100%{opacity:0;transform:translateY(-33%) scale(.27)}
+ }
+ @keyframes payment{0%{opacity:0}13%{opacity:1}40%{transform:translateY(-50%) scale(1.2)}80%{opacity:1}100%{opacity:0;transform:translate(340%,-680%) scale(.55)}}
+}
+
+body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:none;box-shadow:none;border:0;line-height:1.18}
+.serviceFloor .hallView,.serviceFloor .serviceDeck{margin:0}
+@media(max-height:700px){
+ .serviceFloor .serviceTop{padding:3px 7px;font-size:14px}
+ .serviceTop .hallBack{font-size:13px;padding:2px 3px}
+ .serviceFloor[data-mode=talk] .hallView{width:min(100%,max(176px,calc(100dvh - 373px)))}
+ .serviceDeck .chatLog{min-height:60px;max-height:72px}
+ .serviceDeck .hallChoices .buy{min-height:44px}
+ .serviceDeck .guestDetail button{padding:3px 5px;font-size:12px}
+}
+.serviceFloor .enableGuestAudio{position:absolute;right:5px;top:4px;font-size:12px;max-width:26%;background:#fff7e5ef;color:#803a34;box-shadow:none;border:1px solid #dea869;padding:4px;border-radius:16px}

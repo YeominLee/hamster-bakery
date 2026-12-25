@@ -13,7 +13,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  if(await p.isVisible('#installOffer'))await p.tap('#offerLater')
  const start=Date.now()
  await p.tap('#trial')
- await p.locator('#storefront .accept').first().tap()
+ await require('./gesture-test.cjs').guestBake(p)
  assert(Date.now()-start<30000)
  assert(await p.isVisible('#ingredientButtons')&&await p.evaluate(()=>s.activeOrder===0))
  await p.tap('#leaveBench')
@@ -96,7 +96,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
    const copy=normalize(JSON.parse(JSON.stringify(s)))
    const gold=s.gold
    finishWork(Date.now(),1)
-   return $('celebrateIcon').querySelector('img')?.src.endsWith('/customers/0.webp')&&copy.memories.visits[0].length===1&&copy.memories.last.top===1&&s.orders===1&&gold===s.gold
+   return $('celebrateIcon').querySelector('.deliveryGuest')?.src.endsWith('/guests/0.webp')&&window.v50Files['customers/0'].endsWith('/customers/0.webp')&&copy.memories.visits[0].length===1&&copy.memories.last.top===1&&s.orders===1&&gold===s.gold
   }finally{s=original}
  }))
  await p.evaluate(()=>{ $('celebrate').hidden=true;home.navigate('attic') })

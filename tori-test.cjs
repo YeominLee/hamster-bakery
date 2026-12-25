@@ -13,20 +13,20 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
  fs.mkdirSync('output',{recursive:true})
  try{
   await p.goto(url);await tap('#trial')
-  await tap('#storefront .accept')
+  await require('./gesture-test.cjs').guestBake(p)
   await p.waitForSelector('#toriChoice button')
   await snap('choose')
   await tap('#toriChoice button:nth-child(2)')
   assert.equal(await p.evaluate(()=>s.kitchenRecipe),7)
-  await p.reload();await tap('#resumeBakery');await tap('#storefront .accept')
+  await p.reload();await tap('#resumeBakery');await require('./gesture-test.cjs').guestBake(p)
   assert.equal(await p.evaluate(()=>s.kitchenRecipe),7)
   for(let i=0;i<12&&await p.locator('#ingredientButtons .wanted').count();i++)await tap('#ingredientButtons .wanted')
   await tap('#specialBakeButton')
-  for(let i=0;i<5&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('#specialBakeButton')
+  for(let i=0;i<14&&await p.evaluate(()=>s.kitchenStage<3);i++)await require('./gesture-test.cjs').work(p)
   await p.waitForSelector('#finishChoices button')
   await p.waitForTimeout(2500)
   await tap('#finishChoices button:nth-child(2)')
-  await p.waitForSelector('.receiptNext')
+  await require('./gesture-test.cjs').handOver(p);await p.waitForSelector('.receiptNext')
   assert.deepEqual(await p.evaluate(()=>[s.orders,s.memories.tori.rows[0].i,s.memories.tori.rows[0].top,s.fest.batch.onTime,tori.due()]),[1,7,1,true,false])
   await snap('first')
   assert(await p.locator('.receiptSplit').isVisible())
@@ -47,7 +47,7 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
    return out
   })
   assert.notEqual(...result)
-  await tap('.receiptNext')
+  await tap('.receiptNext');await p.waitForSelector('.startGuestBake');await tap('.hallBack')
   await tap('#storefront nav button:nth-child(4)')
   assert.match(await p.locator('#pages .toriLog summary').first().innerText(),/1\/7/)
   assert(!/토리 · \d\/3/.test(await p.locator('#pages').innerText()))
@@ -73,13 +73,19 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
    assert(await p.locator('#toriChoice .reply').isVisible())
    if(j===1)await snap('reply')
    await tap('#toriChoice button:nth-child(2)')
-   assert(await p.evaluate(([n,k])=>{
-    const o=order(k)
-    s.kitchenStage=4;s.kitchenReadyAt=Date.now()-60000;s.kitchenQty=o.qty
+   const cake=await p.evaluate(k=>{
+    s.kitchenStage=4;s.kitchenReadyAt=Date.now()-60000;s.kitchenQty=order(k).qty
+    render.prev='';render()
+    return s.kitchenRecipe===9
+   },k)
+   if(await p.evaluate(()=>donutGlaze.pending()))await require('./gesture-test.cjs').glaze(p)
+   if(cake)await require('./gesture-test.cjs').decorateCake(p)
+   assert(await p.evaluate(n=>{
+    s.kitchenReadyAt=Date.now()-60000
     const success=finishWork(Date.now(),n%3)
     render.prev='';render()
     return success&&!finishWork(Date.now(),0)&&!tori.due()&&s.memories.tori.rows.length===n+1
-   },[j,k]),'branch day '+j)
+   },j),'branch day '+j)
    await tap('.receiptNext')
   }
   await tap('#storefront nav button:nth-child(4)')

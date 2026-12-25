@@ -87,7 +87,7 @@ const tori=(()=>{
   const k=s.activeOrder
   if(k<0||!s.calm[k]||!validKitchenOrder(Date.now())||s.kitchenStage!==0||s.job||s.mix.some(Boolean)||!$('lesson').hidden)return false
   const o=order(k)
-  return o.card<7&&o.regular<0&&!chapter(o)&&!!s.memories.book[o.i]&&(s.path.mastery[o.i]>0||s.memories.book[o.i].times>=2)
+  return o.i!==9&&o.card<7&&o.regular<0&&!chapter(o)&&!!s.memories.book[o.i]&&(s.path.mastery[o.i]>0||s.memories.book[o.i].times>=2)
  }
  function quick(){
   if(!familiar())return
@@ -126,7 +126,8 @@ const tori=(()=>{
    b.onclick=()=>act(()=>{
     if(!active()||k!==s.activeOrder||s.mix.some(Boolean)||s.kitchenStage!==0||s.job||s.kitchenRecipe===i)return
     s.tasting.regulars[k]=0;s.tasting.cards[k]=card;s.orderRecipe[k]=i
-    initKitchen(i,k)
+    const atCounter=s.fest.batch.front
+    if(initKitchen(i,k)&&atCounter)s.fest.batch.front=true
    })
    picks.append(b)
   }
@@ -175,5 +176,5 @@ const tori=(()=>{
    })
   }
  }
- return {clean,active,chapter,due,invitation,settle,delivery,todayCount,panel,archive,reward,room}
+ return {clean,active,chapter,due,invitation,request:i=>tr(...wishes[i]),reply,settle,delivery,todayCount,panel,archive,reward,room}
 })()

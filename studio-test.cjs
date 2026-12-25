@@ -19,10 +19,10 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   fs.mkdirSync('output',{recursive:true})
   await p.goto(url);await tap('#trial')
   await snap('home')
-  await tap('#storefront .accept')
+  await require('./gesture-test.cjs').guestBake(p)
   for(const j of [1,1,3,4])await tap('#ingredientButtons button:nth-child('+j+')')
   await tap('#specialBakeButton')
-  await tap('#specialBakeButton');await tap('#specialBakeButton')
+  await require('./gesture-test.cjs').work(p);await require('./gesture-test.cjs').work(p)
   assert.equal(await p.evaluate(()=>s.kitchenStage),2)
   for(let i=0;i<10;i++){
    if(i)await p.evaluate(i=>{
@@ -48,15 +48,18 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
    assert(await p.evaluate(()=>s.fest.batch.hand>=shapeGoal()&&s.kitchenHits===shapeGoal()),'hand '+i)
    await snap('done'+i)
    if(i===4){
-    await p.evaluate(()=>{s.kitchenStage=4;s.kitchenQty=4;s.kitchenReadyAt=Date.now();finishWork(Date.now(),'plain');render();home.navigate('collect',6)})
-    assert(await p.locator('#pages .keptPastry canvas').count()===1,'glaze saved')
+    await p.evaluate(()=>{s.kitchenStage=4;s.kitchenQty=4;s.kitchenReadyAt=Date.now();render()})
+    assert(!await p.evaluate(()=>finishWork(Date.now(),'plain')))
+    await require('./gesture-test.cjs').glaze(p)
+    await p.evaluate(()=>{finishWork(Date.now(),'plain');render();home.navigate('collect',6)})
+    assert(await p.evaluate(()=>s.memories.book[4].ribbon&&[...document.querySelectorAll('#pages .keptPastry .keptBase')].some(el=>el.getAttribute('src')===BREAD_ART[4])),'glaze saved')
    }
    if(!i){
     await tap('#specialBakeButton')
     await p.waitForFunction(()=>$('heatControl').classList.contains('idealHeat'))
     await tap('#heatControl')
     await p.waitForSelector('#finishChoices button');await tap('#finishChoices button:nth-child('+await p.evaluate(()=>festival.target()+1)+')')
-    await p.waitForSelector('.receiptNext')
+    await require('./gesture-test.cjs').handOver(p);await p.waitForSelector('.receiptNext')
     await snap('first')
     assert.equal(await p.locator('.receiptDetails[open]').count(),0,'No tap-through')
     assert((await p.textContent('.craftNotes')).includes('손맛'))

@@ -8,7 +8,7 @@ const bakebook=(()=>{
  const cleanMarks=marks=>Array.isArray(marks)?marks.slice(0,10).map(point).filter(Boolean):[]
  const slot=r=>r.card>=7?r.card+3:r.i
  const count=bits=>[1,2,4,8].filter(bit=>bits&bit).length
- const steps=()=>[t('stage1'),tr('발효','Proof','Расстойка'),tr('불 조절','Heat','Нагрев'),tr('토핑','Finish','Декор')]
+ const steps=i=>[i===9?tr('반죽 섞기','Whisk','Взбивание'):t('stage1'),[8,9].includes(i)?tr('예열','Preheat','Разогрев'):tr('발효','Proof','Расстойка'),tr('불 조절','Heat','Нагрев'),tr('토핑','Finish','Декор')]
  function restore(rows){
   const book={}
   for(let k=0;k<14;k++){
@@ -35,6 +35,22 @@ const bakebook=(()=>{
   r.times=Math.min(99999,(old?.times||0)+1)
   s.memories.book[k]=r
  }
+ // Preserve the original sugar / berry / chocolate indices in saves and order scoring.
+ const finishes=[
+  [["아몬드 슈거","Almond sugar","Миндаль и пудра"],["딸기 커스터드","Berry custard","Клубника и крем"],["초코 디핑","Choc dip","Шоколад"]],
+  [["슈거 버터","Sugar butter","Сахар и масло"],["딸기 크림","Berry cream","Клубника и крем"],["초코 너트","Choc nuts","Шоколад и орехи"]],
+  [["시나몬 슈거","Cinnamon sugar","Коричный сахар"],["딸기 아이싱","Berry icing","Клубничная глазурь"],["초코 코팅","Choc glaze","Шокоглазурь"]],
+  [["아몬드 슈거","Almond sugar","Миндаль и пудра"],["딸기 마블","Berry swirl","Клубника"],["초코 마블","Choc swirl","Шоколад"]],
+  [["슈거 펄","Sugar pearls","Жемчужины"],["딸기 크림","Berry cream","Клубника и крем"],["초코 드리즐","Choc drizzle","Шоколад"]],
+  [["바닐라 슈거","Vanilla sugar","Ванильный сахар"],["딸기 버터크림","Berry frosting","Клубничный крем"],["초코 무스","Choc mousse","Шоколадный мусс"]],
+  [["시나몬 슈거","Cinnamon sugar","Коричный сахар"],["딸기 치즈","Berry cheese","Клубника и сыр"],["초코 치즈","Choc cheese","Шоколад и сыр"]],
+  [["슈거 글레이즈","Sugar glaze","Глазурь"],["딸기 크런치","Berry crunch","Клубничный хруст"],["더블 초코","Double choc","Двойной шоколад"]],
+  [["카라멜 슈거","Caramel sugar","Карамель"],["딸기 샹티","Berry Chantilly","Клубника и сливки"],["초코 헤이즐넛","Choc hazelnut","Шоколад и фундук"]],
+  [["슈거 샹티","Sugar Chantilly","Сладкие сливки"],["딸기 로즈","Berry rose","Клубничная роза"],["초코 가나슈","Choc ganache","Шоколадный ганаш"]]
+ ]
+ function finishName(i,top){return tr(...finishes[i][top])}
+ function garnish(i){return 'assets/finish/'+({5:'cream',7:'chip',9:'berry'}[i])+'.webp'}
+ function finishSrc(i,top){return 'assets/finish/'+i+'-'+top+'.webp'}
  function base(r){
   if(r.i===7&&r.marks.length)return src('cookie')
   if(r.i===9&&r.marks.length)return src('shortcake')
@@ -42,26 +58,27 @@ const bakebook=(()=>{
  }
  function print(r,product){
   const frame=node('span','keptPastry')
-  const image=artImage(product||base(r))
+  const finished=!product&&r.top>=0&&r.top<3&&finishes[r.i]
+  const image=artImage(finished?finishSrc(r.i,r.top):product||base(r))
   image.className='keptBase'
   image.onerror=()=>{
    image.onerror=null
-   if(image.getAttribute('src')!==BREAD_ART[r.i])image.src=BREAD_ART[r.i]
+   if(image.getAttribute('src')!==BREAD_ART[r.i])image.src=product||base(r)
   }
   frame.append(image)
-  if(!product&&r.i===4)frame.append(studio.drizzle())
-  const add=(id,x,y,w,cls)=>{
-   const img=itemArt('ingredients',id);img.className=cls;img.onerror=()=>img.remove()
-   Object.assign(img.style,{left:x/3.6+'%',top:y/3.6+'%',width:w/3.6+'%'})
+  if(finished){
+   frame.classList.add('artisanFinish')
+   frame.dataset.finish=String(r.top)
+   frame.setAttribute('role','img')
+   frame.setAttribute('aria-label',name(RECIPES[r.i])+' · '+finishName(r.i,r.top))
+   return frame
+  }
+  if(!product&&[5,7,9].includes(r.i))for(const [x,y] of r.marks){
+   const scale=360/({5:273,7:266,9:308}[r.i])
+   const img=artImage(garnish(r.i))
+   img.className='keptMark';img.onerror=()=>img.remove()
+   Object.assign(img.style,{left:(180+(x-180)*scale)/3.6+'%',top:(180+(y-180)*scale)/3.6+'%',width:({5:57,7:36,9:63}[r.i])*scale/3.6+'%'})
    frame.append(img)
-  }
-  if(!product&&[7,9].includes(r.i))for(const [x,y] of r.marks){
-   const cake=r.i===9,scale=cake?1.17:1.33
-   add(cake?4:5,180+(x-180)*scale,180+(y-180)*scale,cake?64:43,'keptMark')
-  }
-  if(r.top>=0){
-   const [x,y]=r.drop||[178,124]
-   add([7,4,5][r.top],x,y,65,'icingDrop')
   }
   return frame
  }
@@ -69,7 +86,7 @@ const bakebook=(()=>{
   const art=$('workArt'),prior=art.querySelector('.keptPastry')
   const pin=$('workshop').querySelector('.pinBake')
   if(st!==5||!$('lesson').hidden)pin?.remove()
-  if(st<4){prior?.remove();return}
+  if(st<4||cakeStudio.pending()||donutGlaze.pending()){prior?.remove();return}
   const r=current(),product=activeSignature()?$('finishedPic').getAttribute('href'):''
   const key=JSON.stringify([r,product])
   if(st===5&&!product&&$('lesson').hidden){
@@ -87,7 +104,7 @@ const bakebook=(()=>{
  }
  function scorecard(r){
   const el=node('div','craftScore')
-  steps().forEach((label,i)=>{
+  steps(r.i).forEach((label,i)=>{
    const earned=r.bits&(1<<i)
    const chip=node('span',earned?'earned':'',(earned?'✓ ':'')+label)
    el.append(chip)
@@ -190,16 +207,17 @@ const bakebook=(()=>{
   const base=Math.min(o.reward,earned),extra=earned-base
   const split=tr('기본 ','Base ','База ')+fmt(base)+' G'+(extra?' + '+tr('보너스 ','bonus ','бонус ')+fmt(extra)+' G':'')
   body.append(summary,node('div','receiptSplit',split))
+  if(counter.note(o))body.append(node('small','friendNote',counter.note(o)))
   const milestone=memories.milestone(s.orders)
   if(milestone)body.append(node('strong','receiptGift',milestone))
   body.append(scorecard(r))
-  const notes=[r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня')].filter(Boolean)
+  const notes=[r.i===9&&cakeStudio.rare(),r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня')].filter(Boolean)
   if(notes.length)body.append(node('small','craftNotes',notes.join(' · ')))
   const label=saved?.times===1?tr('앨범에 저장','In album','В альбоме'):
    tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
   const note=node('details','receiptDetails')
   note.append(node('summary','',tr('제빵 기술 ','Skills ','Навыки ')+count(r.bits)+'/4 · '+label+' · '+tr('정산','Details','Итоги')),
-   node('div','',[...details.slice(1),$('feverLabel').textContent,tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
+   node('div','',[...details.slice(1),$('feverLabel').textContent,[8,9].includes(r.i)?tr('반죽과 예열에 성공할 때마다 파이가 하나 더 나와요.','Rhythm and preheating each earn an extra pie.','Ритм и разогрев приносят по пирогу.'):tr('반죽과 발효는 성공할 때마다 빵이 하나 더 나와요.','Rhythm and proofing each earn an extra pastry.','Ритм и расстойка дают по одной дополнительной булочке.')].filter(Boolean).join('\n')))
   body.append(note);tori.reward(body);line.after(body)
   if(home.guest&&s.orders===1)body.append(pocket.button())
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
@@ -210,5 +228,5 @@ const bakebook=(()=>{
   card.scrollTop=0
   next.focus({preventScroll:true})
  }
- return {restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src}
+ return {print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src}
 })()

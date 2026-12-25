@@ -72,6 +72,8 @@ const friendAlbum = (() => {
   }
   function inspect(r,preview=false){
     const id=r.id,owned=s.unlockedSkins.includes(id),lv=growth.level(id)
+    if(!owned)r=rules.find(item=>item.id===id)
+    if(!r)return
     const panel=$('friendProfile'),record=s.crew[id]
     const top=node('div','bioTop'),pic=node('div','bioPic')
     const showBase=lv>=8&&growth.wearing(id)

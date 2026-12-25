@@ -1,0 +1,465 @@
+{
+  "generator": "image_gen",
+  "transparent_background": true,
+  "commonPrompt": "Square 1024x1024. Single transparent-background isolated cutout of ONE whole artisan bakery product for a premium cozy miniature bakery game. Photorealistic professional macro advertising food photography, irresistible, crisp detailed delicate real textures readable even at icon size. Warm soft upper-left natural light, honey gold and cream palette, plush rounded proportions, consistent 45 degree elevated three-quarter view, front faces camera. Centered on both axes, fill 88% frame, keep the entire silhouette inside with clear margins. No table, plate, cast shadow, people, props, detached pieces, letters, collage or sticker outline. Toppings are expertly baked in, piped or carefully arranged and follow the surface. ",
+  "promptRule": "For image edits with a reference, use prompt alone. For new assets prepend commonPrompt.",
+  "assets": [
+    {
+      "id": "0-0",
+      "prompt": "A plump Parisian crescent croissant, curved tips towards viewer, exquisite many visible layers, crisp deeply golden laminated ridges. Toasted almond frangipane baked on top with overlapping sliced almonds, light veil of powdered sugar.",
+      "path": "assets/finish/0-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 118700,
+      "sha256": "552c540d4d7efec361856fe20dda9501c06fdb269df36b9011f1aaa03b6430f0"
+    },
+    {
+      "id": "0-1",
+      "prompt": "A plump Parisian crescent croissant, curved tips towards viewer, exquisite many visible layers, crisp deeply golden laminated ridges. Slit in front, filled with a generous piped ribbon of pale vanilla custard and a neat row of glistening strawberry slices emerging from the seam, powdered sugar.",
+      "path": "assets/finish/0-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 126382,
+      "sha256": "ab7d273cb58c4f2d5c671aa1d81e09fddcfa1423a6963c0b2b023bdadbdac35b"
+    },
+    {
+      "id": "0-2",
+      "prompt": "A plump Parisian crescent croissant, curved tips towards viewer, exquisite many visible layers, crisp deeply golden laminated ridges. Both tips dipped in dark chocolate, thin glossy ganache stripes over the center, delicate chocolate shavings.",
+      "path": "assets/finish/0-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 102766,
+      "sha256": "09512038bc43a7e5fdee81fbd8127ac65be01507c5e3e0d873c0bf11553ae502"
+    },
+    {
+      "id": "1-0",
+      "prompt": "One short French demi baguette diagonally from lower left to upper right, golden crackly scored crust, rustic flour dust. Deep diagonal scores with caramelized crunchy butter sugar sinking into the slits, toasted edges and almond slivers.",
+      "path": "assets/finish/1-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 98810,
+      "sha256": "629ec397b22a5347da318e08f3d3f9ccc28c05febbeb705ade894cfe5e9a0c4b"
+    },
+    {
+      "id": "1-1",
+      "prompt": "One short French demi baguette diagonally from lower left to upper right, golden crackly scored crust, rustic flour dust. Horizontal lengthwise split filled with piping of white whipped cream and a continuous row of sliced strawberries, open towards viewer, light sugar dust.",
+      "path": "assets/finish/1-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 97876,
+      "sha256": "52254099bf3a45960636778f2c3d60cb0a99e1e688e4e14beff6694adf6734fa"
+    },
+    {
+      "id": "1-2",
+      "prompt": "One small plump French mini baguette at a slight diagonal, a gorgeous short batard with blistered golden crust and scored top. Neatly split along the front, revealing a silky piped line of rich chocolate hazelnut ganache with chocolate curls and roasted nibs. Clear completely transparent negative space extends around the whole product on all sides by 10%. No underlay of any kind. Pure alpha cutout, no diffuse halo, no background or shadow.",
+      "path": "assets/finish/1-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 107268,
+      "sha256": "7f6230ecf6453d69ef925cf16bda15da51529166fe1fe11a813f0b46be38d596"
+    },
+    {
+      "id": "2-0",
+      "prompt": "One soft Bavarian pretzel, classic twisted three-hole loop knot, burnished amber shiny crust. Lavishly coated with sparkling cinnamon sugar crystals, toasted edges.",
+      "path": "assets/finish/2-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 135514,
+      "sha256": "c0f2c4395fe1c157b3c8e389335c29a45b916950ee61c7f00a1217fd0c3e45b1"
+    },
+    {
+      "id": "2-1",
+      "prompt": "One soft Bavarian pretzel, classic twisted three-hole loop knot, burnished amber shiny crust. Fresh pink strawberry icing partially dipping one side, fine white icing stripes and ruby crumbled freeze-dried berry bits.",
+      "path": "assets/finish/2-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 112642,
+      "sha256": "d93f18c11e947f942cba27a5df2853276b63b9c3b9d69dd5464093a8014e269b"
+    },
+    {
+      "id": "2-2",
+      "prompt": "One soft Bavarian pretzel, classic twisted three-hole loop knot, burnished amber shiny crust. Half dipped in glossy dark chocolate with fine ivory chocolate zigzags and tiny almond nibs.",
+      "path": "assets/finish/2-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 113286,
+      "sha256": "17d57b5944c211f9783c473831700b31288fbce4441524e8493ceabfecc87157"
+    },
+    {
+      "id": "3-0",
+      "prompt": "A small Japanese milk bread loaf, three pillowy golden-brown humps in a row, tall rectangular soft bread with fibrous pull-apart seams, side view slightly elevated. Thin almond frangipane crust baked on the domes, sugar dust and toasted almond flakes.",
+      "path": "assets/finish/3-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 113144,
+      "sha256": "14d9bf91aeb161f1d9927ebf4bb86aead0e6f22a12dc0f3f43283a09c2d7fdee"
+    },
+    {
+      "id": "3-1",
+      "prompt": "A small Japanese milk bread loaf, three pillowy golden-brown humps in a row, tall rectangular soft bread with fibrous pull-apart seams, side view slightly elevated. Beautiful ruby strawberry jam swirls marbled into the domes, delicate pink drizzle, tiny dried strawberry flakes.",
+      "path": "assets/finish/3-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 102820,
+      "sha256": "9ad4a995be7679068a7e8ca189ea69599a56763c3e4350a24674cfc9d3702d79"
+    },
+    {
+      "id": "3-2",
+      "prompt": "A small Japanese milk bread loaf, three pillowy golden-brown humps in a row, tall rectangular soft bread with fibrous pull-apart seams, side view slightly elevated. Visible cocoa swirls in bread, rich glossy chocolate glaze drips down one end, chocolate chip studded domes.",
+      "path": "assets/finish/3-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 99324,
+      "sha256": "c9478579df1718448b6f298358032654cd2155825ce2dd9a90c830944017f29a"
+    },
+    {
+      "id": "4-0",
+      "prompt": "One fluffy golden ring doughnut with strawberry pink glossy glaze. Large open center hole clearly visible. White vanilla icing ribbons, translucent pearl sugar and tiny white sprinkles on top.",
+      "path": "assets/finish/4-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 93060,
+      "sha256": "df69db36993f39573ffa157cfdeba44672ba0936c47c60861288d77375aa5049"
+    },
+    {
+      "id": "4-1",
+      "prompt": "One fluffy golden ring doughnut with strawberry pink glossy glaze. Large open center hole clearly visible. Vivid pink strawberry glaze and a beautiful ring of fresh strawberry slices nestled in piped whipped cream alternating with ruby dried berry bits.",
+      "path": "assets/finish/4-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 102988,
+      "sha256": "42f8ae0ed41b191e8c4715db87bd7093c5d9c0079d79c807cb8e8810fe0985d7"
+    },
+    {
+      "id": "4-2",
+      "prompt": "One fluffy golden ring doughnut with strawberry pink glossy glaze. Large open center hole clearly visible. Dark chocolate ganache diagonal drizzles, chocolate pearls and shavings across the pink icing.",
+      "path": "assets/finish/4-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 99660,
+      "sha256": "10a7fbb07abead3bad72170b72f55bd1771c64ed582b88c2032bfd3ab8f39197"
+    },
+    {
+      "id": "5-0",
+      "prompt": "One individual vanilla cupcake in a champagne gold pleated paper cup, elegant towering spiral frosting. Real vanilla-speckled ivory buttercream rosette, sparkling sugar pearls and golden crisp crumbs.",
+      "path": "assets/finish/5-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 72856,
+      "sha256": "579739528dc02672f1ee3d6ebc2195b2819f519e1310cde8c97dd207d3127a2b"
+    },
+    {
+      "id": "5-1",
+      "prompt": "One individual vanilla cupcake in a champagne gold pleated paper cup, elegant towering spiral frosting. Luscious strawberry pink buttercream swirl flecked with freeze dried strawberries, fanned sliced strawberries emerging from cream, strawberry coulis.",
+      "path": "assets/finish/5-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 91208,
+      "sha256": "d71e6e7a5823ceea1e497734ffea22e788b754d975bb9b55588025d4758acb2d"
+    },
+    {
+      "id": "5-2",
+      "prompt": "One individual vanilla cupcake in a champagne gold pleated paper cup, elegant towering spiral frosting. Silky dark chocolate buttercream spiral with chocolate curls, little chocolate pearls and ganache.",
+      "path": "assets/finish/5-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 89270,
+      "sha256": "e97ed8c69fcffc6e21cf5b58f54be84100c0d294676a26de22f4d0a81b181e77"
+    },
+    {
+      "id": "6-0",
+      "prompt": "One New York style bagel, plump glossy chewy round dense bread, visible deep central hole, russet boiled crust. Caramelized cinnamon sugar streusel baked onto the cracked golden crown, crunchy and crystalline.",
+      "path": "assets/finish/6-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 135316,
+      "sha256": "11a4db13299caf008a07f722becb370b12326af7d93be55b5ec38cc467632fb1"
+    },
+    {
+      "id": "6-1",
+      "prompt": "One New York style bagel, plump glossy chewy round dense bread, visible deep central hole, russet boiled crust. Sliced horizontally with abundant rosy strawberry cream cheese and a neat row of fresh strawberry slices showing through seam, upper half slightly offset.",
+      "path": "assets/finish/6-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 122206,
+      "sha256": "332847ae99ad342a96ec15ba2ac288d2a54e28c72a895c1407d626ee62a48be4"
+    },
+    {
+      "id": "6-2",
+      "prompt": "One New York style bagel, plump glossy chewy round dense bread, visible deep central hole, russet boiled crust. Chocolate chip bagel with dark chocolate chips baked into the crust, sliced and sandwiched with a generous thick layer of whipped chocolate cream cheese.",
+      "path": "assets/finish/6-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 127170,
+      "sha256": "4c68f12066be75c29839b5958570f74381a7e4547c5acd7ac85a73084dd5c8b6"
+    },
+    {
+      "id": "7-0",
+      "prompt": "One thick round golden butter cookie studded with baked chocolate chips, lightly cracked crisp surface, seen from high angle. Light veil of icing sugar and coarse sugar crystals, small buttery toasted crumbs and a delicate white glaze zigzag.",
+      "path": "assets/finish/7-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 129934,
+      "sha256": "d6a8408ea80686be32580695f7a587aa7bb44b2dc24f67e924e6ecca8f77a765"
+    },
+    {
+      "id": "7-1",
+      "prompt": "One thick round golden butter cookie studded with baked chocolate chips, lightly cracked crisp surface, seen from high angle. Half dipped in strawberry pink chocolate coating with a ripple of cream and crushed ruby freeze dried strawberry bits carefully clustered on the edge.",
+      "path": "assets/finish/7-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 117000,
+      "sha256": "b1ae2b415359d322b1b6af157f1c3f0f0d607687951e4a966ae73d6e6d2f9377"
+    },
+    {
+      "id": "7-2",
+      "prompt": "One thick round golden butter cookie studded with baked chocolate chips, lightly cracked crisp surface, seen from high angle. Molten dark chocolate pools, chunky chocolate chips, one edge dipped in shiny chocolate, fine white chocolate ribbons.",
+      "path": "assets/finish/7-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 117486,
+      "sha256": "39fe1b4b27f414cdc128e31ce674046197496337de923e10b0719a7fccca9bde"
+    },
+    {
+      "id": "8-0",
+      "prompt": "One beautiful round apple pie with a thick fluted crust, golden egg washed hand-woven diagonal lattice over juicy sliced cinnamon apples, sparkling demerara sugar crystals baked into the ridges, cinnamon, thin amber salted caramel ribbons and tiny toasted pecan crumble along one edge. No tin.",
+      "path": "assets/finish/8-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 140604,
+      "sha256": "aac522df5a5b47d42b89b53ba79c6e26a77fc80b012fa6846ac1633378fb8a09"
+    },
+    {
+      "id": "8-1",
+      "prompt": "A gorgeous individual round deep apple lattice pie, fluted pastry sides, caramelized glossy sliced apples under a carefully woven six by six lattice of egg washed buttery golden flaky strips. Garnished along one rear crescent with piped vanilla cream rosettes studded with a fan of several glistening sliced fresh strawberries, fine lines of ruby berry coulis and almond flakes nestled into cream. Leave most of the woven top beautifully visible. No tin.",
+      "path": "assets/finish/8-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 132304,
+      "sha256": "c3d9b8d8c79a20585795efca4e0da6d0380189415faf25c9bf212594be54d72a"
+    },
+    {
+      "id": "8-2",
+      "prompt": "Beautiful single round deep apple lattice tart, glossy cinnamon apple filling, golden flaky crimped pastry, woven buttery strips. Artisan finish: silky dark chocolate ganache drizzled in fine parallel diagonal ribbons, roasted hazelnut pieces and delicate chocolate curls nestled along one side. Amber apples and golden weave still visible. No tin.",
+      "path": "assets/finish/8-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 138784,
+      "sha256": "48d79bf2fded2ebede0e9a1d6b26a2093a5ed9889aee208aa3fed20fd2770fbe"
+    },
+    {
+      "id": "9-0",
+      "prompt": "One petite individual round strawberry shortcake of fluffy golden sponge layers, whipped cream filling with strawberry cross sections around the side. Beautiful spiral of vanilla chantilly cream rosettes, fanned strawberry slices, snow-like dusting of icing sugar, sugar pearls.",
+      "path": "assets/finish/9-0.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 111506,
+      "sha256": "f71c1cc7b3130a17371db2b3bdba4c45c64f95e14ca620ea46716b0f106a064b"
+    },
+    {
+      "id": "9-1",
+      "prompt": "One petite individual round strawberry shortcake of fluffy golden sponge layers, whipped cream filling with strawberry cross sections around the side. Top completely covered with concentric petals of shiny glazed fresh strawberry slices like a rose, tiny piped cream stars at rim.",
+      "path": "assets/finish/9-1.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 105366,
+      "sha256": "01467d408ecdfc472fff362acf6b0bf6f80c89273234a99a646243581c86cf93"
+    },
+    {
+      "id": "9-2",
+      "prompt": "One petite individual round strawberry shortcake of fluffy golden sponge layers, whipped cream filling with strawberry cross sections around the side. Dark chocolate drip ganache top, chocolate curls, sliced strawberries nestled in cream swirls, elegant and decadent.",
+      "path": "assets/finish/9-2.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 98644,
+      "sha256": "a33c4b36cb752a0545a9837bcd5a6dc81f6b2d07643ea511a83ee64668a68759"
+    },
+    {
+      "id": "lattice",
+      "prompt": "Edit this exact top-down apple pie. Keep the round pie, edge of tin, filling, unbaked dough colors, exact size and registration identical. Cover apples with an expertly woven traditional lattice of UNBAKED ivory pie dough: six wide flat hand-cut pastry ribbons in each direction, crossing diagonally in a beautiful regular diamond pattern, accurately alternating over and under, gently undulating and pinched into rim, leaving little windows of cinnamon apples. No browning. Realistic pastry. Center perfectly, pie touches nearly all edges, isolated on true transparent background, square frame, no other objects.",
+      "reference": "assets/renewal/orchard.webp",
+      "path": "assets/finish/lattice.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 101986,
+      "sha256": "818c6cc0570d603194001f50e90e14f481fea52e2654a5ff1151380cd0805a52"
+    },
+    {
+      "id": "ribbons",
+      "prompt": "Edit this pastry into the first step of lattice weaving. Remove ALL the strips going from upper left to lower right and restore the missing warm glossy sliced cinnamon apple filling below. Keep exactly ONE set of six NEAT, FLAT, PARALLEL diagonal pale unbaked dough ribbons that run from bottom left to upper right. The result must have NO crossing strips at all. The retained parallel strips should meet the crust at BOTH ends, no gaps. Preserve the identical round unbaked pie and crimped rim, exact scale and placement touching almost all edges, top down composition, realistic texture and lighting, tones, true transparent background and square frame. Single pie only.",
+      "reference": "lattice",
+      "path": "assets/finish/ribbons.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 640,
+      "height": 640,
+      "bytes": 104572,
+      "sha256": "4ddf4d357743d2b943565acc15d9dcb39d00d0d447eef2af5c9995a592b0e3db"
+    },
+    {
+      "id": "cream",
+      "prompt": "An exquisite single freshly piped ivory vanilla chantilly rosette dollop, ridged star tip, forming a little soft spiral flower with elegant curled peak, viewed from 55 degrees above. One rosette ONLY, no cake or vessel, no fruit. Soft natural ivory shade, three dimensional.",
+      "path": "assets/finish/cream.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 192,
+      "height": 192,
+      "bytes": 9558,
+      "sha256": "de296b44bcb0c305d17b452ef88bb23c1876f31bf6fa5a1f94896ffa85925386"
+    },
+    {
+      "id": "berry",
+      "prompt": "A single miniature cake garnish: A delicate fan of four sliced fresh glossy ruby red strawberry petals standing up and pressed into ONE piped fluted ivory chantilly rosette, like a little open flower. Elevated 60 degree overhead view. Green leaves removed, no stems. No cake at all, ONLY the single garnish cluster, transparent background.",
+      "path": "assets/finish/berry.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 192,
+      "height": 192,
+      "bytes": 11144,
+      "sha256": "267edf9178d8c452c1e77b99784d30c345fc2e45cbd018ec72551bae4d73d5e3"
+    },
+    {
+      "id": "chip",
+      "prompt": "A single small cluster of three partly melted chocolate drops close together, one larger and two smaller, with shiny pools of rich dark melted chocolate at their joined base, viewed from 60 degrees above. A tiny garnish for a chocolate chip cookie. NO cookie, no cake, no bar. Just the one cluster.",
+      "path": "assets/finish/chip.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "width": 192,
+      "height": 192,
+      "bytes": 8584,
+      "sha256": "fc242a8b7ee24f61a80f294b40afdbc58c773625e724d2db07e91bd37e18fdcb"
+    }
+  ]
+}

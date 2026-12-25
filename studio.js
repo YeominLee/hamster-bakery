@@ -5,16 +5,16 @@ const studio=(()=>{
  const polar=(a,r=80)=>[180+Math.cos(a)*r,180+Math.sin(a)*r]
  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const tasks=[
- ['넓은 끝을 잡고 위로 말아요','Roll the wide end up','Сверните от основания вверх'],
+ ['반죽을 아래에서 위로 말아요','Roll the dough upwards','Сверните тесто снизу вверх'],
  ['선을 따라 비스듬히 칼집 내기','Slash each diagonal','Сделайте косые надрезы'],
  ['양쪽 끝을 번갈아 교차해요','Cross the ends in turn','Скрестите концы по очереди'],
  ['표시된 반죽을 틀 안쪽으로 접어요','Fold each piece inward','Заверните тесто внутрь'],
- ['원을 따라 글레이즈를 입혀요','Swirl icing around the ring','Покройте кольцо глазурью'],
+ ['가운데를 톡 눌러 구멍을 내요','Tap the centre to cut a hole','Коснитесь центра, чтобы сделать отверстие'],
  ['원이 차면 떼어 크림을 짜요','Release as the circle fills','Отпустите, когда круг заполнится'],
  ['가운데에서 바깥으로 고리를 늘려요','Stretch the hole outwards','Растяните кольцо от центра'],
  ['칩을 톡톡! 동그라미는 추천 자리예요','Tap to add chips anywhere','Касайтесь печенья, чтобы добавить шоколад'],
- ['가로와 세로를 번갈아 엮어요','Weave across, then down','Чередуйте полоски по горизонтали и вертикали'],
- ['딸기를 올리거나 끌어서 놓아요','Tap or drag to place berries','Коснитесь или перетащите ягоду']
+ ['파이를 문질러 격자 반죽을 덮어요','Rub the pie to lay the lattice','Проведите по пирогу, чтобы сплести решётку'],
+ ['틀을 톡톡 두드려 기포를 빼요','Tap the tin to release air bubbles','Постучите по форме, чтобы убрать пузырьки']
  ]
  const task=()=>tr(...tasks[s.kitchenRecipe])
  function line(i,n){
@@ -24,8 +24,9 @@ const studio=(()=>{
    case 1:return [[x+22,145-(x-180)*.26],[x-22,215-(x-180)*.26]]
    case 2:return [[180-d*97,115],[180+d*64,245]]
    case 3:return [[180+j*79,257],[180+j*49,145]]
+   case 4:return [[180,180]]
    case 6:return [polar(n*Math.PI/2,29),polar(n*Math.PI/2,118)]
-   case 8:{const v=128+Math.floor(n/2)*52;return n%2?[[v,90],[v,270]]:[[90,v],[270,v]]}
+   case 8:return n%2?[[266,180],[94,180]]:[[94,180],[266,180]]
    default:return [[180+Math.cos(n*2.4)*52,(i===9?146:173)+Math.sin(n*2.4)*39]]
   }
  }
@@ -34,14 +35,20 @@ const studio=(()=>{
   const xy=(x,y)=>[(x-r.left)*360/r.width,(y-r.top)*360/r.height]
   const from=xy(a.x,a.y),to=xy(e.clientX,e.clientY)
   const [u,v]=line(i,s.kitchenHits),length=distance(from,to)
-  if(i===4)return a.arc>3.5&&distance(from,[180,180])>32
+  if(i===0){
+   // Treat the arrow as a direction, not a required release point.
+   const rise=from[1]-to[1]
+   return Math.abs(from[0]-u[0])<=122&&Math.abs(from[1]-u[1])<=100&&
+    rise>=40&&rise>Math.abs(to[0]-from[0])
+  }
+  if(i===4)return distance(from,u)<64&&distance(to,u)<76||a.arc>3.5&&distance(from,u)>32
   if(i===5)return length<42&&performance.now()-a.time>=350&&distance(to,[180,165])<112
   if(i===7||i===9)return (i===9||length<38)&&distance(to,[180,i===9?146:180])<111
   if(i===6)return distance(from,[180,180])<78&&distance(to,v)<70&&length>=55
   return distance(from,u)<67&&distance(to,v)<73&&length>48
  }
  function guide(c,i,n,hand,now){
-  if(n>=shapeGoal())return
+  if(n>=shapeGoal()||i===8)return
   const [a,b]=line(i,n)
   c.save();c.shadowColor='#562415aa';c.shadowBlur=4;c.lineCap='round'
   function ring(x,y,r,part=1){
@@ -49,7 +56,7 @@ const studio=(()=>{
   }
   c.lineWidth=3;c.strokeStyle='#fff9e9'
   if(i===4){
-   c.setLineDash([5,10]);ring(180,180,82)
+   c.fillStyle='#a14a232d';ring(180,180,34);c.fill();ring(180,180,9)
   }else if(i===5&&hand){
    const t=clamp((now-hand.time)/350,0,1)
    c.strokeStyle=t===1?'#b4f8be':'white';c.lineWidth=6;ring(hand.x,hand.y,40,t)
@@ -60,36 +67,10 @@ const studio=(()=>{
     c.beginPath();c.moveTo(-13,-10);c.lineTo(0,0);c.lineTo(-13,10);c.stroke();c.restore()
    }
    ring(...a,b?10:17)
-   if(i===9&&hand){const img=pictureBerry();if(img.naturalWidth)c.drawImage(img,hand.x-28,hand.y-28,56,56)}
   }
   c.restore()
  }
- let berry
- function pictureBerry(){if(!berry){berry=new Image();berry.src=window.v50Files['ingredients/4']}return berry}
- function icing(ctx,p=1){
-  const tau=2*Math.PI
-    ctx.save();ctx.translate(180,155);ctx.scale(1,.77)
-    ctx.lineCap='round'
-    for(const [width,color] of [[9,'#9d455970'],[6,'#fff5d9'],[2,'#fff']]){
-     ctx.lineWidth=width;ctx.strokeStyle=color;ctx.shadowColor='transparent'
-     ctx.beginPath()
-     for(let j=0;j<180*p;j++){
-      const a=j*tau/180-Math.PI/2,r=82+Math.sin(a*15)*19
-      ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)
-     }
-     ctx.stroke()
-    }
-    ctx.restore()
- }
- function drizzle(){
-  const c=document.createElement('canvas');c.width=c.height=420
-  c.setAttribute('aria-hidden','true')
-  Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'})
-  const ctx=c.getContext('2d')
-  ctx.scale(1.5,1.5);ctx.translate(-40,-40);icing(ctx)
-  return c
- }
- return {action,guide,task,line,icing,drizzle}
+ return {action,guide,task,line}
 })()
 
 // Only a successful, explicitly selected new-user registration can consume a local bakery.

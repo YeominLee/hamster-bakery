@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bare",
+    "path": "assets/glaze/bare.webp",
+    "width": 800,
+    "height": 800,
+    "bytes": 189568,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "ImageGen",
+    "reference": "originals/breads/4.png",
+    "prompt": "Create an exact same-size registered 'before glaze' companion game cutout for this specific single donut. Edit only the pink strawberry coating away, revealing the bare honey golden naturally browned, lightly porous pillowy bread surface. No glaze or icing, no sprinkles, no powder, no liquid at all. Preserve precisely its scale, tilt, slightly irregular silhouette, outer contour, chubby ring proportions, center opening, warm light from upper left, texture of the bottom edge with the pale band, and the framing of the original. Same 3/4 view with the hole recessed, not a top-down photograph. The reference and result are for animating glaze spreading on the very same donut and will appear on top of each other. The uncovered donut is appetizing, premium detailed macro food photography, beautifully realistic warm bakery game texture. One whole donut only, center on true transparent RGBA, no plate or ground, no shadow outside donut, no crop, no lettering, no other objects.",
+    "sha256": "f77de18238626bb18cdd1d18876d51e9fd35c10ecd44330a3fd4836059139aad"
+  },
+  {
+    "id": "ring",
+    "path": "assets/glaze/ring.webp",
+    "width": 800,
+    "height": 800,
+    "bytes": 172230,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "ImageGen",
+    "reference": "originals/breads/4.png",
+    "prompt": "A single premium game asset sprite on real transparent RGBA, precisely matching this single doughnut in its earlier uncooked stage right after cutting the hole in the center. Raw, unbaked, proofed ivory butter dough ring, with the tender soft surface, light flour dust, tiny soft dimples and small bubbles of uncooked yeast dough. No browning, no crust, no pink, no frosting, no drizzle, no topping. Match existing composition and silhouette, hole position, angle above and scale as closely as possible. Puffy thick raw dough showing slight hand-cut irregularity but still round. Just the single raw ring, photorealistic detailed macro food artwork under the same warm lighting from upper left. Centered in a square transparent frame, with entire contour inside. No tools, no plate, no board, no background, no cast shadow outside the dough, no text.",
+    "sha256": "5fc87e8e402c27c5c7f04421973ccff55fdfefab5bc59b3b51b976c74ad8a6f0"
+  }
+]

@@ -109,10 +109,11 @@ const coach=(()=>{
     if(i>=0)return point($('ingredientButtons').children[i],iname(i)+' × '+(need[i]-s.mix[i])+tr(' 더 넣어요.',' more.',' ещё.'))
     return point('#specialBakeButton',tr('재료가 맞아요! 다음 단계로.','Mix ready. Continue.','Смесь готова. Дальше.'))
    }
-   if(s.kitchenStage===1)return point('#specialBakeButton',tr('반죽 버튼을 여러 번 눌러요.','Tap repeatedly to knead.','Нажимайте, чтобы замесить.'))
+   if(s.kitchenStage===1)return point('#workArt',bakerPath.motion())
    if(s.kitchenStage===2){
     if(s.energy<SPECIAL_ENERGY)return point('#kitchenRest',tr('체력을 회복하세요.','Rest to restore energy.','Отдохните.'))
-    return point('#specialBakeButton',tr('모양을 잡은 뒤 오븐에 넣어요.','Shape the dough, then bake.','Придайте форму и выпекайте.'))
+    if(s.kitchenHits<shapeGoal())return point('#workArt',studio.task())
+    return point('#specialBakeButton',tr('이제 오븐에 넣어요.','Now bake it.','Пора в печь.'))
    }
    if(s.kitchenStage===3)return point(s.fest.heat?null:'#heatControl',tr('초록 구간에 한 번! 다음은 지정 토핑이에요.','Tap once in green, then match the topping.','Нажмите на зелёном, затем выберите декор.'))
    return point($('finishChoices').children[festival.target()],tr('표시된 토핑을 눌러 빵을 완성해요.','Tap the marked topping to finish.','Нажмите указанный декор.'))

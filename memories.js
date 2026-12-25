@@ -19,7 +19,7 @@ const memories=(()=>{
   if(n){
    const gift=rewards.find(([k])=>k===n)?.[1]
    const title=n===7?tr('집 확장 −50%','Room −50%','Комната −50%'):name(DECORS[gift])
-   return {title,icon:n===7?'icons/coin':'furniture/'+gift,progress:s.orders+'/'+n}
+   return {title,remaining:n-s.orders,icon:n===7?'icons/coin':'furniture/'+gift,progress:s.orders+'/'+n}
   }
   const lv=growth.level(s.skin),max=growth.thresholds[lv]
   if(max)return {title:growth.nickname(s.skin)+' Lv.'+(lv+1),icon:'hamsters/'+s.skin+'/idle',progress:(s.crew[s.skin]?.xp||0)+'/'+max+' XP'}
@@ -43,7 +43,7 @@ const memories=(()=>{
   if(label.dataset.key===key)return
   label.dataset.key=key;label.replaceChildren(node('span','',dish))
   if(!sig&&f>=0&&!(i===0&&f===5))label.prepend(itemArt('ingredients',f))
-  if(stage===5&&top>=0)label.append(itemArt('ingredients',[7,4,5][top]),node('span','',topping(top)))
+  if(stage===5&&top>=0)label.append(node('span','',bakebook.finishName(i,top)))
  }
  function recall(id){
   const m=s.memories,r=m.crew[id]
@@ -77,7 +77,7 @@ const memories=(()=>{
    look:['idle','pin','mantle','honor','master'].includes(p.look)?p.look:'idle'
   }))
   const book=bakebook.restore(m?.book)
-  return {tori:tori.clean(m),studio:keepsake.clean(m?.studio),book,display:Number.isInteger(m?.display)&&book[m.display]?m.display:-1,photos,scenes,visits,guest:[0,3,1].includes(m?.guest)?m.guest:-1,crew:Array.from({length:16},(_,i)=>pastry(m?.crew?.[i])),last:pastry(m?.last),choice:pastry(m?.choice),perfect:pastry(m?.perfect),
+  return {counter:counter.clean(m),tori:tori.clean(m),studio:keepsake.clean(m?.studio),book,display:Number.isInteger(m?.display)&&book[m.display]?m.display:-1,photos,scenes,visits,guest:[0,3,1].includes(m?.guest)?m.guest:-1,crew:Array.from({length:16},(_,i)=>pastry(m?.crew?.[i])),last:pastry(m?.last),choice:pastry(m?.choice),perfect:pastry(m?.perfect),
    letters:[0,1,2].map(i=>validDay(m?.letters?.[i])),pet:validDay(m?.pet)}
  }
  function note(i,top,baker,perfect=false,flavor=-1){
@@ -142,6 +142,7 @@ const memories=(()=>{
    if(held&&e.detail){e.stopImmediatePropagation();held=false}
   },true)
   function react(){
+   if(s.restUntil<=Date.now())bakeryAudio.petBaker(counter.visitor({friend:s.skin}).id)
    if(!still())return
    root.querySelector('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
    button.classList.remove('blinking');button.classList.add('nuzzle')

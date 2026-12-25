@@ -1,0 +1,271 @@
+// The counter presents the existing order queue. It never owns the inventory or gold.
+const counter=(()=>{
+ const tr=(...a)=>a[li()]
+ const state=()=>s.memories.counter
+ const label=()=>tr('손님 맞이하기','Welcome guests','Встреча гостей')
+ const fame=()=>tr('평판','Reputation','Репутация')
+ const regular=()=>tr('단골','Regular','Завсегдатай')
+ const castStart=11
+ let receipt=null
+ function clean(m){
+  const v=m?.counter
+  const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
+  const guest=a=>valid(a?.friend,15)&&valid(a.by,26)?{friend:a.friend,by:a.by}:null
+  return {
+   week:bakeryDays.clean(v?.week,valid(v?.rep,100)?v.rep:30),
+   rep:valid(v?.rep,100)?v.rep:30,
+   people:Array.from({length:27},(_,i)=>{
+    const row=v?.people?.[i],days=m?.studio?.guestDays?.[i]
+    const past=Array.isArray(days)?Math.min(7,days.length):0
+    return {chat:guestStories.clean(row?.chat,i),count:valid(row?.count,1000000)?row.count:past,heart:valid(row?.heart,100)?row.heart:past*5}
+   }),
+   pending:guest(v?.pending),waiting:Array.from({length:3},(_,k)=>{
+    const a=v?.waiting?.[k]
+    return guest(a)&&valid(a.id,99999999)?{...guest(a),id:a.id}:null
+   }),skip:valid(v?.skip,2)?v.skip:-1
+  }
+ }
+ function arrival(k,id){
+  const a=state().waiting[k]
+  return a?.id===id?a:null
+ }
+ function visitor(a){
+  const f=cozyCast.read(a.friend,li())
+  return {id:castStart+a.friend,name:f.name,line:f.greeting}
+ }
+ const key=o=>o.card>=7?o.card:storefront.visitor(o).id
+ const bond=o=>state().people[key(o)]
+ const loyal=b=>b.count>=2&&b.heart>=10
+ function displayName(i){
+  if(i>=castStart)return cozyCast.read(i-castStart,li()).name
+  return storefront.visitor({card:i>=7?i:-1,id:0,type:i,regular:-1}).name
+ }
+ function smiling(o){
+  const b=bond(o)
+  return loyal(b)&&(o.id*31+b.count*17)%100<Math.min(100,30+b.heart)
+ }
+ function portrait(o,happy=smiling(o)){
+  const id=storefront.visitor(o).id
+  if(o.arrival)return window.v50Files['hamsters/'+o.arrival.friend+'/'+(happy?'celebrate':'idle')]
+  return happy?'assets/guests/'+id+'.webp':window.v50Files['customers/'+id]
+ }
+ function change(amount){
+  const a=state(),prev=a.rep
+  a.rep=Math.max(0,Math.min(100,prev+amount))
+  return a.rep-prev
+ }
+ function medal(stars){
+  const delta=change([0,1,3,5][stars])
+  return stars?' · '+fame()+' +'+delta:''
+ }
+ // Keep invitations until a normal ticket is free, never change the introductory tasting menu.
+ function arrive(k,completed){
+  const a=state()
+  a.waiting[k]=null
+  if(!completed||!a.pending||s.tasting.cards[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
+  const favorite=growth.favorite(a.pending.friend)
+  if(favorite<s.ovenLevel&&favorite!==9)s.orderRecipe[k]=favorite
+  a.waiting[k]={...a.pending,id:s.orderIds[k]}
+  a.pending=null
+ }
+ function invite(o){
+  const a=state(),b=bond(o)
+  if(a.pending||!loyal(b)||s.orders<2)return null
+  if(Math.random()>=.2+b.heart/500+a.rep/1000)return null
+  const possible=a.people.slice(castStart).map((_,i)=>i)
+   .filter(i=>i!==s.skin&&i!==o.arrival?.friend&&!a.waiting.some(g=>g?.friend===i))
+  const locked=possible.filter(i=>!s.unlockedSkins.includes(i))
+  const pool=locked.length?locked:possible
+  if(!pool.length)return null
+  return a.pending={friend:pool[Math.floor(Math.random()*pool.length)],by:key(o)}
+ }
+ function served(o,handmade,perfect,skilled){
+  const b=bond(o),prior=b.heart,was=loyal(b)
+  guestStories.delivered(b,o)
+  state().skip=-1
+  b.count=Math.min(1000000,b.count+1)
+  b.heart=Math.min(100,prior+(handmade?skilled?12:perfect?9:6:3))
+  const delta=change(handmade?skilled?3:perfect?2:1:0)
+  bakeryDays.visit(o,handmade?skilled?3:perfect||s.fest.batch.grade===1?2:1:0)
+  const guest=invite(o)
+  const parts=[fame()+' '+state().rep+(delta?' (+'+delta+')':''),b.heart===prior?'♥ 100':'♥ +'+(b.heart-prior)]
+  if(!was&&loyal(b))parts.push(tr('오늘부터 단골!','New regular!','Теперь завсегдатай!'))
+  if(guest)parts.push(tr('다음엔 친구도 데려올게요!','I’ll bring a friend!','Приведу друга!')+' · '+displayName(castStart+guest.friend))
+  else if(was&&b.heart>=20)parts.push(thanks(o))
+  receipt={owner:s,id:o.id,text:parts.join(' · ')}
+ }
+ function note(o){return receipt?.owner===s&&receipt.id===o.id?receipt.text:''}
+ function decline(k,id){
+  if(s.orderIds[k]!==id||s.orderState[k]!=='WAITING'||k!==tastingMenu.front()[0])return false
+  change(-2)
+  bakeryDays.visit(null)
+  state().skip=k
+  closeOrder(k,'DECLINED',Date.now())
+  return true
+ }
+ const lines=[
+  ['다정한 동생','Caring sister','Заботливая сестра','언니가 제 몫까지 챙겨 줘요. 오늘은 제가 먼저 사 가려고요.','My sister always saves me a piece. Today it’s my turn.','Сестра всегда оставляет мне кусочек. Сегодня моя очередь.','언니랑 나눠 먹을게요. 늘 고마워요!','We’ll share it. Thank you as always!','Разделю с сестрой. Спасибо вам!'],
+  ['부지런한 아침형','Early bird','Жаворонок','오늘은 한 정거장 먼저 내려서 걸어왔어요. 빵 냄새가 길을 알려 줬죠.','I hopped off one stop early. The smell led me here.','Вышел на остановку раньше. Меня привёл аромат хлеба.','덕분에 출근길이 기다려져요!','You make my commute a treat!','Ради вас хочется вставать пораньше!'],
+  ['섬세한 수집가','Elegant collector','Ценительница','여기 포장 리본은 책갈피로 쓰고 있답니다.','I keep your pretty ribbons as bookmarks.','Ваши ленты служат мне закладками.','오늘도 마음에 쏙 들어요. 고마워요.','Just delightful, as always. Thank you.','Как всегда, восхитительно. Спасибо!'],
+  ['느긋한 소풍꾼','Picnic lover','Любитель пикников','오늘은 강가에 돗자리를 폈어요. 오리 옆에 제 자리도 있더라고요.','I found a picnic spot by the ducks today.','Сегодня нашёл место для пикника рядом с утками.','소풍 가기 전에 꼭 들르게 돼요!','Every picnic starts here now!','Все мои пикники начинаются здесь!'],
+  ['호기심 많은 평론가','Curious critic','Любознательный критик','오늘은 첫입에 어떤 향이 날지 수첩에 미리 적어 봤어요.','I wrote down a guess for the very first aroma.','Уже записал в блокнот, каким будет первый аромат.','별 다섯 개 옆에 하트도 그렸어요.','Five stars and a little heart!','Пять звёзд и сердечко!'],
+  ['통 큰 나눔쟁이','Generous host','Щедрый хозяин','어제는 마지막 한 조각을 두고 다들 가위바위보를 했지 뭐예요!','We played rock-paper-scissors for the last bite!','Последний кусочек разыграли в камень-ножницы-бумагу!','다들 고맙다고 꼭 전해 달래요!','Everyone sends their thanks!','Все передают спасибо!'],
+  ['들뜬 축제지기','Parade leader','Душа праздника','행진 연습 중에 여기서 버터 향이 나면 다들 박자를 놓쳐요.','The band misses a beat when they smell your butter!','Под запах масла даже оркестр сбивается с ритма!','덕분에 오늘도 축제 같아요!','You make every day a festival!','С вами каждый день праздник!']
+ ]
+ // Replies are individual to the book's 16 bakers, in stable FRIENDS order.
+ const chat=[
+  ['첫 손님이 웃는 걸 보니까 나도 모르게 콧노래가 났어!','My first guest smiled and I started humming!','Первый гость улыбнулся, и я напеваю весь день!'],
+  ['창가에서 잠깐 눈을 감았는데 점심이 저녁이 됐어.','I closed my eyes by the window at noon. Is it evening already?','У окна на миг закрылись глаза. Уже вечер?'],
+  ['크기가 똑같은 딸기를 여섯 알이나 골랐어. 나란히 놓으니 예쁘더라.','I found six berries exactly the same size. They look lovely in a row.','Нашлось шесть одинаковых ягод. Как красиво они лежат в ряд!'],
+  ['오늘은 눈을 감고도 페이스트리 결을 셀 수 있을 것 같아!','I bet I could count pastry layers with my eyes shut!','Даже с закрытыми глазами сосчитаю все слои теста!'],
+  ['남은 도넛 구멍 반죽도 동글동글 구웠어. 한입씩 먹기 딱이야.','I baked the doughnut holes too. Perfect little bites.','Из обрезков от пончиков получились шарики на один укус.'],
+  ['화덕이 식기도 전에 다음 판이 궁금해졌어. 같이 구울래?','The oven is still hot. Shall we try another batch?','Печь ещё горячая. Испечём ещё порцию?'],
+  ['소금이 어느 쪽에 더 많이 붙는지 세어 봤어. 매듭 쪽이 이겼어!','I counted salt crystals. The knot of the pretzel won!','Считаю крупинки соли. На узелке кренделя их больше всего!'],
+  ['컵케이크에 눈을 그렸더니 다들 날 따라 보는 거 있지!','I gave the cupcakes eyes. Now they’re all watching me!','У кексов теперь глазки. Все на меня смотрят!'],
+  ['옆집 할머니가 사과 한 알을 주셨어. 파이를 구워서 같이 먹으려고.','My neighbor gave me an apple. We’ll share a pie.','Соседка угостила яблоком. Разделим с ней пирог.'],
+  ['언덕 너머 지름길을 찾았어. 내일은 베이글을 챙겨서 더 멀리 가 볼래.','I found a shortcut over the hill. Tomorrow I’ll pack a bagel and go farther.','За холмом есть короткая тропа. Завтра возьму бейгл и пойду дальше.'],
+  ['작은 딸기꽃이 피었어. 다음에 올 때 한 송이 보여 줄게.','A tiny strawberry blossom opened. I’ll show you next time.','Расцвела земляника. В следующий раз покажу цветок.'],
+  ['세 번이나 납작해졌지만 네 번째 식빵은 구름처럼 부풀었어!','Three flat loaves, then the fourth rose like a cloud!','Три буханки осели, а четвёртая поднялась облачком!'],
+  ['어젯밤 별 하나가 쿠키에 빠졌어. 어느 조각인지 맞혀 볼래?','A star fell into a cookie last night. Can you guess which one?','Вчера звезда упала в печенье. Угадаешь, в какое?'],
+  ['한 상자 더 챙겼더니 돌아오는 길에 만난 친구들 몫까지 딱 맞았어.','That extra box had just enough for every friend I met.','Лишней коробки хватило на всех друзей по пути.'],
+  ['오늘은 왕실 회의를 일찍 끝냈소. 갓 구운 쿠키를 놓칠 순 없지.','I dismissed the royal council early. Fresh cookies must not wait.','Сегодня совет завершился пораньше. Свежее печенье не ждёт.'],
+  ['베이글과 어울리는 찻잔을 골랐어요. 오늘은 금테가 있는 잔이죠.','I chose a teacup for my bagel. Gold rimmed, today.','К бейглу сегодня подойдёт чашка с золотой каймой.']
+ ]
+ const seasonal=[
+  ['성실한 배달부','Dedicated courier','Старательный курьер','눈길에 발자국이 두 줄이 됐어요. 돌아올 땐 친구가 마중 나왔거든요.','Two sets of tracks in the snow today. A friend walked me home.','Сегодня на снегу два следа. Друг проводил меня домой.'],
+  ['낭만파','Romantic','Романтик','오늘 첫 손님이 자기 자신에게 줄 꽃을 골랐어요. 저도 한 송이 남겨 뒀죠.','My first guest bought flowers for herself. I saved one for me, too.','Сегодня покупательница выбрала цветы для себя. И я оставила себе один.'],
+  ['자유로운 탐험가','Free spirit','Искатель приключений','파도 소리를 닮은 조개껍데기를 찾았어요. 귀에 대 볼래요?','I found a shell that sounds like the sea. Want to listen?','В этой ракушке шумит море. Послушаете?'],
+  ['색을 모으는 화가','Color collector','Знаток красок','오늘 단풍 색을 섞다가 구운 파이랑 똑같은 색을 찾았어요.','Mixing autumn colors, I found the exact shade of pie crust.','Среди осенних красок нашёл точный цвет корочки пирога.']
+ ]
+ function profile(o){
+  if(o.arrival){
+   const f=cozyCast.read(o.arrival.friend,li())
+   return {trait:f.personality,story:tr(...chat[o.arrival.friend]),food:f.food}
+  }
+  if(o.card>=7){
+   const f=seasonal[o.card-7]
+   return {trait:f[li()],story:f[3+li()],food:bakerPath.dish(o)}
+  }
+  const i=key(o),row=lines[i]
+  return {trait:row[li()],story:row[3+li()],food:name(RECIPES[bakerPath.customer(i).bread[0]])}
+ }
+ function thanks(o){
+  if(o.arrival)return tr('내 취향을 기억해 줬구나. 고마워!','You remembered my tastes. Thanks!','Ты помнишь мои вкусы. Спасибо!')
+  return o.card>=7?tastingMenu.thanks(o).slice(tastingMenu.visitor(o).name.length+3):lines[key(o)][6+li()]
+ }
+ function greeting(o){
+  if(bond(o).chat?.last&&!tori.invitation(o)&&!smiling(o))return tr('지난번 얘기, 기억나요?','Remember our last chat?','Помните наш разговор?')
+  if(o.arrival&&smiling(o))return thanks(o)
+  if(o.arrival)return tr('소개해 준 친구','Sent by','По совету')+' · '+displayName(o.arrival.by)
+  return tori.invitation(o)||(smiling(o)?thanks(o):storefront.visitor(o).line)
+ }
+ function button(cls,text,fn){
+  const b=node('button',cls,text)
+  b.type='button';b.onclick=fn
+  return b
+ }
+ const closeText=()=>tr('닫기','Close','Закрыть')
+ function modal(){
+  const d=node('dialog','parlor')
+  d.setAttribute('aria-label',label())
+  document.body.append(d)
+  d.onclose=()=>d.remove()
+  return d
+ }
+ function goal(){
+  const g=memories.goal(),d=modal(),room=g.icon.startsWith('furniture/')||g.icon==='icons/coin'
+  const tip=room?tr('앞으로 '+g.remaining+'건을 더 납품하면 내 방에서 받을 수 있어요.','Serve '+g.remaining+' more to unlock this in your room.','До награды в комнате осталось заказов: '+g.remaining+'.'):
+    g.icon==='icons/crown'?tr('해금 조건을 도감에서 확인해요.','See unlock goals in your collection.','Условия открытия есть в коллекции.'):tr('함께 빵을 만들어 경험치를 모아요.','Bake together to earn XP.','Пеките вместе, чтобы получить опыт.')
+  d.append(artImage(window.v50Files[g.icon]),node('h2','',g.title+' · '+g.progress),node('p','',tip),
+   button('buy',room?tr('내 방 보기','Visit room','В комнату'):tr('햄찌 보기','Meet bakers','К хомячкам'),()=>{d.close();home.navigate(room?'attic':'collect')}),
+   button('quiet',closeText(),()=>d.close()))
+  d.showModal()
+ }
+ function talk(k,o){if(o.id===s.orderIds[k])counterHall.enter(k)}
+ function refusal(k,o){
+  return button('turnAway',tr('오늘은 거절하기','Decline request','Отказать')+' · '+fame()+' −'+Math.min(2,state().rep),()=>{
+   if(o.id===s.orderIds[k])counterHall.enter(k,'refuse')
+  })
+ }
+ function bake(k,o){
+  let ready=false
+  act(()=>{
+   if(s.orderIds[k]!==o.id)return
+   if(o.state==='WAITING'&&!acceptOrder(k,o.id))return
+   if(s.orderState[k]!=='ACCEPTED')return
+   if(s.kitchenRecipe>=0&&s.kitchenStage<5){
+    ready=s.activeOrder===k&&s.kitchenOrderId===o.id
+    if(ready)s.fest.batch.front=true
+    return
+   }
+   ready=initKitchen(o.i,k)
+   if(ready)s.fest.batch.front=true
+  })
+  if(ready){sound('tap');home.navigate('orders',1)}
+  else home.navigate('orders')
+ }
+ function draw(host,compact=false){
+  const k=tastingMenu.front()[0]
+  if(!s.orderQty[k]||!RECIPES[s.orderRecipe[k]])return
+  const o=order(k),waiting=o.state==='WAITING',b=bond(o),v=storefront.visitor(o)
+  const sig=JSON.stringify([lang,day(),s.tools[2],growth.power(9),k,o.id,o.type,o.i,o.state,o.card,o.regular,o.arrival,o.qty,o.reward,
+   b,state().rep,greeting(o),bakerPath.dish(o),s.activeOrder,!!s.job,s.kitchenStage,!!s.fest.batch.parcel,s.stock[o.i]>=o.qty,compact?0:s.stock[o.i]])
+  if(host.firstElementChild?.dataset.key===sig)return
+  if(compact)return counterHall.strip(host,k,o,sig)
+  const card=node('div','welcomeCard fullCounter')
+  card.dataset.key=sig;card.dataset.slot=k
+  const stage=node('div','guestStage'),face=artImage(portrait(o),'greeter')
+  face.onerror=()=>{face.onerror=null;face.src=portrait(o,false)}
+  face.loading='eager'
+  const request=node('div','guestRequest'),who=node('div','guestName')
+  who.append(node('b','',v.name),node('span','',(loyal(b)?regular()+' ':'')+'♥ '+b.heart))
+  const bread=node('div','counterBread')
+  bread.append(bakerPath.dishArt(o))
+  const details=node('div','counterBill')
+  details.append(node('strong','',bakerPath.dish(o)+' × '+o.qty),node('span','',fmt(o.reward)+' G'))
+  bread.append(details)
+  for(const img of bread.querySelectorAll('img'))img.loading='eager'
+  request.append(who,node('div','remark',greeting(o)),bread)
+  stage.append(face,request)
+  const buttons=node('div','counterActions')
+  const progress=b.chat?.active?.ticket===o.id?b.chat.active.picks.length:0
+  const chat=button('talkGuest',progress===3?tr('대화 보기','Read chat','Диалог'):progress?tr('대화 계속','Continue chat','Продолжить'):tr('대화하기','Chat','Диалог'),()=>talk(k,o))
+  card.append(stage)
+  {
+   const info=node('div','counterInfo')
+   const timer=node('small','ordertimer')
+   timer.id='orderTimer'+k
+   info.append(node('b','',fame()+' '+state().rep+'/100'),timer,node('span','',t('inStock')+' '+fmt(s.stock[o.i])+'/'+o.qty))
+   card.prepend(info)
+   const extras=node('div','extraNotes')
+   extras.append(node('small','estimate'),node('small','vipTime'))
+   if(o.i===9)extras.append(node('b','cakePremium',cakeStudio.rare()))
+   else if(bakerPath.special(o))extras.append(node('small','',bakerPath.specialLabel()))
+   card.append(extras)
+   if(waiting){
+    const pick=button('quiet acceptOrder',tr('여유롭게 받기','No timer','Без таймера'),()=>act(()=>acceptOrder(k,o.id)))
+    const timed=button('quiet timed',tr('도전','Timed','Вызов')+' · '+Math.ceil(orderLimit(k,o.id)/1000)+tr('초','s',' с'),()=>act(()=>acceptOrder(k,o.id,Date.now(),true)))
+    buttons.append(chat,pick,timed)
+   }else{
+    const busy=s.kitchenRecipe>=0&&s.kitchenStage<5
+    const pick=button('quiet bakeNow',busy?tr('이어서 하기','Resume','Продолжить'):tr('직접 굽기','Bake','Испечь'),()=>s.fest.batch.parcel?counterHall.enter():busy?home.navigate('orders',1):bake(k,o))
+    pick.disabled=!!s.job&&!busy
+    const stock=button('buy',tr('재고 납품','From stock','Из запаса'),()=>{
+     let result
+     act(()=>{if(s.orderIds[k]===o.id&&deliverOrder(k))result=note(o)})
+     if(result){
+      const d=modal()
+      d.append(artImage(portrait(o,true)),node('h2','',v.name),node('p','',result),button('buy',closeText(),()=>d.close()))
+      d.showModal()
+     }
+    })
+    stock.disabled=s.stock[o.i]<o.qty||!!s.fest.batch.parcel
+    buttons.append(chat,pick,stock)
+   }
+  }
+  card.append(buttons)
+  if(waiting)card.append(refusal(k,o))
+  host.replaceChildren(card)
+ }
+ return {key,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
+})()

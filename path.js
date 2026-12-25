@@ -157,18 +157,9 @@ const bakerPath=(()=>{
  const techniques=['roll','cut','twist','fold','circle','hold','circle','dot','grid','dot']
  function motion(){
   if(s.kitchenRecipe<0||s.kitchenStage<1||s.kitchenStage>2)return ''
-  if(s.kitchenStage===1)return tr('그림을 좌우로 밀어 반죽하거나 버튼을 눌러요.','Swipe across the dough or tap.','Проведите по тесту или нажмите.')
-  if(s.kitchenHits>=shapeGoal())return t('bakeOrder')
-  const verbs=[
-   ['말기','Roll','Свернуть'],['칼집 내기','Score','Надрезать'],['꼬기','Twist','Скрутить'],['접기','Fold','Сложить'],['글레이즈','Glaze','Глазурь'],['크림 짜기','Pipe','Крем'],['고리 만들기','Shape ring','Кольцо'],['칩 얹기','Add chips','Посыпать'],['격자 엮기','Weave','Сплести'],['딸기 얹기','Add berries','Ягоды']
-  ]
-  const special={
-   dot:tr('그림을 톡톡 눌러 올려요','Tap the picture to decorate','Касайтесь рисунка для украшения'),
-   hold:tr('꾹 눌렀다 떼어 크림을 짜요','Hold and release to pipe cream','Зажмите и отпустите для крема'),
-   circle:tr('그림에 동그라미를 그려요','Trace a circle on the picture','Нарисуйте круг на картинке')
-  }[techniques[s.kitchenRecipe]]
-  if(special)return tr(...verbs[s.kitchenRecipe])+' · '+special
-  return tr(...verbs[s.kitchenRecipe])+' · '+(trainingBatch()?'↔':cue())+' '+(trainingBatch()?tr('밀거나 눌러요','Swipe or tap','Проведите или нажмите'):tr('밀면 2칸 · 버튼 1칸','Swipe +2 · Tap +1','Жест +2 · Кнопка +1'))
+  if(s.kitchenRecipe===9&&s.kitchenStage===1)return tr('거품기로 좌우로 섞어요','Whisk the batter side to side','Взбейте тесто движениями из стороны в сторону')
+  if(s.kitchenStage===1)return tr('반죽을 좌우로 문질러요','Rub the dough back and forth','Растирайте тесто из стороны в сторону')
+  return s.kitchenHits>=shapeGoal()?t('bakeOrder'):studio.task()
  }
  function track(){
   const b=$('friendTrack')
@@ -183,24 +174,35 @@ const bakerPath=(()=>{
 
   const art=$('workArt')
   let start=null
+  // A swipe may continue back and forth across the dough without releasing.
+  // Consume each segment once and never carry it into the next stage.
+  const rubbing=()=>s.kitchenStage===1||s.kitchenStage===2&&s.kitchenRecipe===8
+  function rub(a,e){
+   const dx=e.clientX-a.x,dy=e.clientY-a.y
+   const pie=a.stage===2
+   if(pie&&s.kitchenHits>=shapeGoal())return
+   const axis=pie&&Math.abs(dy)>Math.abs(dx)?'y':'x'
+   const delta=axis==='x'?dx:dy
+   const dir=Math.sign(delta)
+   if(axis===a.axis&&dir===a.direction){a.x=e.clientX;a.y=e.clientY;return}
+   if(Math.abs(delta)<a.threshold||(!pie&&Math.abs(dx)<=Math.abs(dy)))return
+   a.axis=axis;a.direction=dir;a.x=e.clientX;a.y=e.clientY
+   act(()=>{
+    if(pie)s.fest.batch.hand=(s.fest.batch.hand||0)+1
+    kitchenAction()
+   })
+  }
   art.addEventListener('pointerdown',e=>{
-   if(!e.isPrimary||![1,2].includes(s.kitchenStage)||s.job)return
-   const box=art.getBoundingClientRect()
-   start={id:e.pointerId,x:e.clientX,y:e.clientY,threshold:Math.max(40,box.width*.23),direction:0,batch:s.fest.batch,stage:s.kitchenStage,time:performance.now(),arc:0,cx:box.left+box.width/2,cy:box.top+box.height/2}
+   if(!e.isPrimary||e.button!==0||![1,2].includes(s.kitchenStage)||s.job)return
+   const box=art.getBoundingClientRect(),cx=box.left+box.width/2,cy=box.top+box.height/2
+   if(rubbing()&&Math.hypot(e.clientX-cx,e.clientY-cy)>box.width*.43)return
+   start={id:e.pointerId,x:e.clientX,y:e.clientY,threshold:Math.max(28,box.width*.16),direction:0,batch:s.fest.batch,stage:s.kitchenStage,time:performance.now(),arc:0,cx,cy}
    art.setPointerCapture(e.pointerId)
   })
   art.addEventListener('pointermove',e=>{
    const a=start
-   if(!a||a.id!==e.pointerId||a.batch!==s.fest.batch||s.kitchenStage!==a.stage)return
-   if(a.stage===1){
-    // One push per change of direction. A long push never repeats on release.
-    const dx=e.clientX-a.x,dy=e.clientY-a.y,dir=Math.sign(dx)
-    if(dir===a.direction){a.x=e.clientX;a.y=e.clientY;return}
-    if(Math.abs(dx)<a.threshold||Math.abs(dx)<=Math.abs(dy))return
-    a.x=e.clientX;a.y=e.clientY;a.direction=dir
-    act(kitchenAction)
-    return
-   }
+   if(!a||a.id!==e.pointerId||a.batch!==s.fest.batch||s.kitchenStage!==a.stage||s.job)return
+   if(rubbing())return rub(a,e)
    if(a.stage!==2||techniques[s.kitchenRecipe]!=='circle')return
    const x=e.clientX-a.cx,y=e.clientY-a.cy
    if(Math.hypot(x,y)<18){a.angle=undefined;return}
@@ -218,20 +220,26 @@ const bakerPath=(()=>{
    const a=start;start=null
    if(s.kitchenStage!==a.stage||a.batch!==s.fest.batch||s.job||a.stage===2&&s.kitchenHits>=shapeGoal())return
 
+   if(rubbing()){
+    if(!a.direction){
+     rub(a,e)
+     if(!a.direction)workbench.hint(a.stage===1?'knead':'grid')
+    }
+    return
+   }
    const dx=e.clientX-a.x,dy=e.clientY-a.y
    const technique=a.stage===2?techniques[s.kitchenRecipe]:''
    const length=Math.hypot(dx,dy)
    const precise=technique==='dot'?length<16:technique==='hold'?length<22&&performance.now()-a.time>=350:technique==='circle'?a.arc>3.5:false
-   if(a.stage===1&&a.direction!==0)return
    const custom=a.stage===2&&studio.action(e,a,art)
-   if(custom||precise||stroke(dx,dy)){
+   if(custom||!(a.stage===2&&s.kitchenRecipe===4)&&(precise||stroke(dx,dy))){
     act(()=>{
      workbench.stamp(e)
-     const extra=a.stage===2&&![2,3,6,8].includes(s.kitchenRecipe)&&!trainingBatch()&&s.kitchenHits+1<shapeGoal()
+     const extra=a.stage===2&&![2,3,4,6,8,9].includes(s.kitchenRecipe)&&!trainingBatch()&&s.kitchenHits+1<shapeGoal()
      if(custom)s.fest.batch.hand=(s.fest.batch.hand||0)+(extra?2:1)
      if(extra)s.kitchenHits++
      kitchenAction()
-    });sound('tap')
+    })
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{scale:'.98'},{scale:'1'}],{duration:210})
    }else workbench.hint(technique)
   })
@@ -306,7 +314,9 @@ const bakerPath=(()=>{
  }
  function request(id,slot,kind){
   const c=customer(kind),level=Math.min(s.ovenLevel,RECIPES.length)
-  const menu=c.bread.filter(i=>i<level)
+  // One VIP cake slot per 25 ticket IDs. Never replace an existing order.
+  if(level===10&&kind===2&&id%25===19&&!s.orderRecipe.some((i,k)=>k!==slot&&i===9))return {i:9,qty:3}
+  const menu=c.bread.filter(i=>i<level&&i!==9)
   const i=id<3||!menu.length?(id+slot)%level:menu[Math.floor(id/20)%menu.length]
   const qty=(id<3?3+id:c.qty+id%3)+Math.min(30,Math.floor(s.workers/3))
   return {i,qty}
@@ -356,10 +366,11 @@ const bakerPath=(()=>{
   const baker=s.activeOrder>=0&&o.id===s.kitchenOrderId?growth.worker():s.skin
   return mastery(o.i)*2+Math.floor((s.path.bond[baker]||0)/10)*5+(special(o)?tier()*25:0)
  }
- const directions=['→←','↓','↙↘','↑→↓←','←→','↑','→↓←↑','↓↑','→↓','↗↖']
+ const directions=['↑','↓','↙↘','↑→↓←','←→','↑','→↓←↑','↓↑','→↓','↗↖']
  function cue(){const seq=directions[s.kitchenRecipe]||'→';return seq[Math.floor(s.kitchenHits/2)%seq.length]}
  function stroke(dx,dy){
   if(Math.hypot(dx,dy)<25)return false
+  if(s.kitchenStage===2&&s.kitchenRecipe===0&&-dy>Math.abs(dx))return true
   if(s.kitchenStage===1||trainingBatch())return Math.abs(dx)>Math.abs(dy)
   const angle=Math.atan2(dy,dx),target='→↘↓↙←↖↑↗'.indexOf(cue())*Math.PI/4
   return Math.cos(angle-target)>.85
@@ -382,7 +393,7 @@ const bakerPath=(()=>{
  function dishArt(o){
   const flavor=taste(o)
   if(o.i===0&&flavor===5)return artImage('assets/renewal/choco.webp')
-  const bread=artImage(BREAD_ART[o.i])
+  const bread=artImage(o.i===9?bakebook.finishSrc(9,1):BREAD_ART[o.i])
   if(flavor<0)return bread
   const group=node('span','flavored')
   group.append(bread,itemArt('ingredients',flavor))

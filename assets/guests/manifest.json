@@ -1,0 +1,128 @@
+[
+  {
+    "id": 0,
+    "state": "smile",
+    "path": "assets/guests/0.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 65048,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/0.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The little rabbit in the orange gingham dress holds her croissant basket with one paw, waves with the other.",
+    "sha256": "bff04bf0730039b3423b3224c7392ce7cb29eda5efc450d4453caa363d3d4c8a"
+  },
+  {
+    "id": 1,
+    "state": "smile",
+    "path": "assets/guests/1.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 79206,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/1.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The squirrel in a teal coat pauses and smiles warmly waving to the viewer, still wearing the wristwatch, bag and scarf.",
+    "sha256": "bf719265f147c62b4a52b8a8f0b2cec1c9a700e3359fb8cd085e0a58f467be3c"
+  },
+  {
+    "id": 2,
+    "state": "smile",
+    "path": "assets/guests/2.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 85474,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/2.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The Persian cat duchess gives a grateful little curtsy with a paw gently pressed to her chest, her crown and purse retained.",
+    "sha256": "f376340545f0d27fae95c5e3ef44ce01b02e56a8b069cb6add57f1e5f76de506"
+  },
+  {
+    "id": 3,
+    "state": "smile",
+    "path": "assets/guests/3.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 63468,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/3.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The smiling teddy bear hugs the paper bag of milk bread to his cheek, snuggling it with a deeply grateful grin.",
+    "sha256": "9c42b67912423e549693e59fae84ea68a22d856d7105e14416e3289bcc76337e"
+  },
+  {
+    "id": 4,
+    "state": "smile",
+    "path": "assets/guests/4.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 80756,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/4.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The chinchilla critic gives a joyful nod of approval, one paw raised with pencil, book in other, monocle and bowtie retained.",
+    "sha256": "c8b273d937e2c3e3a2e4b9c700c4d74b0391c054b825f95bf76e9a551807f62d"
+  },
+  {
+    "id": 5,
+    "state": "smile",
+    "path": "assets/guests/5.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 76740,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/5.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The red panda offers the basket of bagels forward in both paws, eyes closed with delight.",
+    "sha256": "5f6899918d5f128d04155882ea9d12287c7678808cc26ffbc54ab61113405516"
+  },
+  {
+    "id": 6,
+    "state": "smile",
+    "path": "assets/guests/6.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 72948,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/v50/customers/6.webp",
+    "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The flower-crowned fennec fox bows delightedly, bringing the star wand close to her heart in both paws.",
+    "sha256": "726cba30eb9ec911161ed0fa34de029669f182823fa431cf48a5f6911fccc141"
+  }
+]

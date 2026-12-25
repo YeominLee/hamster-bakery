@@ -34,18 +34,6 @@ const workbench=(()=>{
  function shadow(size=8){
   ctx.shadowColor='#5c210866';ctx.shadowBlur=size*2;ctx.shadowOffsetY=size*1.4
  }
- function bun(x,y,w,h,angle=0){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(w/100,h/100)
-  shadow()
-  const crust=gradient(ctx.createRadialGradient(-25,-36,3,0,-6,111),['#fff9e7','#ffeac2','#fbd393','#b66226'])
-  dot(0,0,100,100,crust)
-  ctx.shadowColor='transparent'
-  for(let j=0;j<460;j++){
-   const r=Math.sqrt((j*71%461)/461)*96,px=Math.sin(j*13)*r,py=Math.cos(j*13)*r
-   dot(px,py,.36+j%5*.17,.55,j%3?'#fff6d251':'#87472028')
-  }
-  ctx.restore()
- }
  function roll(p){
   ctx.save();shadow(8)
   if(p>=1){
@@ -68,18 +56,25 @@ const workbench=(()=>{
  function decorate(i){
   for(const [x,y] of s.fest.batch.marks||[]){
    ctx.save();shadow(3)
-   if(i===7)drawImg(window.v50Files['ingredients/5'],x,y,34)
-   if(i===9)drawImg(window.v50Files['ingredients/4'],x,y,54)
-   if(i===5)for(let k=0;k<4;k++)bun(x,y-k*6,21-k*4,11-k*1.5,-.12)
+   drawImg(bakebook.garnish(i),x,y,i===7?36:i===9?63:57)
    ctx.restore()
   }
  }
  function shape(i,p,n){
   if(i===0)return roll(p)
-  if(i===7||i===9||i===5){
+  if(i===9){
+   ctx.save();shadow(8)
+   drawImg(cakeStudio.file('pan'),180,180,284)
+   ctx.restore()
+   for(let k=n;k<shapeGoal();k++){
+    const [[x,y]]=studio.line(i,k)
+    dot(x,y,10,9,gradient(ctx.createRadialGradient(x-3,y-4,0,x,y,11),['#fffdf0','#f6d08c','#b27a39']))
+   }
+   return
+  }
+  if(i===7||i===5){
    ctx.save();shadow(9)
    if(i===7)drawImg(bakebook.src('cookie'),180,180,266)
-   if(i===9)drawImg(bakebook.src('shortcake'),180,180,308)
    if(i===5)drawImg(BREAD_ART[i],180,183,273)
    ctx.restore()
    return decorate(i)
@@ -104,8 +99,11 @@ const workbench=(()=>{
     ctx.translate(180,180);ctx.rotate((1-p)*.18*(n%2?1:-1)+t*(n%2?-.16:.16))
     ctx.scale(.84+.16*p,1-.11*t);drawImg(BREAD_ART[2],0,0,270)
    }else if(i===4){
-    drawImg(BREAD_ART[4],180,180,280)
-    studio.icing(ctx,p)
+    if(n>=shapeGoal())drawImg(donutGlaze.file('ring'),180,180,270)
+    else{
+     ctx.translate(180,180);ctx.scale(1,hand&&!quiet.matches ? .84 : .93)
+     drawImg(bakebook.src('dough'),0,0,273)
+    }
    }else if(p>=1)drawImg(BREAD_ART[6],180,180,265)
    else{
     ctx.translate(180,180);ctx.rotate(n*Math.PI/2)
@@ -115,19 +113,39 @@ const workbench=(()=>{
    }
    ctx.restore();return
   }
-  ctx.save();shadow(7)
-  if(i===8)drawImg(bakebook.src('orchard'),180,180,265)
-  else{
-   ctx.translate(180,180);ctx.rotate(-.26);ctx.scale(1,.4)
-   drawImg(bakebook.src('dough'),0,0,286)
+  if(i===8){
+   // Lay parallel ribbons first, then weave the crossing strands. Clip only
+   // along the gaps between ribbons, never across the middle of the pie.
+   const layers=['assets/finish/ribbons.webp','assets/finish/lattice.webp']
+   const goal=shapeGoal(),half=Math.max(1,Math.floor(goal/2))
+   ctx.save();shadow(7)
+   drawImg(bakebook.src('orchard'),180,180,265)
+   ctx.restore()
+   for(let j=0;j<2;j++){
+    const fraction=goal===1?n:clamp(j?(n-half)/(goal-half):n/half)
+    if(!fraction||!picture(layers[j]).naturalWidth)continue
+    ctx.save()
+    if(fraction<1){
+     const gap=Math.round(7*fraction)*34-119
+     ctx.translate(180,180);ctx.rotate(j?-Math.PI/4:Math.PI/4)
+     ctx.beginPath();ctx.rect(-160,-160,160+gap,320);ctx.clip()
+     ctx.rotate(j?Math.PI/4:-Math.PI/4);ctx.translate(-180,-180)
+    }
+    drawImg(layers[j],180,180,265)
+    ctx.restore()
+   }
+   return
   }
+  ctx.save();shadow(7)
+  ctx.translate(180,180);ctx.rotate(-.26);ctx.scale(1,.4)
+  drawImg(bakebook.src('dough'),0,0,286)
   ctx.restore()
   for(let j=0;j<n;j++){
    const [[x,y],[u,v]]=studio.line(i,j)
    if(i===1){
     ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(.55)
     dot(1,2,7,31,'#ffecc4');dot(0,0,5,29,'#97501e');ctx.restore()
-   }else bun((x+u)/2,(y+v)/2,10,97,j%2?0:Math.PI/2)
+   }
   }
  }
  function wake(){
@@ -137,24 +155,42 @@ const workbench=(()=>{
   frame=0
   if(!canvas.offsetWidth||document.hidden)return
   const st=s.kitchenStage,i=s.kitchenRecipe,hits=s.kitchenHits
-  if(i<0||st<1||st>3)return
+  if(i<0||st<1||st>3&&!cakeStudio.pending()&&!donutGlaze.pending())return
+  if(st===4&&donutGlaze.pending()&&donutGlaze.idle()&&now-lastPaint<40){wake();return}
   if(st===3&&now-lastPaint<(quiet.matches?300:40)){wake();return}
   lastPaint=now
-  const material=st===1?'dough':st===2?({6:'dough',0:hits>=shapeGoal()?'laminated':'starter',1:'dough',3:hits>=shapeGoal()?'milk-pan':'dough',7:'cookie',8:'orchard',9:'shortcake'})[i]:null
+  const material=st===1?'dough':st===2?({4:'dough',6:'dough',0:hits>=shapeGoal()?'laminated':'starter',1:'dough',3:hits>=shapeGoal()?'milk-pan':'dough',7:'cookie',8:'orchard',9:'shortcake'})[i]:null
   const necessary=[bakebook.src(st===3?'oven':'bench')]
-  if(st===2&&[2,4,6].includes(i))necessary.push(BREAD_ART[i])
-  if(material)necessary.push(bakebook.src(material))
+  if(st===2&&[2,6].includes(i))necessary.push(BREAD_ART[i])
+  if(i===4){
+   if(st===2||st===3)necessary.push(donutGlaze.file('ring'))
+   if(st===3||st===4)necessary.push(donutGlaze.file('bare'))
+   if(st===4)necessary.push(BREAD_ART[4])
+  }
+  if(i===9){
+   if(st===1)necessary.push(cakeStudio.file('batter'))
+   if(st===2||st===3)necessary.push(cakeStudio.file('pan'))
+   if(st===3)necessary.push(cakeStudio.file('baked'))
+   if(st===4)necessary.push(cakeStudio.file('sheet'),cakeStudio.file('sandwich'),cakeStudio.file('spread'),bakebook.src('shortcake'),bakebook.garnish(9))
+  }else if(material)necessary.push(bakebook.src(material))
   if(st===3&&i===0)necessary.push(bakebook.src('laminated'))
-  if(st===3)necessary.push(!activeSignature()&&[7,9].includes(i)?bakebook.src(i===7?'cookie':'shortcake'):$('finishedPic').getAttribute('href'))
+  if(st===3&&i!==9)necessary.push(!activeSignature()&&i===7?bakebook.src('cookie'):$('finishedPic').getAttribute('href'))
   const missing=necessary.some(src=>{const img=picture(src);return img.complete&&!img.naturalWidth})
   $('workArt').classList.toggle('artUnavailable',missing)
   if(missing)return
   backdrop(st===3?'oven':'bench')
   const kick=quiet.matches?0:clamp(1-(now-change)/350)
   const dx=hand?clamp((hand.x-hand.ox)/120,-1,1):0
-  const turn=hand?(i===4?Math.min(1,Math.abs(hand.turn||0)/3.5):Math.min(1,Math.hypot(hand.x-hand.ox,hand.y-hand.oy)/100)):0
+  const turn=hand?Math.min(1,Math.hypot(hand.x-hand.ox,hand.y-hand.oy)/100):0
   const p=st===3?1:clamp((hits+turn*.94)/shapeGoal())
-  if(st===1){
+  if(st===4){
+   if(donutGlaze.pending())donutGlaze.paint(ctx,drawImg,now,wake)
+   else cakeStudio.paint(ctx,drawImg)
+  }else if(i===9&&st===1){
+   ctx.save();shadow(9);ctx.translate(180,180)
+   ctx.rotate(quiet.matches?0:dx*.18+kick*.06*(hits%2?1:-1))
+   drawImg(cakeStudio.file('batter'),0,0,295);ctx.restore()
+  }else if(st===1){
    // Compression and lateral travel follow the pointer. Elastic recovery
    // and a short flour burst happen only after an accepted action.
    const yieldX=Math.abs(dx),scale=1+Math.min(hits,7)*.013
@@ -171,13 +207,13 @@ const workbench=(()=>{
     dot(x,y,36,33,dent)
    }
   }else if(st===2){
-   const puff=s.fest.batch.rise?clamp((Date.now()-s.fest.batch.rise)/3000):0
-   ctx.save();ctx.translate(180,180);ctx.scale(1+.05*puff,1+.09*puff);ctx.translate(-180,-180)
+   const puff=i>=8?1:s.fest.batch.rise?clamp((Date.now()-s.fest.batch.rise)/3000):0
+   ctx.save();ctx.translate(180,180);if(i<8)ctx.scale(1+.05*puff,1+.09*puff);ctx.translate(-180,-180)
    shape(i,p,hits)
    ctx.restore()
    if(hand&&i===5&&hits<shapeGoal()){
     const size=12+clamp((now-hand.time)/350)*22
-    bun(hand.x,hand.y,size,size*.85);if(size<34)wake()
+    drawImg(bakebook.garnish(i),hand.x,hand.y,size*1.7);if(size<34)wake()
    }
    studio.guide(ctx,i,hits,hand,now)
    if(puff<1&&s.fest.batch.rise&&!quiet.matches)wake()
@@ -189,12 +225,26 @@ const workbench=(()=>{
    dot(180,256,136,24,gradient(ctx.createRadialGradient(180,256,0,180,256,136),['#501700c0','#541c0900']))
    ctx.save();shadow(12)
    const product=$('finishedPic').getAttribute('href')||BREAD_ART[i]
-   if(i===0){
+   if(i===9){
+    const brown=clamp((ratio-.12)/.76)
+    drawImg(cakeStudio.file('pan'),180,180,266)
+    ctx.globalAlpha=brown
+    drawImg(cakeStudio.file('baked'),180,180,266)
+   }else if(i===8&&!activeSignature()&&picture('assets/finish/lattice.webp').naturalWidth){
+    const brown=clamp((ratio-.22)/.64)
+    if(brown<1)drawImg('assets/finish/lattice.webp',180,180,265)
+    if(brown>0){ctx.globalAlpha=brown;drawImg(product,180,180,270)}
+   }else if(i===0){
     const brown=clamp((ratio-.2)/.68)
     if(brown<1)drawImg(bakebook.src('laminated'),180,180,250)
     if(brown>0){ctx.globalAlpha=brown;drawImg(product,180,180,270)}
-   }else if((i===7||i===9)&&!activeSignature())shape(i,1,shapeGoal())
-   else if(i===4&&!activeSignature())shape(i,1,shapeGoal())
+   }else if(i===7&&!activeSignature())shape(i,1,shapeGoal())
+   else if(i===4&&!activeSignature()){
+    const brown=clamp((ratio-.14)/.72)
+    if(brown<1)drawImg(donutGlaze.file('ring'),180,180,270)
+    ctx.globalAlpha=brown
+    drawImg(donutGlaze.file('bare'),180,180,270)
+   }
    else drawImg(product,180,180,270)
    ctx.restore();ctx.restore()
    ctx.fillStyle=gradient(ctx.createLinearGradient(0,0,0,360),['#ffb44130','#ff8b1c00','#ff9b240e'])
@@ -216,14 +266,29 @@ const workbench=(()=>{
  }
  // The drag path and the tap path share the same one-shot finish callback.
  function topping(button,index){
-  const art=$('workArt'),src=window.v50Files['ingredients/'+[7,4,5][index]]
+  const art=$('workArt'),src=bakebook.finishSrc(s.kitchenRecipe,index)
   const icon=new Image();icon.alt='';icon.className='icingIcon';icon.src=src;button.prepend(icon)
+  icon.onerror=()=>{icon.onerror=null;icon.src=window.v50Files['ingredients/'+[7,4,5][index]]}
   let drag
   function cancel(){
    drag?.img.remove();drag=null;art.classList.remove('icingTarget')
   }
   function finish(point){
    if(s.kitchenStage!==4||!button.isConnected)return
+   // A touch release removes the topping controls. Its compatibility click
+   // may be retargeted to Repeat below. Never block a new press or keyboard.
+   function clear(){
+    document.removeEventListener('click',guard,true)
+    document.removeEventListener('pointerdown',clear,true)
+   }
+   function guard(e){
+    if(!e.detail)return
+    clear()
+    e.preventDefault();e.stopImmediatePropagation()
+   }
+   document.addEventListener('pointerdown',clear,true)
+   document.addEventListener('click',guard,true)
+   setTimeout(clear,700)
    button.onclick({drop:point?[point.x,point.y]:null})
   }
   button.addEventListener('pointerdown',e=>{
@@ -322,6 +387,15 @@ const workbench=(()=>{
  }
  function connect(){
   const art=$('workArt')
+  cakeStudio.wire(art,point)
+  donutGlaze.wire(art,point,wake)
+  art.addEventListener('keydown',e=>{
+   if(e.repeat||![' ','Enter'].includes(e.key)||s.job||art.tabIndex!==0)return
+   e.preventDefault()
+   if(donutGlaze.pending())donutGlaze.keyboard()
+   else if(cakeStudio.pending())act(()=>cakeStudio.apply())
+   else if(s.kitchenStage===1||s.kitchenStage===2&&s.kitchenHits<shapeGoal())act(kitchenAction)
+  })
   canvas=document.createElement('canvas');canvas.width=canvas.height=900
   canvas.id='pastryBoard';canvas.setAttribute('aria-hidden','true');art.append(canvas)
   ctx=canvas.getContext('2d');ctx.scale(2.5,2.5)
@@ -333,9 +407,6 @@ const workbench=(()=>{
   })
   art.addEventListener('pointermove',e=>{if(hand&&e.isPrimary){
    const next=point(e)
-   const angle=v=>Math.atan2(v.y-180,v.x-180)
-   const delta=angle(next)-angle(hand)
-   hand.turn=(hand.turn||0)+Math.atan2(Math.sin(delta),Math.cos(delta))
    Object.assign(hand,next);wake()
   }})
   for(const key of ['pointercancel','pointerup'])art.addEventListener(key,e=>{
@@ -352,6 +423,17 @@ const workbench=(()=>{
   document.addEventListener('visibilitychange',wake)
  }
  function clock(now){
+  if(donutGlaze.pending())donutGlaze.status()
+  if(cakeStudio.pending()){
+   const art=$('workArt'),phase=cakeStudio.phase()
+   if(art.dataset.cake!==phase){
+    art.dataset.cake=phase
+    set('benchGuest',cakeStudio.title())
+   }
+   const hint=cakeStudio.hint()
+   set('kitchenStatus',hint)
+   if(art.getAttribute('aria-label')!==hint)art.setAttribute('aria-label',hint)
+  }
   const k=s.activeOrder,el=$('benchTimer')
   el.hidden=k<0||s.calm[k]||s.orderState[k]!=='ACCEPTED'
   if(el.hidden)return
@@ -359,20 +441,22 @@ const workbench=(()=>{
   set('benchTimer',tr('남은 시간 ','Time left ','Осталось ')+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'))
  }
  function stamp(e){
-  if(s.kitchenStage!==2||![5,7,9].includes(s.kitchenRecipe))return
-  const {x,y}=point(e),cake=s.kitchenRecipe===9
-  const cy=cake?146:180
-  const r=Math.max(1,Math.hypot((x-180)/(cake?72:94),(y-cy)/(cake?55:72)))
+  if(s.kitchenStage!==2||![5,7].includes(s.kitchenRecipe))return
+  const {x,y}=point(e),cy=180
+  const r=Math.max(1,Math.hypot((x-180)/94,(y-cy)/72))
   s.fest.batch.marks.push([Math.round(180+(x-180)/r),Math.round(cy+(y-cy)/r)])
   stamped=true
  }
  function placeByButton(){
   if(stamped){stamped=false;return}
-  if(![5,7,9].includes(s.kitchenRecipe))return
+  if(![5,7].includes(s.kitchenRecipe))return
   const j=s.fest.batch.marks.length,a=j*2.4,r=32+j*5
-  s.fest.batch.marks.push([Math.round(180+r*Math.cos(a)),Math.round((s.kitchenRecipe===9?146:180)+r*Math.sin(a)*.76)])
+  s.fest.batch.marks.push([Math.round(180+r*Math.cos(a)),Math.round(180+r*Math.sin(a)*.76)])
  }
  let lastBatch,beats,prevHeat
+ function artLabel(st){
+  $('workArt').setAttribute('aria-label',bakerPath.motion()+' '+s.kitchenHits+'/'+(st===1?kneadGoal():shapeGoal()))
+ }
  function guide(st){
   if(lastBatch!==s.fest.batch){
    lastBatch=s.fest.batch;beats=lastBatch.beats;prevHeat=0
@@ -389,12 +473,16 @@ const workbench=(()=>{
    }
    if(bad>=0)set('kitchenStatus',iname(bad)+tr(' 초과! 되돌리기로 빼세요.',' · Extra! Tap Undo.',' · Лишнее! Нажмите «Отменить».'))
    else if(!sameMix(s.mix,need))set('kitchenStatus',tr('재료를 누르거나 볼에 끌어 놓아요.','Tap ingredients or drag them to the bowl.','Нажмите на продукты или перетащите в миску.'))
-   else set('specialBakeButton',tr('반죽 시작','Start kneading','Замесить тесто'))
+   else set('specialBakeButton',tr('작업대로','To the board','К доске'))
   }
-  if(st===1)set('specialBakeButton',tr('반죽하기','Knead','Месить')+' '+s.kitchenHits+'/'+kneadGoal())
-  if(st===1)set('kitchenStatus',tr('초록 구간에서 좌우로 밀면 보너스!','Swipe in the green zone for a bonus!','Проведите в зелёной зоне для бонуса!'))
-  if(st===2&&s.kitchenHits>=shapeGoal())set('kitchenStatus',tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
+  if(st===1)set('kitchenStatus',bakerPath.motion()+tr(' · 초록에서 보너스!',' · Green earns extra!',' · Зелёный — бонус!'))
+  if(st===2&&s.kitchenRecipe===4&&s.kitchenHits>=shapeGoal())$('bakerCue').hidden=true
+  if(st===2&&s.kitchenHits>=shapeGoal())set('kitchenStatus',s.kitchenRecipe===9?tr('기포가 빠졌어요. 시트를 구워요','Ready to bake the sponge','Пора выпекать корж'):s.kitchenRecipe===8?tr('격자가 완성됐어요.','The lattice is ready.','Решётка готова.'):tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
   if(st===2&&s.kitchenHits<shapeGoal())set('kitchenStatus',studio.task())
+  if(st===1||st===2&&s.kitchenHits<shapeGoal()){
+   const progress=node('strong','gestureCount',s.kitchenHits+' / '+(st===1?kneadGoal():shapeGoal()))
+   $('kitchenStatus').append(progress)
+  }
   if(st===3&&prevHeat!==s.fest.heat&&s.fest.heat===2)feedback(tr('노릇노릇, 딱 좋아요!','Golden and delicious!','Румяная корочка!'),true)
   if(st===1&&beats<lastBatch.beats)feedback(tr('좋은 박자! ','On beat! ','В такт! ')+lastBatch.beats+'/2',true)
   beats=lastBatch.beats;prevHeat=s.fest.heat
@@ -404,21 +492,41 @@ const workbench=(()=>{
   const i=s.kitchenRecipe,st=s.kitchenStage
   $('workshop').classList.toggle('hasBatch',i>=0)
   $('workshop').classList.toggle('kneadingNow',st===1&&$('lesson').hidden)
-  canvas.hidden=i<0||st<1||st>3
+  const decorating=cakeStudio.pending()||donutGlaze.pending(),active=decorating||i>=0&&(st===1||st===2&&s.kitchenHits<shapeGoal())
+  const art=$('workArt')
+  if(!cakeStudio.pending())delete art.dataset.cake
+  art.toggleAttribute('data-glaze',donutGlaze.pending())
+  art.tabIndex=active?0:-1
+  if(active){art.setAttribute('role','button');artLabel(st)}
+  else{art.removeAttribute('role');art.removeAttribute('aria-label')}
+  canvas.hidden=i<0||st<1||st>3&&!decorating
   if(i<0){bakebook.plate(-1);return}
   const key=[i,st,s.kitchenOrderId,s.fest.batch.start].join(':')
   if(key!==stageKey){
    $('bakerCue').hidden=true
-   if(st===3&&s.fest.batch.proof&&lastBatch===s.fest.batch)feedback(tr('발효 성공!','Perfect proof!','Тесто подошло!'),true)
+   if(st===3&&s.fest.batch.proof&&lastBatch===s.fest.batch)feedback(i>=8?tr('예열 딱 맞았어요!','Perfect preheat!','Печь прогрелась!'):tr('발효 성공!','Perfect proof!','Тесто подошло!'),true)
    stageKey=key;stamped=false;hand=null;previousHits=0
    if(st===0||st===1){
-    picture(bakebook.src('bench'));picture(bakebook.src('dough'))
+    picture(bakebook.src('bench'));picture(i===9?cakeStudio.file('batter'):bakebook.src('dough'))
+   }
+   if(i===4){
+    if(st===1)picture(donutGlaze.file('ring'))
+    if(st===2)picture(donutGlaze.file('bare'))
+   }
+   if(i===9){
+    if(st===1)picture(cakeStudio.file('pan'))
+    if(st===2)picture(cakeStudio.file('baked'))
+    if(st===3)for(const id of ['sheet','sandwich','spread'])picture(cakeStudio.file(id))
+   }
+   if(i===8&&st<=3){
+    if(st<3)picture('assets/finish/ribbons.webp')
+    picture('assets/finish/lattice.webp')
    }
    if(st<=2){
     if(i===0)picture(bakebook.src('starter'))
     const id={0:'laminated',3:'milk-pan',7:'cookie',8:'orchard',9:'shortcake'}[i]
     if(id)picture(bakebook.src(id))
-    if(i===7||i===9)picture(window.v50Files['ingredients/'+(i===7?5:4)])
+    if([5,7,9].includes(i))picture(bakebook.garnish(i))
    }
    if(st===2){if([2,4,6].includes(i))picture(BREAD_ART[i]);picture(bakebook.src('oven'));picture($('finishedPic').getAttribute('href'))}
    if(document.body.classList.contains('bakingPage')&&$('lesson').hidden)scrollTo(0,0)
@@ -431,11 +539,13 @@ const workbench=(()=>{
   const focus=[2,2,3,4][daily[0]]
   set('benchGuest',st===focus&&!s.memories.studio.stamps.includes(day())?
    tr('오늘의 도장 · ','Daily stamp · ','Печать дня · ')+daily[1]:v?v.name+' · '+t('stage'+Math.min(4,st)):growth.nickname(growth.worker()))
-  const src=window.v50Files[v?'customers/'+v.id:'hamsters/'+growth.worker()+'/idle']
+  const src=o?counter.portrait(o):window.v50Files['hamsters/'+growth.worker()+'/idle']
   if($('benchPortrait').getAttribute('src')!==src)$('benchPortrait').src=src
   bakebook.plate(st);tori.panel()
   guide(st)
-  if(st===4&&$('lesson').hidden)set('kitchenStatus',tr('토핑을 빵 위에 끌어 놓거나 눌러요.','Drag a topping onto the bread or tap it.','Перетащите декор на выпечку или нажмите.'))
+  if(i===9&&st<5)set('benchGuest',cakeStudio.title())
+  if(i===9&&st===0&&sameMix(s.mix,kitchenNeeds()))set('specialBakeButton',tr('반죽 섞기','Mix batter','Взбить тесто'))
+  if(st===4&&!decorating&&$('lesson').hidden)set('kitchenStatus',tr('원하는 마무리를 누르거나 빵 위로 끌어와요.','Tap a finish or drag it onto the bread.','Выберите декор или перетащите его на выпечку.'))
   if(!canvas.hidden)wake()
  }
  return {draw,stamp,topping,clock,placeByButton,hint}

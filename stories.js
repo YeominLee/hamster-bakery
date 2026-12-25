@@ -1,0 +1,742 @@
+// Each scene has two ways to start and two ways to resolve the same situation.
+// Each localized row holds the baker's reply | the guest's response | optional next-visit news.
+const guestStories=(()=>{
+ const tr=(...v)=>v[li()]
+ const scene=(...locales)=>locales.map(text=>text.trim().split(/\r?\n/).map(row=>row.trim().split('|')))
+ const episodes=[
+ // 0–6 · the bakery regulars
+ scene(
+ `오늘은 토리가 먼저 챙겨 주는 날이네요.|네! 근데 언니는 좋아하는 바삭한 끝을 늘 제 몫으로 떼어 놔요.
+ 언니는 어느 쪽을 더 좋아해요?|끝에 바삭한 쪽이요. 그런데 늘 제 접시에 올려 줘요.
+ 바삭한 쪽은 언니 몫이라고 적어 둘까요?|봉투에 커다랗게 쓸래요. 오늘은 언니 거!|언니가 자기 이름을 보더니 그 끝을 아껴 뒀다 맨 마지막에 먹었어요.
+ 한입씩 번갈아 먹으면 어때요?|첫입은 꼭 언니 차례라고 정할래요.|언니랑 번갈아 먹다 웃음이 터져서 마지막 한입은 반으로 나눴어요.`,
+ `Your turn to look after her today?|Yes! But she saves her favorite crisp end for me.
+ Which part does she like best?|The crisp end. Yet it always lands on my plate.
+ Shall we put her name on the crisp end?|Big letters on the bag. This one is hers!|She saw her name and saved the crisp end for her very last bite.
+ Why not take turns having a bite?|I’ll make sure she goes first.|We took turns until we got the giggles and split the last bite.`,
+ `Сегодня твоя очередь заботиться о ней?|Да! Но свой любимый хрустящий край она оставляет мне.
+ Какая часть ей нравится?|Хрустящий краешек. А на тарелке он всегда у меня.
+ Подпишем краешек её именем?|Крупно на пакете. Сегодня он её!|Увидев своё имя, сестра оставила хрустящий краешек напоследок.
+ Может, кусать по очереди?|Тогда первой будет сестра.|Мы так смеялись, пока ели по очереди, что последний кусочек разделили пополам.`),
+ scene(
+ `기차 시간은 괜찮아요?|아직 일곱 분 남았어요. 역 앞에 새로 생긴 길을 지나왔거든요.
+ 어떤 길로 걸어왔어요?|철길 옆 골목이요. 역까지 금방인데 길 이름이 없더라고요.
+ 버터 골목이라고 부를까요?|길을 잃어도 코로 찾을 수 있겠어요!|동료가 버터 골목이 어디냐길래 오늘 같이 걸어왔어요.
+ 일곱 분 산책길은 어때요?|커피 식기 전에 딱 한 바퀴 돌겠네요.|일곱 분 산책길을 천천히 걸었더니 처음 보는 벤치가 있더라고요.`,
+ `Will you catch your train?|Seven minutes to spare. I took a new path to the station.
+ Which way did you walk?|The little lane by the tracks. It doesn’t even have a name.
+ Let’s call it Butter Lane.|I could find my way by scent alone!|A coworker asked where Butter Lane was. We walked it together today.
+ How about Seven Minute Walk?|One lap before my coffee gets cold.|I slowed down on Seven Minute Walk and spotted a bench I’d never seen.`,
+ `Успеете на поезд?|Ещё семь минут. Я прошёл к станции новой тропкой.
+ Каким путём вы шли?|По переулку у путей. У него даже названия нет.
+ Назовём его Масляным?|Его можно найти по запаху!|Коллега спросил, где Масляный переулок. Сегодня мы прошли по нему вместе.
+ Как насчёт Семиминутной тропы?|Как раз один круг, пока не остыл кофе.|На Семиминутной тропе я замедлил шаг и заметил новую скамейку.`),
+ scene(
+ `지금은 어떤 책에 꽂아 두셨어요?|항해 일지랍니다. 리본이 자꾸 파도처럼 휘어요.
+ 리본도 책마다 바꾸시나요?|네. 다음 책은 바다 이야기라 색을 고르는 중이에요.
+ 짙은 파랑은 밤바다 같겠네요.|은실로 별을 한 땀 놓아야겠어요.|파란 리본에 별을 수놓았더니 책을 펼칠 때마다 밤바다가 보여요.
+ 노을빛 리본은 어때요?|펼칠 때마다 해가 지는 항구겠군요.|노을빛 리본을 꽂은 페이지에 정말 항구 그림이 있었답니다!`,
+ `What are you reading now?|A ship’s log. The ribbon curls like a wave.
+ A different ribbon for every book?|Indeed. I’m choosing a color for a sea tale.
+ Deep blue for a midnight sea?|I’ll stitch a tiny silver star on it.|I stitched the star on the blue ribbon. Every page opens onto a night sea.
+ What about a sunset ribbon?|A harbor at dusk whenever I open it.|There really was a harbor on the page I marked with the sunset ribbon!`,
+ `Какую книгу читаете сейчас?|Судовой журнал. Лента изгибается волной.
+ Для каждой книги своя лента?|Да. Подбираю цвет для морской повести.
+ Тёмно-синий, как ночное море?|Вышью крошечную серебряную звезду.|На синей ленте теперь звезда. Открываю книгу и вижу ночное море.
+ А лента цвета заката?|Каждый раз будет гавань в сумерках.|На странице с закатной лентой и правда оказалась гавань!`),
+ scene(
+ `오리들이 자리도 내주던가요?|한 마리가 꼭 제 돗자리 끝에 앉아요. 작은 점이 있는 녀석이요.
+ 벌써 얼굴을 알아보는 오리가 있어요?|부리에 점 하나 있는 오리가 매번 와요. 이름을 지어 주고 싶어요.
+ 점박이는 어때요?|부리 끝을 보면 바로 떠오르겠어요.|점박이라고 부르니까 고개를 갸웃하더니 제 옆에서 졸았어요.
+ 돗자리 주인이니까 대장님이죠.|하하, 제가 손님이었네요!|오늘은 대장님이 부하 오리 셋을 데려왔어요. 제 자리가 점점 좁아져요.`,
+ `Did the ducks make room for you?|One sits on my blanket every time. The one with a spot.
+ Recognize any of the ducks yet?|One with a spot on its bill always visits. It needs a name.
+ How about Dot?|That little bill makes it easy to remember.|I called out Dot. A little head tilted, then nodded off beside me.
+ Owns the blanket? Must be Captain.|Ha! I’m the guest, then!|Captain brought three more ducks. My spot is getting smaller.`,
+ `Утки уступили вам место?|Одна всегда сидит на краю пледа. Та, с пятнышком.
+ Уже узнаёте кого-нибудь из уток?|Всегда приходит утка с точкой на клюве. Ей нужно имя.
+ Может, Точка?|По клюву легко запомнить.|На имя Точка она наклонила голову и задремала рядом.
+ Хозяин пледа? Тогда Капитан!|Ха! А я, значит, в гостях!|Капитан привёл ещё троих. Места всё меньше.`),
+ scene(
+ `제가 맞혀 볼게요. 버터 향인가요?|절반은 맞았어요. 나머지 절반은 말로 쓰기 어렵네요.
+ 수첩을 살짝 봐도 될까요?|여기 한 줄을 비워 놨어요. 향을 말로 적는 게 제일 어렵거든요.
+ 색으로 남겨 보면 어때요?|연필보다 살구색 크레용이 필요하겠어요.|살구색으로 칠한 칸만 봐도 그날 향기가 떠올라요.
+ 떠오르는 장소를 적어 보세요.|그럼 ‘할머니 집 문 앞’이네요. 신기하군요.|장소를 적다 보니 수첩이 맛있는 동네 지도가 됐어요.`,
+ `Let me guess. Butter?|Half right. I can’t find words for the other half.
+ May I peek at your notebook?|I left a blank line. Smells are so hard to put into words.
+ Could you use a color?|I need an apricot crayon instead of a pencil.|Just seeing the apricot square brings back that smell.
+ Write down a place it reminds you of.|Grandma’s doorstep. How curious.|Writing places turned my notebook into a delicious map.`,
+ `Попробую угадать. Масло?|Наполовину верно. Для остального нет слов.
+ Можно заглянуть в блокнот?|Оставил пустую строку. Запахи сложно описать.
+ А если выбрать цвет?|Вместо карандаша нужен абрикосовый мелок.|Вижу абрикосовый квадратик и снова чувствую тот аромат.
+ Запишите место, которое вспоминается.|Порог бабушкиного дома. Любопытно.|Из записанных мест получилась вкусная карта города.`),
+ scene(
+ `그래서 누가 이겼어요?|막내요. 그런데 혼자 먹기 미안한지 한참 들고만 있더라고요.
+ 마지막 한 입이라 더 맛있었겠어요.|막내가 땄는데 혼자 먹기 아쉽대요. 오늘은 규칙을 바꿔 볼까요?
+ 이긴 사람이 나눠 줄 사람을 고르면요?|막내한테 먼저 골라 보라고 해야겠네요.|막내가 고른 건 경비 아저씨였어요. 우리 간식 모임에 새 식구가 생겼죠.
+ 잘게 나눠서 다 같이 건배해요.|빵으로 건배라니, 부스러기까지 신나겠어요!|다들 ‘짠!’ 하고 빵을 부딪쳤어요. 이제 매주 하기로 했어요.`,
+ `Who won?|Our youngest. He felt so guilty eating alone he just held it.
+ The last bite must taste best.|Our youngest won but wanted company. Maybe we need a new rule.
+ The winner picks someone to share with?|I’ll let him make the first pick.|He picked the doorman. We have a new member of our snack club!
+ Break it up and make a toast together.|A toast with bread! Even the crumbs will cheer.|We clinked our pieces and cheered. It’s a weekly tradition now.`,
+ `Кто победил?|Самый младший. Ему было неловко есть одному.
+ Последний кусочек самый вкусный.|Младший выиграл, но хотел разделить. Сменить правила?
+ Пусть победитель выберет, с кем делиться.|Дам ему право первого выбора.|Он выбрал сторожа. В нашей компании пополнение!
+ Разломите и чокнитесь кусочками!|Вот это тост! Даже крошки обрадуются.|Мы чокнулись хлебом. Теперь так будет каждую неделю.`),
+ scene(
+ `누가 제일 먼저 박자를 놓쳐요?|큰북이요! 자꾸 한 박자 먼저 이쪽으로 오거든요.
+ 연습을 빵집 앞에서 해요?|네, 큰북 소리가 여기만 오면 ‘둥…’ 하고 끊겨요.
+ 그 쉼표에 인사를 넣어 볼까요?|우와, 다 같이 모자를 벗으면 멋지겠어요!|그 쉼표에서 모자를 벗었더니 구경하던 아이들이 따라 했어요!
+ 제가 창가에서 박수를 맞춰 드릴게요.|창문 쪽을 보라고 단원들에게 말할게요.|창가에서 박수 치는 시늉을 했더니 큰북이 끝까지 안 틀렸어요!`,
+ `Who loses the beat first?|The bass drum! Always one beat ahead on the way here.
+ Do you rehearse right outside?|Yes. Our drum goes boom… then silence at your door.
+ Work a bow into that pause?|We could all take off our hats!|We took our hats off in the pause and the children copied us!
+ I’ll clap the beat from the window.|I’ll tell the band to look this way.|We practiced with a clapping cue by the window. The drum never missed a beat!`,
+ `Кто первым теряет ритм?|Большой барабан! По пути сюда он всегда спешит.
+ Репетируете у нашей двери?|Да. Барабан делает бум… и тишина.
+ А если в паузу поклониться?|Все снимем шляпы!|В паузу мы сняли шляпы, а дети повторили за нами!
+ Отобью ритм у окна.|Скажу музыкантам смотреть сюда.|Под хлопки у окна барабан ни разу не сбился!`),
+
+ // 7–10 · seasonal guests
+ scene(
+ `멀리까지 마중 나왔나 봐요.|우체통 세 개를 지나왔대요. 발이 꽁꽁 얼었더라고요.
+ 친구분은 추운 줄도 몰랐겠어요.|제 손엔 장갑을 끼워 주고 정작 자기 발은 얼었더라고요.
+ 오늘은 따뜻한 차도 챙겨 가세요.|보온병 하나면 둘이 나눠 마시겠어요.|눈밭에 앉아서 마신 차가 얼마나 뜨거운지 둘 다 안경이 하얘졌어요.
+ 오늘은 먼저 마중 가 보세요.|마지막 우편물을 좀 일찍 돌려야겠어요.|서로 마중을 나와서 딱 가운데 우체통 앞에서 만났어요.`,
+ `Did your friend walk far?|Past three mailboxes. Those paws were frozen.
+ What a friend, out in this cold!|I got the mittens, but my friend had freezing paws.
+ Take some hot tea today.|One flask is enough for two.|We drank tea in the snow. Both our glasses steamed up.
+ Meet your friend halfway this time?|I’ll finish my round early.|We both set out and met at the middle mailbox.`,
+ `Ваш друг далеко шёл?|Мимо трёх ящиков. Лапы совсем замёрзли.
+ Вот это дружба в такой мороз!|Мне достались варежки, а у друга лапки замёрзли.
+ Возьмите горячего чаю.|Термоса хватит на двоих.|От чая на снегу у нас обоих запотели очки.
+ Может, пойти навстречу?|Разнесу почту пораньше.|Вышли навстречу друг другу и встретились у среднего ящика.`),
+ scene(
+ `어떤 꽃을 남겨 두셨어요?|줄기가 휘어진 노란 튤립이요. 어디에 둘까 고민이에요.
+ 가게에서 제일 마음에 드는 꽃이죠?|네. 고개를 갸웃한 튤립인데 아직 제 자리를 못 찾았어요.
+ 거울 앞은 어때요? 두 송이가 될 거예요.|둘이 서로 인사하는 것 같겠죠?|거울 속 튤립하고 진짜 튤립이 볼을 맞댔어요!
+ 아침에 눈뜨자마자 보이는 곳이요.|침대 머리맡에 빈 유리병이 하나 있어요.|눈을 떴는데 튤립이 절 내려다보고 있어서 웃음부터 났어요.`,
+ `Which flower did you keep?|A yellow tulip with a crooked stem. Where shall I put it?
+ Your favorite in the shop?|Yes, a tulip with a tilted head. It needs a home.
+ By a mirror. That makes two!|Like two flowers saying hello?|My tulip touched cheeks with the one in the mirror!
+ Where you’ll see it when you wake up.|There’s a jar by my bed.|I woke up to a tulip leaning over me and laughed out loud.`,
+ `Какой цветок вы оставили?|Жёлтый тюльпан с кривым стеблем. Куда его поставить?
+ Самый любимый в магазине?|Да, тюльпан склонил голову. Ему нужен дом.
+ У зеркала. Будет целых два!|Будто здороваются?|Мой тюльпан коснулся щекой двойника в зеркале!
+ Там, где вы его увидите утром.|У кровати есть пустая банка.|Проснулась, а надо мной склонился тюльпан. Сразу рассмеялась.`),
+ scene(
+ `네, 잠깐만 빌려주세요.|들리죠? 파도 끝에 작은 소리가 하나 더 나요.
+ 같이 들어 봐요. 이쪽으로 좀 더 가까이!|이렇게 나란히 들으니 파도 뒤에 뭔가 더 들려요.
+ 갈매기 웃음소리 같아요.|아, 그래서 자꾸 저도 웃음이 났군요.|진짜 갈매기한테 들려줬더니 고개만 쏙 내밀었어요.
+ 배가 돌아오는 뱃고동 아닐까요?|그럼 이 조개는 작은 항구네요.|조개를 귀에 댄 순간 배가 진짜 돌아왔어요!`,
+ `Yes, may I borrow it?|Hear that little sound at the end of each wave?
+ Let’s listen together. Come closer!|Side by side I hear something behind the waves.
+ A seagull laughing?|That’s why it makes me grin.|I held it out to a gull. It craned its neck to listen.
+ A ship sounding its horn on the way home?|Then this shell is a tiny harbor.|A ship came home just as I put the shell to my ear!`,
+ `Да, можно послушать?|Слышите звук после каждой волны?
+ Давайте вместе, поближе!|Так я слышу что-то ещё за волнами.
+ Похоже на смех чайки.|Вот почему я улыбаюсь.|Чайка вытянула шею, когда я дал ей послушать.
+ Может, гудок корабля?|Тогда ракушка — маленький порт.|Поднёс ракушку к уху, и в порт вернулся корабль!`),
+ scene(
+ `그 색에는 무슨 이름을 붙이실 거예요?|아직 못 정했어요. 갈색이라고만 하기엔 너무 맛있거든요.
+ 눈으로도 맛볼 수 있겠네요.|그렇죠? 물감 통에 쓸 이름이 필요해요.
+ ‘오후 네 시의 파이’ 어때요?|딱 출출해지는 시간의 빛이네요.|네 시가 되니 그림 속 나무들이 전부 파이처럼 보였어요.
+ ‘바삭한 가을’로 해요.|낙엽 밟는 소리도 들리는 색이군요.|바삭한 가을을 칠했더니 아이가 그림에 귀를 댔어요.`,
+ `What will you call the color?|I can’t just say brown. It looks too delicious.
+ A color you can taste!|Exactly. I need a name for the paint jar.
+ Four O’Clock Pie?|The light at snack time!|At four all the trees in my painting looked like pies.
+ Crisp Autumn.|A color that sounds like leaves underfoot.|A child put an ear to my painting of Crisp Autumn.`,
+ `Как назовёте цвет?|Просто коричневый? Слишком вкусный для этого.
+ Цвет, который можно попробовать!|Да! Нужно имя для баночки.
+ Пирог в четыре часа?|Свет в час полдника!|В четыре все деревья на картине стали похожи на пироги.
+ Хрустящая осень.|Слышно шелест листьев.|Ребёнок приложил ухо к моей картине «Хрустящая осень».`),
+ // 11–26 · visiting bakers, in FRIENDS order
+ scene(
+ `보리야, 나도 들려줘!|라라라, 라라… 마지막 한 음을 못 정했어.
+ 무슨 노래였어?|그 자리에서 만든 거야! 끝을 어떻게 맺지?
+ 마지막에 손뼉을 한 번 쳐 봐.|라라라, 짝! 손님도 따라 할 수 있겠다.|오늘은 첫 손님이 나보다 먼저 짝! 했어.
+ 오븐 소리처럼 ‘딩’은 어때?|라라라, 딩! 벌써 빵 냄새가 나.|노래 끝에 진짜 오븐이 딩 하고 울려서 깜짝 놀랐어!`,
+ `Play it for me, Barley!|La la la… I’m missing the last note.
+ What tune was it?|I made it up! How should it end?
+ Finish with a clap.|La la, clap! Guests could join in.|The first guest clapped before I did today!
+ A little oven ding?|La la, ding! I can smell bread already.|The real oven chimed right on my last note!`,
+ `Напой мне!|Ля-ля… Не хватает последней ноты.
+ Что за песня?|Моя! Как её закончить?
+ Хлопком в ладоши.|Ля-ля, хлоп! Гости подхватят.|Первый гость хлопнул раньше меня!
+ Звонком печи?|Ля-ля, дзинь! Уже пахнет хлебом.|Настоящая печь зазвенела на последней ноте!`),
+ scene(
+ `그만큼 포근했나 봐.|응. 꿈에 아주 푹신한 구름이 나왔어.
+ 무슨 꿈을 꿨어?|구름 위였는데 깨 보니 베개만 남았어.
+ 구름에 이름을 붙여 주자.|뭉실이라고 부르면 다시 올까?|뭉실이가 또 왔어. 이번엔 둘이 누워도 될 만큼 컸어.
+ 꿈을 베개 밑에 적어 둬.|잠깐, 연필부터 찾아야지.|베개 밑에 그린 구름이 아침엔 빵처럼 눌려 있었어.`,
+ `That cozy, huh?|Yes. I dreamed of a fluffy cloud.
+ What did you dream about?|A cloud. When I woke up only my pillow was left.
+ Let’s name the cloud.|Will Puff come back if I call it?|Puff came back big enough for both of us.
+ Leave a sketch under your pillow.|Now where’s my pencil?|The cloud under my pillow was flat as a pancake by morning.`,
+ `Так уютно было?|Да. Снилось мягкое облако.
+ Что снилось?|Облако. Просыпаюсь — одна подушка.
+ Дадим облаку имя.|Может, Пушок вернётся?|Пушок вернулся. На нём теперь хватит места двоим.
+ Нарисуй сон и спрячь под подушку.|Где мой карандаш?|К утру облако под подушкой расплющилось в блин.`),
+ scene(
+ `여섯 알을 어떻게 맞췄어?|종이에 동그라미를 그려서 하나씩 대 봤어. 이제 배치만 남았어.
+ 루비라면 간격까지 맞췄겠지?|맞아. 근데 줄 말고 다른 모양도 해 보고 싶어.
+ 시계처럼 둥글게 놓아 봐.|두 시간마다 딸기 한 알이네!|딸기 시계를 만들었더니 다들 두 시부터 먹겠대.
+ 꽃잎 다섯 장에 가운데 한 알은?|한 알도 안 남아. 딱 맞아!|딸기꽃을 보고 벌이 진짜 날아왔어.`,
+ `How did you match all six?|A paper circle as a guide. Now to arrange them.
+ Even the spacing is perfect, right?|Yes, but I’d like a new shape.
+ A circle like a clock?|One berry every two hours!|Everyone wanted to start eating my clock at two.
+ Five petals and one in the middle?|Exactly six. Perfect!|A real bee visited my berry flower.`,
+ `Как удалось подобрать все шесть?|По кружку на бумаге. Теперь их надо разложить.
+ Даже промежутки одинаковые?|Да, но хочется новой формы.
+ Кругом, как часы?|По ягоде на два часа!|Все хотят начать есть мои часы с двух.
+ Пять лепестков и серединка?|Ровно шесть!|К цветку из ягод прилетела настоящая пчела.`),
+ scene(
+ `설마 소리만 듣고?|바삭 하는 소리면 충분하지. 시험해 볼래?
+ 그 자신감, 한 번 볼까?|좋아! 어떻게 시험해 볼까?
+ 등 돌리고 소리만 들어 봐.|귀가 제일 자신 있지!|딱 한 겹 틀렸어. 내 배에서 소리가 나서 말이야.
+ 손끝으로 결을 따라가 봐.|부스러기 하나 안 떨어뜨릴게.|결을 따라가니 손끝에 버터 향이 종일 남았어.`,
+ `Just by sound?|One crunch is enough. Test me?
+ Care to prove it?|Gladly! What’s my test?
+ Turn around and listen.|My ears never fail!|Off by one layer. My stomach growled.
+ Trace the layers with a fingertip.|I won’t lose a crumb.|My fingertips smelled of butter all day.`,
+ `Только по звуку?|Хватит одного хруста. Проверишь?
+ Докажешь?|Конечно! Как проверим?
+ Отвернись и слушай.|Слух не подведёт!|Ошибка в один слой. В животе заурчало.
+ Проведи пальцем по слоям.|Не потеряю ни крошки.|Пальцы весь день пахли маслом.`),
+ scene(
+ `도넛 구멍까지 간식이 됐네!|한 줌이나 나왔어. 누구랑 먹을까?
+ 몇 개나 나왔어?|작은 봉투가 가득 찼어. 혼자 먹기엔 많아.
+ 옆집 친구랑 나눠 봐.|담장 너머로 불러 봐야지.|옆집에서 우유를 가져와서 둘이 배부르게 먹었어.
+ 일찍 나온 동료들 몫으로 남겨 둬.|내일 아침 깜짝 선물이 되겠다.|동료들이 빈 봉투에 고맙다고 한 줄씩 적어 놨어.`,
+ `Even the holes became treats!|A whole handful. Who should I share with?
+ How many did you make?|A bag full. Too many for one.
+ Your neighbor?|I’ll call over the fence.|My neighbor brought milk. We had a feast.
+ Save them for the early shift.|A morning surprise!|Everyone wrote a thank-you on the empty bag.`,
+ `Даже дырочки стали угощением!|Целая горсть. С кем поделиться?
+ Сколько получилось?|Полный пакет. Одному не съесть.
+ С соседом?|Позову через забор.|Сосед принёс молоко. Получился пир!
+ Оставь для утренней смены.|Утренний сюрприз!|Все написали по строчке благодарности на пустом пакете.`),
+ scene(
+ `좋아, 화덕은 네가 맡아 줘.|맡겨 줘! 이번엔 뭘 연습할까?
+ 그 열정이면 한 판 더 굽겠는걸?|두 판도 좋아! 뭘 더 연습해 볼까?
+ 껍질이 갈라지는 소리를 들어 보자.|오늘은 화덕 앞에서 조용히 기다려 볼게.|첫 소리는 아주 작았어. 장작보다도 작게 톡!
+ 같은 색으로 골고루 구워 보자.|불길이 센 쪽부터 잘 볼게.|팬을 돌려 보니 한 판이 다 노을빛이 됐어.`,
+ `Yes, you mind the fire.|Leave it to me! What should we practice?
+ Still fired up for another batch?|Even two! What should we practice?
+ Listen for the first crackle.|I’ll wait quietly at the hearth.|The first pop was softer than the firewood!
+ Try for an even color.|I’ll watch the hot side.|A turn of the pan and the whole batch glowed like sunset.`,
+ `Да, следи за огнём.|Доверься мне! Что отработаем?
+ Ещё есть пыл на одну партию?|Даже на две! Что отработаем?
+ Послушаем первый треск корочки.|Буду ждать у печи тихо.|Первый щелчок был тише треска дров!
+ Попробуем ровно подрумянить.|Присмотрю за жаркой стороной.|Поворот противня — и вся партия цвета заката.`),
+ scene(
+ `매듭은 왜 이겼을까?|홈 때문인지 물기 때문인지 궁금해.
+ 다음 실험도 생각해 뒀어?|응. 홈과 물기 중에 뭘 먼저 볼까?
+ 홈이 얕은 것도 세어 봐.|돋보기를 꺼내야겠네.|얕은 홈에도 딱 세 알이 숨어 있었어!
+ 물기를 다르게 해 보자.|붓에 묻힌 물부터 재 볼게.|붓 한 번 차이가 소금 다섯 알이었어. 기록해 뒀지.`,
+ `Why did the knot win?|The grooves or the moisture, I wonder.
+ Another test in mind?|Yes. Grooves or moisture first?
+ Count the shallow grooves too.|Time for my magnifier.|Three crystals hid in a shallow groove!
+ Vary the moisture.|I’ll measure the water on my brush.|One brushstroke meant five more crystals. I took notes.`,
+ `Почему победил узелок?|Дело в складках или во влаге?
+ Уже есть новый опыт?|Да. Сначала складки или влага?
+ Посчитай и в мелких складках.|Пора достать лупу.|Даже в мелкой складке прятались три крупинки!
+ Измени влажность.|Измерю воду на кисточке.|Один мазок дал пять лишних крупинок. Всё записано.`),
+ scene(
+ `혹시 눈이 마주쳤어?|하나랑 딱 마주쳤어. 뭔가 말하려는 얼굴이야.
+ 제일 장난스러운 건 누구야?|맨 앞에 있는 애! 입만 그리면 말할 것 같아.
+ 윙크하는 얼굴로 그려 봐.|그럼 내 비밀 친구로 정할래.|윙크한 애가 사진 찍을 때 제일 인기였어!
+ 입을 동그랗게 그려 보자.|노래하는 컵케이크가 되겠다!|동그란 입을 다 그려 놓으니 합창단 같았어.`,
+ `Did you lock eyes?|With one! It wants to talk.
+ Which one is cheekiest?|The front one! It just needs a mouth.
+ Give it a wink.|It’ll be my secret pal.|The winking one got the most photos!
+ Draw a round mouth.|A singing cupcake!|All those round mouths made a choir.`,
+ `Встретились взглядами?|С одним! Он будто хочет говорить.
+ Кто самый озорной?|Первый! Не хватает только рта.
+ Пусть подмигнёт.|Будет моим тайным другом.|Подмигивающего фотографировали чаще всех!
+ Нарисуй круглый рот.|Поющий кекс!|Получился целый хор круглых ртов.`),
+
+ scene(
+ `할머니가 반가워하시겠다.|할머니 집에 파이 접시가 하나뿐이라 어떻게 나눌지 고민이야.
+ 두 분이 어디서 드실 거야?|할머니 댁에서. 그런데 접시가 하나뿐이야.
+ 작은 파이 두 개로 나눠 구워 봐.|손에 하나씩 들고 마당에 나갈 수 있겠다.|작은 파이를 들고 할머니랑 마당을 세 바퀴나 돌았어.
+ 한 접시에 포크 두 개면 충분해.|그러네. 더 가까이 앉을 수 있겠어.|가운데서 포크가 딱 마주쳐서 할머니가 먼저 웃으셨어.`,
+ `She’ll be thrilled.|But she only has one pie plate. How can we share?
+ Where will you eat?|At her place. She only has one plate.
+ Bake two little hand pies.|We can take them into the yard.|We walked three laps of the garden with our little pies.
+ One plate and two forks.|Then we can sit even closer.|Our forks met in the middle. She laughed first.`,
+ `Она обрадуется.|У неё одна тарелка. Как поделить пирог?
+ Где будете есть?|У неё дома. Но тарелка одна.
+ Испеки два маленьких пирожка.|С ними можно выйти во двор.|С пирожками мы трижды обошли сад.
+ Одна тарелка и две вилки.|Сядем поближе.|Вилки встретились посередине. Бабушка засмеялась первой.`),
+ scene(
+ `언덕 너머에는 뭐가 보여?|갈림길이 있어. 왼쪽은 숲, 오른쪽은 냇가야.
+ 목적지는 정했어?|숲과 냇가 사이에서 아직 고민 중이야.
+ 숲속에서 새소리를 따라가 봐.|큰 나무 아래서 베이글을 먹어야지.|새소리를 따라갔더니 숲 한가운데 빈 그네가 있었어.
+ 냇가에서 발을 식히면 좋겠다.|수건도 챙길게!|발을 담그자마자 피라미가 모여들어서 간질간질했어.`,
+ `What’s over the hill?|A fork. Woods on the left, stream on the right.
+ Picked a destination?|Still torn between the woods and the stream.
+ Follow birdsong in the woods.|I’ll eat under a big tree.|The birds led me to an empty swing in the woods.
+ Cool your feet in the stream.|I’ll pack a towel!|Minnows gathered around my toes. It tickled!`,
+ `Что за холмом?|Развилка. Слева лес, справа ручей.
+ Куда пойдёшь?|Выбираю между лесом и ручьём.
+ Иди за пением птиц в лес.|Поем под большим деревом.|Птицы привели меня к пустым качелям в лесу.
+ Охлади ноги в ручье.|Возьму полотенце!|Мальки защекотали мне пальцы!`),
+ scene(
+ `꽃은 따지 말고 같이 보러 갈까?|좋아. 꽃이 그대로 있을 때 어떻게 기억해 둘까?
+ 활짝 피었을 때 모습이 궁금해.|그치? 시들기 전에 모습을 남기고 싶어.
+ 꽃잎을 하나씩 그려 보자.|흰색 연필을 가져올게.|파란 종이에 흰 꽃을 그렸더니 밤하늘의 별 같았어.
+ 매일 같은 자리에서 사진을 찍자.|첫 장은 오늘부터야.|사진을 넘겨 보니 꽃 가운데에 초록 딸기가 생겼어!`,
+ `Let’s see it on the plant?|Yes. How can we remember it as it is?
+ I wonder what it looks like in full bloom.|I’d love to keep the memory before it fades.
+ Draw it petal by petal.|I’ll bring a white pencil.|A white flower on blue paper looked like a star.
+ A photo from the same spot each day?|Starting today.|Flipping through the photos I spotted a green berry!`,
+ `Посмотрим на цветок прямо на кусте?|Да! Как сохранить его таким?
+ Как он выглядит в полном цвету?|Хочется запомнить его, пока не увял.
+ Нарисуем по лепестку.|Принесу белый карандаш.|Белый цветок на синей бумаге похож на звезду.
+ Каждый день фото с одной точки?|Начну сегодня.|На снимках уже видна зелёная ягодка!`),
+ scene(
+ `네 번째엔 뭐가 달랐어?|직전에 포기하려다가 조금 더 기다려 봤어.
+ 포기하지 않은 비결이 뭐야?|한 번만 더, 딱 오 분만 더 기다리자고 했지.
+ 그 오 분을 모래시계에 담아 두자.|모래가 떨어지는 동안은 손대지 않을래.|모래가 다 떨어지는 순간 반죽이 살짝 고개를 들었어!
+ 기다릴 때마다 노래 한 곡은 어때?|길고 긴 노래를 골라야겠네.|노래를 두 번 부르니까 빵이 뚜껑에 닿을 만큼 컸어.`,
+ `What changed on the fourth try?|I nearly gave up, then waited a little longer.
+ How did you keep going?|Just five more minutes, I told myself.
+ Try a five-minute sand timer.|Hands off while the sand falls.|The dough poked its head up as the last grain fell!
+ Sing a song while you wait?|I’ll need a long one.|Two songs and my loaf almost touched the lid.`,
+ `Что изменилось в четвёртый раз?|Ещё немного терпения, и получилось.
+ Как хватило сил?|Просто ещё пять минут, вот и всё.
+ Заведи песочные часы на пять минут.|Пока сыплется песок, тесто не трогаю.|С последней песчинкой тесто подняло голову!
+ Спой песню, пока ждёшь.|Выберу длинную.|Две песни, и хлеб почти достал до крышки.`),
+ scene(
+ `가운데 반짝이는 조각이지?|맞아. 쉿, 이 별은 돌아갈 길을 잃었어.
+ 가장자리의 조그만 조각?|거긴 달빛이야. 가운데 별 하나가 길을 잃었지.
+ 창가에 놓으면 길을 찾을까?|밤에 창문을 조금 열어 둘게.|아침엔 쿠키에 별 모양 구멍만 남았어. 무사히 돌아갔나 봐.
+ 별자리를 그려서 지도를 주자.|첫 점은 네가 찍어 줄래?|그 지도를 따라가니 작은 별들이 모인 부엌이 나왔어.`,
+ `The spark in the middle?|Yes. Shh, that star lost its way.
+ The little piece on the edge?|That’s moonlight. The lost star is in the middle.
+ Leave it by the window?|I’ll open it a crack tonight.|Only a star-shaped hole was left. It found its way home.
+ Draw a constellation for a map.|Will you mark the first dot?|The map led to a kitchen full of little stars.`,
+ `Искорка в середине?|Да. Тсс, звезда заблудилась.
+ Кусочек с краю?|Там лунный свет. Заблудилась звезда в середине.
+ Оставим её у окна?|Приоткрою его на ночь.|Осталась только дырочка в форме звезды. Она вернулась домой.
+ Нарисуем карту из созвездий.|Поставишь первую точку?|Карта привела на кухню, полную звёздочек.`),
+ scene(
+ `허니 몫도 남았어?|내 몫은 친구랑 반씩 먹었어. 빈 상자만 남았네.
+ 다들 좋아했겠다!|빈 상자에 고맙다는 글씨가 가득해. 버리긴 아까워.
+ 뚜껑을 잘라서 액자에 넣을까?|부엌 벽에 걸어 두고 싶어.|아침마다 액자 속 이름을 하나씩 읽으며 빵을 구워.
+ 다음 모임 초대장으로 쓰자.|안쪽에 약속 장소를 그려야지.|상자 초대장을 돌렸더니 이번엔 다들 간식을 들고 왔어.`,
+ `Was there any left for you?|I shared mine. Now there’s an empty box.
+ They must’ve loved it!|The box is covered in thank-you notes. I can’t throw it away.
+ Frame the lid?|I’ll hang it in my kitchen.|I read a name in the frame each morning as I bake.
+ Use it as an invitation.|I’ll draw the meeting spot inside.|Everyone came to the box party with snacks this time.`,
+ `А тебе хватило?|Свою часть делили на двоих. Осталась пустая коробка.
+ Все обрадовались?|На коробке столько слов благодарности. Жалко выбрасывать.
+ Крышку в рамку?|Повешу на кухне.|Каждое утро за выпечкой читаю одно имя в рамке.
+ Сделай из неё приглашение.|Нарисую место встречи внутри.|На приглашение в коробке все пришли с угощениями.`),
+ scene(
+ `회의보다 쿠키가 먼저인가요, 폐하?|오늘만은 그렇소. 사실 회의장에도 한 접시 들이고 싶소.
+ 신하들도 쿠키를 좋아하나요?|흠, 다들 내 접시만 보더군. 이번엔 같이 나누고 싶소.
+ 첫 접시는 신하들에게 양보하시죠.|오늘은 내가 직접 돌리겠소.|제일 조용한 신하가 쿠키를 받고 처음으로 의견을 냈다오.
+ 회의 탁자 가운데에 놓는 건 어떨까요?|누구든 손이 닿게 원탁을 써야겠군.|원탁에 둘러앉으니 회의가 짧아졌소. 부스러기는 늘었지만!`,
+ `Cookies before council, Your Majesty?|Today, yes. I’d like to bring a plate to the council too.
+ Do your ministers like cookies?|They do stare at my plate. I should share.
+ Offer them the first plate.|I shall serve it myself.|The quietest minister took a cookie and spoke up for the first time.
+ Put a plate in the center?|A round table, so all can reach.|Our round table made meetings shorter. More crumbs, though!`,
+ `Печенье важнее совета, Ваше Величество?|Сегодня да. Хочу угостить и совет.
+ Ваши министры любят печенье?|Смотрят на мою тарелку. Пора делиться.
+ Первую тарелку отдайте им.|Сам разнесу угощение.|Самый тихий министр взял печенье и впервые высказался.
+ Поставьте блюдо в центр стола.|Нужен круглый стол, чтобы все дотянулись.|За круглым столом заседания короче. А крошек больше!`),
+ scene(
+ `금테에 어떤 차가 어울려요?|오늘은 두 가지를 두고 망설이는 중이에요.
+ 잔을 먼저 고르시는군요.|네, 이제 향을 고를 차례예요. 같이 골라 주시겠어요?
+ 구수한 보리차는 어때요?|잔 안팎이 온통 금빛이 되겠군요.|보리차와 금테 사이에 작은 해가 뜬 것 같았어요.
+ 향긋한 얼그레이를 골라요.|찻잔에서 작은 정원이 열리겠어요.|얼그레이 향에 이끌려 옆자리 손님과 한참 이야기했어요.`,
+ `What tea suits a gold rim?|I’m torn between two today.
+ You pick the cup first?|Yes. Now for the aroma. Help me choose?
+ Toasted barley tea?|Gold inside and out.|A tiny sun rose between the barley tea and the gold rim.
+ Fragrant Earl Grey.|A little garden in a cup.|The aroma of Earl Grey sparked a long chat with my neighbor.`,
+ `Какой чай подходит к золотому ободку?|Выбираю из двух сортов.
+ Сначала выбираете чашку?|Да. Осталось выбрать аромат. Поможете?
+ Ячменный чай?|Золото внутри и снаружи.|Между чаем и ободком взошло маленькое солнце.
+ Ароматный эрл грей.|Целый сад в чашке.|Из-за аромата бергамота мы разговорились с соседом.`),
+
+ // 27–33 · Tori's seven mornings. Use the actual letter and the same request as the kitchen.
+ scene(
+ `가벼운 빵이 좋겠네요. 언니는 바로 주무세요?|네. 늘 조용히 들어와서 물 한 모금만 마시고 자요.
+ 같이 드실 빵으로 할까요? 토리도 피곤하겠어요.|사실 눈이 자꾸 감겨요. 그래도 이번엔 빈속으로 재우고 싶지 않아요.
+ 깨우지 않게 식탁에 쪽지를 두면 어때요?|‘여기 네 아침이 있어.’ 어릴 때 언니가 제게 써 주던 말이에요.|언니가 그 쪽지를 앞치마 주머니에 넣고 출근했어요.
+ 토리도 옆에 앉아 한 입 같이 먹어요.|졸려도 둘이 마주 보면 웃음이 날 것 같아요.|언니가 제 꾸벅거리는 얼굴을 흉내 내서 둘이 한참 웃었어요.`,
+ `Let’s find something light. Does she go straight to bed?|Yes. She slips in, takes a sip of water and falls asleep.
+ Something to share? You must be tired too.|My eyes keep closing. I just want her to eat before she sleeps.
+ Leave a note at the table so she can rest.|“Your breakfast is here.” She used to write that for me.|She went to work with my little note in her apron pocket.
+ Sit beside her and share a bite.|Even half asleep, we’ll smile at each other.|She copied my sleepy nod. We both laughed for ages.`,
+ `Подберём что-то лёгкое. Она сразу ложится спать?|Да. Тихо заходит, пьёт глоток воды и засыпает.
+ Выберем на двоих? Ты тоже устала?|Глаза слипаются. Только бы она поела перед сном.
+ Оставь записку на столе, не буди её.|«Твой завтрак здесь». Раньше она писала мне так же.|Она унесла записку на работу в кармане фартука.
+ Сядь рядом и поешь вместе с ней.|Даже сонные мы улыбнёмся друг другу.|Сестра показала, как я клюю носом. Мы долго смеялись.`),
+ scene(
+ `가방에 자리가 얼마나 남았어요?|제 손바닥만 해요. 서류 옆이 딱 그만큼 비었어요.
+ 언니가 어디서 드실 간식이에요?|기차 안에서요. 한 손으로 꺼내기 쉬우면 좋겠어요.
+ 봉투 끝을 작게 접어 손잡이를 만들어요.|장갑을 끼고도 잡을 수 있겠네요!|언니가 그 손잡이를 보고 동료들 도시락도 똑같이 접어 줬대요.
+ 주머니처럼 얇게 싸 볼까요?|가방 옆 칸에 쏙 들어가겠어요.|얇은 봉투가 쏙 들어가서 언니 가방에 제 그림도 넣을 자리가 났어요.`,
+ `How much room is left?|About a paw’s width beside her papers.
+ Where will she eat it?|On the train. Something easy to take out with one hand.
+ Fold a handle into the top of the bag?|She can hold it even in mittens!|She copied that handle for everyone’s lunch bags.
+ Let’s make a slim little pocket.|That fits in the side pouch!|The pocket left room for my drawing in her bag.`,
+ `Сколько места в сумке?|С ладошку, рядом с бумагами.
+ Где она будет есть?|В поезде. Удобно доставать одной рукой.
+ Сложим край пакета в ручку?|Даже в варежках можно взять!|Сестра сделала такие ручки на пакетах всех коллег.
+ Сделаем плоский кармашек?|Войдёт в боковое отделение!|С кармашком осталось место даже для моего рисунка.`),
+ scene(
+ `무슨 색 꽃을 그리셨대요?|하얀 꽃잎에 한가운데가 노란 꽃이요.
+ 토리는 어떤 향이 떠올라요?|봄마다 언니랑 걷던 길이 떠올라요. 꽃이 하얗게 피던 길이요.
+ 포근한 버터 향이면 어울리겠어요.|볕이 든 길처럼 따뜻하겠네요.|언니가 버터 냄새를 맡고 저랑 같은 길을 떠올렸대요.
+ 산뜻한 과일 향은 어때요?|길 끝 과일 가게가 생각나요!|언니가 과일 가게 아저씨까지 그림에 그려 줬어요.`,
+ `What color was the flower?|White petals with a yellow center.
+ What scent comes to mind?|Our spring walks along a path lined with white flowers.
+ Soft butter would suit it.|Warm like that sunny path.|The scent of butter reminded her of the very same path.
+ How about fresh fruit?|There was a fruit stand at the end!|She even drew the man from the fruit stand.`,
+ `Какого цвета цветок?|Белые лепестки и жёлтая серединка.
+ Какой запах тебе вспоминается?|Весенние прогулки по дорожке в белых цветах.
+ Нежный запах масла?|Тёплый, как та дорожка на солнце.|Масло напомнило сестре ту же дорожку.
+ А свежие фрукты?|В конце дорожки была фруктовая лавка!|Она даже нарисовала продавца фруктов.`),
+ scene(
+ `혹시 빵을 함께 나눴던 분일까요?|언니도 그럴지 모른대요. 봉투엔 이름이 없어요.
+ 봉투가 어디에 놓여 있었죠?|문턱 바로 옆이요. 누가 조심히 내려놓은 것 같아요.
+ 같은 자리에 고맙다는 쪽지를 남겨요.|저도 이름은 비워 둘래요.|쪽지가 반듯하게 접혀 문틈에 꽂혀 있었어요.
+ 언니와 함께 봉투를 더 살펴봐요.|둘이 보면 놓친 게 보일지도 몰라요.|언니가 봉투에서 새벽 공기 냄새가 난대요. 그래서 일찍 일어났어요.`,
+ `Someone she shared bread with?|Maybe. There’s no name on the bag.
+ Where exactly was it?|Beside the threshold. Someone put it down very carefully.
+ Leave a thank-you note there.|I’ll leave my name off too.|The note came back neatly folded under our door.
+ Look at it with your sister.|Two pairs of eyes might see more.|She said it smelled like dawn. That’s why we got up early.`,
+ `Может, она делилась с кем-то хлебом?|Возможно. На пакете нет имени.
+ Где он лежал?|У самого порога. Его положили очень бережно.
+ Оставьте там записку со словами благодарности.|Тоже без подписи.|Записка вернулась под дверь, аккуратно сложенная.
+ Рассмотрите пакет вместе с сестрой.|Вдвоём заметим больше.|Сестра сказала, что пакет пахнет рассветом. Поэтому мы встали рано.`),
+ scene(
+ `새벽까지 안 졸고 기다릴 수 있겠어요?|언니랑 번갈아 보초 서기로 했어요.
+ 두 분이 어디서 기다릴 거예요?|문 옆 작은 창가에서요. 낯선 분이 놀라실까 봐요.
+ 인기척이 나면 살짝 손을 흔들어요.|유리창 김부터 닦아 놔야겠어요.|제가 유리창 너머로 손을 흔드니 그분도 웃으며 손을 드셨어요.
+ 문 옆에 따뜻한 물을 한 잔 놓아 볼까요?|추운 새벽엔 그게 제일 반갑겠어요.|빈 잔이 두 손으로 감싼 것처럼 따뜻했어요.`,
+ `Can you stay awake until dawn?|We’re taking turns keeping watch.
+ Where will you wait?|By the little window. We don’t want to startle anyone.
+ Give a little wave when you hear them.|I’ll clear the fog off the glass.|I waved through the glass and got a smile and a wave back.
+ Leave a warm drink by the door?|That would be lovely on a cold morning.|The empty cup was still warm from two hands around it.`,
+ `Как не уснуть до утра?|Будем дежурить по очереди.
+ Где будете ждать?|У окошка. Не хочется никого напугать.
+ Тихонько помашите рукой.|Сначала протру стекло.|Я помахала через стекло. Мне улыбнулись и помахали в ответ.
+ Оставьте тёплую воду у двери?|В холодное утро это так приятно.|Пустая кружка хранила тепло ладоней.`),
+ scene(
+ `언니의 첫 쉬는 날이군요!|네. 둘만의 식탁을 차려 주고 싶어요.
+ 둘이서 아침 먹는 게 얼마 만이에요?|계절이 한 번 바뀌었어요. 식탁을 예쁘게 꾸미고 싶어요.
+ 서로 좋아하는 컵을 골라 줄까요?|언니는 손잡이가 큰 컵을 좋아해요.|언니도 제 컵을 골라 놨어요. 손잡이에 토끼 귀가 달린 거요!
+ 식탁에 둘만의 이름표를 놓아요.|언니 이름 밑에는 ‘오늘은 쉬는 사람’이라고 쓸래요.|언니가 제 이름표엔 ‘오늘의 초대장 주인’이라고 써 줬어요.`,
+ `Her first day off in ages!|Yes. I want to set a table for two.
+ How long since you had breakfast together?|A whole season. I want to make our table special.
+ Pick each other’s favorite mugs?|She likes a great big handle.|She picked my mug too. The one with bunny ears!
+ Make little place cards.|Hers will say “Off duty today.”|She wrote “Our host” under my name.`,
+ `Наконец-то выходной!|Да. Хочу накрыть стол на двоих.
+ Давно вы завтракали вместе?|Целый сезон назад. Хочу украсить стол.
+ Выберите друг другу любимые кружки.|Она любит большие ручки.|И она выбрала мою кружку. С ушками!
+ Сделайте карточки с именами.|Напишу ей «Сегодня отдыхает».|Она написала под моим именем «Хозяйка праздника».`),
+ scene(
+ `드디어 두 분이 같이 오셨네요!|언니가 아까부터 인사 연습만 해요. 저보다 더 떨리나 봐요.
+ 언니도 어서 오세요. 토리한테 얘기 많이 들었어요.|언니가 얼굴을 가리네요. 이런 모습은 처음 봐요.
+ 첫 조각은 서로에게 건네 볼까요?|언니랑 동시에 손을 내밀었어요. 꼭 거울 같아요.|이젠 아침마다 첫 조각을 바꾸는 게 우리 인사가 됐어요.
+ 오늘 날짜를 봉투에 적어 두세요.|둘이 같이 온 날을 잊지 않게요. 펜 좀 빌려주세요!|그 봉투가 우리 집 달력 첫 장이 됐어요.`,
+ `You made it here together!|She’s been practicing her hello. She’s even more nervous than me.
+ Welcome! Tori has told me so much about you.|She’s hiding her face. I’ve never seen her blush like that.
+ Give each other the first piece?|We both reached out at once. Like a mirror!|Swapping first bites is our new morning hello.
+ Write today’s date on your bag.|So we’ll remember coming together. May I borrow a pen?|That bag became the first page of our calendar.`,
+ `Наконец-то вы вместе!|Она репетирует приветствие. Волнуется больше меня.
+ Добро пожаловать! Тори столько о вас рассказывала.|Сестра прячет лицо. Впервые вижу её такой смущённой.
+ Подарите друг другу первый кусочек.|Мы одновременно протянули руки. Как в зеркале!|Теперь обмен кусочками заменяет нам утреннее приветствие.
+ Напишите на пакете дату.|На память о нашем утре. Можно ручку?|Пакет стал первой страницей нашего календаря.`),
+
+ // Short side stories for visits between a character's own chapters.
+ scene(
+ `식빵 굽는 냄새랑 닮은 추억인가요?|학교 끝나고 지나던 골목이 생각났어요. 거기에 조그만 빵집이 있었죠.
+ 눈을 감으면 뭐가 제일 먼저 보여요?|학교 앞 빵집 창문이요. 늘 손자국이 가득했어요.
+ 그 길에 다시 가 보면 어때요?|학교 끝날 무렵에 한번 가 볼래요.|그 골목 빵집은 이제 꽃집이에요. 창문엔 여전히 작은 손자국이 가득해요.
+ 기억나는 대로 그려 볼까요?|연필 좀 빌려주세요. 창문부터 그릴게요.|그림을 친구에게 보여 줬더니 빵집 옆 고양이를 그려 넣었어요.`,
+ `Does it remind you of fresh loaves?|Of the lane after school. It had a tiny bakery.
+ What do you see when you close your eyes?|The bakery window by my school. Always covered in little handprints.
+ Why not revisit that street?|I’ll go when school lets out.|The bakery is a florist now. The window still has tiny handprints.
+ Want to sketch it from memory?|May I borrow a pencil? Window first.|My friend added the cat next door to my drawing.`,
+ `Пахнет свежим хлебом из детства?|Вспоминаю дорогу из школы мимо маленькой пекарни.
+ Что видно, если закрыть глаза?|Окно пекарни у школы. На нём вечно были отпечатки ладошек.
+ Загляните туда снова.|Зайду после уроков.|Теперь там цветочный магазин. На окне всё те же ладошки.
+ Нарисуем по памяти?|Можно карандаш? Начну с окна.|В рисунке появился соседский кот. Это друг его добавил.`),
+ scene(
+ `혹시 종을 달고 다니는 고양이요?|맞아요! 골목 끝에서 기다리다가 두 걸음 앞서 걸어요.
+ 매일 여기까지 따라와요?|제가 따라가는 걸지도 몰라요. 자꾸 뒤돌아보거든요.
+ 다음엔 고양이가 가는 쪽으로 가 봐요.|그 작은 발이 어디로 가는지 저도 궁금해요.|고양이가 데려간 곳엔 햇볕 좋은 빈 벤치가 있었어요.
+ 천천히 멈춰서 눈을 깜빡여 보세요.|먼저 눈인사를 해 볼게요.|가만히 눈을 감았다 뜨니까 고양이가 제 신발에 턱을 괴고 있었어요.`,
+ `The cat with the little bell?|Yes! It waits at the corner and walks two steps ahead.
+ Does it follow you every day?|Maybe I follow it. It keeps looking back.
+ Let it lead you next time.|I wonder where those paws go.|The cat led me to an empty bench in the sun.
+ Stop and blink slowly at it.|I’ll say hello with my eyes.|When I opened my eyes the cat had its chin on my shoe.`,
+ `Кот с колокольчиком?|Да! Ждёт у угла и идёт на два шага впереди.
+ Он каждый день ходит за вами?|Может, это я за ним. Он всё оглядывается.
+ Пусть в следующий раз он ведёт.|Интересно, куда идут эти лапки.|Кот привёл меня к пустой скамейке на солнце.
+ Остановитесь и медленно моргните.|Поздороваюсь глазами.|Открываю глаза, а кот положил голову мне на ботинок.`),
+ scene(
+ `편지 첫 줄이 제일 어렵죠.|맞아요. 오랜만에 연락하는 친구라 더 그래요.
+ 받는 분은 어떤 분이에요?|어릴 때부터 빵을 나눠 먹던 친구예요. 한참 소식이 뜸했어요.
+ 같이 먹던 빵 얘기로 시작해요.|‘기억나? 우리 맨날 반쪽씩 먹었잖아.’ 이렇게요?|답장이 왔어요. ‘네 반쪽은 아직도 남겨 두고 있어.’ 딱 한 줄이요.
+ 보고 싶었다고 솔직하게 적어 보세요.|그 한마디를 쓰려고 종이를 세 장이나 썼네요.|친구가 보고 싶다는 편지를 읽고 직접 찾아왔어요!`,
+ `Is the first line the hardest?|Yes. We haven’t spoken in years.
+ Who’s the letter for?|A childhood friend I shared bread with. We lost touch.
+ Start with that bread you shared.|“Remember how we always split it?” Like that?|One line came back. “I still save your half.”
+ Just say you missed your friend.|Three sheets of paper to write those words.|My friend read my letter and came here in person!`,
+ `Трудно начать письмо?|Да. Мы много лет не общались.
+ Кому оно?|Другу детства. Мы делили хлеб, а потом потеряли связь.
+ Начните с того хлеба.|«Помнишь, как мы делили всё пополам?» Так?|В ответ одна строчка. «Твоя половинка всё ещё ждёт тебя».
+ Напишите, что скучаете.|Три листа ушло на эти слова.|Друг прочёл письмо и сам приехал!`),
+ scene(
+ `누구 생일인가요?|제 생일이요. 올해는 조용히 보내고 싶어요.
+ 초는 몇 개 드릴까요?|하나만요. 올해는 저만 아는 생일 파티를 해 보려고요.
+ 촛불을 끄기 전에 소원을 빌어요.|혼자 비는 소원은 더 잘 들리겠죠?|소원을 빌자마자 전화가 왔어요. 딱 목소리를 듣고 싶던 사람이었어요.
+ 내년의 나에게 한 줄 남겨 볼까요?|오늘 빵 봉투에 적어 둘래요.|봉투에 한 줄 적고 나니 내년 생일이 벌써 기다려져요.`,
+ `Whose birthday is it?|Mine. I want a quiet one this year.
+ How many candles?|Just one. This year the party is a secret, even from my friends.
+ Make a wish before you blow it out.|Maybe it’ll be easier to hear in the quiet.|The phone rang just as I made my wish. The very voice I wanted to hear!
+ Write a line to next year’s you?|I’ll use today’s bread bag.|After writing that note I can’t wait for my next birthday.`,
+ `У кого день рождения?|У меня. В этом году хочется тишины.
+ Сколько свечей?|Одну. В этот раз праздник только для меня.
+ Загадайте желание перед тем, как задуть.|В тишине его лучше услышат?|Сразу зазвонил телефон. Тот самый голос, о котором была мечта!
+ Напишите себе строчку на будущий год.|Напишу на пакете от хлеба.|Теперь жду следующего дня рождения, чтобы прочитать записку.`)
+ ]
+ // A final question about the actual decision. The other option is to ask for news next time.
+ const closing=[
+  scene(`이름 옆에 하트도 하나요?|작게요. 너무 크면 언니가 부끄러워해요.
+ 마지막 한 입은 누구 차례일까요?|그건 둘이 가위바위보 해야죠!`,`A heart by her name too?|A tiny one. She gets shy.
+ Who gets the last bite?|We’ll play rock-paper-scissors!`,`Сердечко рядом с именем?|Маленькое. Она смущается.
+ Кому последний кусочек?|Решим игрой в камень, ножницы, бумагу!`),
+  scene(`버터 골목 입구에 표지판도 세울까요?|노란색 화살표 하나면 되겠어요!
+ 산책길에는 커피도 필수겠네요.|뚜껑 단단히 닫고요. 저번에 다 흘렸거든요.`,`A sign for Butter Lane?|One yellow arrow should do!
+ Coffee for the walk too?|With a tight lid. Last time I spilled it all.`,`Поставим указатель?|Хватит жёлтой стрелки!
+ Возьмёте кофе на прогулку?|С плотной крышкой. В прошлый раз всё пролил.`),
+  scene(`별을 몇 개 수놓으실 거예요?|길잡이별 하나면 충분하죠.
+ 항구에는 어떤 배가 있나요?|언젠가 타 보고 싶은 작은 돛단배요.`,`How many stars?|One guiding star will do.
+ What’s in the harbor?|A little sailboat I hope to sail someday.`,`Сколько будет звёзд?|Хватит одной путеводной.
+ Что стоит в гавани?|Парусник, на котором мечтаю отплыть.`),
+  scene(`점박이한테 제 안부도 전해요.|꽥꽥 두 번이면 알아들을까요?
+ 대장님께 자리 좀 나눠 달라고 해요.|가능하면 제 신발 둘 자리도요!`,`Give Dot my regards.|Will two quacks do?
+ Ask Captain to share the blanket.|At least enough room for my shoes!`,`Передайте Точке привет.|Крякнуть дважды?
+ Попросите Капитана подвинуться.|Хотя бы чтобы поставить ботинки!`),
+  scene(`저도 그 색을 볼 수 있을까요?|첫 칸은 이 빵집 몫으로 비워 둘게요.
+ 할머니 집에서는 뭘 구우셨나요?|손바닥만 한 파이요. 하나는 늘 제 거였죠.`,`Can I see that color sometime?|I’ll reserve the first square for this bakery.
+ What did Grandma bake?|Little hand pies. One was always mine.`,`Покажете мне этот цвет?|Первую клетку оставлю для вашей пекарни.
+ Что пекла бабушка?|Маленькие пироги. Один всегда для меня.`),
+  scene(`막내가 누구를 고를지 궁금하네요.|저도요. 요즘 자꾸 문 쪽을 보더라고요.
+ 건배사는 정하셨어요?|‘한 입도 함께!’ 어때요?`,`I wonder who he’ll pick.|Me too. He keeps looking toward the door.
+ What’s the toast?|“Every bite together!” How’s that?`,`Интересно, кого он выберет.|И мне. Он всё смотрит на дверь.
+ Что скажете перед тостом?|«Каждый кусочек вместе!» Как вам?`),
+  scene(`모자를 높이 들면 멀리서도 보이겠어요.|맨 뒷줄까지 보이게 쭉 뻗을게요!
+ 제가 박자를 놓치면요?|그땐 다 같이 쉬는 시간이죠!`,`Hold the hats high so we can see!|High enough for the very last row!
+ What if I miss a beat?|Then it’s break time for everyone!`,`Поднимите шляпы повыше!|Чтобы увидел последний ряд!
+ А если я собьюсь?|Значит, у всех перерыв!`),
+  scene(`찻잔은 두 개 챙기셨죠?|네, 제일 아끼는 건 친구한테 줄 거예요.
+ 중간에 만나면 바로 알아보겠죠?|빨간 목도리가 멀리서도 보여요.`,`Packed two cups?|Yes. My friend gets the nicest one.
+ Will you recognize each other?|That red scarf is easy to spot.`,`Чашек две?|Да. Самую красивую дам другу.
+ Узнаете друг друга?|Красный шарф издалека видно.`),
+  scene(`거울 속 꽃은 누구한테 줄까요?|그 꽃도 오늘은 저한테 줄래요.
+ 내일은 꽃이 먼저 인사하겠네요.|그럼 저도 웃으면서 답해야죠.`,`Who gets the flower in the mirror?|Today that one’s for me too.
+ The flower will say good morning first.|Then I’ll answer with a smile.`,`Кому цветок в зеркале?|Сегодня тоже мне.
+ Утром цветок поздоровается первым.|А я отвечу улыбкой.`),
+  scene(`갈매기가 무슨 생각을 했을까요?|아마 제가 바다에 귀를 대는 게 웃겼겠죠!
+ 그 항구의 첫 손님은 누구죠?|방금 조개를 들어 본 당신이죠.`,`What amused the gull?|Probably me listening to the sea in a shell!
+ Who’s the first guest in that harbor?|You. You just listened in.`,`Что рассмешило чайку?|Наверное, я с ракушкой у уха!
+ Кто первый гость порта?|Вы. Только что слушали море.`),
+  scene(`네 시에 꼭 그림을 보러 갈게요.|그때 따뜻한 차도 같이 해요.
+ 낙엽 소리도 그릴 수 있나요?|붓을 마른 채로 쓸어 보려고요.`,`I’ll come see it at four.|I’ll have tea ready.
+ Can you paint the sound of leaves?|I’ll try sweeping a dry brush.`,`Зайду посмотреть в четыре.|Приготовлю чай.
+ Как нарисовать шорох листьев?|Попробую сухой кистью.`),
+  scene(`짝! 이렇게 하면 돼?|응, 우리 벌써 합이 맞는데?
+ 내가 오븐 역할 해도 돼?|좋아, 내가 손을 들면 딩!`,`Clap! Like that?|Yes! We’re in sync already.
+ May I be the oven?|Yes. Ding when I raise my paw!`,`Хлоп! Вот так?|Да! Мы уже в такт.
+ Можно я буду печкой?|Да. Подниму лапку — дзинь!`),
+  scene(`뭉실이가 오면 나도 불러 줘.|쉿, 아주 조용히 부를게.
+ 무슨 색으로 그릴래?|잠이 솔솔 오는 연보라색.`,`Call me if Puff comes back.|Shh, I’ll whisper.
+ What color will you use?|Sleepy lilac.`,`Позови меня, если придёт Пушок.|Тсс, позову шёпотом.
+ Какой цвет выберешь?|Сонный сиреневый.`),
+  scene(`지금은 딸기 시계로 몇 시야?|딱 한 알 먹을 시간이야.
+ 가운데엔 제일 빨간 딸기를 놓을까?|응. 한가운데가 환해질 거야.`,`What time is it on the berry clock?|Time to eat one!
+ The reddest berry in the middle?|Yes, it’ll light up the center.`,`Сколько на ягодных часах?|Пора съесть одну!
+ Самую красную в центр?|Да, она будет сиять.`),
+  scene(`배에서 나는 소리는 빼고 세기야.|앗, 그런 함정이!
+ 부스러기가 떨어지면 어떡해?|내 앞치마 주머니가 받아 줄 거야.`,`No counting stomach rumbles!|Ah, a trick question!
+ What if a crumb falls?|My apron pocket will catch it.`,`Урчание живота не считается!|Вот это подвох!
+ А если крошка упадёт?|Карман фартука поймает.`),
+  scene(`이웃도 달콤한 걸 좋아해?|우유 한 잔이면 뭐든 좋아해.
+ 봉투에 이름을 적어 둘까?|그냥 ‘먼저 온 친구에게’라고 쓰자.`,`Does your neighbor have a sweet tooth?|With a glass of milk, anything goes.
+ Write a name on the bag?|Just put “For the early birds.”`,`Сосед любит сладкое?|С молоком пойдёт всё.
+ Подписать пакет?|Напишем «Тем, кто пришёл первым».`),
+  scene(`소리가 나면 나도 불러 줘.|손짓만 할게. 놓치면 아깝잖아!
+ 가장 예쁜 색은 어떤 색이야?|해가 지기 직전, 그 주황색!`,`Let me know when you hear it.|I’ll wave so you won’t miss it.
+ Which color do you like best?|That orange right before sunset!`,`Дай знать, когда услышишь.|Махну лапой, чтобы и ты услышал.
+ Какой цвет самый красивый?|Оранжевый за миг до заката!`),
+  scene(`내가 세어 본 거랑 비교해 볼래?|좋아. 서로 답은 나중에 보여 주자.
+ 나도 기록을 봐도 될까?|그럼. 네 몫의 표도 그려 둘게.`,`Compare counts with me?|Yes. No peeking until we’re done.
+ May I see the notes?|I’ll draw a chart for you too.`,`Сравним результаты?|Да. Ответы покажем в конце.
+ Покажешь записи?|И для тебя сделаю таблицу.`),
+  scene(`비밀 친구 이름은 정했어?|한쪽 눈만 뜨니까 깜빡이!
+ 합창단 지휘는 누가 해?|당연히 나지. 지휘봉은 숟가락!`,`A name for your secret pal?|Winky, of course!
+ Who conducts the choir?|Me, with a spoon!`,`Как зовут тайного друга?|Подмигушка!
+ Кто дирижирует хором?|Я, ложкой!`),
+  scene(`마당에서 어디가 제일 좋아?|할머니가 키운 사과나무 밑.
+ 가운데 사과는 누구 몫일까?|할머니 드릴 거야. 제일 달거든.`,`Favorite spot in the yard?|Under her apple tree.
+ Who gets the apple in the middle?|Grandma. It’s the sweetest.`,`Где лучше всего во дворе?|Под бабушкиной яблоней.
+ Кому яблоко из серединки?|Бабушке. Оно самое сладкое.`),
+  scene(`새소리를 기억해 올 수 있겠어?|돌아오면 휘파람으로 들려줄게.
+ 물은 많이 차가울까?|발가락 하나로 먼저 확인해 볼게.`,`Can you remember the birdsong?|I’ll whistle it when I get back.
+ Will the water be cold?|I’ll test it with one toe.`,`Запомнишь песню птиц?|Насвищу, когда вернусь.
+ Вода холодная?|Проверю одним пальцем.`),
+  scene(`흰 꽃이 잘 보이는 종이가 좋겠다.|파란 종이가 딱 한 장 남았어.
+ 사진은 몇 장이나 찍을 거야?|첫 딸기가 열릴 때까지 매일 한 장씩!`,`We need paper that shows up white petals.|I have one blue sheet left.
+ How many photos?|One a day until the first berry!`,`Нужна бумага, на которой видно белый.|Есть последний синий лист.
+ Сколько будет снимков?|По одному в день до первой ягоды!`),
+  scene(`모래가 떨어질 동안 뭘 할래?|이번엔 반죽 옆에 앉아 쉬어야지.
+ 어떤 노래를 고를 거야?|할머니가 불러 주시던 자장가.`,`What will you do while the sand falls?|Sit with the dough and rest.
+ What will you sing?|Grandma’s lullaby.`,`Чем займёшься, пока сыплется песок?|Отдохну рядом с тестом.
+ Что споёшь?|Бабушкину колыбельную.`),
+  scene(`돌아가면 별이 인사를 해 줄까?|두 번 반짝이면 그게 인사야.
+ 첫 점은 여기, 빵집 자리에 찍을게.|그럼 별도 돌아오는 길을 알겠네.`,`Will the star say goodbye?|Two twinkles mean goodbye.
+ First dot here, at the bakery.|Then it’ll know the way back.`,`Звезда попрощается?|Мигнёт два раза на прощание.
+ Первую точку поставлю у пекарни.|Теперь звезда найдёт дорогу назад.`),
+  scene(`액자는 어디에 걸래?|빵이 익을 때마다 보이는 곳!
+ 초대장에 내 자리도 있어?|제일 먼저 그려 놨지.`,`Where will the frame go?|Where I can see it as I bake!
+ A spot for me on the invitation?|I drew yours first.`,`Куда повесишь рамку?|Туда, где видно от печи!
+ Мне есть место на приглашении?|Твоё отмечено первым.`),
+  scene(`폐하께서 직접요? 다들 놀라시겠어요.|오늘 하루는 왕관 대신 앞치마도 좋겠군.
+ 원탁이면 폐하 자리는 어디죠?|가장 많이 웃는 신하 옆에 앉겠소.`,`You’ll serve them yourself, Majesty?|An apron instead of a crown today, perhaps.
+ Where will you sit at a round table?|Beside whoever laughs the most.`,`Вы сами, Ваше Величество?|Сегодня фартук вместо короны.
+ А где сядете за круглым столом?|Рядом с тем, кто больше смеётся.`),
+  scene(`잔을 햇빛에 비춰 보세요.|금빛이 탁자 위까지 번지겠어요.
+ 정원에 초대해 주실래요?|물론이죠. 찻잔 하나 더 꺼낼게요.`,`Hold the cup to the sun.|The table will turn to gold.
+ May I visit your garden?|Of course. I’ll get another cup.`,`Поднесите чашку к свету.|Весь стол станет золотым.
+ Можно в гости в ваш сад?|Конечно. Достану ещё чашку.`),
+
+  scene(`토리도 그 쪽지를 간직했어요?|네, 서랍 속 첫 번째 보물이에요.
+ 둘만 아는 아침 인사도 있어요?|코끝을 살짝 맞대요. 너무 졸리면 빗나가지만요.`,`Did you keep her notes?|Yes. The first treasures in my drawer.
+ Do you have a morning greeting?|We touch noses. Sometimes we miss when we’re sleepy.`,`У тебя остались её записки?|Да, первые сокровища в моём ящике.
+ У вас есть утреннее приветствие?|Касаемся носами. Сонными иногда промахиваемся.`),
+  scene(`손잡이가 튼튼한지 같이 당겨 봐요.|하나, 둘! 이 정도면 끄떡없어요.
+ 옆 칸에는 또 뭐가 있어요?|제가 그린 조그만 지도요. 집으로 오는 길이에요.`,`Test that handle with me?|One, two! That’s sturdy.
+ What else goes in that pocket?|A little map I drew of the way home.`,`Проверим ручку?|Раз, два! Крепкая.
+ А что ещё в кармашке?|Моя карта дороги домой.`),
+  scene(`그 길은 볕이 잘 드나 봐요.|네, 늘 언니 그림자를 밟으며 걸었어요.
+ 그 가게에서 뭘 사 먹었어요?|작은 사과 하나요. 언니랑 반씩 먹었죠.`,`Was the path sunny?|Yes. I’d walk on my sister’s shadow.
+ What did you buy there?|One little apple. Half each.`,`Дорожка солнечная?|Да, я шла по тени сестры.
+ Что вы покупали?|Маленькое яблоко на двоих.`),
+  scene(`이름 대신 그림은 어때요?|작은 귀 두 개만 그려 볼게요.
+ 뭔가 발견하면 꼭 알려 주실래요?|네. 봉투도 잘 챙겨 둘게요.`,`A drawing instead of a name?|Just two little ears.
+ Tell me if you spot anything?|Yes. I’ll keep the bag safe.`,`Рисунок вместо подписи?|Два маленьких ушка.
+ Расскажете, если что-то найдёте?|Да. Пакет сохраню.`),
+  scene(`누가 먼저 손을 흔들기로 했어요?|제가요. 언니는 뒤에서 웃어 주기로 했어요.
+ 컵은 어디에 두면 좋겠어요?|문턱 옆에 작은 나무 의자가 있어요.`,`Who will wave first?|Me. My sister will smile behind me.
+ Where will you put the cup?|On a little stool by the door.`,`Кто помашет первым?|Я. Сестра улыбнётся за моей спиной.
+ Куда поставите кружку?|На табурет у двери.`),
+  scene(`토리는 어떤 컵을 좋아해요?|제 귀를 닮은 컵이요. 언니도 기억할까요?
+ 토리 이름표는 언니가 써 주면 좋겠어요.|어떻게 써 줄지 벌써 궁금해요.`,`Which mug do you like?|The one with ears like mine. Will she remember?
+ Let her write yours too.|I wonder what she’ll write.`,`А твоя любимая кружка?|С ушками, как у меня. Она вспомнит?
+ Пусть она подпишет твою карточку.|Интересно, что она напишет.`),
+  scene(`두 분은 웃는 얼굴도 닮았어요.|방금 언니도 저랑 똑같이 웃었죠?
+ 여기 있어요. 두 분 다 서명해 주세요.|언니가 제 이름 옆에 작은 해를 그렸어요.`,`Your smiles match too.|She just smiled at the same time, didn’t she?
+ Here’s a pen. Both of you sign it!|She drew a tiny sun by my name.`,`И улыбки у вас похожи.|Она ведь тоже сейчас улыбнулась?
+ Вот ручка. Распишитесь обе!|Она нарисовала солнышко рядом с моим именем.`),
+  scene(`그때도 하굣길에 들르셨나요?|네, 늘 가방을 멘 채로요.
+ 창문엔 뭐가 있었나요?|제 손바닥만 한 빵들이 줄지어 있었어요.`,`Did you go after school back then?|Yes, still wearing my backpack.
+ What was in the window?|Rows of little palm-sized loaves.`,`Заходили после уроков?|Да, с рюкзаком за спиной.
+ Что было в окне?|Ряды булочек с ладошку.`),
+  scene(`어디까지 갈지 궁금하네요.|제 걸음에 맞춰 기다려 주더라고요.
+ 눈인사를 받아 주겠죠?|수줍음이 많아서 좀 기다려야 할지도요.`,`I wonder how far you’ll go.|The cat always waits for me to catch up.
+ Think you’ll get a blink back?|Maybe. It’s a shy little thing.`,`Интересно, далеко ли пойдёте.|Кот всегда ждёт меня.
+ Ответит вам?|Может быть. Он очень робкий.`),
+  scene(`네. 그 한 줄이면 바로 알아볼 거예요.|왠지 벌써 같이 앉아 있는 기분이에요.
+ 그 종이들도 소중한 마음이죠.|마지막 장에는 힘 빼고 써 볼게요.`,`Yes. Your friend will know right away.|It already feels like we’re together.
+ Those drafts mattered too.|I can finally relax and write.`,`Да. Друг сразу поймёт.|Как будто мы уже рядом.
+ Черновики тоже важны.|Теперь напишу спокойно.`),
+  scene(`소원은 비밀로 해 둘게요.|고마워요. 불빛도 작게, 소원도 살짝.
+ 내년엔 제가 그날을 기억해도 될까요?|좋아요. 둘만의 작은 비밀로 해요.`,`I’ll let you keep that wish secret.|Thank you. A tiny flame for a quiet wish.
+ May I remember the date next year?|Yes. Our little secret.`,`Пусть желание останется тайной.|Спасибо. Маленький огонёк для тихого желания.
+ Запомнить эту дату на следующий год?|Да. Это наш секрет.`)
+ ]
+
+ const visits=[
+  ['이 냄새… 어릴 때 맡아 본 적 있어요.','I know that smell from when I was little.','Этот запах мне знаком с детства.'],
+  ['요즘 빵집 오는 길에 고양이 한 마리를 만나요.','Lately I meet a cat on my way here.','По дороге сюда мне теперь встречается кот.'],
+  ['편지를 쓰려고 왔는데 한 글자도 못 썼어요.','I came to write a letter. The page is still blank.','Нужно написать письмо, а лист всё ещё пустой.'],
+  ['혹시 작은 초가 하나 있을까요? 오늘은 조금 특별한 날이거든요.','Do you have a little candle? It’s a special day.','У вас есть свечка? Сегодня особенный день.']
+ ]
+ const firstTori=27,side=34
+ const validPick=n=>n===0||n===1
+ function clean(raw,id){
+  const choice=raw?.last,active=raw?.active
+  const validScene=i=>Number.isInteger(i)&&i>=0&&i<episodes.length&&(i===id||i>=side||id===0&&i>=firstTori)
+  const chat={visits:Number.isInteger(raw?.visits)&&raw.visits>=0?Math.min(raw.visits,1000000):0}
+  if(validScene(choice?.scene)&&validPick(choice.end))chat.last={scene:choice.scene,end:choice.end}
+  if(validScene(active?.scene)&&Number.isInteger(active.ticket)&&active.ticket>=0&&active.ticket<1e8&&
+    Array.isArray(active.picks)&&active.picks.length<=3&&active.picks.every(validPick)){
+   chat.active={ticket:active.ticket,scene:active.scene,picks:active.picks.slice()}
+  }
+  return chat
+ }
+ function episode(id,o,m){
+  if(tori.invitation(o))return firstTori+s.memories.tori.rows.length
+  // Let Tori have a life between letters without replacing a scheduled chapter.
+  const n=m.visits
+  if(!n||m.last?.scene>=firstTori&&m.last.scene<side)return id
+  if(n%5===0)return id
+  return side+(id+Math.floor(n/5)+n%5-1)%visits.length
+ }
+ function delivered(b,o){
+  const m=b.chat,a=m?.active
+  if(!m)return
+  if(a?.ticket===o.id&&a.picks.length>=2){
+   m.last={scene:a.scene,end:a.picks[1]}
+   m.visits=Math.min(m.visits+1,1000000)
+  }
+  delete m.active
+ }
+ function opening(n,profile){
+  if(n>=side)return tr(...visits[n-side])
+  if(n>=firstTori)return tori.request(n-firstTori)
+  return profile.story
+ }
+ function script(id,o,b,profile){
+  const m=b.chat
+  const active=m.active?.ticket===o.id?m.active:null
+  const n=active?.scene??episode(id,o,m),rows=episodes[n][li()],picks=active?.picks||[]
+  const history=[]
+  if(m.last){
+   const old=episodes[m.last.scene][li()][2+m.last.end]
+   history.push({role:'memory',text:old[2],choice:old[0]})
+  }
+  if(n>firstTori&&n<side){
+   const letter=tori.reply(n-firstTori-1)
+   if(letter)history.push({role:'letter',text:letter})
+  }
+  history.push({role:'guest',text:opening(n,profile)})
+  const endings=[
+   closing[n][li()][picks[1]??0],
+   [tr('다음에 뒷이야기도 들려주세요.','Tell me how it goes next time.','Расскажете потом, как всё прошло?'),
+    tr('약속할게요. 다음에 오면 그 얘기부터 할게요!','I promise. It’ll be the first thing I tell you!','Обещаю! В следующий раз начну с этого.')]
+  ]
+  const pairs=[rows.slice(0,2),rows.slice(2,4),endings]
+  picks.forEach((p,i)=>{
+   const [mine,theirs]=pairs[i][p]
+   history.push({role:'me',text:mine},{role:'guest',text:theirs})
+  })
+  return {history,options:pairs[picks.length]?.map(p=>p[0])||[],scene:n,step:picks.length}
+ }
+ function choose(k,o,b,view,pick){
+  const m=b.chat,previous=m.active?.ticket===o.id?m.active.picks:[]
+  if(!validPick(pick)||view.step!==previous.length||view.step>=3||s.orderIds[k]!==o.id)return false
+  m.active={scene:view.scene,ticket:o.id,picks:[...previous,pick]}
+  return true
+ }
+ return {clean,script,choose,delivered}
+})()

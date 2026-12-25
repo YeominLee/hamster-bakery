@@ -104,9 +104,10 @@ const home=(()=>{
    navigate(key,Number(n))
  }
  function panels(id){return [...$(id).children].filter(c=>c.classList.contains('shop'))}
- const shortNames={"빵집 업그레이드":"직원과 오븐","빵집 확장과 꾸미기":"확장 · 리모델링","제빵 기구 강화":"제빵 도구","매일의 작은 선물":"출석 · 미션","주간 베이킹 시즌":"주간 도전","동물 손님의 주문":"주문서","인테리어 스튜디오":"가구점","햄찌 친구 도감":"햄찌 해금","빵 수집 도감":"빵 숙련도","시그니처 빵 도감":"특별한 빵","랭킹 시스템":"순위","햄찌 월드 · 온라인 베타":"친구 · 대전","햄찌 글로벌 그룹":"기업","햄찌 부동산":"부동산","햄찌 증권거래소":"주식","사장님의 사치품":"사치품","사장님의 전시실":"전시실"}
+ const shortNames={"빵집 업그레이드":"직원과 오븐","빵집 확장과 꾸미기":"확장 · 리모델링","제빵 기구 강화":"제빵 도구","매일의 작은 선물":"출석 · 미션","주간 베이킹 시즌":"주간 도전","인테리어 스튜디오":"가구점","햄찌 친구 도감":"햄찌 해금","빵 수집 도감":"빵 숙련도","시그니처 빵 도감":"특별한 빵","랭킹 시스템":"순위","햄찌 월드 · 온라인 베타":"친구 · 대전","햄찌 글로벌 그룹":"기업","햄찌 부동산":"부동산","햄찌 증권거래소":"주식","사장님의 사치품":"사치품","사장님의 전시실":"전시실"}
  function choices(group){
   const names={
+   'orders:0':counter.label(),
    'bakery:0':text('빵집 홈','Bakery home','Пекарня'),
    'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
    'attic:0':text('햇살 다락방','Sunny attic','Мансарда'),
@@ -404,33 +405,58 @@ const home=(()=>{
   $('backDot').onclick=$('prevPage').onclick=()=>cycle(-1)
   $('forwardDot').onclick=$('nextPage').onclick=()=>cycle(1)
   let start=null
+  function canMeetNext(){
+   return document.body.classList.contains('bakingPage')&&s.kitchenStage===5&&
+    !$('nextCustomer').hidden&&$('celebrate').hidden&&$('lesson').hidden&&
+    !document.querySelector('dialog[open]')&&!(window.visualViewport?.scale>1.01)
+  }
   function resetDrag(){
+   main.removeEventListener('touchmove',moveDrag,true)
    if(start?.shift)glide(start.panel,start.shift)
    start=null
   }
   main.addEventListener('touchstart',e=>{
    resetDrag()
-   if(document.body.classList.contains('bakingPage')||e.touches.length!==1||e.target.closest('input,select,textarea,.roomSpot,#roomItems,[role=dialog],#contestArena,#workshop,#dock'))return
+   if(e.touches.length!==1||e.target.closest('input,select,textarea,.roomSpot,#roomItems,[role=dialog],#contestArena,#dock'))return
+   // Only a new gesture on the finished plate can advance to the next guest.
+   // A drag that started while choosing a topping must stay on the workbench.
+   const finished=document.body.classList.contains('bakingPage')
+   if(finished){
+    if(!canMeetNext()||e.target.closest('button:not(#nextCustomer)'))return
+   }else if(e.target.closest('#workshop'))return
    const p=e.touches[0]
-   start={x:p.clientX,y:p.clientY,panel:$(tab)}
+   start={x:p.clientX,y:p.clientY,panel:$(tab),finished}
+   main.addEventListener('touchmove',moveDrag,{passive:!finished,capture:true})
   },{passive:true,capture:true})
   main.addEventListener('touchcancel',resetDrag,{passive:true,capture:true})
-  main.addEventListener('touchmove',e=>{
+  function moveDrag(e){
    if(!start)return
    if(e.touches.length!==1)return resetDrag()
    const dx=e.touches[0].clientX-start.x,dy=e.touches[0].clientY-start.y
+   if(start.finished&&dx>10)return resetDrag()
    if(Math.abs(dy)>10&&Math.abs(dx)<=2*Math.abs(dy))return resetDrag()
+   // A native horizontal fling can swallow the first tap back in the shop.
+   if(start.finished&&dx< -5&&-dx>2*Math.abs(dy)&&e.cancelable)e.preventDefault()
    if(Math.abs(dx)>10&&!reduced.matches){
     start.shift=Math.max(-120,Math.min(120,dx*.65))
     start.panel.style.translate=start.shift+'px 0'
    }
-  },{passive:true,capture:true})
+  }
   main.addEventListener('touchend',e=>{
-   if(!start||!e.changedTouches[0])return
+   if(!start)return
+   main.removeEventListener('touchmove',moveDrag,true)
+   if(!e.changedTouches[0])return resetDrag()
    const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
    if(Math.abs(dx)<=60||Math.abs(dx)<=2*Math.abs(dy))return resetDrag()
+   const {finished}=start
+   if(finished&&(dx>=0||!canMeetNext()))return resetDrag()
    if(e.cancelable)e.preventDefault()
    start.panel.style.translate='';start=null
+   if(finished){
+    $('nextCustomer').click()
+    glide($('storefront'),Math.min(120,innerWidth*.3))
+    return
+   }
    cycle(dx<0?1:-1)
   },{passive:false,capture:true})
   authLabels();welcome();if(pocket.returning())$('joinTab').click()

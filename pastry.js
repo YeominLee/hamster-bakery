@@ -47,7 +47,10 @@ const tastingMenu=(()=>{
  function refill(k,now,completed){
   const v=s.tasting,prior=v.cards[k],date=new Date(now)
   v.cards[k]=v.regulars[k]=-1
-  if(prior>=0&&prior<7&&v.next<7)assign(k,completed?v.next++:prior)
+  if(prior>=0&&prior<7&&v.next<7){
+   assign(k,completed?v.next++:prior)
+   if(!completed&&prior===0)v.regulars[k]=0
+  }
   else if(completed&&![2,6].includes(s.orderKind[k])&&v.seasonDay!==day(date)&&!v.cards.some(n=>n>=7))seasonal(k,date)
  }
  function label(n){const item=specials[n];return item?.length>2?item[2+li()]:''}
@@ -71,7 +74,7 @@ const tastingMenu=(()=>{
   const v=s.tasting, today=day()
   if((s.memories.tori.rows.length||home.active&&s.orders>0&&!v.cards.includes(0))&&tori.due()&&!v.regulars.includes(0)){
    // A VIP can be Tori too. Keep its quantity, premium, tip window and ID.
-   const free=[0,1,2].filter(k=>v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING')
+   const free=[0,1,2].filter(k=>!counter.arrival(k,s.orderIds[k])&&v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING')
    const slot=free.find(k=>![2,6].includes(s.orderKind[k]))??free[0]
    if(slot!==undefined)v.regulars[slot]=0
   }
@@ -81,14 +84,22 @@ const tastingMenu=(()=>{
   }).sort((a,b)=>s.memories.visits[a].at(-1).date.localeCompare(s.memories.visits[b].at(-1).date))
   for(const k of [0,1,2]){
    if(!waiting.length)break
-   if(v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING'&&![2,6].includes(s.orderKind[k]))
+   if(!counter.arrival(k,s.orderIds[k])&&v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING'&&![2,6].includes(s.orderKind[k]))
     v.regulars[k]=waiting.shift()
   }
  }
  function front(){
-  const rank=k=>s.activeOrder===k?-3:s.orderState[k]==='ACCEPTED'?-2:
-   s.tasting.regulars[k]===0?-1.5:s.tasting.regulars[k]>=0?-1:s.tasting.cards[k]<0?99:s.tasting.cards[k]
-  return [0,1,2].sort((a,b)=>rank(a)-rank(b)).slice(0,2)
+  function rank(k){
+   if(s.activeOrder===k)return -4
+   if(s.orderState[k]==='ACCEPTED')return s.calm[k]?-2:-3
+   if(s.memories.counter.skip===k)return 101
+   if(s.tasting.regulars[k]===0)return -1.5
+   if(s.tasting.regulars[k]>=0)return -1
+   if(s.tasting.cards[k]>=0)return s.tasting.cards[k]
+   if(s.orderRecipe[k]===9)return -.5
+   return counter.arrival(k,s.orderIds[k])?11:99
+  }
+  return [0,1,2].sort((a,b)=>rank(a)-rank(b)||s.orderDue[a]-s.orderDue[b]||s.orderIds[a]-s.orderIds[b])
  }
  return {fresh,restore,welcome,refill,thanks,visitor,invite,front,label,taste}
 })()

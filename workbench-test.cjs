@@ -7,6 +7,40 @@ const preview=process.env.BAKERY_PREVIEW
 const url=preview||pathToFileURL(process.cwd()+'/index.html').href
 const artisan=process.argv.includes('--artisan')
 const label=artisan?'artisan':wk?'webkit':'chrome'
+// Exercise the same screen after the seventh guest (celebration cupcake).
+async function swipePlate(p){
+ const box=await p.locator('#workArt').boundingBox()
+ const cdp=wk?null:await p.context().newCDPSession(p)
+ const swipe=async(dx,dy,cancel=false)=>{
+  const x=box.x+box.width/2-dx/2,y=box.y+box.height/2-dy/2
+  const moves=Array.from({length:7},(_,i)=>({x:x+dx*i/6,y:y+dy*i/6}))
+  if(cdp){
+   for(const [i,pos] of moves.entries())await cdp.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[pos]})
+   await cdp.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]})
+  }else await p.evaluate(({moves,cancel})=>{
+   const target=document.elementFromPoint(moves[0].x,moves[0].y)
+   for(const [i,pos] of [...moves,moves.at(-1)].entries()){
+    const end=i===moves.length
+    const event=new Event(end?(cancel?'touchcancel':'touchend'):i?'touchmove':'touchstart',{bubbles:true,cancelable:true})
+    event.changedTouches=[{clientX:pos.x,clientY:pos.y}]
+    event.touches=end?[]:event.changedTouches
+    target.dispatchEvent(event)
+   }
+  },{moves,cancel})
+ }
+ const balance=()=>p.evaluate(()=>[s.gold,s.orders,s.memories.book[5].times,s.memories.display])
+ const before=await balance()
+ for(const gesture of [[114,0],[-25,0],[-80,96],[-114,0,true]]){
+  await swipe(...gesture)
+  assert(await p.isVisible('#nextCustomer'),'unintended navigation '+gesture)
+ }
+ await swipe(-114,5)
+ await p.waitForSelector('#storefront .accept')
+ assert(await p.isHidden('#nextCustomer'))
+ assert.deepEqual(await balance(),before)
+ await cdp?.detach()
+ console.log(label,'plate swipe, right/short/vertical/cancel guards and unchanged rewards OK')
+}
 async function layouts(p){
  let checks=0
  for(const [width,height] of [[320,568],[360,740],[390,844]])for(const locale of ['ko','en','ru']){
@@ -64,7 +98,7 @@ async function layouts(p){
   await pic('home')
   for(let n=0;n<tour.length;n++){
    const i=tour[n]
-   await tap('#storefront .accept')
+   await require('./gesture-test.cjs').guestBake(p)
    await p.waitForSelector('#leaveBench')
    assert.deepEqual(await p.evaluate(()=>[s.kitchenRecipe,s.tasting.batch,s.selected,s.ovenLevel]),[i,n,0,1])
    assert(!await p.isVisible('#bottomBar'))
@@ -81,7 +115,7 @@ async function layouts(p){
    const x=box.x+box.width/2,y=box.y+box.height/2
    await drag(x-52,y,104,0)
    assert.equal(await p.evaluate(()=>s.kitchenHits),1)
-   for(let j=1;j<await p.evaluate(()=>kneadGoal());j++)await tap(next)
+   for(let j=1;j<await p.evaluate(()=>kneadGoal());j++)await require('./gesture-test.cjs').work(p)
    assert.equal(await p.evaluate(()=>s.kitchenStage),2)
    if(artisan){
     // Match the visible targets in the first seven tickets, without changing state.
@@ -114,8 +148,7 @@ async function layouts(p){
    }else if(i===3)await drag(x,y+60,0,-114)
    else if(n!==0)await drag(x-54,y,106,0)
    assert(await p.evaluate(()=>s.kitchenHits>0),'shape gesture '+i)
-   const left=await p.evaluate(()=>shapeGoal()-s.kitchenHits)
-   for(let j=0;j<left;j++)await tap(next)
+   for(let j=0;j<10&&await p.evaluate(()=>s.kitchenHits<shapeGoal());j++)await require('./gesture-test.cjs').work(p)
    }
    if(!n)await pic('rolled')
    await tap(next)
@@ -127,6 +160,8 @@ async function layouts(p){
    await p.waitForFunction(()=>$('heatControl').classList.contains('idealHeat')&&!$('heatControl').disabled)
    await p.touchscreen.tap(heat.x+heat.width/2,heat.y+heat.height/2)
    assert.equal(await p.evaluate(()=>s.fest.heat),2,'hit green zone')
+   if(i===9)await require('./gesture-test.cjs').decorateCake(p)
+   if(i===4)await require('./gesture-test.cjs').glaze(p)
    await p.waitForSelector('#finishChoices button')
    const pick=await p.evaluate(()=>festival.target()+1)
    const topping='#finishChoices button:nth-child('+pick+')'
@@ -135,25 +170,26 @@ async function layouts(p){
     const u=from.x+from.width/2,v=from.y+from.height/2
     await drag(u,v,to.x+to.width*.6-u,to.y+to.height*.43-v)
    }else await tap(topping)
-   await p.waitForSelector('#celebrateClose')
+await require('./gesture-test.cjs').handOver(p);await p.waitForSelector('#celebrateClose')
    if(!n){
     await pic('letter')
     assert((await p.textContent('#celebrateText')).includes('내일'))
    }
    if(artisan){assert(await p.evaluate(i=>s.memories.book[i].ribbon,i));await pic('receipt-'+i)}
    assert.equal(await p.evaluate(()=>s.orders),n+1)
-   assert(await p.evaluate(()=>!finishWork(Date.now(),0)&&s.fest.heat===2&&s.kitchenStage===5&&!!document.querySelector('.icingDrop')))
+   assert(await p.evaluate(()=>!finishWork(Date.now(),0)&&s.fest.heat===2&&s.kitchenStage===5&&!!document.querySelector('.artisanFinish .keptBase')&&!document.querySelector('.icingDrop')))
    console.log(n+1,await p.textContent('#benchRecipe'),await p.evaluate(()=>s.gold))
    await tap('#celebrateClose')
-   await tap('#nextCustomer')
+   if(i===5)await swipePlate(p)
+   else await tap('#nextCustomer')
    assert.equal(await p.textContent('#storefront .profile b'),'Lv. '+await p.evaluate(()=>growth.level(s.skin)))
   }
   await pic('after')
-  await tap('#storefront .heading')
+  await tap('#storefront .heading');await p.tap('.openOrders')
   await pic('season')
   assert(await p.evaluate(()=>s.tasting.cards[2]>=7&&s.orders===7&&memories.roomCost()===400))
   await tap('#dock button:first-child')
-  await tap('#storefront .accept')
+  await require('./gesture-test.cjs').guestBake(p)
   await p.waitForSelector('#leaveBench')
   assert(await p.evaluate(()=>s.tasting.batch>=7&&s.activeOrder===2&&s.path.flavor>=0))
   await pic('season-bake')
