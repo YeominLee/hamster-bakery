@@ -1,0 +1,38 @@
+const {chromium,webkit}=require('playwright')
+const assert=require('node:assert/strict')
+const url=process.env.BAKERY_PREVIEW||require('node:url').pathToFileURL(process.cwd()+'/index.html').href
+async function run(engine,width,locale){
+ const b=await engine.launch(engine===chromium?{channel:'chrome'}:{})
+ try{
+  const p=await b.newPage({viewport:{width,height:667},hasTouch:true,isMobile:true,locale,serviceWorkers:'block'})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.route(/^http/,r=>r.request().url().startsWith(url)?r.continue():r.abort())
+  p.setDefaultTimeout(9500)
+  const tap=q=>p.locator(q).first().tap()
+  await p.goto(url)
+  await tap('#trial')
+  const audio=await p.locator('#storefront .audioMenu').boundingBox()
+  const menu=await p.locator('#storefront .menu').boundingBox()
+  assert(menu.width>=44&&menu.x>=audio.x+audio.width&&menu.x+menu.width<=width)
+  await tap('#storefront .accept')
+  assert.deepEqual(await p.locator('.toriBreads small').allTextContents().then(a=>a.map(x=>Number(x.match(/\d+/)[0]))),[36,69])
+  for(let i=0;i<12&&await p.locator('#ingredientButtons .wanted').count();i++)await tap('#ingredientButtons .wanted')
+  await tap('#specialBakeButton')
+  for(let i=0;i<12&&await p.evaluate(()=>s.kitchenStage<3);i++)await tap('#specialBakeButton')
+  await tap('#plainFinish')
+  await p.waitForSelector('.receiptNext')
+  const balance=await p.evaluate(()=>s.gold)
+  assert(balance>=36)
+  assert.deepEqual(await p.evaluate(()=>[s.orders,s.memories.tori.rows[0].top,s.fest.batch.onTime,finishWork(Date.now(),'plain')]),[1,-1,false,false])
+  await p.reload();await tap('#resumeBakery')
+  await tap('#storefront nav button:nth-child(2)')
+  assert(await p.locator('.firstBaker').isVisible())
+  await tap('#dock button:nth-child(4)')
+  assert.match(await p.locator('#pages .toriLog summary').first().innerText(),/1\/7/)
+  assert.deepEqual(await p.evaluate(()=>[s.gold,s.orders,s.memories.tori.rows[0].top,document.documentElement.scrollWidth<=innerWidth]),[balance,1,-1,true])
+  assert.deepEqual(errors,[])
+  console.log(engine.name(),width,locale,'plain delivery, save, album, bonus guard, menu OK')
+ }finally{await b.close()}
+}
+;(async()=>{await run(chromium,320,'ko-KR');await run(chromium,360,'ru-RU');await run(webkit,390,'en-US')})()

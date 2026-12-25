@@ -128,7 +128,7 @@ const home=(()=>{
  }
  function showPage(){
   closePhoto?.()
-  if(statusKey==='wrongMix'&&tab!=='orders')msg('welcome')
+  if((statusKey==='wrongMix'||statusKey==='orderDone')&&tab!=='orders')msg('welcome')
   set('keepsakeTitle',text('추억 앨범','Memories','Воспоминания'))
   set('photoMode',text('사진 남기기 · 탭해서 돌아오기','Save portrait · Tap to return','Сделать фото · Коснитесь для выхода'))
   if(tab==='collect'&&section===6)memories.album()
@@ -363,7 +363,10 @@ const home=(()=>{
   function localGame(resume){
    if(active||pocket.pending)return
    const data=pocket.start(resume)
-   if(data)enter(true,data.value)
+   if(data){
+    enter(true,data.value)
+    if(s.music||s.sound)activateAudio()
+   }
   }
   $('trial').onclick=()=>localGame(false)
   $('resumeBakery').onclick=()=>localGame(true)

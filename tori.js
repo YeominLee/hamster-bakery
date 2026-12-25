@@ -32,12 +32,12 @@ const tori=(()=>{
  const pairs=[[0,1],[3,5],[2,4],[0,3],[1,6],[4,5],[0,2]]
  const recipes=[0,7,9,3,4,8,5]
  const dish=r=>r.i===7?tr('초코칩 쿠키','Chocolate chip cookie','Печенье с шоколадом'):name(RECIPES[r.i])
- const topping=k=>t(['toppingSugar','toppingBerry','toppingChoc'][k])
+ const topping=k=>k===-1?tr('토핑 없이','No topping','Без посыпки'):t(['toppingSugar','toppingBerry','toppingChoc'][k])
  function clean(m){
   const v=m?.tori||{},rows=[]
   for(const r of (Array.isArray(v.rows)?v.rows:Array.isArray(m?.visits?.[0])?m.visits[0]:[])){
    if(rows.length===7||!/^\d{4}-\d\d-\d\d$/.test(r?.date)||!Number.isInteger(r.i)||!RECIPES[r.i]||rows.at(-1)?.date>=r.date)break
-   rows.push({date:r.date,i:r.i,top:[0,1,2].includes(r.top)?r.top:0})
+   rows.push({date:r.date,i:r.i,top:[0,1,2].includes(r.top)?r.top:-1})
   }
   return {rows,date:typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',count:int(v.count,0,3),
    gift:[0,1].includes(v.gift)?v.gift:-1,show:v.show!==false}
@@ -70,7 +70,7 @@ const tori=(()=>{
   const d=data(),date=today(now)
   if(!chapter(o)||!due(now))return ''
   const j=d.rows.length
-  d.rows.push({date,i:o.i,top:[0,1,2].includes(pick)?pick:0})
+  d.rows.push({date,i:o.i,top:[0,1,2].includes(pick)?pick:-1})
   if(j===2){d.gift=branch(d.rows[j]);d.show=true}
   const intro=tr('토리 · ','Tori · ','Тори · ')+(j+1)+'/7'
   const next=j<6?tr('내일 · ','Tomorrow · ','Завтра · ')+tr(...titles[j+1]):tr('일곱 아침을 앨범에 담았어요.','Seven mornings in your album.','Семь утр в вашем альбоме.')
@@ -117,7 +117,11 @@ const tori=(()=>{
   for(const card of choices){
    const i=card<0?s.kitchenRecipe:recipes[card]
    const b=node('button','quiet')
-   b.append(artImage(BREAD_ART[i]),node('span','',dish({i})))
+   const priceLine=node('span','',dish({i}))
+   const basePay=orderBase(i,s.orderQty[k],s.orderKind[k])
+   priceLine.append(node('small','',tr('기본 ','Base ','База ')+fmt(basePay)+' G'))
+   priceLine.lastChild.style.display='block'
+   b.append(artImage(BREAD_ART[i]),priceLine)
    b.disabled=s.mix.some(Boolean);b.setAttribute('aria-pressed',String(i===s.kitchenRecipe))
    b.onclick=()=>act(()=>{
     if(!active()||k!==s.activeOrder||s.mix.some(Boolean)||s.kitchenStage!==0||s.job||s.kitchenRecipe===i)return

@@ -392,7 +392,7 @@ const workbench=(()=>{
    else set('specialBakeButton',tr('반죽 시작','Start kneading','Замесить тесто'))
   }
   if(st===1)set('specialBakeButton',tr('반죽하기','Knead','Месить')+' '+s.kitchenHits+'/'+kneadGoal())
-  if(st===1)set('kitchenStatus',tr('손을 떼지 않고 좌우로 밀어 보세요.','Slide back and forth without lifting.','Водите пальцем из стороны в сторону.'))
+  if(st===1)set('kitchenStatus',tr('초록 구간에서 좌우로 밀면 보너스!','Swipe in the green zone for a bonus!','Проведите в зелёной зоне для бонуса!'))
   if(st===2&&s.kitchenHits>=shapeGoal())set('kitchenStatus',tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
   if(st===2&&s.kitchenHits<shapeGoal())set('kitchenStatus',studio.task())
   if(st===3&&prevHeat!==s.fest.heat&&s.fest.heat===2)feedback(tr('노릇노릇, 딱 좋아요!','Golden and delicious!','Румяная корочка!'),true)

@@ -26,10 +26,13 @@ const bakeryAudio=(()=>{
   for(const id in volumes)if(Number.isFinite(saved?.[id]))volumes[id]=Math.min(100,Math.max(0,saved[id]))
  }catch{}
  const hidden=()=>paused||document.hidden
+ const retryAfter=new Map()
+ window.addEventListener('online',()=>{retryAfter.clear();sync()})
  function clip(id){
+  if(performance.now()<retryAfter.get(id))return Promise.resolve(null)
   if(!clips.has(id))clips.set(id,fetch('./assets/sound/'+id+'.mp3')
     .then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer()})
-    .then(bytes=>ctx.decodeAudioData(bytes)).catch(()=>{clips.delete(id);return null}))
+    .then(bytes=>ctx.decodeAudioData(bytes)).catch(()=>{clips.delete(id);retryAfter.set(id,performance.now()+30000);return null}))
   return clips.get(id)
  }
  function level(bus,value){
@@ -45,7 +48,7 @@ const bakeryAudio=(()=>{
   level(fx,s.sound?volumes.sound*.005:0)
   if(!s.music&&loop){loop.stop(ctx.currentTime+.18);loop=null}
   if(!s.sound)for(const n of playing)n.stop(ctx.currentTime+.08)
-  if(!hidden()&&s.music&&!loop&&!loading){
+  if(!hidden()&&s.music&&!loop&&!loading&&!(performance.now()<retryAfter.get('morning'))){
    loading=true
    clip('morning').then(buffer=>{
     loading=false

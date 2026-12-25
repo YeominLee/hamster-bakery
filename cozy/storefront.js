@@ -87,8 +87,12 @@ const storefront=(()=>{
        #bakery .heading:after{content:'';display:block;position:absolute;inset:-6px 0;background:none;width:100%;height:auto}
       }
       .heading{width:100%;font-weight:820;font-size:clamp(17px,min(5.4cqw,2.8cqh),31px);letter-spacing:-.035em}
-      .purse.gold{flex:1;min-width:0;margin:0 6cqw 0 8cqw;font-variant-numeric:tabular-nums}
+      .purse.gold{flex:1;min-width:0;margin:0 3cqw 0 5cqw;font-variant-numeric:tabular-nums}
       .purse.compact{font-size:3.2cqw}
+      #bakery header .menu{width:44px;min-width:44px;margin-left:6px}
+      #bakery header .menu:before{inset:0}
+      #bakery header .audioMenu{flex:none}
+      #bakery header .profile{min-width:44px}
       .summary strong{overflow-wrap:anywhere}
       .summary span{white-space:nowrap}
       :lang(ko) .guest p{max-width:18cqw}
@@ -194,7 +198,7 @@ const storefront=(()=>{
    update(find('.target strong'),goal.progress)
    update(find('.heading span'),tori.todayCount()===3?tr('오늘 완료 · 더 굽기','Done · Bake more','Готово · Ещё'):tr('오늘의 손님 ','Guests ','Гости ')+tori.todayCount()+'/3 ›')
    const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')
-   update(goldButton.lastElementChild,balance)
+   update(goldButton.lastElementChild,balance.length>12?amount(Math.floor(s.gold)):balance)
    goldButton.classList.toggle('compact',balance.length>15)
    const goldLabel=tr('빵집','Bakery','Пекарня')+' Lv. '+level()+' · '+tr('골드','Gold','Золото')+' '+balance
    if(goldButton.title!==goldLabel)goldButton.title=goldButton.ariaLabel=goldLabel
