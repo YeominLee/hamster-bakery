@@ -342,18 +342,13 @@ const festival=(()=>{
   set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+t(toppings[pick])+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
  }
  const effects={
-  timeout:[4,'·','#97776b',[392,294]],
-  practice:[7,'✧','#a97642',[392,494]],
-  bronze:[12,'✦','#bb5829',[392,494,587]],
-  silver:[18,'✧✦','#497ca3',[494,587,740,988]],
-  gold:[28,'✦✧★','#d88909',[523,659,784,1047,1319]],
-  perfect:[24,'✧✦','#b46c15',[523,784,988,1175]],
-  fever:[22,'✦✧','#ee5112',[659,784,988,1319]]
- }
- function chime(kind){
-  if(!Object.prototype.hasOwnProperty.call(effects,kind))return false
-  effects[kind][3].forEach((hz,i)=>tone(hz,.22,.035,i*.085))
-  return true
+  timeout:[4,'·','#97776b'],
+  practice:[7,'✧','#a97642'],
+  bronze:[12,'✦','#bb5829'],
+  silver:[18,'✧✦','#497ca3'],
+  gold:[28,'✦✧★','#d88909'],
+  perfect:[24,'✧✦','#b46c15'],
+  fever:[22,'✦✧','#ee5112']
  }
  function burst(root,kind){
   const [count,marks,color]=effects[kind]
@@ -371,5 +366,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {batch,knead,proof,assess,quality,deliverySummary,results,toggleSecret,burst,chime,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
+ return {batch,knead,proof,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
 })()

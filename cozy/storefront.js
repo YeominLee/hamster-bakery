@@ -116,6 +116,7 @@ const storefront=(()=>{
      <header>
       <button class="profile"><span class="avatar"></span><b></b></button>
       <button class="purse gold">${picture('icons/coin')}<span></span></button>
+      <button class="audioMenu" style="width:44px;height:44px;border-radius:50%;background:#fff8eb;color:#803a39;font-size:23px">♫</button>
       <button class="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
      </header>
      <section class="scene">
@@ -134,6 +135,7 @@ const storefront=(()=>{
    back.id='storeReturn'
    back.onclick=()=>mode(false)
    $('bakery').prepend(back)
+   find('.audioMenu').onclick=bakeryAudio.open
    find('.menu').onclick=find('.gold').onclick=()=>mode(true)
    find('.heading').onclick=()=>home.navigate('orders')
    find('.profile').onclick=find('.name').onclick=()=>friendAlbum.inspect({id:s.skin})
@@ -174,6 +176,7 @@ const storefront=(()=>{
      find('.avatar').innerHTML=picture('hamsters/'+s.skin+'/idle')
      find('.name span').textContent=f.name
      find('.profile').ariaLabel=f.name
+     find('.audioMenu').ariaLabel=tr('음악과 효과음','Music and sound','Музыка и звуки')
      find('.menu').ariaLabel=tr('빵집 메뉴','Bakery menu','Меню пекарни')
      find('.character').ariaLabel=t('bakeLabel')
      find('.heading span').textContent=tr('오늘의 주문 ›','Orders ›','Заказы ›')
@@ -213,7 +216,7 @@ const storefront=(()=>{
        const btn=el.lastElementChild
        btn.textContent=tori.invitation(o)?tr('빵 골라 주기','Choose bread','Выбрать хлеб'):o.card>=7?tr('계절 한정 굽기','Seasonal bake','Печь по сезону'):tr('주문 받기','Accept order','Принять')
        btn.classList.toggle('running',o.state==='ACCEPTED')
-       btn.onclick=()=>{if(s.orderIds[slots[k]]===o.id)$('cozySlots').children[k].lastElementChild.click()}
+       btn.onclick=()=>{if(s.orderIds[slots[k]]===o.id){sound('letter');$('cozySlots').children[k].lastElementChild.click()}}
        return el
      }))
    }
