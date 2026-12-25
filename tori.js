@@ -121,7 +121,7 @@ const tori=(()=>{
    const basePay=orderBase(i,s.orderQty[k],s.orderKind[k])
    priceLine.append(node('small','',tr('기본 ','Base ','База ')+fmt(basePay)+' G'))
    priceLine.lastChild.style.display='block'
-   b.append(artImage(BREAD_ART[i]),priceLine)
+   b.append(artImage(i===7?bakebook.chipThumb:BREAD_ART[i]),priceLine)
    b.disabled=s.mix.some(Boolean);b.setAttribute('aria-pressed',String(i===s.kitchenRecipe))
    b.onclick=()=>act(()=>{
     if(!active()||k!==s.activeOrder||s.mix.some(Boolean)||s.kitchenStage!==0||s.job||s.kitchenRecipe===i)return

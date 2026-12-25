@@ -265,6 +265,33 @@
       "hash": "2b1b087f2d4e7d4876a616a17390ede676ce1a9861f84039ececba405ae91b61",
       "sourceHash": "f4e64f28123cb012a25d72621b2ed4e2d6350532703f550806a330bb385cdef4",
       "review": "approved"
+    },
+    {
+      "id": "chocolate-chip",
+      "source": "originals/renewal/chocolate-chip.png",
+      "path": "assets/renewal/chocolate-chip.webp",
+      "reference": "workbench",
+      "method": "individual imagegen PNG to sharp WebP",
+      "original": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "alpha": true,
+      "hash": "4e546044dbaca3da30526a41fd73cd28e09dd7e4d28a9070bcb9c6dbee9941e9",
+      "sourceHash": "91a7ed77bf2e75a1cafedfb7a32987c2902dfaeba88e7015776a8da51b377c88",
+      "thumbnail": {
+        "path": "assets/renewal/chocolate-chip-mini.webp",
+        "size": [
+          192,
+          192
+        ],
+        "hash": "7bf3928fca4e470b3791c9fd746b127da4be6030ea88d91eafa33c790bafeaea"
+      },
+      "review": "approved"
     }
   ]
 }

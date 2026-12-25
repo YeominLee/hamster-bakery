@@ -238,7 +238,11 @@ const workbench=(()=>{
     const brown=clamp((ratio-.2)/.68)
     if(brown<1)drawImg(bakebook.src('laminated'),180,180,250)
     if(brown>0){ctx.globalAlpha=brown;drawImg(product,180,180,270)}
-   }else if(i===7&&!activeSignature())shape(i,1,shapeGoal())
+   }else if(i===7&&!activeSignature()){
+    const brown=product===bakebook.chipArt&&picture(product).naturalWidth?clamp((ratio-.58)/.36):0
+    if(brown<1)shape(i,1,shapeGoal())
+    if(brown){ctx.globalAlpha=brown;drawImg(product,180,180,266)}
+   }
    else if(i===4&&!activeSignature()){
     const brown=clamp((ratio-.14)/.72)
     if(brown<1)drawImg(donutGlaze.file('ring'),180,180,270)
@@ -429,6 +433,11 @@ const workbench=(()=>{
  }
  function connect(){
   watchFinish()
+  $('ingredientHint').onclick=()=>{
+   if(s.kitchenStage!==0||s.kitchenRecipe<0||!$('lesson').hidden)return
+   hintBatch=hintBatch===s.fest.batch?null:s.fest.batch
+   guide(0)
+  }
   const art=$('workArt')
   cakeStudio.wire(art,point)
   donutGlaze.wire(art,point,wake)
@@ -496,7 +505,7 @@ const workbench=(()=>{
   const j=s.fest.batch.marks.length,a=j*2.4,r=32+j*5
   s.fest.batch.marks.push([Math.round(180+r*Math.cos(a)),Math.round(180+r*Math.sin(a)*.76)])
  }
- let lastBatch,beats,prevHeat
+ let lastBatch,beats,prevHeat,hintBatch
  function artLabel(st){
   $('workArt').setAttribute('aria-label',bakerPath.motion()+' '+s.kitchenHits+'/'+(st===1?kneadGoal():shapeGoal()))
  }
@@ -505,17 +514,28 @@ const workbench=(()=>{
    lastBatch=s.fest.batch;beats=lastBatch.beats;prevHeat=0
    $('bakerCue').hidden=true
   }
+  // Hints are local to one batch. The recipe and overfill recovery stay available.
+  const hint=$('ingredientHint')
+  hint.hidden=st!==0||!s.orders||!$('lesson').hidden
   if(!$('lesson').hidden)return
   if(st===0){
+   const guided=!s.orders||hintBatch===s.fest.batch
+   if(!hint.hidden){
+    hint.setAttribute('aria-pressed',String(guided))
+    set('ingredientHint',guided?tr('힌트 끄기','Hide hint','Скрыть'):tr('재료 힌트','Hint','Подсказка'))
+   }
    const need=kitchenNeeds(),bad=s.mix.findIndex((n,i)=>n>need[i])
    for(const [i,b] of Array.from($('ingredientButtons').children).entries()){
     const count=need[i]
-    b.classList.toggle('wanted',s.mix[i]<count)
-    b.lastChild.textContent=count?s.mix[i]+'/'+count:s.mix[i]||''
-    b.ariaLabel=iname(i)+' '+s.mix[i]+'/'+count
+    b.classList.toggle('wanted',guided&&s.mix[i]<count)
+    b.lastChild.textContent=guided&&count?s.mix[i]+'/'+count:s.mix[i]||''
+    b.ariaLabel=iname(i)+' '+s.mix[i]+(guided?'/'+count:'')
    }
    if(bad>=0)set('kitchenStatus',iname(bad)+tr(' 초과! 되돌리기로 빼세요.',' · Extra! Tap Undo.',' · Лишнее! Нажмите «Отменить».'))
-   else if(!sameMix(s.mix,need))set('kitchenStatus',tr('재료를 누르거나 볼에 끌어 놓아요.','Tap ingredients or drag them to the bowl.','Нажмите на продукты или перетащите в миску.'))
+   else if(!sameMix(s.mix,need))set('kitchenStatus',!s.orders?
+    tr('재료를 누르거나 볼에 끌어 놓아요.','Tap ingredients or drag them to the bowl.','Нажмите на продукты или перетащите в миску.'):
+    guided?tr('남은 재료를 표시했어요.','Highlighted what’s left.','Нужные продукты выделены.'):
+     tr('레시피를 보고 재료를 담아요.','Follow the recipe above.','Сверяйтесь с рецептом.'))
    else set('specialBakeButton',tr('작업대로','To the board','К доске'))
   }
   if(st===1)set('kitchenStatus',bakerPath.motion()+tr(' · 초록에서 보너스!',' · Green earns extra!',' · Зелёный — бонус!'))

@@ -2,6 +2,9 @@
 const bakebook=(()=>{
  const tr=(...a)=>a[li()]
  const src=id=>'assets/renewal/'+id+'.webp'
+ const chipArt=src('chocolate-chip'),chipThumb=src('chocolate-chip-mini')
+ // Tori's tasting card and the chocolate variation share recipe 7 with the butter cookie.
+ const chocolateChip=(i,card,flavor)=>i===7&&(card===1||flavor===5)
  const clamp=(n,l,h)=>Math.max(l,Math.min(h,Math.round(n)))
  const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)?
   [clamp(p[0],70,290),clamp(p[1],62,284)]:null
@@ -23,7 +26,7 @@ const bakebook=(()=>{
  }
  function current(){
   const d=s.fest.batch
-  return {hand:(d.hand||0)>=shapeGoal(),i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
+  return {hand:(d.hand||0)>=shapeGoal(),i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.kitchenRecipe===7&&d.secret?5:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
    marks:cleanMarks(d.marks),drop:point(d.drop),grade:d.grade,bits:(d.beats===2?1:0)|(d.proof?2:0)|(s.fest.heat===2?4:0)|(d.onTime?8:0)}
  }
  function record(){
@@ -52,6 +55,7 @@ const bakebook=(()=>{
  function garnish(i){return 'assets/finish/'+({5:'cream',7:'chip',9:'berry'}[i])+'.webp'}
  function finishSrc(i,top){return 'assets/finish/'+i+'-'+top+'.webp'}
  function base(r){
+  if(chocolateChip(r.i,r.card,r.flavor))return chipArt
   if(r.i===7&&r.marks.length)return src('cookie')
   if(r.i===9&&r.marks.length)return src('shortcake')
   return r.i===0&&r.flavor===5?src('choco'):BREAD_ART[r.i]
@@ -63,14 +67,16 @@ const bakebook=(()=>{
   image.className='keptBase'
   image.onerror=()=>{
    image.onerror=null
-   if(image.getAttribute('src')!==BREAD_ART[r.i])image.src=product||base(r)
+   const fallback=product||base(r)
+   if(image.getAttribute('src')!==fallback)image.src=fallback
+   else if(fallback===chipArt)image.src=chipThumb
   }
   frame.append(image)
   if(finished){
    frame.classList.add('artisanFinish')
    frame.dataset.finish=String(r.top)
    frame.setAttribute('role','img')
-   frame.setAttribute('aria-label',name(RECIPES[r.i])+' · '+finishName(r.i,r.top))
+   frame.setAttribute('aria-label',title(r)+' · '+finishName(r.i,r.top))
    return frame
   }
   if(!product&&[5,7,9].includes(r.i))for(const [x,y] of r.marks){
@@ -112,7 +118,7 @@ const bakebook=(()=>{
   })
   return el
  }
- const title=r=>tastingMenu.label(r.card)||((r.flavor>=0?iname(r.flavor)+' ':'')+name(RECIPES[r.i]))
+ const title=r=>chocolateChip(r.i,r.card,r.flavor)?bakerPath.secretName(7):tastingMenu.label(r.card)||((r.flavor>=0?iname(r.flavor)+' ':'')+name(RECIPES[r.i]))
  function pinButton(r,close){
   const b=node('button','pinBake')
   function update(){
@@ -259,5 +265,5 @@ const bakebook=(()=>{
   card.scrollTop=0
   next.focus({preventScroll:true})
  }
- return {print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src}
+ return {chipArt,chipThumb,chocolateChip,print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src}
 })()

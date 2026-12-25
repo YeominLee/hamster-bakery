@@ -324,3 +324,11 @@ node v50-test.cjs --webkit
 - 타이밍에 따라 굽기 버튼 위치가 바뀌지 않았고 발효 성공 시 빵이 하나 더 늘었다. 같은 첫 주문의 지급액은 기본 36G, 수제 수당 36G, 토핑 18G로 합계 90G였다. 한도까지 41G만 남긴 경우에는 41G만 더해지고 한도 안내가 보였다. 접힌 평판과 가입 안내를 직접 열고 중복 정산이 차단되는 것도 확인했다. 로컬 캡처는 `output/feedback-{proof,green,receipt,details,late}.png`에 있다.
 - `92478f4`의 craftPay와 quote를 가져와 현재 로컬 게임에서 방 7단계, 연속 납품 4조건, 주문 이력 2조건, 레시피 10종, 기본 금액 5개, 남은 시간 2조건, 제작 방식 5조건을 조합했다. 팁 제외 견적 28,000건에서 변경 전후 견적과 새 세부 금액 합이 모두 일치했다. VIP 케이크는 팁까지 1,668G였다.
 - 최종 브라우저 테스트 명령 11개 통과, 실패 0개. `tools/baking-feedback-test.cjs`, `tools/oven-touch-test.cjs`, `review-test.cjs`, `tori-test.cjs`, `workbench-test.cjs`, `studio-test.cjs`, `counter-test.cjs`, `bakery-days-test.cjs`, `cake-test.cjs`, `cake-test.cjs --webkit`, `v50-test.cjs`를 각각 node로 실행했다. 초기 실패는 접힌 평판을 열지 않은 기존 검사와 새 테스트의 잔액 참조 오류였다. 둘 다 수정 후 재실행했다. 기존 세이브, 서비스 워커 캐시 34에서 35로의 교체, 오프라인 실행을 포함했다.
+
+## 초코칩 쿠키와 선택형 재료 힌트 · codex/baking-feedback
+
+- 시작 커밋 `99e8544`에서 이어서 작업했다. 토리 선택 카드가 일반 버터 쿠키를 표시하는 것을 확인했다. 레시피 ID 7과 기존 버터 쿠키를 유지하면서 초코칩 쿠키에 개별 생성한 투명 PNG를 연결했다. 원본 1,254px을 보관하고, 메뉴용 192px(19,956 B)과 완성용 768px(220,950 B) WebP를 등록했다. 기존 토핑별 완성 그림과 직접 올린 초코칩 위치는 유지했다.
+- `node tools/ingredient-hints-test.cjs`에서 로컬 신규 플레이로 첫 주문 크루아상과 두 번째 초코칩 쿠키를 연달아 만들었다. 게임 상태나 시간을 조작하지 않고 재료 선택, 반죽, 성형, 굽기, 토핑, 포장, 전달을 조작했다. 첫 주문에는 강조가 기본으로 표시됐다. 두 번째에는 레시피만 보고 담거나 재료 힌트를 켜고 끌 수 있었다. 잘못 넣은 달걀을 되돌리고 밀가루를 두 번 넣은 뒤 남은 재료만 강조되는지 확인했다. 세 번째 주문과 재접속 시 힌트는 기본값으로 돌아갔다.
+- 주문 카드, 카운터, 굽기 완료, 토핑 없이 납품한 쿠키와 정산을 화면에서 확인했다. 힌트가 있는 상태에서 저장 안내가 하단 이정표와 겹쳐 여백을 조정했다. 영문 320×568에서 재료 수량 분수가 중간에 줄바꿈되던 문제도 수정했다. 러시아어 360×667, 한국어 390×844를 포함해 힌트 버튼의 높이와 너비가 각각 44px 이상인지 검사했다.
+- 로컬 화면은 `output/cookie-{chromium,webkit}-{choice,counter,recipe,help-ko,baked,receipt}.png`에 저장했다. 두 엔진에서 완성 그림의 오류 이벤트를 모의해 같은 쿠키의 작은 그림으로 대체되는 것을 확인했다. 실제 iPhone과 운영 Firebase 데이터는 사용하지 않았다.
+- 브라우저 테스트 7개 명령 모두 통과했다. `tools/ingredient-hints-test.cjs`, `workbench-test.cjs`, `tori-test.cjs`, `cake-test.cjs`, `tools/oven-touch-test.cjs`, `tools/baking-feedback-test.cjs`, `v50-test.cjs`를 각각 node로 실행했다. 새 이미지 해시와 크기, 기존 저장 복원, 캐시 35에서 36으로의 갱신, 오프라인 디코딩을 포함한다. `node tools/package-site.cjs`로 원본 제외와 패키지 구성도 확인했다.

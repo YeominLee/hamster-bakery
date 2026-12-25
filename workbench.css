@@ -160,6 +160,34 @@ body .keptPastry img.keptBase{height:100%;filter:drop-shadow(0 5px 4px #7a380f47
  text-align:center;color:#853919;box-shadow:0 3px 11px #73381930;font-weight:720;line-height:1.25;font-size:14px
 }
 #workshop #bakerCue.success{color:#245632;background:#f2ffe6f5;border-color:#a5bf84}
+/* Leave space for the hint, save message and swipe strip on the recipe step. */
+@media(min-height:681px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:not(.storyPrep):has(#ingredientHint:not([hidden])) #workArt[data-stage="0"]{
+  width:min(100%,clamp(146px,calc(100dvh - 535px - env(safe-area-inset-bottom)),340px))
+ }
+}
+@media(max-height:620px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #stagePath{margin:1px 0 5px}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #needGrid:not(:empty){margin:3px 0;gap:0 6px;background:#fff7df}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #needGrid .needchip{font-size:13px;line-height:21px}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #ingredientButtons{gap:3px;margin:2px 0}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #ingredientButtons button{font-size:11px;line-height:1.1}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) .workcontrols{margin:4px 0}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #specialBakeButton{min-height:45px;margin:2px 0}
+}
+#mixNote{display:contents}
+#mixNote:has(#ingredientHint:not([hidden])){
+ display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0
+}
+body.bakingPage #workshop.hasBatch #mixNote:has(#ingredientHint:not([hidden])) #kitchenStatus{
+ min-width:0;margin:0;font-size:13px;line-height:1.25;overflow-wrap:anywhere
+}
+#workshop #ingredientHint{
+ flex:none;min-height:44px;min-width:68px;margin:0;padding:5px 12px;border:1px solid #daa67c;
+ border-radius:22px;background:#fff8ec;color:#87402f;font-size:13px;box-shadow:0 2px #e7c8af
+}
+#workshop #ingredientHint[aria-pressed=true]{background:#fbe5b5;color:#653917;border-color:#b48146}
+#workshop #ingredientHint:active{transform:translateY(1px)}
 #workshop #ingredientButtons .ingbtn{touch-action:none;user-select:none;-webkit-user-select:none}
 #workshop #ingredientButtons .ingbtn img{pointer-events:none;-webkit-user-drag:none}
 #workshop #workArt.mixTarget{outline:4px solid #86b079}
@@ -169,7 +197,7 @@ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons butto
 body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button.filled{
  background:#e6f2d8;border-color:#82a172;box-shadow:inset 0 2px 4px #43502d18;color:#395930
 }
-body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button small{font-size:12px;font-variant-numeric:tabular-nums}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button small{display:inline-block;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
 body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button.wrong{background:#ffe1d8;border:1px solid #b8523b}
 body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch :is(#specialBakeButton,#heatControl,#nextCustomer){border:1px solid #476945;touch-action:manipulation}
 body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch :is(#specialBakeButton,#heatControl,#nextCustomer):active{translate:0 2px;box-shadow:none}

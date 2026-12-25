@@ -356,7 +356,7 @@ const bakerPath=(()=>{
   const known=!!variant(i)
   const detail=s.discovered[i]||known?badge(i):t('undiscovered')
   tile(el,name(RECIPES[i]),detail+(known?' · '+secretName(i)+' ›':''),RECIPES[i][0],
-   known?()=>chooseSecret(i):null,!known||i>=s.ovenLevel||!!s.job||s.kitchenStage===4,false,s.discovered[i]||known?BREAD_ART[i]:null)
+   known?()=>chooseSecret(i):null,!known||i>=s.ovenLevel||!!s.job||s.kitchenStage===4,false,known&&i===7?bakebook.chipThumb:s.discovered[i]||known?BREAD_ART[i]:null)
  }
  function badge(i){
   const n=mastery(i)
@@ -397,6 +397,7 @@ const bakerPath=(()=>{
  function taste(o){return o.card>=0?tastingMenu.taste(o.card):special(o)?flavor():o.i===0&&o.id===1?5:o.i===0&&o.id===2?4:-1}
  function dishArt(o){
   const flavor=taste(o)
+  if(bakebook.chocolateChip(o.i,o.card,flavor))return artImage(bakebook.chipThumb)
   if(o.i===0&&flavor===5)return artImage('assets/renewal/choco.webp')
   const bread=artImage(o.i===9?bakebook.finishSrc(9,1):BREAD_ART[o.i])
   if(flavor<0)return bread
@@ -404,6 +405,6 @@ const bakerPath=(()=>{
   group.append(bread,itemArt('ingredients',flavor))
   return group
  }
- function dish(o){const k=taste(o);return tastingMenu.label(o.card)||(k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
+ function dish(o){const k=taste(o);return bakebook.chocolateChip(o.i,o.card,k)?secretName(7):tastingMenu.label(o.card)||(k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
  return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()
