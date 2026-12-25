@@ -45,8 +45,8 @@ const storefront=(()=>{
    window.visualViewport?.addEventListener('resize',fit)
    window.addEventListener('pageshow',fit)
    root.innerHTML=`
-    <link rel="stylesheet" href="./cozy/bakery.css?v=93">
-    <link rel="stylesheet" href="./cozy/orders.css?v=93">
+    <link rel="stylesheet" href="./cozy/bakery.css?v=101">
+    <link rel="stylesheet" href="./cozy/orders.css?v=101">
     <link rel="stylesheet" href="./counter.css?v=89">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}

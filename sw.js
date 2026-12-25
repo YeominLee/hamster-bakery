@@ -1,13 +1,20 @@
 // V6 Cozy Edition shell and local artwork: no Firebase, authentication, ad or user data caching.
-const CACHE='hamster-bakery-shell-v6-cozy-37';
-const SHELL=['index.html','bakery-days.js?v=96','stories.js?v=87','counter.js?v=89','counter.css?v=89','bakery-audio.js?v=92','tori.js?v=99','studio.css?v=98','cake.js?v=85','studio.js?v=88','bakebook.js?v=99','pastry.js?v=86','glaze.js?v=88','workbench.js?v=100','workbench.css?v=100','memories.js?v=96','renewal.css?v=78','cozy-ui.css?v=62','cozy-ui.js?v=96','cozy/storefront.js?v=96','cozy/bakery.css?v=93','cozy/orders.css?v=93','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2','sync.js?v=26','home.css?v=32','cozy/navigation.js?v=96','cozy/navigation.css?v=96','home.js?v=95','guide.js?v=83','path.js?v=100','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=96','growth.js?v=63','regalia.js?v=31','friends.js?v=94','journal.js?v=62','journal.css?v=62','festival.js?v=98','festival.css?v=78','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+const CACHE='hamster-bakery-shell-v6-cozy-38';
+const SHELL=['index.html','bakery-days.js?v=96','stories.js?v=87','counter.js?v=89','counter.css?v=89','bakery-audio.js?v=92','tori.js?v=99','studio.css?v=98','cake.js?v=85','studio.js?v=88','bakebook.js?v=99','pastry.js?v=86','glaze.js?v=88','workbench.js?v=100','workbench.css?v=100','memories.js?v=96','renewal.css?v=78','cozy-ui.css?v=62','cozy-ui.js?v=96','cozy/storefront.js?v=101','cozy/bakery.css?v=101','cozy/orders.css?v=101','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2?v=38','sync.js?v=26','home.css?v=32','cozy/navigation.js?v=96','cozy/navigation.css?v=96','home.js?v=95','guide.js?v=83','path.js?v=100','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=101','growth.js?v=63','regalia.js?v=31','friends.js?v=94','journal.js?v=62','journal.css?v=62','festival.js?v=98','festival.css?v=78','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(CACHE)
+ // On the first visit, reuse the browser's fresh directory response. During
+ // an upgrade revalidate the HTML so an old document cannot seed the new shell.
+ const html=await fetch(self.registration.scope,{cache:self.registration.active?'no-cache':'default'})
+ if(!html.ok||html.redirected||!html.headers.get('content-type')?.includes('text/html'))throw Error('Invalid app shell')
+ await Promise.all([cache.put(SHELL[0],html),cache.addAll(SHELL.slice(1))])
+})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('hamster-bakery-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 
 // Use URLs relative to the worker scope on localhost and on /hamster-bakery/.
 const staticFiles=new Set(SHELL.slice(1))
 const scopePath=new URL(self.registration.scope).pathname
-const optional=new Set(['attic.webp','icon-512.png','assets/fonts/PretendardVariable.woff2'])
+const optional=new Set(['attic.webp','icon-512.png','assets/fonts/BakeryNames.woff2'])
 const art=['assets/v50/','assets/renewal/','assets/finish/','assets/cake/','assets/guests/','assets/glaze/','assets/shop/']
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url)
@@ -26,7 +33,7 @@ self.addEventListener('fetch',e=>{
   })())
   return
  }
- // Large art, audio and the full nickname font are cached only after use.
+ // Large art, audio and the nickname font are cached only after use.
  if(optional.has(path)||
     (path.startsWith('assets/v41/')&&path.endsWith('.svg'))||
     (path.startsWith('assets/sound/')&&path.endsWith('.mp3'))||

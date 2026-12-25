@@ -11,6 +11,7 @@ const tracked = execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\
 assert(!tracked.includes('.nojekyll'),'Pages must process _config.yml to exclude source artwork')
 const files = new Set(tracked.filter(f=>!f.startsWith('_')&&!f.startsWith('.')&&!excluded.has(f)&&!excluded.has(f.split('/')[0])))
 for (const f of files) assert(!/\.(?:cjs|md|dat|wav|py)$/i.test(f),'Add to Pages exclusions: '+f)
+assert(!files.has('assets/fonts/PretendardVariable.woff2'),'Exclude the unsubsetted source font')
 const mini = JSON.parse(fs.readFileSync('v50.js','utf8').match(/const miniSizes=(\{.*\})/)[1])
 for(const key of Object.keys(mini))assert(files.has('assets/v50/mini/'+key+'.webp'),key)
 function checkReferences(f,full){
@@ -23,10 +24,10 @@ for(const f of files)checkReferences(f,f)
 const sw = fs.readFileSync('sw.js','utf8')
 const shell = JSON.parse(sw.match(/const SHELL=(\[.*?\])\.map/)[1].replaceAll("'",'"'))
 const ready = JSON.parse(fs.readFileSync('assets/v50/ready.js','utf8').trim().slice('window.v50Files='.length,-1))
-for (const f of [...shell,...Object.values(ready),'icon-512.png','attic.webp','assets/fonts/PretendardVariable.woff2','assets/fonts/Pretendard-LICENSE.txt']){
+for (const f of [...shell,...Object.values(ready),'icon-512.png','attic.webp','assets/fonts/BakeryNames.woff2','assets/fonts/Pretendard-LICENSE.txt']){
   assert(files.has(f.split('?')[0]),'Missing from release '+f)
 }
-assert(!shell.some(f=>/assets\/(v41|sound)\/|PretendardVariable|attic\.webp/.test(f)))
+assert(!shell.some(f=>/assets\/(v41|sound)\/|PretendardVariable|BakeryNames|attic\.webp/.test(f)))
 assert(!fs.readFileSync('index.html','utf8').includes('data:image/webp;base64'))
 for(let i=0;i<27;i++)for(const mood of ['hello','reply','joy','sad'])assert(files.has('assets/sound/characters/'+i+'-'+mood+'.mp3'))
 const bytes = paths => paths.reduce((n,f)=>n+fs.statSync(f).size,0)

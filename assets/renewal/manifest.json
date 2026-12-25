@@ -15,7 +15,7 @@
         768
       ],
       "alpha": true,
-      "hash": "3db1a26b654469707385b3b5ac0b2434cd750306e8158b3e889e5f4f16297a17",
+      "hash": "9ad014d3c5df685ecc2647e791b69b6a9152a52340b9259d3e55c39d7b7442be",
       "sourceHash": "4c1fc182c21a7f2eea37821e2b05561c636f8f3bc5f7a650d2842ef92ca2cfea",
       "review": "approved"
     },
@@ -53,7 +53,7 @@
         768
       ],
       "alpha": true,
-      "hash": "95c95fcca0169cd0149f2bf7c9c39062cef68463753030aaf35fba55caa2e7e7",
+      "hash": "66f193a0a91b6416cfe789f80e420d623e2fa7aca9f4d57044792af16f76b3a7",
       "sourceHash": "36f5d0feb08e558abda45364f8e9f06f2ab3186c4ab08392ffb7cbede9145eff",
       "review": "approved"
     },
@@ -72,7 +72,7 @@
         768
       ],
       "alpha": true,
-      "hash": "c4a46bf1a69b2c8afce9bf8f00f0fb9da1117b56de9b30eeaf878f60e35975e1",
+      "hash": "ff78540cc139f66043f781c4c4274b0b0efee9252fd0cd95965cd93bae62209a",
       "sourceHash": "9d47589f0cb6d620859b8b33fa3cf9630d675a3435642a794f63537d5cbc1e57",
       "review": "approved"
     },
@@ -91,7 +91,7 @@
         768
       ],
       "alpha": true,
-      "hash": "366ca080e18a0d50fa7355ee4938f9bf8b8fcac77f8c0b5265febdfbfd04c397",
+      "hash": "24eacab7ca705f3a09f056a13d83bd261b410336f3d3509e5b8e5e83d424f244",
       "sourceHash": "ff957b9bcb37c406a97ae63583847bd52052225bb8e63a748e60010ef21191b4",
       "review": "approved"
     },
@@ -281,7 +281,7 @@
         768
       ],
       "alpha": true,
-      "hash": "4e546044dbaca3da30526a41fd73cd28e09dd7e4d28a9070bcb9c6dbee9941e9",
+      "hash": "2a1d79dbfae6460d69a23c86995c840aec68c8a8ecdd119400e04e957bba00bf",
       "sourceHash": "91a7ed77bf2e75a1cafedfb7a32987c2902dfaeba88e7015776a8da51b377c88",
       "thumbnail": {
         "path": "assets/renewal/chocolate-chip-mini.webp",
@@ -289,7 +289,7 @@
           192,
           192
         ],
-        "hash": "7bf3928fca4e470b3791c9fd746b127da4be6030ea88d91eafa33c790bafeaea"
+        "hash": "8aa6138e3b8799fb0f1f559edfd223c47e25c506e11556868cee3cc102c10289"
       },
       "review": "approved"
     }

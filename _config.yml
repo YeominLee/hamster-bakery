@@ -34,6 +34,7 @@ exclude:
   - VOICE_GUIDE.md
   - workbench-test.cjs
   # Source provenance and QA data. The game uses assets/v50/ready.js.
+  - assets/fonts/PretendardVariable.woff2
   - assets/cake/manifest.json
   - assets/finish/manifest.json
   - assets/glaze/manifest.json

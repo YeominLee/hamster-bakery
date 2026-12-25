@@ -4,7 +4,7 @@
     "path": "assets/glaze/bare.webp",
     "width": 800,
     "height": 800,
-    "bytes": 189568,
+    "bytes": 184874,
     "source": [
       1254,
       1254
@@ -12,7 +12,7 @@
     "method": "ImageGen",
     "reference": "originals/breads/4.png",
     "prompt": "Create an exact same-size registered 'before glaze' companion game cutout for this specific single donut. Edit only the pink strawberry coating away, revealing the bare honey golden naturally browned, lightly porous pillowy bread surface. No glaze or icing, no sprinkles, no powder, no liquid at all. Preserve precisely its scale, tilt, slightly irregular silhouette, outer contour, chubby ring proportions, center opening, warm light from upper left, texture of the bottom edge with the pale band, and the framing of the original. Same 3/4 view with the hole recessed, not a top-down photograph. The reference and result are for animating glaze spreading on the very same donut and will appear on top of each other. The uncovered donut is appetizing, premium detailed macro food photography, beautifully realistic warm bakery game texture. One whole donut only, center on true transparent RGBA, no plate or ground, no shadow outside donut, no crop, no lettering, no other objects.",
-    "sha256": "f77de18238626bb18cdd1d18876d51e9fd35c10ecd44330a3fd4836059139aad"
+    "sha256": "31e86af5b7cdd06c72c1258669dce04bf61f3e63b46db69af69682e1ee4a66e7"
   },
   {
     "id": "ring",

@@ -19,7 +19,7 @@
       1024,
       1536
     ],
-    "bytes": 63818,
+    "bytes": 63790,
     "method": "ImageGen",
     "prompt": "Create an independent game prop CUTOUT for this existing illustration. A single RECTANGULAR door LEAF alone, absolutely straight on front elevation, 2:3 width:height. It will be mounted as a hinged door in the empty central entrance of this exact patisserie, so match carving, material and warm sunlight exactly. A rosy pale blush pink painted wood bakery door with honey oak mouldings, a small ornate golden knob near right edge, inset upper frosted glass window with a soft glow of blurred cherry blossoms behind the frosted glass, diamond grid brass muntins, and a lower rectangular inset with golden carved wheat design. Outside contour is a perfect unbroken rectangle with square corners. No frame, no surroundings, no hinges protruding, no bell, no perspective tilt, no door jamb, no letters, no characters, no cast shadow, no text. Standalone on transparent background. Whole door visible edge to edge."
   },
@@ -52,7 +52,7 @@
     "path": "assets/shop/sad-1.webp",
     "width": 512,
     "height": 512,
-    "bytes": 78766,
+    "bytes": 76448,
     "source": [
       1254,
       1254
@@ -65,7 +65,7 @@
     "path": "assets/shop/sad-2.webp",
     "width": 512,
     "height": 512,
-    "bytes": 84084,
+    "bytes": 82494,
     "source": [
       1254,
       1254
@@ -78,7 +78,7 @@
     "path": "assets/shop/sad-3.webp",
     "width": 512,
     "height": 512,
-    "bytes": 58986,
+    "bytes": 58772,
     "source": [
       1254,
       1254
@@ -91,7 +91,7 @@
     "path": "assets/shop/sad-4.webp",
     "width": 512,
     "height": 512,
-    "bytes": 76122,
+    "bytes": 73408,
     "source": [
       1254,
       1254
@@ -104,7 +104,7 @@
     "path": "assets/shop/sad-5.webp",
     "width": 512,
     "height": 512,
-    "bytes": 73864,
+    "bytes": 72324,
     "source": [
       1254,
       1254
@@ -117,7 +117,7 @@
     "path": "assets/shop/sad-6.webp",
     "width": 512,
     "height": 512,
-    "bytes": 80910,
+    "bytes": 80714,
     "source": [
       1254,
       1254

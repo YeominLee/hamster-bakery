@@ -63,6 +63,7 @@ const previewArt = (() => {
           const base=PORTRAITS[skin]
           image.onerror=()=>{image.onerror=null;image.src=base}
         }
+        if(state!=='idle')image.fetchPriority='low'
         image.src=src
         image.decode().catch(()=>{})
       }

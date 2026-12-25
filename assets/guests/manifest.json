@@ -43,7 +43,7 @@
       512,
       512
     ],
-    "bytes": 85474,
+    "bytes": 84982,
     "source": [
       1254,
       1254
@@ -51,7 +51,7 @@
     "method": "image_gen",
     "reference": "assets/v50/customers/2.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The Persian cat duchess gives a grateful little curtsy with a paw gently pressed to her chest, her crown and purse retained.",
-    "sha256": "f376340545f0d27fae95c5e3ef44ce01b02e56a8b069cb6add57f1e5f76de506"
+    "sha256": "186745e2457111e23a4fdabf359c414108ae93279f81cfc66d2e65e843b49a9f"
   },
   {
     "id": 3,

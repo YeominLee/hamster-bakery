@@ -38,8 +38,8 @@
       "path": "assets/cake/baked.webp",
       "width": 720,
       "height": 720,
-      "bytes": 145222,
-      "sha256": "14da4f28f9b4d8213e7a2d467a3959d16fdbc18029e671ad1ca9c0c9c1421753"
+      "bytes": 144942,
+      "sha256": "51cb1bc2479cd78bbf623598178bb5afc1acd50e6078b5474852c579303ea396"
     },
     {
       "id": "sheet",
@@ -51,8 +51,8 @@
       "path": "assets/cake/sheet.webp",
       "width": 720,
       "height": 720,
-      "bytes": 150976,
-      "sha256": "03bf4db8be34ebc696e3a645cd1d3852e1dc7319d53f924bfc087842d313f229"
+      "bytes": 150834,
+      "sha256": "034f2bbfb1d75295ecde0781814db378a889ebebd7c75f1dbd8dfd7818e2f638"
     },
     {
       "id": "sandwich",
@@ -65,8 +65,8 @@
       "path": "assets/cake/sandwich.webp",
       "width": 720,
       "height": 720,
-      "bytes": 139858,
-      "sha256": "e99c86b51e5b49637fa60056bd7dc851c2abfe004970dd05293fe14f24033261"
+      "bytes": 139668,
+      "sha256": "6940399a3eeaa0d9ef8ff7385fed2c14fd850c977ec03a612264cd0dd8576d4e"
     },
     {
       "id": "spread",
@@ -79,8 +79,8 @@
       "path": "assets/cake/spread.webp",
       "width": 720,
       "height": 720,
-      "bytes": 98098,
-      "sha256": "385472ac89176001d2012b7e8c75da140bc8e04353bd94a137d09daad818e91a"
+      "bytes": 98072,
+      "sha256": "c3155a24f057b0a2799134e7563ce60e564795c82db4d091d7842788a8700688"
     }
   ]
 }
