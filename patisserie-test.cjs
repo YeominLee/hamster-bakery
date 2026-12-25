@@ -62,6 +62,7 @@ async function run(){
    s.fest.batch.beats=2;s.fest.batch.proof=true;s.fest.heat=2
    render.prev='';render()
   })
+  await p.waitForSelector('#finishChoices button:enabled')
   const topping=await p.evaluate(()=>festival.target()+1),spot=await middle('#workArt')
   await drag(await middle('#finishChoices button:nth-child('+topping+')'),{x:spot.x+18,y:spot.y-23})
   await require('./gesture-test.cjs').handOver(p);await p.waitForSelector('.receiptNext')

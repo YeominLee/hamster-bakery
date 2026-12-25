@@ -260,9 +260,19 @@ const festival=(()=>{
   s.fest.batch.secret=!s.fest.batch.secret
   return true
  }
+ // Cake and doughnut have their own decorating steps. Only a direct oven
+ // handoff needs a pause. The saved oven deadline still determines the target.
+ const toppingDelay=()=>s.fest.batch.quick||[4,9].includes(s.kitchenRecipe)?0:500
+ const toppingDeadline=()=>s.kitchenReadyAt+toppingDelay()+windowMs()
  function finishPanel(){
   const panel=$('finishChoices'),ready=s.kitchenReadyAt
   panel.hidden=s.kitchenStage!==4||cakeStudio.pending()||donutGlaze.pending()
+  const result=$('ovenResult')
+  $('workshop').classList.toggle('directFinish',(s.kitchenStage===3||s.kitchenStage===4)&&!!toppingDelay())
+  result.hidden=panel.hidden||!toppingDelay()
+  if(!result.hidden)set('ovenResult',s.fest.heat===2
+   ?tr('불 조절 성공 · 빵 +1개','Perfect heat · +1 pastry','Точный нагрев · +1 к выпечке')
+   :tr('빵이 다 구워졌어요!','Fresh from the oven!','Выпечка готова!'))
   const key=lang+':'+ready+':'+s.kitchenRecipe
   if(!panel.hidden&&panel.dataset.key===key&&panel.childElementCount)return
   panel.dataset.key=key
@@ -270,10 +280,11 @@ const festival=(()=>{
   if(panel.hidden)return
   ;[0,1,2].forEach(i=>{
    const b=node('button','quiet',bakebook.finishName(s.kitchenRecipe,i))
-   b.onclick=e=>act(()=>{if(s.kitchenReadyAt===ready)finishWork(Date.now(),i,e?.drop)})
+   b.onclick=e=>{if(!b.disabled&&b.isConnected&&s.kitchenReadyAt===ready)act(()=>finishWork(Date.now(),i,e?.drop))}
    workbench.topping(b,i)
    panel.append(b)
   })
+  workbench.armFinish(toppingDelay())
  }
  function heatZone(j) {
   const portion=Math.min(.5,Math.min(.48,Math.max(.18,650/(j.end-j.start)))+.04*growth.workPower(12))
@@ -343,9 +354,8 @@ const festival=(()=>{
   box.hidden=stage!==4||!!s.fest.batch.quick||cakeStudio.pending()||donutGlaze.pending()
   if(!box.hidden&&tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
   if(box.hidden)return
-  const ms=stage===3?s.job?.end:s.kitchenReadyAt
-  const pick=(s.kitchenRecipe+Math.floor(ms/1000))%3
-  const left=Math.max(0,windowMs()-(now-ms))
+  const pick=target()
+  const left=Math.max(0,toppingDeadline()-now)
   set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+bakebook.finishName(s.kitchenRecipe,pick)+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
  }
  const effects={
@@ -373,5 +383,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {batch,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,tr}
+ return {batch,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
 })()

@@ -264,6 +264,48 @@ const workbench=(()=>{
   const box=$('workArt').getBoundingClientRect()
   return {x:(e.clientX-box.left)*360/box.width,y:(e.clientY-box.top)*360/box.height}
  }
+ // Keep the oven press and any touches that started during the transition
+ // out of both finish paths. Repainting or translating must not restart it.
+ let gateBatch,unlockTimer,locked=false
+ const held=new Set()
+ function lockFinish(value){
+  locked=value
+  for(const b of $('finishChoices').children)b.disabled=value
+  $('plainFinish').disabled=value
+ }
+ function unlockFinish(){
+  if(locked&&!unlockTimer&&!held.size&&gateBatch===s.fest.batch)lockFinish(false)
+ }
+ function armFinish(delay){
+  if(gateBatch===s.fest.batch){lockFinish(locked);return}
+  clearTimeout(unlockTimer)
+  gateBatch=s.fest.batch
+  lockFinish(delay>0)
+  if(locked)unlockTimer=setTimeout(()=>{
+   unlockTimer=null
+   unlockFinish()
+  },delay)
+ }
+ function watchFinish(){
+  const options={capture:true,passive:true}
+  document.addEventListener('pointerdown',e=>{
+   if(s.kitchenStage===3||locked)held.add(e.pointerId)
+  },options)
+  for(const name of ['pointerup','pointercancel'])document.addEventListener(name,e=>{
+   if(held.delete(e.pointerId))unlockFinish()
+  },options)
+  window.addEventListener('blur',()=>{held.clear();unlockFinish()})
+  // Unlike a topping, the plain button uses native click activation. Require
+  // a fresh press there too, but allow keyboard and accessibility clicks.
+  const plain=$('plainFinish')
+  let pressed=false
+  plain.addEventListener('pointerdown',e=>{pressed=!plain.disabled&&e.isPrimary&&e.button===0})
+  plain.addEventListener('pointercancel',()=>{pressed=false})
+  plain.addEventListener('click',e=>{
+   if(plain.disabled||e.detail&&!pressed){e.preventDefault();e.stopImmediatePropagation()}
+   pressed=false
+  },true)
+ }
  // The drag path and the tap path share the same one-shot finish callback.
  function topping(button,index){
   const art=$('workArt'),src=bakebook.finishSrc(s.kitchenRecipe,index)
@@ -274,7 +316,7 @@ const workbench=(()=>{
    drag?.img.remove();drag=null;art.classList.remove('icingTarget')
   }
   function finish(point){
-   if(s.kitchenStage!==4||!button.isConnected)return
+   if(button.disabled||s.kitchenStage!==4||!button.isConnected)return
    // A touch release removes the topping controls. Its compatibility click
    // may be retargeted to Repeat below. Never block a new press or keyboard.
    function clear(){
@@ -292,7 +334,7 @@ const workbench=(()=>{
    button.onclick({drop:point?[point.x,point.y]:null})
   }
   button.addEventListener('pointerdown',e=>{
-   if(!e.isPrimary||e.button!==0)return
+   if(button.disabled||!e.isPrimary||e.button!==0)return
    cancel()
    const img=icon.cloneNode();img.className='ingredientFlight'
    drag={id:e.pointerId,x:e.clientX,y:e.clientY,img}
@@ -386,6 +428,7 @@ const workbench=(()=>{
   },true)
  }
  function connect(){
+  watchFinish()
   const art=$('workArt')
   cakeStudio.wire(art,point)
   donutGlaze.wire(art,point,wake)
@@ -549,5 +592,5 @@ const workbench=(()=>{
   if(st===4&&!decorating&&$('lesson').hidden)set('kitchenStatus',tr('원하는 마무리를 누르거나 빵 위로 끌어와요.','Tap a finish or drag it onto the bread.','Выберите декор или перетащите его на выпечку.'))
   if(!canvas.hidden)wake()
  }
- return {draw,stamp,topping,clock,placeByButton,hint}
+ return {draw,stamp,topping,armFinish,clock,placeByButton,hint}
 })()

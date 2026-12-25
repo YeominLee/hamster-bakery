@@ -226,3 +226,20 @@ body #workshop #finishChoices .icingIcon{width:100%;height:clamp(48px,8dvh,82px)
  body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt[data-stage="4"]{width:min(100%,clamp(126px,calc(100dvh - 431px),232px))}
  body #workshop #finishChoices .icingIcon{height:41px}
 }
+
+/* The old heat button now lands on the result, never a topping. */
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch.directFinish #workArt[data-stage]{
+ width:min(100%,clamp(130px,calc(100dvh - var(--finish-space,405px)),460px))
+}
+#workshop #ovenResult:not([hidden]){
+ display:grid;place-items:center;min-height:62px;margin:6px 0 0;
+ font-size:17px;font-weight:750;text-align:center;color:#375c43
+}
+#workshop #ovenResult:not([hidden]) + #freshTiming:not([hidden]){
+ display:grid;place-items:center;min-height:52px;margin:0 0 10px
+}
+#workshop :is(#finishChoices button,#plainFinish):disabled{opacity:.58;cursor:default}
+@media(max-height:740px){
+ #workshop.directFinish{--finish-space:427px}
+ #workshop #ovenResult:not([hidden]){min-height:56px;margin-top:3px;font-size:15px}
+}

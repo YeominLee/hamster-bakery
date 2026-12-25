@@ -166,7 +166,7 @@ async function layouts(p){
    assert.equal(await p.evaluate(()=>s.fest.heat),2,'hit green zone')
    if(i===9)await require('./gesture-test.cjs').decorateCake(p)
    if(i===4)await require('./gesture-test.cjs').glaze(p)
-   await p.waitForSelector('#finishChoices button')
+   await p.waitForSelector('#finishChoices button:enabled')
    const pick=await p.evaluate(()=>festival.target()+1)
    const topping='#finishChoices button:nth-child('+pick+')'
    if(!n){
