@@ -339,3 +339,19 @@ node v50-test.cjs --webkit
 - `node tools/thumb-reach-test.cjs`로 320×568부터 430×932까지 7개 화면, 한국어·영어·러시아어, 반죽·성형·굽기 대기 3개 상태를 Chrome과 WebKit에서 확인했다. 126개 조합 통과. 320px 러시아어에서 굽기 버튼 하단이 가려진 경우와 375px에서 단계 간 중심이 움직인 경우를 수정하고 재검사했다.
 - 오른쪽 아래 시작점에서 탭과 12px 이동은 무시하고 41px 이동과 반대 방향 이동은 각각 한 번만 반영했다. 손을 떼면 그대로 굽기 대기 상태이고 골드와 납품 수가 유지됐다. Chrome은 터치 입력, WebKit은 탭과 포인터 이동을 사용했다. 실제 iPhone에서는 확인하지 않았다.
 - `v50-test.cjs`, `workbench-test.cjs`, `tools/oven-touch-test.cjs`, `patisserie-test.cjs --webkit`, `glaze-test.cjs --webkit`, `cake-test.cjs --webkit`를 node로 실행했다. 기존 저장, 7건 납품, 오븐 입력 보호, 장식, PWA 캐시 37 전환, 오프라인 실행 회귀 검사 통과. 저장 구조와 경제 규칙은 변경하지 않았다.
+
+## GitHub Pages 원본 제외 및 백업 검증 · codex/pages-originals-audit
+
+기준 커밋 `febc1a1`의 [Pages 실행 51756106453](https://github.com/YeominLee/hamster-bakery/actions/runs/51756106453)에서 실제 배포물 `github-pages`(17836627183)를 받았다. ZIP 78,330,814 B의 SHA-256은 GitHub가 보고한 `1c744a6b7f25f46d01d91e64d28ba364a3fcc1e2ffa0fe53bafa7b47dd13636c`와 일치했다. 압축을 해제한 파일 기준으로 비교했다.
+
+| 구분 | 파일 수 | 바이트 | originals | 게임 이미지 |
+|---|---:|---:|---:|---:|
+| 기존 Pages 실배포본 | 753 | 79,137,035 | 0 | 550 |
+| 변경 전 로컬 빌드 | 752 | 79,060,476 | 0 | 550 |
+| 변경 후 로컬 빌드 | 752 | 79,060,476 | 0 | 550 |
+
+- 기존 `_config.yml`의 제외 규칙이 작동한다. 변경 전후 로컬 파일 752개와 배포본의 동일 경로 파일은 모두 SHA-256이 일치했다. Pages에서 추가한 `assets/css/style.css`(76,559 B)가 유일한 차이다. 공개 사이트에서 `originals/acquisitions/0.png`, `originals/renewal/chocolate-chip.png`는 404, 게임용 `assets/renewal/chocolate-chip.webp`는 200을 확인했다. 변경 후 운영 배포는 하지 않았다.
+- 최신 Git 트리에서 전체 원본 PNG 409개(868,489,125 B)의 Git 객체를 확인하고 저장소 밖의 같은 PC에 복사했다. 상대 경로·개수·크기·개별 SHA-256 일치 409/409. 별도 보관한 `SHA256SUMS`의 SHA-256은 `71a4f38d83f160a898605da44d2fa608fab6769a08ed0cf9cefd59ea4b8f241b`다. 배포본에는 원본과 동일한 해시의 파일도 없었다.
+- 런타임에는 원본 경로 참조가 없다. `v50-build.cjs`와 `tools/build-mini.cjs`는 이미지 재생성에 원본을 사용한다. 배포에서 제외되는 renewal·glaze 매니페스트에 원본 경로가 있고, `v50-test.cjs`는 renewal 매니페스트로 원본 10개를 검증한다. `V50.md`는 제작 절차를 설명한다. Git의 원본과 기존 검사를 유지했다.
+- `node tools/package-site.cjs --verify <압축을 푼 Pages 디렉터리> --copy`로 실제 배포본과 새 로컬 복사본을 검사했다. 별도 시험 디렉터리에서 원본 폴더 혼입, 런타임 원본 참조, icon-512.png 누락을 각각 거부했다. 새 로컬 복사본의 이미지 550개는 Chrome과 WebKit에서 모두 디코딩했다.
+- `node v50-test.cjs --site <디렉터리>`로 기존 배포본과 새 로컬 복사본을 각각 서비스해 회귀 검사를 통과했다. 기존 43,210 G가 체험 상태 900 G에 덮어써지지 않고 새로고침과 모의 계정 이전 후 복원됐다. `node tools/size-test.cjs <로컬 복사본>`에서 한국어·영어·러시아어 첫 실행, 재개, 오프라인 캐시 검사를 통과했다. 운영 계정과 실제 사용자 저장 데이터는 사용하지 않았다.

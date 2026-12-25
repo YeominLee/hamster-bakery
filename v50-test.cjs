@@ -1,11 +1,17 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict')
+// --site <directory> serves only a built site. Keep legacy and source-image QA fixtures local.
+const {resolve,join}=require('node:path')
+const siteOption=process.argv.indexOf('--site')
+const siteRoot=siteOption<0?process.cwd():resolve(process.argv[siteOption+1])
+assert(fs.existsSync(join(siteRoot,'index.html')),'Missing test site index.html')
 const server=require('http').createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
  if(path==='cache-fixture.html')return res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><title>Cache fixture</title>')
  if(path==='legacy.html')return res.writeHead(200,{'Content-Type':'text/html'}).end(require('child_process').execFileSync('git',['show','backup/pre-v50:index.html'],{maxBuffer:8000000}))
- if(!/^(cozy\/(?:cast\.js|navigation\.js|navigation\.css|storefront\.js|bakery\.css|orders\.css)|assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(path)||!fs.statSync(path).isFile())return res.writeHead(404).end()
+ const file=join(siteRoot,path)
+ if(!/^(cozy\/(?:cast\.js|navigation\.js|navigation\.css|storefront\.js|bakery\.css|orders\.css)|assets\/[\w./-]+|[\w.-]+)$/.test(path)||path.includes('..')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end()
  res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
- res.end(fs.readFileSync(path))
+ res.end(fs.readFileSync(file))
 })
 async function manage(p){
  await p.tap('#storefront .menu')
