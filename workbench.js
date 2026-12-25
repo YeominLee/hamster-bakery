@@ -557,6 +557,7 @@ const workbench=(()=>{
   cozyNav.stage(i,st)
   $('workshop').classList.toggle('kneadingNow',st===1&&$('lesson').hidden)
   const decorating=cakeStudio.pending()||donutGlaze.pending(),active=decorating||i>=0&&(st===1||st===2&&s.kitchenHits<shapeGoal())
+  $('workshop').classList.toggle('reachBoard',i>=0&&(st===1||st===2||decorating)&&$('lesson').hidden)
   const art=$('workArt')
   if(!cakeStudio.pending())delete art.dataset.cake
   art.toggleAttribute('data-glaze',donutGlaze.pending())

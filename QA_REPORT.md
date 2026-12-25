@@ -332,3 +332,10 @@ node v50-test.cjs --webkit
 - 주문 카드, 카운터, 굽기 완료, 토핑 없이 납품한 쿠키와 정산을 화면에서 확인했다. 힌트가 있는 상태에서 저장 안내가 하단 이정표와 겹쳐 여백을 조정했다. 영문 320×568에서 재료 수량 분수가 중간에 줄바꿈되던 문제도 수정했다. 러시아어 360×667, 한국어 390×844를 포함해 힌트 버튼의 높이와 너비가 각각 44px 이상인지 검사했다.
 - 로컬 화면은 `output/cookie-{chromium,webkit}-{choice,counter,recipe,help-ko,baked,receipt}.png`에 저장했다. 두 엔진에서 완성 그림의 오류 이벤트를 모의해 같은 쿠키의 작은 그림으로 대체되는 것을 확인했다. 실제 iPhone과 운영 Firebase 데이터는 사용하지 않았다.
 - 브라우저 테스트 7개 명령 모두 통과했다. `tools/ingredient-hints-test.cjs`, `workbench-test.cjs`, `tori-test.cjs`, `cake-test.cjs`, `tools/oven-touch-test.cjs`, `tools/baking-feedback-test.cjs`, `v50-test.cjs`를 각각 node로 실행했다. 새 이미지 해시와 크기, 기존 저장 복원, 캐시 35에서 36으로의 갱신, 오프라인 디코딩을 포함한다. `node tools/package-site.cjs`로 원본 제외와 패키지 구성도 확인했다.
+
+## 세로 화면 한 손 제빵 · codex/thumb-reach
+
+- 시작 커밋 `88945ce`. 사과 파이 34개 주문을 로컬 체험 저장으로 구성했다. 393×790에서 반죽과 성형을 할 때 작업대 폭은 373px로 유지하고 중심 높이를 위에서 약 275px에서 527px로 내렸다. 안내와 타이밍 표시를 위에 두고 발효 후 굽기 버튼은 하단 이정표 위에 배치했다.
+- `node tools/thumb-reach-test.cjs`로 320×568부터 430×932까지 7개 화면, 한국어·영어·러시아어, 반죽·성형·굽기 대기 3개 상태를 Chrome과 WebKit에서 확인했다. 126개 조합 통과. 320px 러시아어에서 굽기 버튼 하단이 가려진 경우와 375px에서 단계 간 중심이 움직인 경우를 수정하고 재검사했다.
+- 오른쪽 아래 시작점에서 탭과 12px 이동은 무시하고 41px 이동과 반대 방향 이동은 각각 한 번만 반영했다. 손을 떼면 그대로 굽기 대기 상태이고 골드와 납품 수가 유지됐다. Chrome은 터치 입력, WebKit은 탭과 포인터 이동을 사용했다. 실제 iPhone에서는 확인하지 않았다.
+- `v50-test.cjs`, `workbench-test.cjs`, `tools/oven-touch-test.cjs`, `patisserie-test.cjs --webkit`, `glaze-test.cjs --webkit`, `cake-test.cjs --webkit`를 node로 실행했다. 기존 저장, 7건 납품, 오븐 입력 보호, 장식, PWA 캐시 37 전환, 오프라인 실행 회귀 검사 통과. 저장 구조와 경제 규칙은 변경하지 않았다.

@@ -271,3 +271,52 @@ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch.directFinish #workArt[da
  #workshop.directFinish{--finish-space:427px}
  #workshop #ovenResult:not([hidden]){min-height:56px;margin-top:3px;font-size:15px}
 }
+
+/* On a phone, give the guest the spare space above the player's hands.
+   The canvas stays square and in normal flow. Long text can still scroll. */
+@media (max-width:600px) and (orientation:portrait){
+ body.bakingPage:has(#lesson[hidden]) main #orders:not([hidden]):has(.reachBoard),
+ #orders>.shop:has(.reachBoard),#orders #workshop.reachBoard{
+  display:flex;flex-direction:column;flex:1 0 auto
+ }
+ #orders #workshop.reachBoard>*{flex-shrink:0}
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.reachBoard #workArt{
+  margin-block:0;align-self:center
+ }
+ #workshop.reachBoard #benchHead{
+  flex:1 0 auto;min-height:62px;position:relative;
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(100deg,#ffeeddfa 5%,#fff4e4f5 45%,#ffe6d390 84%),url(assets/v50/backgrounds/REAL_BACKGROUND.webp) center 71%/cover
+ }
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard #stagePath{margin:8px 0}
+ #workshop.reachBoard #workArt[tabindex="0"]{order:1}
+ #workshop.reachBoard #workProgress{order:2;margin:8px 0 0}
+ #orders #workshop.reachBoard #workArt[tabindex="0"]{touch-action:none}
+ #workshop.reachBoard #workArt[tabindex="-1"]~#workProgress{order:0}
+ /* Once shaping is finished, keep both the timing meter and bake control clear of the swipe bar. */
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.reachBoard #workArt[tabindex="-1"]{
+  width:min(100%,clamp(160px,calc(100dvh - 370px - env(safe-area-inset-bottom)),460px))
+ }
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard:has(#workArt[tabindex="-1"]) #benchHead{
+  grid-template-columns:auto 1fr 24%;padding-right:4px
+ }
+ #workshop.reachBoard:has(#workArt[tabindex="-1"]) #benchPortrait{
+  position:absolute;grid-column:3;inset:5% 0;width:100%;height:90%
+ }
+ #workshop.reachBoard #benchPortrait{filter:drop-shadow(0 4px 4px #65311330)}
+ #workshop.reachBoard #leaveBench{margin-left:6px}
+ #workshop.reachBoard #timingZone{margin:0 0 8px}
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard #kitchenStatus{margin:3px 0 9px}
+}
+@media (max-width:600px) and (orientation:portrait) and (min-height:740px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard:has(#workArt[tabindex="0"]) #benchHead{
+  grid-template-columns:56% 44%;grid-template-rows:auto auto;gap:6px 0;
+  align-content:center;justify-items:center;padding:8px 6px
+ }
+ #workshop.reachBoard:has(#workArt[tabindex="0"]) #leaveBench{margin:0}
+ #workshop.reachBoard:has(#workArt[tabindex="0"]) #benchHead>div{grid-column:1;grid-row:2}
+ #workshop.reachBoard:has(#workArt[tabindex="0"]) #benchPortrait{
+  position:absolute;inset:5% 2% 5% auto;width:44%;height:90%;object-fit:contain
+ }
+ #workshop.reachBoard:has(#workArt[tabindex="0"]) #benchRecipe{font-size:clamp(17px,5.3vw,23px)}
+}

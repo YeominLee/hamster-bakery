@@ -195,8 +195,12 @@ const bakerPath=(()=>{
   art.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||e.button!==0||![1,2].includes(s.kitchenStage)||s.job)return
    const box=art.getBoundingClientRect(),cx=box.left+box.width/2,cy=box.top+box.height/2
-   if(rubbing()&&Math.hypot(e.clientX-cx,e.clientY-cy)>box.width*.43)return
-   start={id:e.pointerId,x:e.clientX,y:e.clientY,threshold:Math.max(28,box.width*.16),direction:0,batch:s.fest.batch,stage:s.kitchenStage,time:performance.now(),arc:0,cx,cy}
+   // Short, deliberate thumb strokes on a phone. Keep the direction-change
+   // guard so one long drag still counts once, including when it leaves the board.
+   const thumb=rubbing()&&matchMedia('(max-width:600px) and (orientation:portrait)').matches
+   if(rubbing()&&Math.hypot(e.clientX-cx,e.clientY-cy)>box.width*(thumb ? .47 : .43))return
+   const threshold=Math.max(28,Math.min(box.width*.16,thumb?36:Infinity))
+   start={id:e.pointerId,x:e.clientX,y:e.clientY,threshold,direction:0,batch:s.fest.batch,stage:s.kitchenStage,time:performance.now(),arc:0,cx,cy}
    art.setPointerCapture(e.pointerId)
   })
   art.addEventListener('pointermove',e=>{
