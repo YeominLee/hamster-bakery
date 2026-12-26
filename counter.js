@@ -83,14 +83,29 @@ const counter=(()=>{
   const exhausted=a.people.every((_,i)=>unavailable(i))
   bakeryDays.visit(score===null?null:o,score??0,exhausted)
  }
- function admit(o){
+ // Only earlier tickets reserve a face. Never call order() from this pass.
+ function admit(o,slot){
+  const taken=new Set()
+  for(const k of tastingMenu.front()){
+   if(k===slot)break
+   const earlier=seat(rawOrder(k),taken)
+   if(!earlier.closed)taken.add(face(key(earlier)))
+  }
+  return seat(o,taken)
+ }
+ function seat(o,taken){
   if(o.arrival?.regular!=null)o={...o,familiar:o.arrival.regular,arrival:null}
   if(o.arrival?.neighbor!=null)o={...o,neighbor:o.arrival.neighbor,arrival:null}
   const id=key(o)
-  if(!unavailable(id))return o
+  const eligible=!unavailable(id)
+  if(eligible&&!taken.has(face(id)))return o
   // Derive a stable replacement for queued duplicates and old saves. Never reroll
   // the order, its amount, clock, price tier, or the player's current dough.
-  const options=state().people.map((_,i)=>i).filter(i=>!unavailable(i))
+  const available=state().people.map((_,i)=>i).filter(i=>!unavailable(i))
+  const distinct=available.filter(i=>!taken.has(face(i)))
+  // With fewer faces than slots, queue a repeat rather than closing a ticket.
+  if(!distinct.length&&eligible)return o
+  const options=distinct.length?distinct:available
   const regulars=options.filter(i=>i<7)
   const neighborsHere=options.filter(i=>i>=neighborStart)
   const pool=regulars.length?regulars:neighborsHere.length?neighborsHere:options

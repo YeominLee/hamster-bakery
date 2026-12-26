@@ -51,6 +51,56 @@ async function run(){
    try{
     let seed=1327
     Math.random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+    const queue=(label,n=3)=>{
+     const slots=tastingMenu.front(),tickets=slots.map(k=>order(k))
+     const pictures=tickets.map(o=>counter.portrait(o,false))
+     check(tickets.every(o=>!o.closed&&o.reward===orderBase(o.i,o.qty,o.type)),label+' closed or repriced')
+     check(new Set(pictures).size===Math.min(n,3),label+' '+slots+' '+pictures)
+     check(slots.slice().reverse().every((k,i)=>counter.portrait(order(k),false)===pictures[2-i]),label+' unstable')
+    }
+    for(let trial=0;trial<32;trial++){
+     s=fresh();ensureOrders();tastingMenu.welcome()
+     check(s.memories.counter.rep===30&&bakeryDays.week().max===3,'new shop')
+     queue('welcome')
+     for(let turn=0;turn<18;turn++){
+      const k=tastingMenu.front()[0],o=order(k)
+      if((trial+turn)%8===2){
+       check(counter.decline(k,o.id),'decline setup')
+       queue('declined')
+      }else{
+       const timed=(trial+turn)%8===5
+       check(acceptOrder(k,o.id,Date.now(),timed),'accept setup')
+       queue('accepted')
+       if(timed){
+        ensureOrders(s.orderDue[k]+1)
+        queue('expired')
+       }else{
+        s.stock[o.i]=o.qty;check(deliverOrder(k),'delivery setup')
+        queue('delivered')
+       }
+      }
+     }
+    }
+    for(let n=1;n<=4;n++){
+     start()
+     s.memories.counter.people.forEach((b,i)=>{if(i>=n)b.declines=3})
+     for(const k of [0,1,2])force(k,27)
+     // Force a non-numeric front. Its old fallback uses the whole available pool.
+     s.memories.counter.skip=0
+     const k=tastingMenu.front()[0]
+     check(k!==0&&counter.key(order(k))===s.orderIds[k]%n,'front fallback '+n)
+     queue('small roster '+n,n)
+     check(acceptOrder(k,order(k).id),'small accept')
+     queue('small accepted '+n,n)
+     s.stock[order(k).i]=order(k).qty
+     check(deliverOrder(k),'small delivery')
+     queue('small delivered '+n,n===1?1:n-1)
+    }
+    start()
+    s.tasting.cards[0]=7
+    force(1,tastingMenu.visitor({card:7}).id)
+    queue('seasonal alias')
+    seed=1327
     for(let id=0;id<counter.total;id++){
      start();force(0,id)
      const first=order(0),art=counter.portrait(first,false)
@@ -103,6 +153,7 @@ async function run(){
        ids.add(id);faces.add(pic);count++
        if(i===1&&d%4===0){check(counter.decline(k,o.id),'decline');counter.medal(3)}
        else serve(k)
+       queue('busy day')
        if(i===2)s=normalize(JSON.parse(JSON.stringify(s)))
        check(bakeryDays.week().day===d+Number(i===6),'unexpected day')
       }

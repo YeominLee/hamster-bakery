@@ -1,7 +1,7 @@
 const bakeryReleases=[
  {
   "version":"6.1",
-  "build":52,
+  "build":53,
   "title":["손끝으로 여는 빵집","A shop at your fingertips","Пекарня в одно касание"],
   "summary":["그림을 눌러 빵을 굽고 팔아요. 달력은 출석, 트로피는 대회로 이어져요.","Tap the oven to bake or the case to sell. The calendar and trophy open daily gifts and cups.","Печь и витрина для выпечки и продаж. Календарь для подарков, кубок для турниров."],
   "highlights":[["오븐과 진열대를 직접 눌러 보세요.","Tap the oven or bread case.","Коснитесь печи или витрины."],
