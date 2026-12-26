@@ -358,9 +358,8 @@ const storefront=(()=>{
  function visitor(o){
    if(o.neighbor!=null)return counter.neighbor(o.neighbor)
    if(o.arrival)return counter.visitor(o.arrival)
-   if(o.familiar>=7)return tastingMenu.visitor({card:o.familiar})
-   if(o.card>=7)return tastingMenu.visitor(o)
    const id=counter.key(o)
+   if(id>=7)return tastingMenu.visitor({card:id})
    const c=bakerPath.customer(id)
    return {id,
     name:id===0?tr('토리','Tori','Тори'):id===3?tr('곰돌이','Bruno','Бруно'):tr(...c.title),

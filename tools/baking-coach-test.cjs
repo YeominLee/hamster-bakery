@@ -115,18 +115,26 @@ async function run(engine){
   assert(await q.evaluate(()=>!bakeCoach.active()&&s.memories.counter.coachDone))
   await q.close()
   const r=await open()
-  // Three independent tickets for Tori. Backing out is not a decline.
+  // Three separate shop days for Tori. Backing out is not a decline.
   for(let n=1;n<=3;n++){
-   await r.evaluate(()=>{
+   await r.evaluate(n=>{
+    while(bakeryDays.week().day<n){
+     const j=tastingMenu.front()[0],o=order(j)
+     if(counter.key(o)===0)throw Error('same-day return after decline')
+     s.stock[o.i]=o.qty
+     if(!acceptOrder(j,o.id)||!deliverOrder(j))throw Error('advance day')
+    }
     const k=tastingMenu.front()[0]
+    s.memories.counter.waiting[k]=null
     s.tasting.cards[k]=-1;s.tasting.regulars[k]=0
+    if(counter.key(order(k))!==0)throw Error('next-day Tori missing')
     counterHall.enter(k,'talk')
-   })
-   await r.tap('.turnAway')
+   },n)
+   await r.tap('.hallChoices .turnAway')
    if(n===3)assert(await r.isVisible('.finalWarning'))
    await r.tap('.hallChoices .quiet')
    assert.equal(await r.evaluate(()=>s.memories.counter.people[0].declines),n-1)
-   await r.tap('.turnAway');await r.tap('.confirmDecline')
+   await r.tap('.hallChoices .turnAway');await r.tap('.confirmDecline')
    assert.equal(await r.evaluate(()=>s.memories.counter.people[0].declines),n)
    if(n===2){
     await r.waitForSelector('.lastChance[open]')

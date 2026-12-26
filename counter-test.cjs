@@ -67,6 +67,11 @@ const url=process.env.BAKERY_PREVIEW||require('node:url').pathToFileURL(process.
     serve(0,true,false,false)
     assert(!s.memories.counter.pending&&s.memories.counter.waiting.every(v=>!v),'first guest common')
     s.orderKind[0]=0;s.orderIds[0]=6
+    assert(counter.key(order(0))!==0,'same-day repeat')
+    // Finish the day with two other regulars before Tori's return.
+    s.orderKind[1]=1;s.orderKind[2]=4
+    serve(1,false,false,false);serve(2,false,false,false)
+    assert(bakeryDays.week().day===2&&counter.key(order(0))===0,'next-day return')
     serve(0,true,true,true)
     const a=s.memories.counter
     assert(a.people[0].count===2&&a.people[0].heart===18&&a.rep===34,'relationship')
@@ -121,7 +126,13 @@ const url=process.env.BAKERY_PREVIEW||require('node:url').pathToFileURL(process.
   assert(await p.isVisible('.friendNote'))
   assert.match(await p.innerText('.friendNote'),/평판/)
   await tap('#celebrateClose')
-  await p.evaluate(()=>home.navigate('bakery'))
+  await p.evaluate(()=>{
+   home.navigate('bakery')
+   s.memories.counter.waiting[0]={id:s.orderIds[0],friend:14,by:1}
+   if(counter.key(order(0))===25)throw Error('repeat locked guest')
+   // Inspect the full cast on a fresh day, including the guest we just served.
+   s=fresh();ensureOrders();render()
+  })
   for(const language of ['ko','en','ru']){
    await p.evaluate(l=>{$('language').value=l;$('language').onchange()},language)
    const count=await p.evaluate(async()=>{

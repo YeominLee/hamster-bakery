@@ -49,14 +49,14 @@ const tastingMenu=(()=>{
   v.cards[k]=v.regulars[k]=-1
   if(prior>=0&&prior<7&&v.next<7){
    assign(k,completed?v.next++:prior)
-   if(!completed&&prior===0&&!counter.blocked(0))v.regulars[k]=0
+   if(!completed&&prior===0&&!counter.unavailable(0))v.regulars[k]=0
   }
   else if(completed&&![2,6].includes(s.orderKind[k])&&v.seasonDay!==day(date)&&!v.cards.some(n=>n>=7))seasonal(k,date)
  }
  function label(n){const item=specials[n];return item?.length>2?item[2+li()]:''}
  const taste=n=>specials[n]?.[1]??-1
  function thanks(o){
-  if(o.card<7||!visitors[o.card-7])return ''
+  if(o.card<7||!visitors[o.card-7]||o.familiar!=null&&o.familiar!==o.card)return ''
   return visitor(o).name+' · '+tr(...[
    ['장갑을 벗었는데도 손이 따뜻해요.','Even without mittens, my paws are warm!','Как тепло лапкам даже без варежек!'],
    ['꽃다발보다 더 향긋한데요!','It smells sweeter than my bouquet!','Ароматнее моего букета!'],
@@ -72,7 +72,7 @@ const tastingMenu=(()=>{
  // timing, reward, recipe or accepted customer when the date changes.
  function invite(){
   const v=s.tasting, today=day()
-  if(!counter.blocked(0)&&(s.memories.tori.rows.length||home.active&&s.orders>0&&!v.cards.includes(0))&&tori.due()&&!v.regulars.includes(0)){
+  if(!counter.unavailable(0)&&(s.memories.tori.rows.length||home.active&&s.orders>0&&!v.cards.includes(0))&&tori.due()&&!v.regulars.includes(0)){
    // A VIP can be Tori too. Keep its quantity, premium, tip window and ID.
    const free=[0,1,2].filter(k=>!counter.arrival(k,s.orderIds[k])&&v.cards[k]<7&&v.regulars[k]===-1&&s.orderState[k]==='WAITING')
    const slot=free.find(k=>![2,6].includes(s.orderKind[k]))??free[0]
@@ -80,7 +80,7 @@ const tastingMenu=(()=>{
   }
   const waiting=[3,1].filter(id=>{
    const log=s.memories.visits[id]
-   return !counter.blocked(id)&&log.length&&log.length<3&&log.at(-1).date<today&&!v.regulars.includes(id)
+   return !counter.unavailable(id)&&log.length&&log.length<3&&log.at(-1).date<today&&!v.regulars.includes(id)
   }).sort((a,b)=>s.memories.visits[a].at(-1).date.localeCompare(s.memories.visits[b].at(-1).date))
   for(const k of [0,1,2]){
    if(!waiting.length)break

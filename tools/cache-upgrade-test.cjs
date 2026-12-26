@@ -38,10 +38,16 @@ const server=http.createServer((req,res)=>{
  const probe=await c.newPage()
  await probe.goto(new URL('/probe',url).href)
  const p=await open()
- assert.equal(await p.evaluate(()=>bakeryReleases[0].build),from)
+ if(from===38)assert.deepEqual(await p.evaluate(()=>caches.keys()),['hamster-bakery-shell-v6-cozy-38'])
+ else assert.equal(await p.evaluate(()=>bakeryReleases[0].build),from)
  await p.tap('#trial');await p.waitForSelector('#storefront .character')
- const read=()=>[s.gold,s.memories.counter.people[26].heart,s.memories.counter.people[1].declines,JSON.stringify(s.stock),JSON.stringify(s.unlockedSkins),JSON.stringify(s.orderIds)]
- await p.evaluate(()=>{s.gold=727;s.memories.counter.people[26].heart=72;s.memories.counter.people[1].declines=2;save()})
+ const read=()=>[s.gold,s.memories.counter.people[26].heart,s.memories.counter.people[1].declines??0,JSON.stringify(s.stock),JSON.stringify(s.unlockedSkins),JSON.stringify(s.orderIds),s.orderDue[0],s.activeOrder,s.mix[0]]
+ await p.evaluate(legacy=>{
+  s.gold=727;s.memories.counter.people[26].heart=72
+  if(!legacy)s.memories.counter.people[1].declines=2
+  if(!acceptOrder(0,s.orderIds[0],Date.now(),true)||!initKitchen(s.orderRecipe[0],0))throw Error('No timed order')
+  s.mix[0]=1;s.mixHistory=[0];save()
+ },from===38)
  const old=await p.evaluate(read)
  dir=target
  await p.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update()})
@@ -90,6 +96,6 @@ const server=http.createServer((req,res)=>{
  await q.reload();await q.tap('#resumeBakery');await q.waitForSelector('#storefront .character')
  assert.deepEqual(await q.evaluate(read),old)
  assert.equal(await q.evaluate(requestArt),28)
- console.log('Build '+from+' -> '+to+', old shell removed, 727 G, 72 hearts, 2 declines, inventory, skins, orders and 28 cached files online and offline OK')
+ console.log('Build '+from+' -> '+to+', old shell removed, 727 G, 72 hearts, '+old[2]+' declines, inventory, skins, timed order, dough and 28 cached files online and offline OK')
  }finally{await b.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close()})

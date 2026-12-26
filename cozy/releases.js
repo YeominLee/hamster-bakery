@@ -1,13 +1,14 @@
 const bakeryReleases=[
  {
   "version":"6.1",
-  "build":51,
+  "build":52,
   "title":["손끝으로 여는 빵집","A shop at your fingertips","Пекарня в одно касание"],
   "summary":["그림을 눌러 빵을 굽고 팔아요. 달력은 출석, 트로피는 대회로 이어져요.","Tap the oven to bake or the case to sell. The calendar and trophy open daily gifts and cups.","Печь и витрина для выпечки и продаж. Календарь для подарков, кубок для турниров."],
   "highlights":[["오븐과 진열대를 직접 눌러 보세요.","Tap the oven or bread case.","Коснитесь печи или витрины."],
    ["달력은 출석, 트로피는 대회로!","Tap the calendar for gifts and the trophy for cups.","Календарь для подарков, кубок для турниров."],
    ["손님과 이야기하며 도전을 골라요.","Choose a timed challenge at the counter.","Выберите игру на время у стойки."]],
-  "notes":[["햄찌를 눌러 인사하고, 오븐에서 간편 굽기와 휴식을 이용해요. 진열대에서는 재고를 보고 빵을 팔아요.","Say hello to your baker. Tap the oven to quick bake or rest, and the case to sell your stock.","Поздоровайтесь с хомячком. У печи можно быстро испечь хлеб или отдохнуть, у витрины — продать запасы."],
+  "notes":[["같은 손님은 영업일마다 한 번만 방문해요. 거절하거나 시간이 지난 주문도 그날 다시 오지 않아요.","Each guest visits once per shop day, even if you decline the order or run out of time.","Гость приходит только раз за игровой день, даже если вы отказали или время вышло."],
+   ["햄찌를 눌러 인사하고, 오븐에서 간편 굽기와 휴식을 이용해요. 진열대에서는 재고를 보고 빵을 팔아요.","Say hello to your baker. Tap the oven to quick bake or rest, and the case to sell your stock.","Поздоровайтесь с хомячком. У печи можно быстро испечь хлеб или отдохнуть, у витрины — продать запасы."],
    ["첫 빵을 건넨 뒤 메뉴 탐방에서 빵집을 둘러봐요. 좌우로 밀어 네 탭을 오갈 수 있어요.","After your first delivery, take the shop tour. Swipe between four tabs.","После первого заказа пройдите экскурсию. Переключайте четыре вкладки смахиванием."],
    ["토리의 선택을 봄이가 기억해요. 나비, 도토, 몽글이의 이야기도 이웃에게 이어져요.","Bomi remembers Tori’s breakfast. Nabi, Doto and Mongle share stories with their neighbors.","Боми помнит завтрак Тори. Истории Наби, Дото и Монгли продолжаются у их друзей."],
    ["주문을 건넬 때 답변마다 하트 하나씩, 최대 세 개를 더 받아요. 친한 손님은 더 자주 찾아오고 아직 해금하지 않은 햄찌도 혼자 놀러 와요.","Get up to three extra hearts per delivery, one per reply. Friends visit more often and locked hamsters can drop by on their own.","При выдаче заказа каждый ответ приносит ещё одно сердце, до трёх. Друзья заходят чаще. Даже закрытые хомячки приходят сами."],

@@ -18,7 +18,7 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   await snap('choose')
   await tap('#toriChoice button:nth-child(2)')
   assert.equal(await p.evaluate(()=>s.kitchenRecipe),7)
-  await p.reload();await tap('#resumeBakery');await require('./gesture-test.cjs').guestBake(p)
+  await p.reload();await tap('#resumeBakery');await tap('#storefront .accept');await p.waitForSelector('#leaveBench')
   assert.equal(await p.evaluate(()=>s.kitchenRecipe),7)
   for(let i=0;i<12&&await p.locator('#ingredientButtons .wanted').count();i++)await tap('#ingredientButtons .wanted')
   await tap('#specialBakeButton')
@@ -55,6 +55,13 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   // Age the saved calendar keys without running the clock or awarding offline income.
   for(let j=1;j<7;j++){
    const k=await p.evaluate(j=>{
+    // Tori's letters use calendar dates, while her place in line uses shop days.
+    while(bakeryDays.week().visits){
+     const slot=tastingMenu.front()[0],o=order(slot)
+     if(counter.key(o)===0)throw Error('Tori repeated before next shop day')
+     s.stock[o.i]=o.qty
+     if(!acceptOrder(slot,o.id)||!deliverOrder(slot))throw Error('finish shop day')
+    }
     const d=s.memories.tori
     const prev=new Date();prev.setDate(prev.getDate()-(j===2?4:1))
     for(let i=0;i<d.rows.length;i++)d.rows[i].date='2020-01-0'+(i+1)
@@ -64,11 +71,22 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
      else v.at(-1).date=day(prev)
     }
     d.date=day(prev);s=normalize(JSON.parse(JSON.stringify(s)));ensureOrders()
-    const k=s.tasting.regulars.indexOf(0)
+    // Neighbors or referrals can reserve all three slots. Serve them before
+    // looking for a letter rather than overwriting one of their tickets.
+    let k=s.tasting.regulars.indexOf(0)
+    for(let n=0;k<0&&n<15;n++){
+     const slot=tastingMenu.front()[0],o=order(slot)
+     if(tori.invitation(o)){k=slot;break}
+     s.stock[o.i]=o.qty
+     if(!acceptOrder(slot,o.id)||!deliverOrder(slot))throw Error('neighbor before letter')
+     ensureOrders()
+     k=s.tasting.regulars.indexOf(0)
+    }
     if(k<0)throw Error('No Tori ticket, '+JSON.stringify([s.orderKind,s.tasting.cards,s.tasting.regulars,j]))
     if(!acceptOrder(k,s.orderIds[k])||!initKitchen(s.orderRecipe[k],k))throw Error('story acceptance')
     home.navigate('orders',1);render.prev='';render();return k
    },j)
+   if(await p.isVisible('#celebrateClose'))await tap('#celebrateClose')
    await p.waitForSelector('.toriBreads')
    assert(await p.locator('#toriChoice .reply').isVisible())
    if(j===1)await snap('reply')

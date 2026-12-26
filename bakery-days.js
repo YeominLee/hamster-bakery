@@ -23,7 +23,7 @@ const bakeryDays=(()=>{
   const current=int(v?.day,1,10000000)
   const date=typeof v?.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)&&day(new Date(v.date+'T12:00:00'))===v.date?v.date:''
   const seen=Number.isInteger(v?.seen)&&v.seen>0&&v.seen<=current?v.seen:current
-  return {day:current,seen,date,visits:int(v?.visits,0,max-1),max,rows,report}
+  return {day:current,seen,date,visits:int(v?.visits,0,max-1),guests:[],max,rows,report}
  }
  function label(day=week().day){
   return tr('Day ','Day ','День ')+day+' · '+tr(...weekdays[(day-1)%7])
@@ -32,11 +32,11 @@ const bakeryDays=(()=>{
   const w=week()
   return tr('평판 ','Rep ','Реп. ')+state().rep+' · '+tr('손님 ','Guests ','Гости ')+w.visits+'/'+w.max
  }
- // Called only from validated delivery or refusal. No payout is attached to a screen or animation.
- function visit(o,score=0){
+ // Only settled tickets advance the shop day. Refusals and timeouts earn no points.
+ function visit(o,score=0,exhausted=false){
   const w=week()
   if(o){const r=w.rows[o.i];r[0]++;r[1]+=score}
-  if(++w.visits<w.max)return
+  if(++w.visits<w.max&&!exhausted)return
   if(w.day%7===0){
    let best=-1,visits=0,points=0
    w.rows.forEach(([n,p],i)=>{
@@ -50,7 +50,7 @@ const bakeryDays=(()=>{
    w.report={day:w.day,best,rep,visits,points,paid,unread:true}
    w.rows=blank()
   }
-  w.day++;w.visits=0;w.max=quota(state().rep)
+  w.day++;w.visits=0;w.guests=[];w.max=quota(state().rep)
  }
  const seasons=[
   ['겨울','Winter','Зима'],['봄','Spring','Весна'],['여름','Summer','Лето'],['가을','Autumn','Осень']

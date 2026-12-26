@@ -36,8 +36,12 @@ const counter=(()=>{
   const v=m?.counter
   const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
   const guest=(a,solo=false)=>valid(a?.friend,15)&&(valid(a.by,total-1)||solo&&a.by===null)?{friend:a.friend,by:a.by}:null
+  const week=bakeryDays.clean(v?.week,valid(v?.rep,100)?v.rep:30)
+  // Older builds saved only the last successful guest, not a full day's roster.
+  const history=Array.isArray(v?.week?.guests)?v.week.guests:v?.skip===-1?[v.lastGuest]:[]
+  week.guests=[...new Set(history.filter(id=>valid(id,total-1)))].slice(0,week.visits)
   return {
-   week:bakeryDays.clean(v?.week,valid(v?.rep,100)?v.rep:30),
+   week,
    rep:valid(v?.rep,100)?v.rep:30,
    coachDone:v?.coachDone===true,
    lastGuest:valid(v?.lastGuest,total-1)?v.lastGuest:-1,
@@ -68,20 +72,32 @@ const counter=(()=>{
  const key=o=>o.familiar??o.neighbor??(o.arrival?castStart+o.arrival.friend:o.card>=7?o.card:
   o.regular>=0?o.regular:o.type===0&&o.id===1?3:o.type)
  const blocked=i=>state().people[i]?.declines>=3
+ // Seasonal roles share four portraits with regulars. A different role must
+ // not let the same face walk back in before the next shop day.
+ const face=id=>id>=7&&id<castStart?tastingMenu.visitor({card:id}).id:id
+ const unavailable=id=>blocked(id)||state().week.guests.some(i=>face(i)===face(id))
+ function finishVisit(o,score=null){
+  const id=key(o),a=state()
+  a.week.guests.push(id)
+  // Very small rosters after permanent refusals must not strand a partial day.
+  const exhausted=a.people.every((_,i)=>unavailable(i))
+  bakeryDays.visit(score===null?null:o,score??0,exhausted)
+ }
  function admit(o){
   if(o.arrival?.regular!=null)o={...o,familiar:o.arrival.regular,arrival:null}
   if(o.arrival?.neighbor!=null)o={...o,neighbor:o.arrival.neighbor,arrival:null}
   const id=key(o)
-  if(!blocked(id))return o
+  if(!unavailable(id))return o
   // Derive a stable replacement for queued duplicates and old saves. Never reroll
   // the order, its amount, clock, price tier, or the player's current dough.
-  const pool=[0,1,2,3,4,5,6,...Array.from({length:16},(_,i)=>castStart+i),7,8,9,10,...neighbors.map((_,i)=>neighborStart+i)]
-  const options=pool.filter(i=>!blocked(i))
+  const options=state().people.map((_,i)=>i).filter(i=>!unavailable(i))
   const regulars=options.filter(i=>i<7)
-  const next=regulars.length?regulars[o.id%regulars.length]:options[0]
+  const neighborsHere=options.filter(i=>i>=neighborStart)
+  const pool=regulars.length?regulars:neighborsHere.length?neighborsHere:options
+  const next=pool[o.id%pool.length]
   if(next===undefined)return {...o,closed:true}
-  return {...o,familiar:null,regular:next<7?next:-1,
-   card:next>=7&&next<castStart?next:o.card>=7?-1:o.card,
+  // The tasting card describes the bread even when a different guest takes it.
+  return {...o,familiar:next,regular:next<7?next:-1,
    neighbor:next>=neighborStart?next:null,
    arrival:next>=castStart&&next<neighborStart?{friend:next-castStart,by:null}:null}
  }
@@ -115,7 +131,7 @@ const counter=(()=>{
  // can draw a walk-in or a returning guest. Assign once per new ticket.
  function walkIn(k,a){
   const busy=new Set([0,1,2].filter(j=>j!==k&&s.orderQty[j]).map(j=>key(order(j))))
-  const available=i=>!blocked(i)&&!busy.has(i)&&i!==a.lastGuest&&i!==castStart+s.skin
+  const available=i=>!unavailable(i)&&!busy.has(i)&&i!==a.lastGuest&&i!==castStart+s.skin
   const locked=[]
   for(let f=0;f<neighborStart-castStart;f++){
    if(!s.unlockedSkins.includes(f)&&available(castStart+f))locked.push(f)
@@ -148,13 +164,14 @@ const counter=(()=>{
   a.waiting[k]=null
   if(a.pending&&blocked(castStart+a.pending.friend))a.pending=null
   if(!completed||s.tasting.cards[k]>=0||s.tasting.regulars[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
+  if(a.pending&&unavailable(castStart+a.pending.friend))return
   if(!a.pending){
    // Alternate with established customers. Never change price, quantity or recipe.
    if(s.orders<2)return
    if(a.neighborBreak){a.neighborBreak--;walkIn(k,a);return}
    for(let n=0;n<neighbors.length;n++){
     const index=(a.nextNeighbor+n)%neighbors.length,id=neighborStart+index
-    if(blocked(id)||a.waiting.some(g=>g?.neighbor===id))continue
+    if(unavailable(id)||a.waiting.some(g=>g?.neighbor===id))continue
     a.waiting[k]={id:s.orderIds[k],neighbor:id}
     a.nextNeighbor=(index+1)%neighbors.length
     a.neighborBreak=1
@@ -173,7 +190,7 @@ const counter=(()=>{
   if(a.pending||!loyal(b)||s.orders<2)return null
   if(Math.random()>=.2+b.heart/500+a.rep/1000)return null
   const possible=a.people.slice(castStart,neighborStart).map((_,i)=>i)
-   .filter(i=>!blocked(castStart+i)&&i!==s.skin&&i!==o.arrival?.friend&&!a.waiting.some(g=>g?.friend===i))
+   .filter(i=>!unavailable(castStart+i)&&i!==s.skin&&i!==o.arrival?.friend&&!a.waiting.some(g=>g?.friend===i))
   const locked=possible.filter(i=>!s.unlockedSkins.includes(i))
   const pool=locked.length?locked:possible
   if(!pool.length)return null
@@ -187,7 +204,7 @@ const counter=(()=>{
   b.count=Math.min(1000000,b.count+1)
   b.heart=Math.min(100,prior+talk+(handmade?skilled?12:perfect?9:6:3))
   const delta=change(handmade?skilled?3:perfect?2:1:0)
-  bakeryDays.visit(o,handmade?skilled?3:perfect||s.fest.batch.grade===1?2:1:0)
+  finishVisit(o,handmade?skilled?3:perfect||s.fest.batch.grade===1?2:1:0)
   const guest=invite(o)
   const parts=[fame()+' '+state().rep+(delta?' (+'+delta+')':''),b.heart===prior?'♥ 100':'♥ +'+(b.heart-prior)]
   if(talk&&prior<100)parts[1]+=' ('+tr('대화 포함','incl. chat','вкл. беседу')+' +'+Math.min(talk,100-prior)+')'
@@ -205,7 +222,7 @@ const counter=(()=>{
   b.declines=Math.min(3,(b.declines||0)+1)
   if(b.declines===3&&o.arrival&&state().pending?.friend===o.arrival.friend)state().pending=null
   change(-2)
-  bakeryDays.visit(null)
+  finishVisit(o)
   state().skip=k
   closeOrder(k,'DECLINED',Date.now())
   return true
@@ -250,7 +267,7 @@ const counter=(()=>{
    const f=cozyCast.read(o.arrival.friend,li())
    return {trait:f.personality,story:tr(...chat[o.arrival.friend]),food:f.food}
   }
-  if(o.card>=7||o.familiar>=7){
+  if(key(o)>=7&&key(o)<castStart){
    const f=seasonal[key(o)-7]
    return {trait:f[li()],story:f[3+li()],food:bakerPath.dish(o)}
   }
@@ -268,7 +285,7 @@ const counter=(()=>{
  function thanks(o){
   if(o.neighbor!=null)return neighbor(o.neighbor).thanks
   if(o.arrival)return tr('내 취향을 기억해 줬구나. 고마워!','You remembered my tastes. Thanks!','Ты помнишь мои вкусы. Спасибо!')
-  if(o.card>=7||o.familiar>=7){
+  if(key(o)>=7&&key(o)<castStart){
    const seasonalGuest={card:key(o)}
    return tastingMenu.thanks(seasonalGuest).slice(tastingMenu.visitor(seasonalGuest).name.length+3)
   }
@@ -395,5 +412,5 @@ const counter=(()=>{
   if(waiting)card.append(refusal(k,o))
   host.replaceChildren(card)
  }
- return {key,displayName,neighbor,neighborStart,total,blocked,admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
+ return {key,displayName,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
 })()
