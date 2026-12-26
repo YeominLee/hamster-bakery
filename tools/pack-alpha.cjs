@@ -1,5 +1,5 @@
 // Repack only WebP ALPH. Preserve the entire lossy VP8 stream and all decoded RGBA samples.
-// Run node tools/pack-alpha.cjs [--write] after generating art. Requires sharp.
+// Run node tools/pack-alpha.cjs [--guests] [--write] after generating art. Requires sharp.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const assert=require('node:assert/strict'),sharp=require('sharp')
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex')
@@ -9,12 +9,12 @@ const raw=b=>sharp(b).ensureAlpha().raw().toBuffer({resolveWithObject:true})
 
 // A compressed ALPH chunk is a headerless VP8L stream with the alpha values
 // in the green channel. The filter can be changed independently of VP8 colour.
-async function compress(data,width,height,preprocessing){
+async function compress(data,width,height,preprocessing,quality){
  const pixels=Buffer.alloc(width*height*3)
  for(let i=0;i<width*height;i++){
   pixels[3*i+1]=data[4*i+3]
  }
- const b=await sharp(pixels,{raw:{width,height,channels:3}}).webp({lossless:true,effort:6}).toBuffer()
+ const b=await sharp(pixels,{raw:{width,height,channels:3}}).webp({lossless:true,effort:6,quality}).toBuffer()
  assert.equal(b.toString('ascii',12,16),'VP8L')
  assert.equal(b[20],0x2f)
  const payload=b.subarray(25,20+b.readUInt32LE(16))
@@ -34,7 +34,11 @@ async function repack(original){
  const size=original.readUInt32LE(34),end=38+size+size%2
  if(original.toString('ascii',end,end+4)!=='VP8 '||![1,5,9,13,17,21,25,29].includes(original[38]))return
  const {data,info:{width,height}}=await raw(original)
- const alpha=await compress(data,width,height,original[38]&16)
+ let alpha=await compress(data,width,height,original[38]&16,80)
+ if(process.argv.includes('--guests')){
+  const dense=await compress(data,width,height,original[38]&16,100)
+  if(dense.length<alpha.length)alpha=dense
+ }
  if(alpha.length>=end-30)return
  const next=Buffer.concat([original.subarray(0,30),alpha,original.subarray(end)])
  next.writeUInt32LE(next.length-8,4)
@@ -47,7 +51,7 @@ async function repack(original){
 async function main(){
  process.chdir(path.join(__dirname,'..'))
  const write=process.argv.includes('--write')
- const files=require('node:child_process').execFileSync('git',['ls-files','-z','assets/*.webp'],{encoding:'utf8'})
+ const files=require('node:child_process').execFileSync('git',['ls-files','-z',process.argv.includes('--guests')?'assets/guests/*.webp':'assets/*.webp'],{encoding:'utf8'})
   .split('\0').filter(Boolean).sort((a,b)=>fs.statSync(b).size-fs.statSync(a).size)
  const changes=new Map()
  let saved=0

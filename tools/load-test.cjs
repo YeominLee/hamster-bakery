@@ -35,6 +35,13 @@ async function measure(browser,site){
   await cdp.send('Network.enable')
   await cdp.send('Network.setBlockedURLs',{urls:['https://*']})
   await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:70,downloadThroughput:10e6/8,uploadThroughput:3e6/8})
+  await p.addInitScript(()=>{
+   const visible=()=>{
+    if(document.querySelector('#arrival[open]'))window.welcomeShown=performance.now()
+    else requestAnimationFrame(visible)
+   }
+   requestAnimationFrame(visible)
+  })
   await p.goto('http://127.0.0.1:'+server.address().port+scope,{waitUntil:'domcontentloaded'})
   await p.waitForSelector('#trial:enabled')
   const cover=await p.evaluate(async()=>{
@@ -47,6 +54,8 @@ async function measure(browser,site){
   const startBytes=requests.reduce((s,x)=>s+x[1],0)
   const fcp=await p.evaluate(()=>Math.round(performance.getEntriesByName('first-contentful-paint')[0].startTime))
   await p.evaluate(()=>document.querySelector('#trial').addEventListener('click',()=>window.started=performance.now(),{capture:true,once:true}))
+  await p.waitForFunction(()=>window.welcomeShown>0)
+  const welcome=await p.evaluate(()=>Math.round(window.welcomeShown))
   await require('./first-visit.cjs')(p)
   await p.tap('#trial')
   await p.waitForSelector('#storefront .character')
@@ -60,7 +69,7 @@ async function measure(browser,site){
   await p.waitForLoadState('networkidle')
   const homeBytes=requests.reduce((s,x)=>s+x[1],0)
   if(args.includes('--list'))console.log(requests.map(([f,n])=>n+' '+f).join('\n'))
-  const result={fcp,cover,shop,startBytes,homeBytes,requests:requests.length}
+  const result={fcp,cover,welcome,shop,startBytes,homeBytes,requests:requests.length}
   assert.deepEqual(errors,[])
   return result
  }finally{await ctx.close();server.close()}

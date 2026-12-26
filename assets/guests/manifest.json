@@ -25,7 +25,7 @@
       512,
       512
     ],
-    "bytes": 79206,
+    "bytes": 79166,
     "source": [
       1254,
       1254
@@ -33,7 +33,7 @@
     "method": "image_gen",
     "reference": "assets/v50/customers/1.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The squirrel in a teal coat pauses and smiles warmly waving to the viewer, still wearing the wristwatch, bag and scarf.",
-    "sha256": "bf719265f147c62b4a52b8a8f0b2cec1c9a700e3359fb8cd085e0a58f467be3c"
+    "sha256": "c47044e2bfacc5dcc12095ed3a19cb9ba979d8ff14b480779c062f807517721e"
   },
   {
     "id": 2,
@@ -43,7 +43,7 @@
       512,
       512
     ],
-    "bytes": 84982,
+    "bytes": 83596,
     "source": [
       1254,
       1254
@@ -51,7 +51,7 @@
     "method": "image_gen",
     "reference": "assets/v50/customers/2.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The Persian cat duchess gives a grateful little curtsy with a paw gently pressed to her chest, her crown and purse retained.",
-    "sha256": "186745e2457111e23a4fdabf359c414108ae93279f81cfc66d2e65e843b49a9f"
+    "sha256": "14117677a9703edcd09fe4228f59a2e4d1f8c9a6b4c8e4d0a69717498dee2ab4"
   },
   {
     "id": 3,
@@ -61,7 +61,7 @@
       512,
       512
     ],
-    "bytes": 63468,
+    "bytes": 63344,
     "source": [
       1254,
       1254
@@ -69,7 +69,7 @@
     "method": "image_gen",
     "reference": "assets/v50/customers/3.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The smiling teddy bear hugs the paper bag of milk bread to his cheek, snuggling it with a deeply grateful grin.",
-    "sha256": "9c42b67912423e549693e59fae84ea68a22d856d7105e14416e3289bcc76337e"
+    "sha256": "045d564f8795f366d4af34c27663a15ee1f3a735ac7edab39e3e3ec0723daf7d"
   },
   {
     "id": 4,
@@ -79,7 +79,7 @@
       512,
       512
     ],
-    "bytes": 80756,
+    "bytes": 80736,
     "source": [
       1254,
       1254
@@ -87,7 +87,7 @@
     "method": "image_gen",
     "reference": "assets/v50/customers/4.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The chinchilla critic gives a joyful nod of approval, one paw raised with pencil, book in other, monocle and bowtie retained.",
-    "sha256": "c8b273d937e2c3e3a2e4b9c700c4d74b0391c054b825f95bf76e9a551807f62d"
+    "sha256": "e286a1d8f53b3fc80fee64a24242c79bdc9f3f2f928a8d488fde5bb91dbad577"
   },
   {
     "id": 5,
@@ -115,7 +115,7 @@
       512,
       512
     ],
-    "bytes": 72948,
+    "bytes": 72842,
     "source": [
       1254,
       1254
@@ -123,7 +123,7 @@
     "method": "image_gen",
     "reference": "assets/v50/customers/6.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The flower-crowned fennec fox bows delightedly, bringing the star wand close to her heart in both paws.",
-    "sha256": "726cba30eb9ec911161ed0fa34de029669f182823fa431cf48a5f6911fccc141"
+    "sha256": "587f0d35681bc66067cad61531928a1c2f4e0fc94cb6b3ccd29c352be4ea3bd1"
   },
   {
     "id": 27,
@@ -177,7 +177,7 @@
       512,
       512
     ],
-    "bytes": 84776,
+    "bytes": 83630,
     "source": [
       1254,
       1254
@@ -189,7 +189,7 @@
       "assets/v50/customers/4.webp"
     ],
     "prompt": "Use case: stylized-concept. A new original premium character illustration for the cozy Hamster Bakery mobile simulation game. The provided references show the exact desired style, material finish, proportions and lighting of other customers in this world. Create a DIFFERENT character as described. Single subject, one gorgeous full-length storybook animal character on genuine TRANSPARENT alpha. Square asset. Like a highly polished three dimensional, tactile collectible with exquisitely detailed realistic individual fluffy fur wisps, softly blushed round cheeks, adorable short limbs with tiny natural paws, natural fabric weave, embroidery and tailored clothing, glowing gentle warm key light upper left, delicate warm rim light, subtle self shading, no floor shadow. 2 head tall proportions. Crisp delicate silhouette and readable at small phone sizes. Character alone, centred, large, from ears through both feet completely inside the image and leave 4 percent transparent margin. Two forelimbs, two hind feet, each visible front paw four tiny digits in total or curled. No extraneous elements. No letters, no text, no insignia with words, no border, no lettering, no background scene, no platform, no drop shadow, no sticker, no extra floating accessories or sparkles. One small, eager, fluffy woodland striped squirrel postman named Doto. A huge softly curled sienna cinnamon bushy squirrel tail with cream edge fully visible behind him. Chestnut fur and dark striped forehead, white cheeks, two tiny front teeth in a small excited smile, hazel sparkly open eyes looking at us, tufted ears and pudgy cheeks. Forest-green vintage postal peaked cap with little brass acorn pin. Warm mustard wool short duffle coat, small russet mail satchel at the hip. Holding a single cream envelope with heart-shaped red wax seal in both front paws at chest, offered toward us. Bouncy tiptoe stance, two little hind feet.",
-    "sha256": "4f6e3744c8002cee7501ce74027a47d44442fd0d5fe404f710a4f2d62f4d2d6d"
+    "sha256": "c0db54ba988bde54091f5e0658d5e8323961ea19d61f1afc8f0f3a6b3ddf9471"
   },
   {
     "id": 30,
@@ -221,7 +221,7 @@
       512,
       512
     ],
-    "bytes": 55218,
+    "bytes": 55130,
     "source": [
       1254,
       1254
@@ -229,7 +229,7 @@
     "method": "image_gen",
     "reference": "assets/guests/27-hello.webp",
     "prompt": "Edit this same isolated bakery customer into another expressive state. Preserve identity EXACTLY, all distinctive face markings, full outfit, proportions, species, original accessories, light and the high-end warm, intricately detailed fur illustration style. One character, transparent background true alpha, square canvas. Entire character including both feet, ears, hat and tail must fit with a little transparent padding. No text, no background, no floor or shadow, no border, no icons, no floating objects. Anatomically natural two forepaws total and only two hind feet. The baker has just handed them their favorite pastry. They are absolutely overjoyed, both eyes CLOSED in happy little crescent shapes, cheeks flushed pink, glowing with gratitude, bright open laugh, radiantly adorable expression. Lift bouquet toward the viewer with joy, one ear bent as on model, a little head tilt.",
-    "sha256": "a798561d27a99a1e0be38c21cc8d6650dabd5a4163f32a068b460cfd8e52b20b"
+    "sha256": "fa3b8f55d7dbe63a46b1bf2d0b5d9e842a97fc0b7e1917c135c246356295b59a"
   },
   {
     "id": 28,
@@ -275,7 +275,7 @@
       512,
       512
     ],
-    "bytes": 70122,
+    "bytes": 70008,
     "source": [
       1254,
       1254
@@ -283,7 +283,7 @@
     "method": "image_gen",
     "reference": "assets/guests/30-hello.webp",
     "prompt": "Edit this same isolated bakery customer into another expressive state. Preserve identity EXACTLY, all distinctive face markings, full outfit, proportions, species, original accessories, light and the high-end warm, intricately detailed fur illustration style. One character, transparent background true alpha, square canvas. Entire character including both feet, ears, hat and tail must fit with a little transparent padding. No text, no background, no floor or shadow, no border, no icons, no floating objects. Anatomically natural two forepaws total and only two hind feet. The baker has just handed them their favorite pastry. They are absolutely overjoyed, both eyes CLOSED in happy little crescent shapes, cheeks flushed pink, glowing with gratitude, bright open laugh, radiantly adorable expression. The otter hugs his little paper boat to his chest, eyes crinkled in a smile, nose tipped up toward us.",
-    "sha256": "df4cbc3c2639e83befe73ae02ba5ac1984e35358f1fbbfe5090477de130e4379"
+    "sha256": "79d1ab6e6688d598eb18f6828d2000d3856ffe22010fce206746ab619cef1c7b"
   },
   {
     "id": 27,
@@ -293,7 +293,7 @@
       512,
       512
     ],
-    "bytes": 52246,
+    "bytes": 51946,
     "source": [
       1254,
       1254
@@ -301,7 +301,7 @@
     "method": "image_gen",
     "reference": "assets/guests/27-hello.webp",
     "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same little bouquet still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
-    "sha256": "595c95195e02ecf6a6f41e41812f2432445c7a9ae79df067996ac8c1e3bd37bf"
+    "sha256": "a7b6ae424cc164b83b8fa8dd7f0ce581c2121109f253fb263bbb704d9efbdc91"
   },
   {
     "id": 28,
@@ -329,7 +329,7 @@
       512,
       512
     ],
-    "bytes": 72854,
+    "bytes": 72842,
     "source": [
       1254,
       1254
@@ -337,7 +337,7 @@
     "method": "image_gen",
     "reference": "assets/guests/29-hello.webp",
     "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same sealed letter still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
-    "sha256": "08cbccfdb385499cf07bc450e8823b9336c9f47523866d215f9a484604da371b"
+    "sha256": "9b31927c7e791a61174ac71ec65249e5253efba53bf4aa0a1c331b8ceb4755e6"
   },
   {
     "id": 30,
@@ -347,7 +347,7 @@
       512,
       512
     ],
-    "bytes": 68480,
+    "bytes": 68364,
     "source": [
       1254,
       1254
@@ -355,6 +355,6 @@
     "method": "image_gen",
     "reference": "assets/guests/30-hello.webp",
     "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same paper boat still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
-    "sha256": "092a171ccd53d0ea073513dbdadfe2d7a20de93bcd22d090a74fd8cea35ea206"
+    "sha256": "85a0deca7b934f0e54d47f38f67d06a6634a00398acd772a50ac2d26247cff7b"
   }
 ]

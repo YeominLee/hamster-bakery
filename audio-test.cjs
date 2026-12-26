@@ -21,12 +21,21 @@ async function test(engine,width,fallback=false){
  })
  await p.addInitScript(()=>{
   window.starts=[];window.voiced=[];window.voicesPlaying=new Set()
-  const buffers=new Map()
-  if(!window.AudioBufferSourceNode)return
+  if(!window.AudioBufferSourceNode||!window.AudioContext)return
+  // A replay after eviction gets a new AudioBuffer. Identify the actual audio
+  // by its complete MP3 content without retaining the decoded buffer in the test.
+  const buffers=new WeakMap()
+  const decode=AudioContext.prototype.decodeAudioData
+  AudioContext.prototype.decodeAudioData=async function(bytes,...args){
+    const hash=crypto.subtle.digest('SHA-256',bytes)
+    const buffer=await decode.call(this,bytes,...args)
+    buffers.set(buffer,Array.from(new Uint8Array(await hash)).join('.'))
+    return buffer
+  }
   const start=AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start=function(...args){
     starts.push([this.loop,this.buffer.duration]);window.engine=this.context
-    if(!buffers.has(this.buffer))buffers.set(this.buffer,buffers.size)
+    if(!buffers.has(this.buffer))throw Error('Unknown audio source')
     if(!this.loop){
      voiced.push(buffers.get(this.buffer)+'@'+this.playbackRate.value)
      voicesPlaying.add(this);this.addEventListener('ended',()=>voicesPlaying.delete(this))
@@ -55,9 +64,17 @@ async function test(engine,width,fallback=false){
    await p.evaluate(()=>bakeryAudio.voice(0,'joy'))
    await p.waitForFunction(()=>tracks.some(a=>a.src.endsWith('/characters/0-joy.mp3')&&a.currentTime>0))
    assert(await p.evaluate(()=>tracks.find(a=>a.src.endsWith('/characters/0-hello.mp3')).paused))
+   const sources=await p.evaluate(async()=>{
+    for(let i=15;i<31;i++)await bakeryAudio.voice(i,'reply')
+    return tracks.filter(a=>a.getAttribute('src')?.includes('/characters/')).map(a=>a.src.split('/').pop())
+   })
+   assert.deepEqual(sources,Array.from({length:12},(_,i)=>(19+i)+'-reply.mp3'))
+   await p.evaluate(()=>bakeryAudio.voice(0))
+   await p.waitForFunction(()=>tracks.some(a=>a.src.endsWith('/characters/0-hello.mp3')&&a.currentTime>0))
    await p.evaluate(()=>dispatchEvent(new Event('pagehide')))
    assert(await p.evaluate(()=>tracks.every(a=>a.paused)))
-   console.log('Chrome HTML audio playback and pause OK')
+   assert.deepEqual(errors,[])
+   console.log('Chrome HTML audio playback, 12-voice limit, reload and pause OK')
    return
   }
   console.log(engine.name(),width,'controls OK, audio playback UNVERIFIED (no AudioContext)')

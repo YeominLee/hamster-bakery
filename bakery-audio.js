@@ -3,7 +3,24 @@ const bakeryAudio=(()=>{
  let ctx,music,fx,loop,loading=false,paused=false
  const AudioEngine=location.protocol!=='file:'&&(window.AudioContext||window.webkitAudioContext)
  const media=new Map()
+ // Keep quick replays warm, without pinning every decoded voice for the session.
+ // The worker still holds the original MP3 for offline use after eviction.
+ const voices=new Set(),maxVoices=12
+ function remember(id){
+  if(!id.startsWith('characters/'))return
+  voices.delete(id);voices.add(id)
+  if(voices.size<=maxVoices)return
+  const oldest=voices.values().next().value
+  voices.delete(oldest)
+  clips.delete(oldest)
+  const a=media.get(oldest)
+  if(a){
+   a.pause();a.removeAttribute('src');a.load()
+   media.delete(oldest)
+  }
+ }
  function track(id){
+  remember(id)
   if(!media.has(id)){
    const a=new Audio('./assets/sound/'+id+'.mp3')
    a.loop=id==='morning'
@@ -30,10 +47,16 @@ const bakeryAudio=(()=>{
  window.addEventListener('online',()=>{retryAfter.clear();sync()})
  function clip(id){
   if(performance.now()<retryAfter.get(id))return Promise.resolve(null)
-  if(!clips.has(id))clips.set(id,fetch('./assets/sound/'+id+'.mp3')
-    .then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer()})
-    .then(bytes=>ctx.decodeAudioData(bytes)).catch(()=>{clips.delete(id);retryAfter.set(id,performance.now()+30000);return null}))
-  return clips.get(id)
+  remember(id)
+  if(clips.has(id))return clips.get(id)
+  const task=fetch('./assets/sound/'+id+'.mp3')
+   .then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer()})
+   .then(bytes=>ctx.decodeAudioData(bytes)).catch(()=>{
+    if(clips.get(id)===task){clips.delete(id);retryAfter.set(id,performance.now()+30000)}
+    return null
+   })
+  clips.set(id,task)
+  return task
  }
  function level(bus,value){
   if(bus.target===value)return
@@ -79,7 +102,7 @@ const bakeryAudio=(()=>{
    }
    if(ctx.state!=='running')ctx.resume().catch(()=>{})
    sync()
-   if(s.sound)for(const id of ['tap','dough','reward','sell','oven','letter'])clip(id)
+   if(s.sound){clip('tap');clip('dough')}
   }catch{}
  }
  // Stable counter.key IDs: 7 shop guests, 4 seasonal visitors, 16 visiting bakers, then neighborhood friends.
@@ -99,9 +122,17 @@ const bakeryAudio=(()=>{
   }
   activeVoice=null
  }
- function prepare(id){
+ function prepare(id,stage='arrive'){
   unlock()
-  if(ctx&&s.sound)for(const key of ['bell','paws',...moods.map(mood=>cue(id,mood))])clip(key)
+  if(!ctx||!s.sound||hidden())return
+  if(stage==='parcel'){
+   clip('letter');clip('sell');clip(cue(id,'joy'))
+  }else if(stage==='refuse'){
+   clip('paws');clip('bell');clip(cue(id,'sad'))
+  }else{
+   if(stage==='arrive'){clip('bell');clip('paws')}
+   clip(cue(id,'hello'));clip(cue(id,'reply'))
+  }
  }
  // A small shuffle bag per baker. Use all three reactions before refilling,
  // and don't repeat the last sound across refills or after a long press.

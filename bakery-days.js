@@ -150,9 +150,9 @@ const counterHall=(()=>{
   deck=node('div','serviceDeck')
   scene.append(stage,deck)
   scene.dataset.mode=mode
-  bakeryAudio.prepare(counter.key(ticket))
   if(mode==='parcel'){wrap();return}
   if(mode==='refuse'){refuse();return}
+  bakeryAudio.prepare(counter.key(ticket),mode)
   if(mode==='arrive'){
    busy=true
    body(tr('딸랑, 손님이 왔어요!','The bell rings. A guest!','Дзинь! Пришёл гость!'))
@@ -232,6 +232,7 @@ const counterHall=(()=>{
   warning.showModal()
  }
  function refuse(){
+  bakeryAudio.prepare(counter.key(ticket),'refuse')
   const farewell=ticket.neighbor!=null?'assets/guests/'+ticket.neighbor+'-sad.webp':
    ticket.arrival?counter.portrait(ticket,false):asset('sad-'+visitor.id)
   const preview=new Image();preview.src=farewell
@@ -291,6 +292,7 @@ const counterHall=(()=>{
  function wrap(stockOnly=false){
   const p=stockOnly?{packed:false}:s.fest.batch.parcel
   if(!p)return enter()
+  bakeryAudio.prepare(counter.key(ticket),'parcel')
   const hall=scene.querySelector('.hallView')
   const bake=stockOnly?bakerPath.dishArt(ticket):bakebook.print({...bakebook.current(),top:p.pick})
   const pack=button('packing','',()=>p.packed?hand():tie())

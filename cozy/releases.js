@@ -1,6 +1,6 @@
 const bakeryReleases=[
  {
-  "version":"6.1","build":48,
+  "version":"6.1","build":49,
   "title":["함께 배우는 첫 빵","Your first bake together","Первая выпечка вместе"],
   "summary":["첫 제빵부터 메뉴와 랭킹까지, 빨간 테두리를 따라 배우고 보상을 받아요.","Follow the red outline to bake, explore the menus and check your rank for rewards.","Красная рамка подскажет, как испечь хлеб, изучить меню и получить награды за рейтинг."],
   "highlights":[
@@ -9,6 +9,7 @@ const bakeryReleases=[
    ["메뉴 탐방을 마치면 100 G를 더 받아요.","Finish the menu tour for an extra 100 G.","За знакомство с меню получите ещё 100 G."]
   ],
   "notes":[
+   ["필요한 소리를 미리 준비하고 오래된 소리는 메모리에서 비워요. 도토와 대화할 때 추가 글꼴을 받지 않도록 고쳤어요.","We prepare sounds as you play and free memory between visits. Chatting with Doto no longer needs an extra font.","Звуки загружаются по мере игры, а старые записи освобождают память. Для беседы с Дото больше не нужен дополнительный шрифт."],
    ["꽃집 토끼, 화가 고양이, 다람쥐 우체부, 수달 선장과 이야기해 보세요. 네 친구가 저마다 다른 목소리로 인사해요.","Chat with a rabbit florist, a kitten artist, a squirrel postman and an otter captain. Each has a voice of their own.","Крольчиха из цветочной лавки, кошечка-художница, белка-почтальон и выдрёнок-капитан говорят каждый своим голосом."],
    ["다시 오면 선택한 언어로 새 소식을 보여드려요. 언어는 시작 화면에서 바꿀 수 있어요.","When you return, see the latest news in your chosen language. You can change it on the start screen.","При следующем входе вы увидите новости на выбранном языке. Сменить язык можно на стартовом экране."],
    ["오븐이 데워지는 동안 보리가 빵을 꼭 안고 종종 걸어요.","While the oven warms up, Barley waddles along hugging a loaf.","Пока печь греется, Колосок семенит, прижимая к себе булочку."],
