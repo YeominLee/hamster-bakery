@@ -3,7 +3,7 @@ const home=(()=>{
  const main=document.querySelector('main')
  // Keep saved routes and section numbers stable. Some old panels now span several tabs.
  const groups=[
-   ['bakery:0','orders:0','orders:1','bakery:1','bakery:2','bakery:3','bakery:4','contest:0','contest:1'],
+   ['bakery:0','bakery:1','bakery:2','bakery:3','bakery:4','contest:0','contest:1'],
    ['collect:0','collect:5','social:0','social:1'],
    ['attic:0','interior:0','empire:4','gallery:0'],
    ['collect:6','collect:4','collect:3','collect:1','collect:2','daily:0','daily:1','gallery:1','daily:2','daily:3']
@@ -96,13 +96,17 @@ const home=(()=>{
  }
  function exitTrial(){pocket.account()}
  function navigate(id,n=0){
+  if(id==='orders'&&(!n||s.kitchenRecipe<0)){
+   navigate('bakery')
+   if(s.kitchenRecipe>=0&&s.kitchenStage<5&&!s.fest.batch.parcel)return navigate('orders',1)
+   return counterHall.enter()
+  }
   if(guest&&id==='social'){showPage();return exitTrial()}
   section=n;lastTab=''
   $('tab-'+id).click()
   scrollTo(0,0)
  }
  function choose(i){
-   if(i===0)storefront.manage(false)
    const [key,n]=groups[i][0].split(':')
    navigate(key,Number(n))
  }
@@ -110,8 +114,6 @@ const home=(()=>{
  const shortNames={"빵집 업그레이드":"직원과 오븐","빵집 확장과 꾸미기":"확장 · 리모델링","제빵 기구 강화":"제빵 도구","매일의 작은 선물":"출석 · 미션","주간 베이킹 시즌":"주간 도전","인테리어 스튜디오":"가구점","햄찌 친구 도감":"햄찌 해금","빵 수집 도감":"빵 숙련도","시그니처 빵 도감":"특별한 빵","랭킹 시스템":"순위","햄찌 월드 · 온라인 베타":"친구 · 대전","햄찌 글로벌 그룹":"기업","햄찌 부동산":"부동산","햄찌 증권거래소":"주식","사장님의 사치품":"사치품","사장님의 전시실":"전시실"}
  function choices(group){
   const names={
-   'orders:0':text('주문 관리','Order options','Управление заказами'),
-   'orders:1':text('스피드 베이킹','Speed baking','Выпечка'),
    'collect:6':text('추억 앨범','Memories','Воспоминания'),
    'bakery:0':text('빵집 홈','Bakery home','Пекарня'),
    'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
@@ -137,7 +139,7 @@ const home=(()=>{
    items:choices(group).map(([id,n,title])=>({id,n:+n,label:shortNames[title]||title}))}))
  }
  function primary(){
-  return groups.some(group=>group[0]===tab+':'+section)&&!document.body.classList.contains('shopTools')
+  return groups.some(group=>group[0]===tab+':'+section)
  }
  function changeTab(delta){
   const i=groups.findIndex(g=>g.includes(tab+':'+section))
@@ -179,13 +181,13 @@ const home=(()=>{
   list.forEach((x,i)=>x.classList.toggle('away',section!==i+base))
   if(tab==='bakery')$('bakery').classList.toggle('subpage',section!==0)
   if(tab==='social')$('socialWorld').classList.toggle('away',section!==1||!social.user)
-  const i=groups.findIndex(g=>g.includes(tab+':'+section))
+  const i=tab==='orders'?0:groups.findIndex(g=>g.includes(tab+':'+section))
   document.body.classList.toggle('bakingPage',tab==='orders'&&section===1)
   document.body.classList.toggle('cozyVisit',i>0)
   const language=$('language')
   if(i>0)$('saveStatus').after(language)
   else if(language.parentElement===document.querySelector('main'))$('tutorialOpen').before(language)
-  const opts=choices(groups[i]||[]),box=$('pagePick')
+  const opts=tab==='orders'?[['orders',section,text('빵 만들기','Bake','Выпечка')]]:choices(groups[i]||[]),box=$('pagePick')
   box.replaceChildren(...opts.map(([id,n,label])=>new Option(shortNames[label]||label,id+':'+n)))
   box.value=tab+':'+section
   paintPager()
@@ -439,7 +441,7 @@ const home=(()=>{
   $('forwardDot').onclick=$('nextPage').onclick=()=>cycle(1)
   cozyNav.bind(main,()=>({
     panel:pagePanel(),route:tab+':'+section,primary:primary(),
-    go:direction=>cycle(primary()?direction:-direction)
+    go:direction=>cycle(direction)
   }))
   authLabels();welcome();if(pocket.returning())$('joinTab').click()
   rankTour.resume()

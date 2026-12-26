@@ -139,7 +139,6 @@ const bakebook=(()=>{
   if(stand.dataset.recipe===key)return
   stand.dataset.recipe=key
   stand.hidden=!selected
-  root.querySelector('.props img:nth-child(2)').hidden=!!selected
   stand.replaceChildren()
   if(selected){
    stand.append(print(selected))

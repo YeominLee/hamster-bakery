@@ -309,11 +309,11 @@ const counter=(()=>{
    if(o.id===s.orderIds[k])counterHall.enter(k,'refuse')
   })
  }
- function bake(k,o){
+ function bake(k,o,timed=false){
   let ready=false
   act(()=>{
    if(s.orderIds[k]!==o.id)return
-   if(o.state==='WAITING'&&!acceptOrder(k,o.id))return
+   if(o.state==='WAITING'&&!acceptOrder(k,o.id,Date.now(),timed))return
    if(s.orderState[k]!=='ACCEPTED')return
    if(s.kitchenRecipe>=0&&s.kitchenStage<5){
     ready=s.activeOrder===k&&s.kitchenOrderId===o.id

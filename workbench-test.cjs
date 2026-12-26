@@ -189,10 +189,10 @@ await require('./gesture-test.cjs').handOver(p);await p.waitForSelector('#celebr
    assert.equal(await p.textContent('#storefront .profile b'),'Lv. '+await p.evaluate(()=>growth.level(s.skin)))
   }
   await pic('after')
-  await tap('#storefront .heading');await p.tap('.openOrders')
+  await tap('#storefront .heading');await tap('.returnCounter');await p.waitForSelector('.startGuestBake')
   await pic('season')
   assert(await p.evaluate(()=>s.tasting.cards[2]>=7&&s.orders===7&&memories.roomCost()===400))
-  await tap('#dock button:first-child')
+  await tap('.hallBack')
   await require('./gesture-test.cjs').guestBake(p)
   await p.waitForSelector('#leaveBench')
   assert(await p.evaluate(()=>s.tasting.batch>=7&&s.activeOrder===2&&s.path.flavor>=0))

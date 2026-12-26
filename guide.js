@@ -80,10 +80,17 @@ const coach=(()=>{
   if(!$('celebrate').hidden){clear();return}
   const id=ids[stage],page=$('pagePick').value
   if(stage===0&&sub===1&&!s.job)sub=0
+  if(stage===1&&$('serviceFloor')){
+   const go=document.querySelector('#serviceFloor .wrapAction,#serviceFloor .startGuestBake,#serviceFloor .returnCounter')
+   return point(go,tr('손님의 빵을 만들고 직접 건네주세요.','Bake, wrap and serve the bread.','Испеките хлеб и вручите его гостю.'))
+  }
+  if(stage===1&&page==='bakery:0'){
+   return point($('storefront').shadowRoot.querySelector('.welcomeStrip'),tr('손님을 맞이해요.','Greet a guest.','Встретьте гостя.'))
+  }
   if(tab!==id||(stage===0&&page!=='bakery:0')){
    const words=[
     tr('빵집으로 돌아가세요.','Go to Bakery.','В пекарню.'),
-    tr('주문에서 손님의 빵을 만들어 봐요.','Open Orders to bake for a customer.','Откройте заказы.'),
+    tr('손님을 맞이하고 빵을 만들어 봐요.','Greet a guest and bake their bread.','Встретьте гостя и испеките хлеб.'),
     tr('내 방에 가구를 놓아 봐요.','Place furniture in your room.','Расставьте мебель в комнате.'),
     tr('대회에서 메달과 순위를 확인해요.','Open Cups for medals and ranks.','Откройте кубки.'),
     tr('앨범에서 손님들을 만나요.','Meet visitors in Album.','Откройте альбом гостей.')
@@ -94,16 +101,13 @@ const coach=(()=>{
   notice=''
   if(stage===0){
    if(s.job)return point(null,tr('빵이 익을 때까지 잠깐 기다려요.','Wait for the oven.','Дождитесь выпечки.'))
-   if(s.restUntil>Date.now()||s.energy<10)return point('#rest',tr('체력을 회복하세요.','Recover energy.','Восстановите силы.'))
-   return point('#bake',tr('햄찌를 눌러 빵을 한 번 구워요.','Tap your hamster to bake.','Нажмите на хомячка.'))
+   const oven=document.querySelector('#shopSheet[open][data-station=oven]')
+   if(!oven)return point(storefront.spot('oven'),tr('오븐을 눌러 첫 빵을 구워 봐요.','Tap the oven to bake your first batch.','Коснитесь печи для первой выпечки.'))
+   if(s.restUntil>Date.now()||s.energy<10)return point('.stationRest',tr('체력을 회복하세요.','Recover energy.','Восстановите силы.'))
+   return point('.stationQuick',tr('간편 굽기를 눌러요.','Tap Quick bake.','Нажмите «Быстро».'))
   }
   if(stage===1){
-   if(page!=='orders:1'){
-    if(s.kitchenStage===4||s.job?.mode==='special'||s.activeOrder>=0&&s.kitchenStage<5)return point('#forwardDot',tr('작업대로 이동해요.','Go to the workbench.','Перейдите к тесту.'))
-    if(!s.orderState.includes('ACCEPTED'))return point('#orderList .acceptOrder',tr('여유롭게 받으면 시간 제한이 없어요.','Choose No timer to take your time.','Выберите «Без таймера».'))
-    return point('#orderList .quiet:not(.acceptOrder):not(:disabled)',tr('첫 주문을 선택해요. 수제 납품은 추가 골드를 줘요.','Select an order for extra handmade pay.','Выберите заказ. За ручную работу платят больше.'))
-   }
-   if(s.kitchenRecipe<0||s.kitchenStage===5)return point('#backDot',tr('주문을 골라 볼까요?','Choose an order.','Выберите заказ.'))
+   if(page!=='orders:1'||s.kitchenRecipe<0||s.kitchenStage===5)return next(tr('손님 맞이하기','Greet a guest','Встретить гостя'),tr('손님의 빵을 만들어 봐요.','Bake for a guest.','Испеките хлеб для гостя.'),()=>home.navigate('orders'))
    if(s.kitchenStage===0){
     const need=kitchenNeeds(),i=need.findIndex((n,j)=>s.mix[j]<n)
     if(s.mix.some((n,j)=>n>need[j]))return point('#undoMix',s.mixHistory.length?tr('마지막 재료를 하나 빼요.','Undo the last ingredient.','Отмените последний ингредиент.'):tr('초과 재료를 하나 빼요.','Remove an extra ingredient.','Уберите лишний ингредиент.'))

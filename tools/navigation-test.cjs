@@ -67,9 +67,10 @@ async function run(engine){
   assert(await p.evaluate(()=>!s.job&&s.gold===0&&s.orders===0))
   await tap('#storefront .menu')
   await snap('menu')
-  assert(await p.isHidden('#storeReturn'))
+  assert.equal(await p.locator('#storeReturn,.manageShop,[data-route^="orders:"]').count(),0)
+  assert.equal(await p.locator('#storefront .spot').count(),4)
   assert.equal(await p.locator('#menuDrawer summary').count(),4)
-  for(const [j,route] of ['orders:0','collect:5','interior:0','daily:0'].entries()){
+  for(const [j,route] of ['bakery:1','collect:5','interior:0','daily:0'].entries()){
    if(j)await p.locator('#menuDrawer summary').nth(j).tap()
    await tap('[data-route="'+route+'"]')
    assert.equal(await which(),route)

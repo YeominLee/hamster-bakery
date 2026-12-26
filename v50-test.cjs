@@ -13,9 +13,10 @@ const server=require('http').createServer((req,res)=>{
  res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2',png:'image/png',webmanifest:'application/manifest+json'})[path.split('.').pop()]||'text/plain')
  res.end(fs.readFileSync(file))
 })
-async function manage(p){
- await p.tap('#storefront .menu')
- await p.tap('#menuDrawer .manageShop')
+async function checkHome(p){
+ await p.waitForSelector('#storefront .character')
+ assert.equal(await p.locator('#storefront .spot').count(),4)
+ assert.equal(await p.locator('#storeReturn,.manageShop,[data-route^="orders:"]').count(),0)
 }
 async function checkArtwork(){
  const browser=await require('playwright').webkit.launch()
@@ -46,17 +47,18 @@ async function checkArtwork(){
   await tap('#welcomeDone')
   await tap('#trial')
   assert(await p.locator('#tutorialModal').isHidden())
-  await manage(p)
+  await checkHome(p)
   for(const [width,height] of [[320,568],[390,844]]){
    await p.setViewportSize({width,height})
    assert(await p.evaluate(()=>{
-    const a=$('freeBake').getBoundingClientRect(),b=$('sell').getBoundingClientRect()
-    return a.width>0&&a.width===b.width&&a.height===b.height&&a.top===b.top&&a.right<b.left&&
-     getComputedStyle($('bake')).touchAction==='pan-y pinch-zoom'&&!$('cancelKitchen')
+    const root=$('storefront').shadowRoot
+    const a=root.querySelector('.spot-oven').getBoundingClientRect(),b=root.querySelector('.spot-shelf').getBoundingClientRect()
+    return a.width>=44&&a.width===b.width&&a.height===b.height&&a.top===b.top&&a.right<b.left&&
+     getComputedStyle(root.querySelector('.character')).touchAction==='pan-y pinch-zoom'&&!$('cancelKitchen')
    }))
   }
   await p.evaluate(()=>{s.gold=2400;render()})
-  await tap('#dock button:nth-child(3)')
+  await tap('#storefront nav button:nth-child(3)')
   const checkResident=async()=>assert.ok(await p.evaluate(()=>{
    const room=$('roomScene').getBoundingClientRect()
    const ham=document.querySelector('#roomScene .resident').getBoundingClientRect()
@@ -77,26 +79,26 @@ async function checkArtwork(){
   assert(await p.locator('#frontDoor').isVisible())
   await tap('#trial')
   assert(await p.locator('#tutorialModal').isHidden())
-  await manage(p)
+  await checkHome(p)
   assert.equal(await p.evaluate(()=>s.home.level),1)
   await p.evaluate(()=>{
    for(const [type,x] of [['touchstart',300],['touchend',80]]){
     const ev=new Event(type,{bubbles:true})
     ev.changedTouches=[{clientX:x,clientY:240}]
     ev.touches=type==='touchend'?[]:ev.changedTouches
-    $('scene').dispatchEvent(ev)
+    $('storefront').dispatchEvent(ev)
    }
   })
-  assert.equal(await p.evaluate(()=>$('pagePick').selectedIndex),1)
-  await tap('#backDot')
+  assert.equal(await p.evaluate(()=>$('pagePick').value),'collect:6')
+  await tap('#forwardDot')
+  await checkHome(p)
   assert.equal(await p.locator('#dock button').count(),4)
   for(let i=1;i<=4;i++){
    if(await p.isVisible('#storefront .menu'))await p.tap('#storefront nav button:nth-child('+i+')')
    else await tap('#dock button:nth-child('+i+')')
-   if(i===1)await manage(p)
-   else {
+   {
     assert(await p.evaluate(j=>$('beads').children.length===4&&$('beads').children[j].ariaCurrent==='page',i-1))
-    await tap('#pageBar .routeMenu')
+    await tap(i===1?'#storefront .menu':'#pageBar .routeMenu')
     const group=p.locator('#menuDrawer details[open]')
     await group.locator('button').nth(1).tap()
     if(await p.locator('#beads button').count()>2){
@@ -104,7 +106,6 @@ async function checkArtwork(){
      await tap('#backDot')
     }
    }
-   if(i===1)await tap('#forwardDot')
    assert(await p.evaluate(()=>{
     const dots=[...$('beads').children],box=$('pagePick')
     return dots.length===box.length&&box.selectedIndex===1&&dots[1].ariaCurrent==='page'&&
@@ -117,15 +118,14 @@ async function checkArtwork(){
   await p.reload()
   await tap('#trial');await tap('#storefront .menu');await tap('.menuGuide')
   await tap('#tutorialNext')
-  await tap('#bake')
+  await tap('#storefront .spot-oven');await tap('.stationQuick')
   await p.waitForFunction(()=>s.lesson===1)
   await tap('#lessonSkip')
   assert.deepEqual(await p.evaluate(()=>[s.gold,s.sold,total()]),[22,1,0])
   await tap(await p.isVisible('#storefront .menu')?'#storefront .menu':'#pageBar .routeMenu')
   await tap('.menuGuide')
   await tap('#tutorialNext')
-  await tap('#orderList .acceptOrder')
-  await tap('#orderList .quiet')
+  await tap('.startGuestBake')
   assert.equal(await p.evaluate(()=>kneadGoal()+shapeGoal()+2),6)
   const viewport=p.viewportSize()
   await p.setViewportSize({width:393,height:696})
@@ -140,6 +140,13 @@ async function checkArtwork(){
   }
   await p.waitForFunction(()=>s.kitchenStage===4)
   await tap('#finishChoices .guided')
+  // Baking school shows its lesson celebration instead of the regular receipt.
+  await tap('[data-mode="parcel"] .wrapAction')
+  assert.deepEqual(await p.evaluate(()=>[s.lesson,s.orders]),[1,0])
+  await tap('[data-mode="give"] .wrapAction')
+  await p.waitForSelector('#serviceFloor',{state:'detached'})
+  await p.waitForSelector('#celebrateClose')
+  assert.deepEqual(await p.evaluate(()=>[s.lesson,s.orders]),[2,1])
   const orderGold=await p.evaluate(()=>s.gold)
   await tap('#celebrateClose')
   await p.setViewportSize({width:393,height:696})
@@ -150,11 +157,13 @@ async function checkArtwork(){
   for(let i=0;i<12&&await p.evaluate(()=>s.lesson<5);i++)await tap('.guided')
   assert.deepEqual(await p.evaluate(()=>[s.lesson,s.gold,s.orders]),[5,orderGold+170,1])
   assert.deepEqual(await p.evaluate(()=>[tab,$('nextSteps').hidden,!$('nextHire').hidden&&$('nextHire').textContent.includes('20')]),['bakery',false,true])
-  await tap('#nextDelivery')
-  assert.equal(await p.evaluate(()=>tab),'orders')
+  await p.evaluate(()=>$('nextDelivery').click())
+  await p.waitForSelector('.startGuestBake')
+  assert.equal(await p.evaluate(()=>counterHall.canReturn()),true)
+  await tap('.hallBack')
   await p.evaluate(()=>{s.lesson=0;openTutorial()})
   await tap('#tutorialNext')
-  await tap('#bake')
+  await tap('#storefront .spot-oven');await tap('.stationQuick')
   await p.waitForFunction(()=>s.lesson===1)
   assert.equal(await p.evaluate(()=>s.gold),orderGold+172)
   await tap('#lessonSkip')
@@ -164,7 +173,7 @@ async function checkArtwork(){
   assert(await p.locator('#tutorialModal').isHidden())
   for(const [width,height] of [[320,568],[393,696],[390,844]]){
    await p.setViewportSize({width,height})
-   for(const [id,k,sel] of [['bakery',3,'#renovationButton'],['contest',0,'#cupRoute'],['orders',0,'#orderList .fullCounter .acceptOrder']]){
+   for(const [id,k,sel] of [['bakery',3,'#renovationButton'],['contest',0,'#cupRoute']]){
     await p.evaluate(([id,k])=>home.navigate(id,k),[id,k])
     await p.waitForTimeout(150)
     assert(await p.evaluate(sel=>{
@@ -175,11 +184,11 @@ async function checkArtwork(){
   }
   assert.equal(await p.evaluate(()=>new Set([0,1,2].map(k=>bakerPath.dish(order(k)))).size),3)
   await checkOrderLayouts(p)
-  await tap('#dock button:nth-child(3)')
+  await tap('#storefront nav button:nth-child(3)')
   assert(!await p.isVisible('#attic .villageLinks'))
   await tap('#dock button:first-child')
-  await manage(p)
-  await tap('.villageLinks button')
+  await checkHome(p)
+  await tap('#storefront .spot-trophy')
   await tap('#cupRoute')
   assert.equal(await p.evaluate(()=>!!activeSignature()),true)
   await p.reload()
@@ -187,7 +196,7 @@ async function checkArtwork(){
   assert(await p.locator('#tutorialModal').isHidden())
   await p.evaluate(()=>{s.workers=10;s.gold=1234567;render()})
   for(const id of ['bakery','orders','collect','contest','gallery','interior','finance','empire']){
-   await p.evaluate(id=>home.navigate(id),id)
+   await p.evaluate(id=>{if(id==='orders'){renderOrders();return}home.navigate(id)},id)
    await p.waitForTimeout(200)
    const counts=await p.evaluate(id=>{
     const images=[...$(id).querySelectorAll('img')]
@@ -197,9 +206,8 @@ async function checkArtwork(){
    console.log(id,counts)
    assert(counts[0]>0&&counts[1]===0,id+' replaced artwork')
   }
-  await tap('#dock button:first-child');await tap('#storefront .heading');await p.tap('.openOrders')
-  await tap('#orderList .acceptOrder')
-  await tap('#orderList .quiet')
+  await tap('#dock button:first-child')
+  await require('./gesture-test.cjs').guestBake(p)
   const flour=await p.locator('#ingredientButtons img').first().elementHandle()
   assert(await p.evaluate(()=>{
    const previous=s
@@ -515,15 +523,24 @@ async function checkP5(p){
   for(const [width,height] of [[320,568],[390,844],[1920,1080]]){
    await p.setViewportSize({width,height})
    assert(await p.evaluate(async()=>{
+    // WebKit selects the lazy image source on the first layout after scrolling.
+    await new Promise(requestAnimationFrame)
     const book=$('guestAlbum'),pics=[...book.querySelectorAll('img')]
     for(const img of pics){
      img.scrollIntoView({block:'center'})
+     if(!img.complete||!img.currentSrc)await new Promise(requestAnimationFrame)
      await img.decode()
+     if(!img.isConnected)throw Error('Guest portrait detached during decode')
     }
-    return book.lang===lang&&book.children.length===7&&book.clientWidth>0&&book.scrollWidth<=book.clientWidth+1&&
-     pics.length===7&&pics.every(img=>img.naturalWidth===512&&img.loading==='lazy')&&
-     [...book.children].every((card,i)=>card.querySelector('strong').textContent===bakerPath.customer(i).title[li()]&&
-      !!card.querySelector('img')===!!window.v50Files['customers/'+i])
+    return book.lang===lang&&book.children.length===11&&book.clientWidth>0&&book.scrollWidth<=book.clientWidth+1&&
+     pics.length===11&&pics.every(img=>img.naturalWidth===512&&img.loading==='lazy')&&
+     [...book.children].every((card,i)=>{
+      const label=card.querySelector('strong').textContent,img=card.querySelector('img')
+      if(i<7)return label===(i===0||i===3?counter.displayName(i):bakerPath.customer(i).title[li()])&&
+       img.src.endsWith('/assets/v50/customers/'+i+'.webp')
+      const id=counter.neighborStart+i-7,n=counter.neighbor(id)
+      return label===n.name+' · '+n.trait&&img.src.endsWith('/assets/guests/'+id+'-hello.webp')
+     })
    }))
   }
  }
@@ -572,9 +589,9 @@ async function checkP3Controls(p){
    }
   }
   await p.tap('#dock button:first-child')
-  await manage(p)
+  await checkHome(p)
   await p.waitForFunction(()=>$('heroPortrait').getAttribute('href').endsWith('/0/master.webp')&&$('wornTitle').textContent===growth.title(0))
-  await p.tap('#dock button:nth-child(3)')
+  await p.tap('#storefront nav button:nth-child(3)')
   await p.waitForFunction(()=>document.querySelector('#roomScene .resident')?.src.endsWith('/0/master.webp'))
   await p.tap('#roomScene .pet')
   assert(await p.evaluate(()=>document.querySelector('.petNote').textContent===growth.message(0)&&
@@ -586,16 +603,17 @@ async function checkP3Controls(p){
   s=fresh();s.tutorialSeen=true;s.crew[0].xp=6
   home.navigate('bakery');render()
  })
-  await manage(p)
- await p.tap('#bake')
+ await checkHome(p)
+ await p.tap('#storefront .spot-oven');await p.tap('.stationQuick')
  await p.waitForFunction(()=>s.crew[0].xp===8&&$('bake').dataset.phase==='idle')
  await p.waitForFunction(()=>growth.level(0)===2&&$('heroPortrait').getAttribute('href').endsWith('/0/pin.webp'))
  await p.evaluate(()=>{
   s.unlockedSkins.push(3);growth.recruit(3);s.skin=3;s.crew[3].xp=300
   s.stock[0]=100;render()
  })
- await p.tap('#sell')
- assert(await p.isDisabled('#sell'))
+ await p.tap('#storefront .spot-shelf');await p.tap('.stationSell')
+ assert(await p.isDisabled('.stationSell')&&await p.isDisabled('#sell'))
+ await p.tap('.stationClose')
  await p.evaluate(()=>$('sell').click())
  assert(await p.evaluate(()=>s.gold===234&&s.sold===101&&total()===0))
  console.log('P3 owned and locked profiles passed: 36 layouts')
@@ -717,8 +735,7 @@ async function checkP4Controls(p){
    s.workers=2;s.lastUpdated=Date.now()-4*86400000;advance()
    home.navigate('bakery');render()
   },language)
-  if(!await p.locator('#nextFriend').isVisible())await manage(p)
-  await p.tap('#nextFriend')
+  await p.tap('#storefront .spot-oven');await p.tap('.stationFriend')
   assert(await p.evaluate(()=>$('friendProfile').open&&$('bakerName').textContent===growth.nickname(5)))
   await p.tap('.bioClose')
   await p.tap('#dock button:first-child')
@@ -727,19 +744,17 @@ async function checkP4Controls(p){
    return !$('notice')&&!root.querySelector('.points, img[src*="diamond"]')&&
     root.querySelector('.gold').offsetWidth>root.querySelector('header').offsetWidth/2
   }))
-  await manage(p)
-  await p.tap('#openDaily')
+  await p.tap('#storefront .spot-oven');await p.tap('.stationGift')
   assert(await p.locator('#awaySummary .buy').isVisible())
   for(const [width,height] of [[320,568],[375,667],[390,844],[393,852],[430,932],[1920,1080]]){
    await p.setViewportSize({width,height})
    await p.evaluate(()=>{s=fresh();s.tutorialSeen=true;home.navigate('bakery');render()})
-   await manage(p)
+   await checkHome(p)
    const homeIssue=await p.evaluate(()=>{
-    const bottom=$('bottomBar').getBoundingClientRect().top
-    for(const id of ['nextFriend','openDaily','freeBake','sell']){
-     const b=$(id),box=b.getBoundingClientRect()
-     if(box.height<44||box.right>innerWidth+1||b.scrollWidth>b.clientWidth+1)return id
-     if((innerHeight>=844||id==='nextFriend'||id==='openDaily')&&box.bottom>bottom+1)return id
+    const root=$('storefront').shadowRoot,bottom=root.querySelector('nav').getBoundingClientRect().top
+    for(const b of root.querySelectorAll('.spot,.welcomeStrip')){
+     const box=b.getBoundingClientRect()
+     if(box.height<44||box.right>innerWidth+1||b.scrollWidth>b.clientWidth+1||box.bottom>bottom+1)return b.className
     }
     return ''
    })
@@ -775,8 +790,7 @@ async function checkP4Controls(p){
  }
  await p.tap('#leaveBench')
  assert(await p.isVisible('#storefront .character'))
-  await manage(p)
- await p.tap('#openDaily')
+ await p.tap('#storefront .spot-oven');await p.tap('.stationGift')
  await p.tap('#awaySummary .buy')
  assert(await p.evaluate(()=>!s.journal.returnAt&&!!s.journal.lastReturn))
  console.log('P4 touch passed: 18 home and 36 daily/weekly layouts')
@@ -785,19 +799,22 @@ async function checkOrderLayouts(p,sizes=[[320,568],[375,667],[390,844],[393,852
  const previous=p.viewportSize(),locale=await p.evaluate(()=>lang)
  for(const language of ['ko','en','ru']){
   await p.evaluate(l=>{
-   $('language').value=l;$('language').onchange();home.navigate('orders',0)
+   $('language').value=l;$('language').onchange();home.navigate('bakery');counterHall.enter(undefined,'talk')
   },language)
   for(const [width,height] of sizes){
    await p.setViewportSize({width,height})
    await p.waitForTimeout(70)
    const problems=await p.evaluate(l=>{
+    renderOrders()
     const rows=[...$('orderList').children],issues=[]
+    const strip=$('storefront').shadowRoot.querySelector('.welcomeStrip')
+    if(!strip||Number(strip.dataset.slot)!==tastingMenu.front()[0])issues.push('mismatched guest')
     if(lang!==l||document.documentElement.scrollWidth>innerWidth+1)issues.push('viewport')
     if(rows.length!==1||s.orderIds.length!==3||Number(rows[0].dataset.slot)!==tastingMenu.front()[0])issues.push('queue')
-    if(rows[0].getBoundingClientRect().bottom>$('bottomBar').getBoundingClientRect().top)issues.push('dock overlap')
+    if(document.querySelector('.hallChoices').getBoundingClientRect().bottom>innerHeight+1)issues.push('counter overlap')
     renderOrders()
     if(!rows.every(el=>el.isConnected))issues.push('rebuild')
-    for(const e of document.querySelectorAll('#orderList button,#orderList .guestRequest,#pager,#pageBar button,#dock button')){
+    for(const e of document.querySelectorAll('#serviceFloor button,#serviceFloor .guestBill,#orderList button,#orderList .guestRequest,#pager,#pageBar button,#dock button')){
      const r=e.getBoundingClientRect()
      if(!r.width)continue
      if(r.left<0||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+1||e.matches('button')&&r.height<44)issues.push([e.id||e.className,r.width,r.height,e.scrollWidth])
@@ -806,6 +823,7 @@ async function checkOrderLayouts(p,sizes=[[320,568],[375,667],[390,844],[393,852
    },language)
    assert.deepEqual(problems,[],language+' '+width+' '+JSON.stringify(problems))
   }
+  await p.locator('.hallBack').click()
  }
  await p.setViewportSize(previous)
  await p.evaluate(l=>{$('language').value=l;$('language').onchange()},locale)
@@ -859,11 +877,11 @@ async function check(){
  pc.on('pageerror',e=>pcErrors.push(e.message))
  pc.on('console',m=>{if(m.type()==='error')pcErrors.push(m.text())})
  await pc.goto(base+'cache-fixture.html')
- await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25');await caches.open('hamster-bakery-shell-v6-cozy-24');await caches.open('hamster-bakery-shell-v6-cozy-25');await caches.open('hamster-bakery-shell-v6-cozy-26');await caches.open('hamster-bakery-shell-v6-cozy-27');await caches.open('hamster-bakery-shell-v6-cozy-28');await caches.open('hamster-bakery-shell-v6-cozy-29');await caches.open('hamster-bakery-shell-v6-cozy-30');await caches.open('hamster-bakery-shell-v6-cozy-31');await caches.open('hamster-bakery-shell-v6-cozy-32');await caches.open('hamster-bakery-shell-v6-cozy-33');await caches.open('hamster-bakery-shell-v6-cozy-34');await caches.open('hamster-bakery-shell-v6-cozy-35');await caches.open('hamster-bakery-shell-v6-cozy-36');await caches.open('hamster-bakery-shell-v6-cozy-37');await caches.open('hamster-bakery-shell-v6-cozy-38');await caches.open('hamster-bakery-shell-v6-cozy-39');await caches.open('hamster-bakery-shell-v6-cozy-40');await caches.open('hamster-bakery-shell-v6-cozy-41');await caches.open('hamster-bakery-shell-v6-cozy-42');await caches.open('hamster-bakery-shell-v6-cozy-43');await caches.open('hamster-bakery-shell-v6-cozy-44');await caches.open('hamster-bakery-shell-v6-cozy-45');await caches.open('hamster-bakery-shell-v6-cozy-46');await caches.open('hamster-bakery-shell-v6-cozy-47');await caches.open('hamster-bakery-shell-v6-cozy-48');await caches.open('hamster-bakery-shell-v6-cozy-49')})
+ await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25');await caches.open('hamster-bakery-shell-v6-cozy-24');await caches.open('hamster-bakery-shell-v6-cozy-25');await caches.open('hamster-bakery-shell-v6-cozy-26');await caches.open('hamster-bakery-shell-v6-cozy-27');await caches.open('hamster-bakery-shell-v6-cozy-28');await caches.open('hamster-bakery-shell-v6-cozy-29');await caches.open('hamster-bakery-shell-v6-cozy-30');await caches.open('hamster-bakery-shell-v6-cozy-31');await caches.open('hamster-bakery-shell-v6-cozy-32');await caches.open('hamster-bakery-shell-v6-cozy-33');await caches.open('hamster-bakery-shell-v6-cozy-34');await caches.open('hamster-bakery-shell-v6-cozy-35');await caches.open('hamster-bakery-shell-v6-cozy-36');await caches.open('hamster-bakery-shell-v6-cozy-37');await caches.open('hamster-bakery-shell-v6-cozy-38');await caches.open('hamster-bakery-shell-v6-cozy-39');await caches.open('hamster-bakery-shell-v6-cozy-40');await caches.open('hamster-bakery-shell-v6-cozy-41');await caches.open('hamster-bakery-shell-v6-cozy-42');await caches.open('hamster-bakery-shell-v6-cozy-43');await caches.open('hamster-bakery-shell-v6-cozy-44');await caches.open('hamster-bakery-shell-v6-cozy-45');await caches.open('hamster-bakery-shell-v6-cozy-46');await caches.open('hamster-bakery-shell-v6-cozy-47');await caches.open('hamster-bakery-shell-v6-cozy-48');await caches.open('hamster-bakery-shell-v6-cozy-49');await caches.open('hamster-bakery-shell-v6-cozy-50')})
  await pc.goto(base);await require('./tools/first-visit.cjs')(pc)
  if(await pc.isVisible('#installOffer'))await pc.click('#offerLater')
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-50'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-51'])
  assert(await pc.evaluate(async()=>{
   const path='assets/sound/characters/0-joy.mp3'
   const response=await fetch(path)
@@ -871,7 +889,7 @@ async function check(){
  }))
  await pc.click('#trial');assert(await pc.locator('#tutorialModal').isHidden())
  await checkOrderLayouts(pc,[[1920,1080]])
- await pc.click('#orderList .acceptOrder')
+ await pc.click('#storefront .accept');await pc.click('.startGuestBake')
  assert.equal(await pc.evaluate(()=>s.orderState[0]),'ACCEPTED')
  assert.deepEqual(pcErrors,[])
  await pc.close()
@@ -1127,7 +1145,7 @@ async function check(){
  if(await p.isVisible('#menuDrawer'))await p.tap('.dismissMenu')
  assert.equal(await p.evaluate(()=>lang),language)
  }
- await manage(p)
+ await checkHome(p)
  console.log('languages passed')
  await p.evaluate(()=>{
   const prior=s,check=(ok,label)=>{if(!ok)throw Error(label)}
@@ -1319,7 +1337,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-50')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-51')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  const materials=JSON.parse(fs.readFileSync('assets/renewal/manifest.json','utf8')).assets.filter(a=>a.reference==='workbench')
  assert.equal(materials.length,10)

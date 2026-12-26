@@ -29,7 +29,7 @@ const cozyNav=(()=>{
   return b
  }
  function title(name){
-  titleNode.textContent=document.body.classList.contains('shopTools')?tr('빵집 관리','Shop tools','Управление'):name
+  titleNode.textContent=name
   trigger.ariaLabel=label()
   $('routeHome').ariaLabel=shop()
   if(tab!=='orders'||s.kitchenStage!==5)shownReceipt=null
@@ -44,7 +44,7 @@ const cozyNav=(()=>{
    build(groups)
    drawerKey=key
   }
-  const current=document.body.classList.contains('shopTools')?'.manageShop':'[data-route="'+$('pagePick').value+'"]'
+  const current='[data-route="'+$('pagePick').value+'"]'
   drawer.querySelector('[aria-current]')?.removeAttribute('aria-current')
   drawer.querySelector(current)?.setAttribute('aria-current','page')
   drawer.querySelectorAll('.menuGroup').forEach((item,i)=>{item.open=i===active})
@@ -85,18 +85,10 @@ const cozyNav=(()=>{
    for(const row of items){
     const route=row.id+':'+row.n
     const b=button('menuItem',row.label,act(()=>{
-     storefront.manage(false)
      home.navigate(row.id,row.n)
     }))
     b.dataset.route=route
     grid.append(b)
-    if(route==='bakery:0'){
-     const tools=button('menuItem manageShop',tr('빵집 관리','Shop tools','Управление'),act(()=>{
-      home.navigate('bakery')
-      storefront.manage(true)
-     }))
-     grid.append(tools)
-    }
    }
   })
   const footer=node('div','menuExtras')
@@ -149,7 +141,6 @@ const cozyNav=(()=>{
  function toShop(){
   $('celebrate').hidden=true
   shownReceipt=null
-  storefront.manage(false)
   home.navigate('bakery')
  }
  function available(){
@@ -185,7 +176,7 @@ const cozyNav=(()=>{
    const floor=$('serviceFloor')
    if(floor){
     if(!floor.contains(target)||!counterHall.canReturn())return
-    return {panel:floor,route:floor.dataset.mode,go:dir=>counterHall.returnFrom(dir>0)}
+    return {panel:floor,route:floor.dataset.mode,go:()=>counterHall.returnFrom()}
    }
    if(!$('celebrate').hidden){
     if(!$('celebrate').contains(target)||!$('celebrate').classList.contains('breadReceipt'))return

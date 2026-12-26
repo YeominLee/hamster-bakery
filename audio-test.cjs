@@ -126,7 +126,12 @@ async function test(engine,width,fallback=false){
  const batch=()=>p.evaluate(()=>[s.job,s.gold,s.sold,s.baked,s.stock])
  for(let i=0;i<16;i++){
   await p.evaluate(i=>{s.skin=i;s.job=null;s.energy=100;s.restUntil=0;render();voiced.length=0},i)
+  const before=await batch()
   await tapHero()
+  await p.waitForFunction(()=>tappedSounds().length===1)
+  assert.deepEqual(await batch(),before)
+  await tap('#storefront .spot-oven')
+  await tap('.stationQuick')
   await p.waitForFunction(()=>s.job?.mode==='normal'&&tappedSounds().length===1)
   await p.evaluate(()=>{s.job.end=Date.now()+60000})
   const started=await batch()

@@ -61,10 +61,17 @@ async function test(engine,locale,width,height){
    await mark('#workArt')
    await work(p)
   }
-  await p.waitForSelector('#breadSignal[data-mode=now]:visible')
-  await tap('#workArt')
-  await p.waitForSelector('#heatControl.idealHeat')
-  await tap('#workArt')
+  // Use the real touch point immediately on the cue. Locator.tap can wait for
+  // animation stability past the bonus window, especially on mobile WebKit.
+  const hitBread=async signal=>{
+   await p.waitForSelector(signal)
+   const b=await p.locator('#workArt').boundingBox()
+   await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2)
+  }
+  await hitBread('#breadSignal[data-mode=now]:visible')
+  assert(await p.evaluate(()=>s.kitchenStage===3&&s.fest.batch.proof))
+  await hitBread('#heatControl.idealHeat')
+  assert.equal(await p.evaluate(()=>s.fest.heat),2)
   await p.waitForSelector('#finishChoices .tourMark:enabled')
   await tap('#finishChoices .tourMark')
   for(let i=0;i<2;i++){
@@ -84,21 +91,32 @@ async function test(engine,locale,width,height){
    await tap('.tourLink')
   }else await tap('.tourAccept')
   const visible=()=>p.locator('#menuDrawer[open] .menuItem.tourMark:visible')
-  const total=await p.locator('#menuDrawer .menuItem').count()
+  const total=await p.evaluate(()=>home.categories().flatMap(g=>g.items).length+3)
   assert.equal(total,account?28:25)
   const seen=new Set()
   const read=()=>p.evaluate(()=>[s.gold,s.menuTour.seen.length,s.menuTour.complete])
   for(let i=1;i<=total;i++){
-   await visible().waitFor()
-   await mark('#menuDrawer .tourMark')
-   const id=await visible().evaluate(el=>el.dataset.route||'manage')
+   const object=['character','spot-oven','spot-shelf','spot-trophy','spot-calendar'][i-1]
+   const target=object?'#storefront .'+object:'#menuDrawer .tourMark'
+   if(!object)await visible().waitFor()
+   await mark(target)
+   const id=object?['manage','orders:1','orders:0','contest:0','daily:0'][i-1]:await visible().evaluate(el=>el.dataset.route)
    assert(!seen.has(id),id)
    if(i===1||i===15)await snap('menu'+i)
-   await visible().tap()
+   if(i===1&&account){
+    // Holding a pet through the nuzzle must still count, without a second reward on release.
+    await p.locator(target).click({delay:560})
+   }else await tap(target)
+   if(i===2||i===3){
+    await p.waitForSelector('#shopSheet[open]')
+    assert.equal(await p.getAttribute('#shopSheet','data-station'),i===2?'oven':'shelf')
+    await mark('.stationClose')
+    await tap('.stationClose')
+   }
    seen.add(id)
-   await p.waitForSelector('.tourNote:visible')
-   const current=await p.evaluate(()=>document.body.classList.contains('shopTools')?'manage':$('pagePick').value)
-   assert.equal(current,id)
+   await p.waitForSelector('.tourNote .tourMore:visible')
+   const current=await p.evaluate(()=>$('pagePick').value)
+   assert.equal(current,i<=3?'bakery:0':id)
    assert.deepEqual(await read(),[initial+i*10+(i===total?100:0),i,i===total],id)
    const fit=await p.locator('.tourMore').evaluate(el=>{
     const b=el.getBoundingClientRect()
@@ -109,7 +127,8 @@ async function test(engine,locale,width,height){
    if(i===2){
     const prev=await read()
     await tap('.tourMore')
-    await tap('#menuDrawer .manageShop')
+    await tap('#storefront .spot-oven')
+    await tap('.stationClose')
     assert.deepEqual(await read(),prev)
     await tap('.tourNote .tourPause')
     assert.equal(await p.isVisible('.tourNote'),false)

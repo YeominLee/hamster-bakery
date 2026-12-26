@@ -1,6 +1,6 @@
 // The same stylesheet and artwork as concept A, isolated from the legacy tool panels.
 const storefront=(()=>{
- let root,tools=false,last='',back
+ let root,last=''
  const tr=(...values)=>values[li()]
  const find=q=>root.querySelector(q)
  const picture=key=>'<img loading="lazy" alt="" src="'+window.v50Files[key]+'">'
@@ -20,12 +20,121 @@ const storefront=(()=>{
    }
    payoutTimer=setTimeout(()=>targets.forEach(el=>update(el,'')),1200)
  }
- function mode(open){
-   if(tools===open)return
-   tools=open
-   document.body.classList.toggle('shopTools',tools)
-   home.paintPager()
-   scrollTo(0,0)
+ // Only one sheet is mounted. Commands use the same guarded actions as the
+ // original oven and stock controls. Opening a station never spends anything.
+ let sheet,sheetOwner,sheetKey
+ const spots={
+  calendar:['달력','Calendar','Календарь'],trophy:['대회','Cups','Турниры'],
+  oven:['오븐','Oven','Печь'],shelf:['진열대','Bread case','Витрина'],
+  pet:['쓰다듬기','Pet','Погладить']
+ }
+ function stationTitle(id){return tr(...spots[id])}
+ function spot(id){return find(id==='pet'?'.character':'.spot-'+id)}
+ function button(cls,text,fn){
+  const b=node('button',cls,text)
+  b.type='button'
+  b.onclick=()=>{if(sheet?.open&&s===sheetOwner&&b.isConnected)fn()}
+  return b
+ }
+ function closeStation(){
+  if(sheet?.open)sheet.close()
+ }
+ function openStation(id){
+  if(!home.active||document.querySelector('dialog[open]')||!$('celebrate').hidden||$('serviceFloor'))return
+  if(id==='calendar')return home.navigate('daily')
+  if(id==='trophy')return home.navigate('contest')
+  if(!sheet){
+   sheet=node('dialog','shopSheet')
+   sheet.id='shopSheet'
+   sheet.setAttribute('aria-labelledby','stationTitle')
+   document.body.append(sheet)
+   sheet.onclick=e=>{if(e.target===sheet)closeStation()}
+   sheet.onclose=()=>{if(!sheet.open){sheetOwner=null;sheet.replaceChildren();coach.refresh()}}
+  }
+  sheetOwner=s;sheetKey=''
+  sheet.dataset.station=id
+  const wrap=node('div','shopCard')
+  const head=node('div','stationHead')
+  const title=node('h2','',stationTitle(id));title.id='stationTitle'
+  const close=button('stationClose','×',closeStation)
+  close.ariaLabel=tr('닫기','Close','Закрыть')
+  const icon=artImage(spot(id).querySelector('img').src)
+  head.append(icon,title,close)
+  wrap.append(head,node('div','stationBody'))
+  sheet.replaceChildren(wrap)
+  sheet.showModal()
+  paintStation()
+  menuTour.touched(id)
+  if(menuTour.running())close.classList.add('tourMark')
+  coach.refresh()
+ }
+ function paintStation(){
+  if(!sheet?.open)return
+  if(sheetOwner!==s||!document.body.classList.contains('shopFront'))return closeStation()
+  const oven=sheet.dataset.station==='oven'
+  const busy=s.kitchenRecipe>=0&&s.kitchenStage<5
+  const rest=s.restUntil>Date.now()
+  const key=JSON.stringify(oven?[lang,s.selected,s.ovenLevel,$('upgrade').disabled,busy,!!s.job,rest,Math.floor(s.energy),$('signatureQuick').hidden,$('signatureQuick').disabled,!!s.fest.batch.parcel,$('nextFriend').textContent,s.journal.returnAt]:[lang,s.stock,growth.sale(),s.memories.display])
+  if(key===sheetKey)return
+  sheetKey=key
+  const body=sheet.querySelector('.stationBody')
+  const focus=body.contains(document.activeElement)?document.activeElement.classList[0]:''
+  const action=(cls,label,run,off=false)=>{
+   const b=button(cls,label,run);b.disabled=off
+   body.append(b)
+   return b
+  }
+  const leave=fn=>()=>{closeStation();fn()}
+  const row=(i,label,value)=>{
+   const item=node('div','stationLine')
+   const photo=node('img','')
+   photo.alt=''
+   previewArt.compact(photo,'breads/'+i,'62px')
+   item.append(photo,node('span','',label),node('b','',value))
+   return item
+  }
+  body.replaceChildren()
+  if(oven){
+   const bread=name(RECIPES[s.selected])
+   body.append(row(s.selected,bread,'Lv. '+s.ovenLevel))
+   const ready=busy||s.job?.mode==='special'
+   action('stationUpgrade buy',s.ovenLevel>=100?tr('최고 레벨','Max level','Макс. уровень'):
+    tr('오븐 업그레이드','Upgrade oven','Улучшить печь')+' · '+fmt(ovenCost())+' G',()=>{
+     $('upgrade').click();paintStation()
+    },$('upgrade').disabled)
+   const pair=node('div','stationPair')
+   pair.append(action('stationQuick',tr('간편 굽기','Quick bake','Быстро'),leave(()=>act(()=>startBake())),!!s.job||rest||busy),
+    action('stationFree',ready?tr('이어서 만들기','Resume','Продолжить'):tr('직접 만들기','Bake by hand','Вручную'),leave(()=>{
+     if(s.fest.batch.parcel)counterHall.enter()
+     else if(ready)home.navigate('orders',1)
+     else $('freeBake').click()
+    }),!!s.job&&!ready))
+   body.append(pair)
+   const energy=tr('체력','Energy','Силы')+' '+Math.floor(s.energy)+'/100'
+   action('stationRest',energy+' · '+(rest?t('resting'):tr('쉬기','Rest','Отдых')),()=>$('rest').click(),!!s.job||rest||s.energy>=99.99)
+   const links=node('div','stationPair')
+   links.append(action('stationRecipes',tr('빵 고르기','Recipes','Рецепты'),leave(()=>home.navigate('bakery',2))),
+    action('stationCrew',tr('직원과 오븐','Staff & oven','Команда и печь'),leave(()=>home.navigate('bakery',1))))
+   body.append(links)
+   if(!$('nextFriend').hidden)action('stationFriend',$('nextFriend').textContent,leave(()=>$('nextFriend').click()))
+   if(s.journal.returnAt)action('stationGift',$('openDaily').textContent,leave(()=>$('openDaily').click()))
+   if(!$('signatureQuick').hidden)action('stationSpecial',$('signatureQuick').textContent,leave(()=>$('signatureQuick').click()),$('signatureQuick').disabled||busy)
+  }else{
+   const list=node('div','stockRows')
+   s.stock.forEach((qty,i)=>{
+    if(qty)list.append(row(i,name(RECIPES[i]),'× '+fmt(qty)))
+   })
+   if(!total())list.append(node('p','emptyShelf',tr('첫 빵을 구워 진열대를 채워 봐요.','Bake a batch to fill the case.','Испеките хлеб для витрины.')))
+   body.append(list)
+   action('stationSell buy',tr('빵 전부 팔기','Sell all','Продать всё')+' · +'+fmt(growth.sale())+' G',()=>{
+    if(!total())return
+    $('sell').click()
+    paintStation()
+   },!total())
+   action('stationOven',tr('오븐에서 굽기','Use the oven','К печи'),()=>{closeStation();openStation('oven')})
+   if(s.memories.book[s.memories.display])action('stationAlbum',tr('진열한 빵 보기','Featured bake','Моя выпечка'),leave(()=>home.navigate('collect',6)))
+  }
+  if(focus)body.querySelector('.'+focus+':not(:disabled)')?.focus({preventScroll:true})
  }
  function init(){
    const host=node('div','')
@@ -48,7 +157,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=90">
+    <link rel="stylesheet" href="./counter.css?v=91">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}
       .blink,.smile{display:none}
@@ -133,7 +242,7 @@ const storefront=(()=>{
          artwork minimum push the nav off a short or resized phone. */
       :host #bakery[data-theme]{min-height:0;padding:0}
       @container (max-height:430px){
-       #bakery .scene .name{bottom:2px;min-height:44px;left:4px;translate:none;padding:0 9px;font-size:12px}
+       #bakery .scene .name{bottom:2px;min-height:44px;left:50%;translate:-50% 0;padding:0 9px;font-size:12px}
        #bakery .scene .speech{top:5px;padding:.35em .7em}
       }
       @media (orientation:landscape) and (max-height:500px) and (min-width:400px){
@@ -169,6 +278,42 @@ const storefront=(()=>{
        #bakery .welcomeStrip .guestName b{line-height:1.1}
        #bakery nav button{gap:2px;font-size:12px}
       }
+      /* Keep the face and speech clear. The lower pair sit on the counter. */
+      #bakery .scene{container-type:size}
+      #bakery .spot{position:absolute;display:flex;justify-content:center;align-items:flex-end;
+       z-index:4;width:max-content;min-width:max(44px,var(--spot-size));min-height:44px;border-radius:14px;touch-action:pan-y pinch-zoom;
+       padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+      .spot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #4e240e80);pointer-events:none}
+      #bakery .spot:active{scale:.94}
+      #bakery .spot span{position:relative;bottom:-5px;white-space:nowrap;
+       padding:2px 7px;border:1px solid #e1b477;border-radius:13px;color:#733922;background:#fff3dbeF;
+       font-size:clamp(11px,3.15cqw,15px);font-weight:790;line-height:1.22;box-shadow:0 2px 3px #66301340}
+      .spot-calendar,.spot-trophy{top:10%;--spot-size:min(16cqw,16cqh);height:min(17cqw,16cqh)}
+      .spot-calendar{left:2.5%}.spot-trophy{right:2.5%}
+      #bakery .spot-calendar span,#bakery .spot-trophy span{flex:1}
+      @container (min-height:280px) and (max-height:430px){
+       #bakery .scene .character .speech{top:9%}
+      }
+      .spot-oven,.spot-shelf{bottom:6%;--spot-size:min(27cqw,30cqh);height:min(28cqw,30cqh)}
+      .spot-oven{left:1%}.spot-shelf{right:1%}
+      #bakery .displayBake{width:min(21cqw,20cqh);right:2%;bottom:calc(6% + min(28cqw,30cqh))}
+      #bakery .character .speech{max-width:77%;overflow-wrap:anywhere}
+      #bakery .guided{outline:3px solid #dd213c;outline-offset:-4px}
+      @media(prefers-reduced-motion:no-preference){
+       #bakery .guided{animation:shopGuide 2.6s ease-in-out infinite}
+       @keyframes shopGuide{50%{outline-color:#dd213c50}}
+      }
+      #bakery .character[part~=tourMark]{border-radius:32%}
+      @container (max-height:300px){
+       #bakery .spot-calendar,#bakery .spot-trophy{top:9%}
+       #bakery .spot span{font-size:10.5px;bottom:-3px;padding:1px 4px}
+       #bakery .displayBake{bottom:39%;width:15%}
+      }
+      @container (max-height:180px){
+       #bakery .spot span,#bakery .displayBake{display:none}
+       #bakery .spot-calendar,#bakery .spot-trophy{top:2%}
+       #bakery .spot-shelf,#bakery .spot-oven{bottom:2%}
+      }
     </style>
     <div id="bakery" data-theme="A">
      <header>
@@ -179,7 +324,10 @@ const storefront=(()=>{
      </header>
      <section class="scene">
       <div class="room"></div><div class="counter"></div>
-      <div class="props"><img class="seasonal" alt="">${['breads/signature/9','ingredients/4','breads/signature/5'].map(key=>'<img loading="lazy" alt="" data-prop="'+key+'">').join('')}</div>
+      <div class="props"><img class="seasonal" alt=""></div>
+      ${Object.entries({calendar:'assets/shop/calendar.webp',trophy:window.v50Files['icons/trophy'],
+        oven:window.v50Files['icons/oven-flame'],shelf:'assets/shop/showcase.webp'}).map(([id,src])=>
+        '<button type="button" class="spot spot-'+id+'" data-spot="'+id+'"><img loading="lazy" alt="" src="'+src+'"><span></span></button>').join('')}
       <button class="displayBake" hidden></button>
       <div class="canopy">${'<i></i>'.repeat(13)}</div><div class="motes">${'<i></i>'.repeat(9)}</div>
       <button class="character"><span class="speech"></span><img class="hero" alt=""><img class="hero blink" alt=""><img class="hero smile" alt=""></button>
@@ -190,29 +338,21 @@ const storefront=(()=>{
      <div class="frontRail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
      <nav></nav>
     </div>`
-   for(const prop of root.querySelectorAll('[data-prop]'))previewArt.compact(prop,prop.dataset.prop)
+   for(const item of root.querySelectorAll('.spot'))item.onclick=()=>openStation(item.dataset.spot)
    const rail=find('.frontRail')
    rail.prepend(cozyNav.arrow(true));rail.append(cozyNav.arrow())
-   back=node('button','quiet')
-   back.id='storeReturn'
-   back.onclick=()=>mode(false)
-   $('bakery').prepend(back)
    find('.audioMenu').onclick=bakeryAudio.open
    find('.menu').onclick=find('.gold').onclick=cozyNav.open
    find('.heading').onclick=counterHall.documentPage
    find('.target').onclick=counter.goal
    find('.profile').onclick=find('.name').onclick=()=>friendAlbum.inspect({id:s.skin})
    memories.bind(root)
-   find('.character').onclick=()=>$('bake').click()
    // The original renderer swaps the SVG image after home.sync, including pose changes.
    const hero=find('.hero'),source=$('heroPortrait')
    new MutationObserver(()=>{
      const src=source.getAttribute('href')
      if(src&&hero.src!==new URL(src,document.baseURI).href)hero.src=src
    }).observe(source,{attributes:true,attributeFilter:['href']})
-   $('dock').addEventListener('click',e=>{
-     if(e.target.closest('button')===$('dock').firstElementChild)mode(false)
-   },true)
  }
  // Both introductory orders use the regular rate. Give the second visitor a distinct portrait.
  function visitor(o){
@@ -228,7 +368,8 @@ const storefront=(()=>{
  }
  function draw(active){
    document.body.classList.toggle('shopFront',active)
-   if(!active){if(tools)mode(false);return}
+   if(!active){closeStation();return}
+   paintStation()
    memories.light(find('.scene'))
    bakebook.showcase(root)
    const key=lang+':'+s.skin
@@ -241,8 +382,8 @@ const storefront=(()=>{
      find('.profile').ariaLabel=f.name
      find('.audioMenu').ariaLabel=tr('음악과 효과음','Music and sound','Музыка и звуки')
      find('.menu').ariaLabel=tr('빵집 메뉴','Bakery menu','Меню пекарни')
-     find('.character').ariaLabel=t('bakeLabel')
-     back.textContent=tr('‹ 빵집 홈으로','‹ Bakery home','‹ В пекарню')
+     find('.character').ariaLabel=f.name+' · '+stationTitle('pet')
+     for(const item of root.querySelectorAll('.spot'))item.querySelector('span').textContent=stationTitle(item.dataset.spot)
      find('nav').replaceChildren(...Array.from($('dock').children,(el,i)=>{
        const copy=el.cloneNode(true)
        copy.setAttribute('aria-pressed',String(i===0))
@@ -274,7 +415,7 @@ const storefront=(()=>{
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
    counter.draw(find('.tickets'),true)
    const start=find('.welcomeStrip')
-   if(start)start.part.toggle('tourMark',bakeCoach.active()&&!tools)
+   if(start)start.part.toggle('tourMark',bakeCoach.active())
  }
- return {init,draw,visitor,payout,manage:mode}
+ return {init,draw,visitor,payout,stationTitle,spot,openStation,closeStation}
 })()

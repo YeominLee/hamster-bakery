@@ -58,7 +58,11 @@ async function measure(browser,locale,month) {
     assert(!requests.some(x=>x.endsWith('/REAL_BACKGROUND.webp')))
     for(const state of ['idle','baking','celebrate'])assert(requests.includes('assets/v50/hamsters/0/'+state+'.webp'))
     const mini=requests.filter(x=>x.startsWith('assets/v50/mini/'))
-    assert(mini.length>=6&&mini.every(x=>!requests.includes(x.replace('/mini/','/'))),'Duplicate full art transfer')
+    const expected=await page.evaluate(()=>[...$('storefront').shadowRoot.querySelectorAll('img[srcset]')].map(i=>i.srcset.split(' ')[0]))
+    assert(expected.length&&expected.every(f=>mini.some(x=>f.endsWith(x))),'Missing miniature')
+    assert(mini.every(x=>!requests.includes(x.replace('/mini/','/'))),'Duplicate full art transfer')
+    assert(!requests.some(x=>x.includes('/mini/breads/signature/')),'Stale counter props')
+    for(const file of ['calendar','showcase'])assert(requests.includes('assets/shop/'+file+'.webp'))
     assert(await page.evaluate(()=>[...document.querySelector('#storefront').shadowRoot.querySelectorAll('img')]
       .filter(el=>el.currentSrc.includes('/mini/')).every(el=>el.naturalWidth>0)))
     await page.reload()
@@ -86,11 +90,13 @@ async function measure(browser,locale,month) {
     console.log({locale,month,start,home,count,resume,...activity})
     assert(activity.writes<40&&activity.replaced===0,'Idle view mutated or menu rebuilt')
     assert(start < 1300000 && home < 2250000 && resume < 150000,'Startup transfer budget exceeded')
-    await page.locator('#storefront .menu').tap()
-    await page.locator('.manageShop').tap()
-    await page.waitForFunction(()=>['heroBread','heroBackdrop'].every(id=>$(id).getAttribute('href')?.endsWith('.webp')))
-    await page.locator('#routeHome').tap()
-    const optional = [...mini,'attic.webp','assets/fonts/BakeryNames.woff2','assets/sound/characters/0-joy.mp3']
+    await page.locator('#storefront .spot-oven').tap()
+    await page.waitForFunction(()=>document.querySelector('#shopSheet .stationLine img')?.naturalWidth>0)
+    await page.locator('.stationClose').tap()
+    await page.locator('#storefront .spot-shelf').tap()
+    await page.waitForSelector('.stationSell')
+    await page.locator('.stationClose').tap()
+    const optional = ['assets/shop/calendar.webp','assets/shop/showcase.webp','assets/v50/icons/oven-flame.webp','assets/v50/icons/trophy.webp',...mini,'attic.webp','assets/fonts/BakeryNames.woff2','assets/sound/characters/0-joy.mp3']
     const check = files=>page.evaluate(async list=>Promise.all(list.map(async file=>{
       const response = await fetch(file)
       return response.ok && (await response.arrayBuffer()).byteLength>0 && !!(await caches.match(file))

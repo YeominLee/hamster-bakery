@@ -141,8 +141,14 @@ const memories=(()=>{
   button.addEventListener('click',e=>{
    if(held&&e.detail){e.stopImmediatePropagation();held=false}
   },true)
+  button.addEventListener('click',react)
   function react(){
-   if(s.restUntil<=Date.now())bakeryAudio.petBaker(counter.visitor({friend:s.skin}).id)
+   menuTour.touched('pet')
+   if(s.restUntil<=Date.now()){
+    const id=counter.visitor({friend:s.skin}).id
+    if(held)bakeryAudio.petBaker(id)
+    else bakeryAudio.tapBaker(id)
+   }
    if(!still())return
    root.querySelector('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
    button.classList.remove('blinking');button.classList.add('nuzzle')

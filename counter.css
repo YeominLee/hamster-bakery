@@ -145,7 +145,7 @@ body.servingGuest #celebrate{visibility:hidden;pointer-events:none}
  background:radial-gradient(ellipse at top,#ffede0,#fff7ed 70%);text-align:center
 }
 .serviceFloor *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
-.serviceFloor button{cursor:pointer;min-height:44px;touch-action:manipulation;line-height:1.22;font-weight:720}
+.serviceFloor button{cursor:pointer;min-height:45px;touch-action:manipulation;line-height:1.22;font-weight:720}
 .serviceFloor button:active{scale:.97}
 .serviceTop,.hallView,.serviceDeck{width:min(100%,510px);flex:none}
 .serviceTop{padding:5px 10px;display:grid;align-items:center;grid-template-columns:1fr 1.95fr 1fr;min-height:60px;gap:4px}
@@ -248,7 +248,7 @@ body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:no
  .serviceTop .hallBack{font-size:13px;padding:2px 3px}
  .serviceFloor[data-mode=talk] .hallView{width:min(100%,max(176px,calc(100dvh - 373px)))}
  .serviceDeck .chatLog{min-height:60px;max-height:72px}
- .serviceDeck .hallChoices .buy{min-height:44px}
+ .serviceDeck .hallChoices .buy{min-height:45px}
  .serviceDeck .guestDetail button{padding:3px 5px;font-size:12px}
 }
 .serviceFloor .enableGuestAudio{position:absolute;right:5px;top:4px;font-size:12px;max-width:26%;background:#fff7e5ef;color:#803a34;box-shadow:none;border:1px solid #dea869;padding:4px;border-radius:16px}
@@ -272,3 +272,7 @@ body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:no
 .bakeryCalendar small{font-size:13px;font-weight:610;color:var(--ink)}
 @keyframes calendarIn{from{opacity:0;transform:translate(-50%,-12px)}}
 @media(prefers-reduced-motion:reduce){.bakeryCalendar{animation:none}}
+
+.serviceFloor .guestDetail .timeChoice{min-height:45px;flex:none;color:#764323;font-size:12px}
+.serviceFloor .guestDetail .timeChoice[aria-pressed=true]{color:white;background:#416f55;border-color:#366047}
+.serviceFloor .guestDetail .timeLeft{color:#96404a;white-space:nowrap}

@@ -129,17 +129,16 @@ const counterHall=(()=>{
   document.body.classList.remove('servingGuest')
   document.querySelector('main')?.removeAttribute('inert')
  }
- let previous
+ let timed=false
  function canReturn(){return !!scene&&!busy&&owner===s}
- function returnFrom(first=false){
+ function returnFrom(){
   if(!canReturn())return
   close()
-  if(!first&&previous==='orders:0')home.navigate('orders')
-  else home.navigate('bakery')
+  home.navigate('bakery')
  }
  function mount(){
-  if(!scene)previous=$('pagePick').value
   close()
+  timed=false
   owner=s
   scene=node('section','serviceFloor')
   scene.id='serviceFloor';scene.setAttribute('aria-label',counter.label())
@@ -245,6 +244,24 @@ const counterHall=(()=>{
    if(line.choice)row.append(node('q','',line.choice))
    row.append(node('div','',line.text));log.append(row)
   }
+  if(o.state==='WAITING'&&!bakeCoach.active()&&$('lesson').hidden){
+   const seconds=Math.ceil(orderLimit(slot,o.id)/1000)
+   const clock=button('timeChoice','',()=>{timed=!timed;sync()})
+   function sync(){
+    clock.setAttribute('aria-pressed',String(timed))
+    clock.textContent=(timed?'✓ ':'')+tr('도전 ','Timed ','На время ')+seconds+tr('초','s',' с')
+   }
+   sync();header.append(clock)
+  }else if(o.state==='ACCEPTED'&&!s.calm[slot]){
+   header.append(node('b','timeLeft',''))
+   const clock=header.lastChild
+   function tick(){
+    if(!live())return enter()
+    clock.textContent=Math.ceil(order(slot).remain/1000)+tr('초','s',' с')
+    later(500,()=>{if(clock.isConnected)tick()})
+   }
+   tick()
+  }
   const answers=node('div','chatActions')
   view.options.forEach((text,i)=>answers.append(button('response',text,()=>{
    if(!live())return enter()
@@ -313,16 +330,20 @@ const counterHall=(()=>{
  }
  function bake(){
   if(!live())return enter()
-  if((s.kitchenRecipe>=0&&s.kitchenStage<5&&s.activeOrder!==slot)||(s.job&&s.job.mode!=='special')){
+  if(s.job&&s.job.mode!=='special'){
+   body(tr('오븐에서 빵이 익고 있어요. 잠시만 기다려 주세요.','The oven is busy. One moment!','Печь занята. Подождите немного!'))
+   later(800,chat);return
+  }
+  if(s.kitchenRecipe>=0&&s.kitchenStage<5&&s.activeOrder!==slot){
    close();home.navigate('orders',1);return
   }
   close()
-  counter.bake(slot,ticket)
+  counter.bake(slot,ticket,timed)
  }
  function stock(){
   if(!live())return enter()
   if(s.stock[ticket.i]<ticket.qty)return chat()
-  act(()=>{if(ticket.state==='WAITING')acceptOrder(slot,ticket.id)})
+  act(()=>{if(ticket.state==='WAITING')acceptOrder(slot,ticket.id,Date.now(),timed)})
   if(s.orderState[slot]!=='ACCEPTED')return enter()
   wrap(true)
  }
@@ -445,12 +466,13 @@ const counterHall=(()=>{
   }else box.append(node('p','',tr('일요일 영업을 마치면 최고의 빵과 보상을 알려 드려요.','Finish Sunday to see your best bake and reward.','В воскресенье после закрытия назовём лучшее изделие и награду.')))
   box.append(node('p','',bakeryDays.label()+' · '+bakeryDays.progress()),
    button('buy returnCounter',counter.label(),()=>enter()),
-   button('quiet openOrders',tr('주문 관리','Order options','Управление заказами'),()=>{close();home.navigate('orders')}))
+   button('quiet returnHome',tr('빵집으로','Bakery','В пекарню'),()=>returnFrom()))
   scene.append(box)
  }
  function strip(host,k,o,sig){
   const service=match()
-  const box=button('welcomeStrip accept','',()=>enter())
+  const resume=!service&&s.kitchenRecipe>=0&&s.kitchenStage<5
+  const box=button('welcomeStrip accept','',()=>resume?home.navigate('orders',1):enter())
   box.dataset.key=sig;box.dataset.slot=k
   const guest=artImage(counter.portrait(o),'greeter')
   if(guest.getAttribute('src')===window.v50Files['customers/0'])previewArt.compact(guest,'customers/0')
@@ -459,8 +481,8 @@ const counterHall=(()=>{
   const pastry=food.querySelector('img')
   if(pastry?.getAttribute('src')===window.v50Files['breads/0'])previewArt.compact(pastry,'breads/0')
   const text=node('span','guestName')
-  text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):counter.label()),
-   node('b','',storefront.visitor(o).name+' · '+bakerPath.dish(o)+' × '+o.qty+(o.i===9?' · ×3':'')))
+  text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):resume?tr('이어서 굽기','Resume baking','Продолжить'):counter.label()),
+   node('b','',resume&&s.activeOrder<0?name(RECIPES[s.kitchenRecipe]):storefront.visitor(o).name+' · '+bakerPath.dish(o)+' × '+o.qty+(o.i===9?' · ×3':'')))
   box.append(guest,text,food)
   host.replaceChildren(box)
  }

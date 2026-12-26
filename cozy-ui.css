@@ -188,12 +188,11 @@ body.inBakery main .boardHeading #showOrders{background:none;border:0;color:#9e3
  main .panel:not([hidden]){animation:cozyEnter .19s ease-out}
  @keyframes cozyEnter{from{opacity:.55;transform:translateY(3px)}}
 }
-#storefront,#storeReturn{display:none}
-body.shopFront.shopTools #bakery #storeReturn{display:block;order:5;grid-column:1/-1}
-body.shopFront:not(.shopTools):has(#lesson[hidden]) main{
+#storefront{display:none}
+body.shopFront main{
  display:block;padding:0;background:none;box-shadow:none;max-width:none;width:100%
 }
-body.shopFront:not(.shopTools):has(#lesson[hidden]) main> :not(#storefront,#tutorialModal,#celebrate,#recoveryCard,#legacyPrompt){
+body.shopFront main> :not(#storefront,#lesson,#tutorialModal,#celebrate,#recoveryCard,#legacyPrompt){
  display:none!important
 }
-body.shopFront:not(.shopTools):has(#lesson[hidden]) #storefront{display:block}
+body.shopFront #storefront{display:block}

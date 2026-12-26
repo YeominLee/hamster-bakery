@@ -1,14 +1,14 @@
 const bakeryReleases=[
  {
-  "version":"6.1","build":50,
-  "title":["빵 한 봉지로 이어진 이웃들","Friends over fresh bread","Хлеб объединяет друзей"],
-  "summary":["토리의 언니 봄이가 찾아와요. 손님과 나눈 이야기는 다른 친구에게도 이어져요.","Meet Tori’s big sister Bomi. Your choices travel from one guest to another.","К вам заглянет Боми, старшая сестра Тори. Гости поделятся историями друг с другом."],
-  "highlights":[
-   ["토리의 언니 봄이가 꽃다발을 들고 와요.","Tori’s big sister Bomi brings you flowers.","Боми, сестра Тори, придёт с букетом."],
-   ["대화를 나누면 손님과 더 가까워져요.","Chat to grow closer to guests.","Беседы сближают вас с гостями."],
-   ["새 영업일과 계절을 알려드려요.","Watch for new days and seasons.","Узнавайте о смене дней и сезонов."]
-  ],
-  "notes":[
+  "version":"6.1",
+  "build":51,
+  "title":["손끝으로 여는 빵집","A shop at your fingertips","Пекарня в одно касание"],
+  "summary":["그림을 눌러 빵을 굽고 팔아요. 달력은 출석, 트로피는 대회로 이어져요.","Tap the oven to bake or the case to sell. The calendar and trophy open daily gifts and cups.","Печь и витрина для выпечки и продаж. Календарь для подарков, кубок для турниров."],
+  "highlights":[["오븐과 진열대를 직접 눌러 보세요.","Tap the oven or bread case.","Коснитесь печи или витрины."],
+   ["달력은 출석, 트로피는 대회로!","Tap the calendar for gifts and the trophy for cups.","Календарь для подарков, кубок для турниров."],
+   ["손님과 이야기하며 도전을 골라요.","Choose a timed challenge at the counter.","Выберите игру на время у стойки."]],
+  "notes":[["햄찌를 눌러 인사하고, 오븐에서 간편 굽기와 휴식을 이용해요. 진열대에서는 재고를 보고 빵을 팔아요.","Say hello to your baker. Tap the oven to quick bake or rest, and the case to sell your stock.","Поздоровайтесь с хомячком. У печи можно быстро испечь хлеб или отдохнуть, у витрины — продать запасы."],
+   ["첫 빵을 건넨 뒤 메뉴 탐방에서 빵집을 둘러봐요. 좌우로 밀어 네 탭을 오갈 수 있어요.","After your first delivery, take the shop tour. Swipe between four tabs.","После первого заказа пройдите экскурсию. Переключайте четыре вкладки смахиванием."],
    ["토리의 선택을 봄이가 기억해요. 나비, 도토, 몽글이의 이야기도 이웃에게 이어져요.","Bomi remembers Tori’s breakfast. Nabi, Doto and Mongle share stories with their neighbors.","Боми помнит завтрак Тори. Истории Наби, Дото и Монгли продолжаются у их друзей."],
    ["주문을 건넬 때 답변마다 하트 하나씩, 최대 세 개를 더 받아요. 친한 손님은 더 자주 찾아오고 아직 해금하지 않은 햄찌도 혼자 놀러 와요.","Get up to three extra hearts per delivery, one per reply. Friends visit more often and locked hamsters can drop by on their own.","При выдаче заказа каждый ответ приносит ещё одно сердце, до трёх. Друзья заходят чаще. Даже закрытые хомячки приходят сами."],
    ["새 영업일과 실제 날짜, 계절이 바뀌면 짧게 알려드려요.","A short notice marks new shop days, calendar dates and seasons.","Короткое уведомление отметит новый день пекарни, смену даты или сезона."],
@@ -21,8 +21,7 @@ const bakeryReleases=[
    ["첫 주문을 마치면 메뉴 탐방을 선택할 수 있어요. 새 메뉴마다 10 G, 전부 둘러보면 100 G를 더 받아요.","After your first delivery, try the menu tour. Earn 10 G per new stop and 100 G for finishing.","После первого заказа можно изучить меню. За каждый новый раздел дают 10 G, за все вместе ещё 100 G."],
    ["‘내 첫 랭킹’에서 닉네임을 저장하고 등록을 확인하면 계정당 한 번 200 G를 받아요.","Save a nickname and verify your place in My first ranking for a one-time 200 G reward.","Сохраните имя и проверьте место в разделе «Мой первый рейтинг», чтобы один раз получить 200 G."],
    ["같은 손님을 두 번 거절하면 알려드려요. 세 번째 거절 뒤에는 그 손님이 찾아오지 않아요.","After two refusals you’ll see a warning. The third time, that guest stops visiting.","После двух отказов появится предупреждение. После третьего гость перестанет приходить."],
-   ["작은 화면에서도 화면 아래 버튼이 잘 보이도록 다듬었어요. 이제 전체 메뉴에서 개발일지를 열 수 있어요.","Controls fit better on small phones. Find the developer diary in All menus.","Кнопки удобнее на маленьких экранах. Дневник разработки доступен в общем меню."]
-  ]
+   ["작은 화면에서도 화면 아래 버튼이 잘 보이도록 다듬었어요. 이제 전체 메뉴에서 개발일지를 열 수 있어요.","Controls fit better on small phones. Find the developer diary in All menus.","Кнопки удобнее на маленьких экранах. Дневник разработки доступен в общем меню."]]
  },
  {
   "version":"6.0",
