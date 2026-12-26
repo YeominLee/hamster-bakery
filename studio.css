@@ -126,3 +126,11 @@ body.cozyVisit #staffAlbum:has(.firstBaker){display:block}
 @media(max-width:380px){
  #workshop #timingZone[data-phase=rise] #timingHint{min-height:2.65em}
 }
+
+#celebrate .skillResult,#celebrate .craftFactors{display:block;font-weight:700;font-size:13px;line-height:1.4;color:#476551;overflow-wrap:anywhere;padding:4px 7px}
+#celebrate .skillResult.mastered{background:linear-gradient(106deg,#ffebbb,#fff9e5,#ffe2a4);color:#834119;border:1px solid #e7b866;border-radius:12px}
+#celebrate .craftFactors{color:#903752}
+@media(prefers-reduced-motion:no-preference){
+ #celebrate .skillResult.mastered{animation:stampIn .46s ease-out}
+ @keyframes stampIn{0%{transform:scale(1.09);opacity:0}68%{transform:scale(.97)}}
+}

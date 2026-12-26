@@ -202,3 +202,8 @@ body:has(#menuDrawer[open]) #storefront::part(tourMark){
 body #gateForm.rankingGate :is(#trial,#trialNote,#resumeBakery){display:none!important}
 body #gateForm .rankGate .rankSkip{flex:none;white-space:nowrap}
 body #gateForm .rankGate strong{min-width:0;overflow-wrap:anywhere}
+
+#celebrate .nextMilestone{display:block;font-weight:700;font-size:13px;color:#46624a;padding:4px}
+#shopSheet .stationBenefit{display:block;font-weight:650;font-size:13px;color:#476551;line-height:1.4;text-align:center}
+
+.guestDetail .serviceBonus{display:block;color:#973f53;font-size:12px;line-height:1.35;overflow-wrap:anywhere}

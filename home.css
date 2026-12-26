@@ -391,3 +391,16 @@ html[lang=ru] :is(#dock button,.stat,.ordercard,.workcontrols button,#lesson div
 }
 @media(prefers-reduced-motion:no-preference){#beads button::before{transition:background-color .23s,border-color .23s,transform .23s}}
 body:has(#bottomBar){overflow-x:clip}
+
+/* Keep the five starter objects reachable above the phone's navigation. */
+body.inAttic .roomRow #photoMode{margin:0;flex:none;min-height:44px;padding:4px 8px;font-size:12px}
+body.inAttic #roomTitle{min-width:0;overflow-wrap:anywhere}
+body.inAttic #roomSpot{flex:none;font-size:12px}
+body.inAttic #roomItems{scroll-padding-inline:1px;scroll-margin-bottom:calc(var(--bar,98px) + 8px)}
+body.inAttic #roomItems button.roomChoice{flex-basis:calc((100% - 20px)/5);min-width:48px;padding-inline:2px}
+body.inAttic .roomRow button{min-height:44px}
+@media(max-height:640px){
+ body.inAttic #roomScene:not(.photoView){width:min(100%,34dvh, max(145px,calc(100dvh - var(--bar,98px) - 305px)))}
+ body.inAttic #roomItems .roomChoice{height:68px;padding-block:2px}
+ body.inAttic #roomItems .roomChoice .itemArt{height:42px}
+}

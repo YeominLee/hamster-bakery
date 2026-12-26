@@ -54,9 +54,13 @@ async function glaze(p){
 module.exports={stroke,work,decorateCake,glaze}
 // Customer orders now begin in the shop and settle only at the counter.
 async function guestBake(page){
+ const current=()=>page.evaluate(()=>s.kitchenRecipe>=0&&s.kitchenStage<5&&!s.fest.batch.parcel?
+  [s.kitchenOrderId,s.kitchenRecipe,s.activeOrder]:null)
+ const resumed=await current()
  await page.locator('#storefront .accept').first().tap()
- await page.tap('.startGuestBake')
+ if(!resumed)await page.tap('.startGuestBake')
  await page.waitForSelector('#leaveBench')
+ if(resumed)assert.deepEqual(await current(),resumed,'resume the same ticket without another greeting')
 }
 async function handOver(page){
  await page.waitForSelector('[data-mode="parcel"] .wrapAction')

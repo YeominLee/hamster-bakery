@@ -218,7 +218,7 @@ const workbench=(()=>{
    studio.guide(ctx,i,hits,hand,now)
    if(puff<1&&s.fest.batch.rise&&!quiet.matches)wake()
   }else if(s.job){
-   const ratio=clamp((Date.now()-s.job.start)/(s.job.end-s.job.start))
+   const ratio=clamp(festival.ovenRatio(s.job,Date.now()))
    const size=quiet.matches?206:166+ratio*58
    ctx.save()
    ctx.translate(180,218);ctx.scale(size/270,size/270);ctx.translate(-180,-180)

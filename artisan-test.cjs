@@ -19,7 +19,9 @@ async function check(engine,width,height,locale){
    s.orderIds[0]=75;s.orderRecipe[0]=8;s.orderQty[0]=33;s.orderKind[0]=4;s.orders=51;s.tools[0]=15;s.tools[1]=15
    s.tasting.cards[0]=-1;s.tasting.regulars[0]=-1
    s.ovenLevel=10;s.workers=40
-   initKitchen(8,0);s.mix=kitchenNeeds();render.prev='';render()
+   if(!initKitchen(8,0))throw Error('Apple order not accepted')
+   // Initializing this fixture replaces the counter batch created by guestBake.
+   s.fest.batch.front=true;s.mix=kitchenNeeds();render.prev='';render()
   })
   await tap('#specialBakeButton')
   const cd=engine===chromium?await p.context().newCDPSession(p):null

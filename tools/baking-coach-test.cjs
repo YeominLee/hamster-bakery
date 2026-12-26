@@ -25,7 +25,10 @@ async function run(engine){
    await p.waitForTimeout(330)
    assert.equal(await scale(),base,'double-tap zoom '+q)
   }
-  await doubleTap('#storefront .frontRail')
+  // The rail is interactive now. Double-tap its selected destination to
+  // exercise the same zoom guard without deliberately leaving the bakery.
+  await doubleTap('#storefront .frontRail [aria-current="page"]')
+  assert.equal(await p.evaluate(()=>$('pagePick').value),'bakery:0')
   await guestBake(p)
   await doubleTap('#benchRecipe')
   assert(await p.isVisible('#skipBakeCoach'))

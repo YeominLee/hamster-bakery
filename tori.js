@@ -12,7 +12,7 @@ const tori=(()=>{
  ['함께 먹는 아침','Breakfast together','Завтрак вместе']
  ]
  const wishes=[
- ['봄이 언니가 꽃집에서 밤새 일했어요. 속이 편한 아침을 골라 줄래요?','My sister Bomi worked all night at the flower shop. What would make a gentle breakfast?','Моя сестра Боми всю ночь работала в цветочной лавке. Что выбрать для лёгкого завтрака?'],
+ ['밤새 꽃집에서 일한 봄이 언니는 우유에 빵을 찍어 먹어요. 뭐가 좋을까요?','Bomi spent the night at the flower shop. She loves dipping her breakfast in milk. What shall we bring?','Боми всю ночь работала в цветочной лавке. Она любит макать выпечку в молоко. Что ей взять?'],
  ['오늘은 가방에 쏙 넣을 간식이 필요해요.','Something that fits in her bag today?','Сегодня нужно что-то для перекуса в дороге.'],
  ['빈 봉투에 꽃을 그렸대요. 어떤 향이 어울릴까요?','She drew a flower on the bag. What would it smell like?','На пакете она нарисовала цветок. Чем бы он пах?'],
  ['현관에 빈 봉투가 하나 더 있어요. 누가 두고 갔을까요?','Another empty bag by the door. Who left it?','У двери ещё один пакет. Кто его оставил?'],
@@ -56,10 +56,28 @@ const tori=(()=>{
   const bright=[7,9,4,5].includes(row.i)
   return Number(row.top===1?bright:row.top===2)
  }
+ // These are memories of the actual delivered recipe and topping. Old
+ // letters keep their branch, including the gift, with no new save fields.
+ const breakfast={
+  0:[
+   ['아몬드가 사각! 그 소리에 언니가 졸음이 다 달아났대요.','The almonds went crunch! That woke her right up.','Миндаль так хрустнул, что сестра сразу проснулась.'],
+   ['우유 위에 뜬 딸기 크림이 꼭 꽃잎 같았대요.','She said the strawberry cream floated like petals on her milk.','Клубничный крем на молоке напомнил ей лепестки.'],
+   ['초코 쪽부터 찍어 먹더니 제 잔에도 초코 우유를 만들어 줬어요.','She dipped the chocolate end first and made chocolate milk in my cup too.','Она обмакнула шоколадный кончик и мне тоже сделала шоколадное молоко.']],
+  7:[
+   ['반으로 나누니 설탕이 눈처럼 내렸어요. 큰 쪽은 제 거였어요!','When we split it, sugar fell like snow. I got the bigger half!','Мы разломили печенье, и сахар посыпался как снег. Мне досталась большая половинка!'],
+   ['딸기 맛이 날 때마다 언니가 봉투에 딸기를 하나씩 그렸어요.','With every strawberry crunch she drew another berry on the bag.','С каждым хрустом сестра рисовала на пакете ещё одну клубничку.'],
+   ['언니 코에 초코가 묻어서 둘이 한참 웃었어요.','She got chocolate on her nose. We couldn’t stop laughing.','У неё на носу остался шоколад. Мы так смеялись!']]
+ }
+ const echoes=[
+  ['손끝에 남은 설탕까지 꼭꼭 맛봤어요.','We tasted the last sugar crystals on our paws.','Даже сахар на лапках не пропал.'],
+  ['딸기 향이 나서 잠깐 봄인 줄 알았대요.','The scent of berries made her think of spring.','Запах клубники напомнил ей весну.'],
+  ['초코가 녹을까 봐 두 손을 활짝 폈대요.','She kept her paws wide open so the chocolate wouldn’t melt.','Она раскрыла лапки, чтобы шоколад не растаял.']
+ ]
  function reply(j){
   const r=data().rows[j]
   if(!r)return ''
-  return dish(r)+' · '+topping(r.top)+'\n'+tr(...answers[j][branch(r)])
+  const detail=(j===0&&breakfast[r.i]?.[r.top])||echoes[r.top]
+  return dish(r)+' · '+topping(r.top)+'\n'+[tr(...answers[j][branch(r)]),detail&&tr(...detail)].filter(Boolean).join(' ')
  }
  function invitation(o){
   if(!chapter(o)||!due())return ''

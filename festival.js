@@ -233,7 +233,7 @@ const festival=(()=>{
    progress=riseRatio(now);zone=riseZone()
    done=!d.rise||progress>zone[1]
   }else if(st===3&&s.job?.mode==='special'){
-   progress=(now-s.job.start)/(s.job.end-s.job.start);zone=heatZone(s.job)
+   progress=ovenRatio(s.job,now);zone=heatZone(s.job)
    done=!!s.fest.heat||progress>zone[1]
   }else return null
   const [lo,hi]=zone
@@ -310,6 +310,25 @@ const festival=(()=>{
   })
   workbench.armFinish(toppingDelay())
  }
+ // Give the first guided, untimed bake a short, visible pause at the
+ // centre of the green band. Move both timestamps together so the normal
+ // oven, art, save and scoring clocks agree. Never pause offline progress.
+ let lessonJob,lessonUntil
+ function holdLesson(now){
+  const j=s.job
+  if(j?.mode!=='special'||s.kitchenStage!==3||s.fest.heat||!s.calm[s.activeOrder]||
+    s.fest.batch.quick||!bakeCoach.active()||document.hidden||!document.body.classList.contains('bakingPage')||
+    now>=j.end||now-s.lastUpdated>600)return
+  const middle=j.start+Math.round((j.end-j.start)*.75)
+  if(now<middle)return
+  if(lessonJob!==j){lessonJob=j;lessonUntil=middle+2800}
+  const shift=Math.min(now,lessonUntil)-middle
+  if(shift>0){j.start+=shift;j.end+=shift}
+ }
+ function ovenRatio(j,now){
+  const r=(now-j.start)/(j.end-j.start)
+  return j===lessonJob&&now<lessonUntil&&!s.fest.heat&&bakeCoach.active()?Math.min(.75,r):r
+ }
  function heatZone(j) {
   const portion=Math.min(.5,Math.min(.48,Math.max(.18,650/(j.end-j.start)))+.04*growth.workPower(12))
   return [.75-portion/2,.75+portion/2]
@@ -318,7 +337,7 @@ const festival=(()=>{
  function controlHeat(now=Date.now()){
   const j=s.job
   if(s.kitchenStage!==3||j?.mode!=='special'||s.fest.heat||now<j.start||now>=j.end)return false
-  const [start,end]=heatZone(j),ratio=(now-j.start)/(j.end-j.start)
+  const [start,end]=heatZone(j),ratio=ovenRatio(j,now)
   s.fest.batch.temp=degrees(j,ratio)
   s.fest.heat=ratio>=start&&ratio<=end?2:1
   sound(s.fest.heat===2?'reward':'tap')
@@ -368,7 +387,7 @@ const festival=(()=>{
    meter.style.setProperty('--from',start*100+'%')
    meter.style.setProperty('--to',end*100+'%')
    heat.disabled=!!s.fest.heat
-   const j=s.job,ratio=(now-j.start)/(j.end-j.start)
+   const j=s.job,ratio=ovenRatio(j,now)
    $('workBar').style.width=Math.max(0,Math.min(100,ratio*100))+'%'
    const temp=s.fest.batch.temp||degrees(j,ratio)
    const range=degrees(j,start)+'–'+degrees(j,end)+'°C'
@@ -408,5 +427,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
+ return {holdLesson,ovenRatio,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
 })()

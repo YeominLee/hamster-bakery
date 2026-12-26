@@ -229,7 +229,13 @@ const counterHall=(()=>{
   const log=node('div','chatLog')
   log.tabIndex=0;log.setAttribute('role','log')
   const header=node('div','guestDetail')
-  header.append(node('span','',f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food))
+  const fever=s.fest.fever>0||s.fest.chain>=2
+  const info=node('span','',f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food)
+  if(o.i===9||fever){
+   const bonuses=[o.i===9&&tr('케이크 ×3','Cake ×3','Торт ×3'),fever&&tr('완벽 시 피버 ×3','Perfect → fever ×3','Идеал → жар ×3')]
+   info.append(node('strong','serviceBonus',tr('수제 수당','Handmade','За ручную работу')+' · '+bonuses.filter(Boolean).join(' · ')))
+  }
+  header.append(info)
   if(view.history.length>1){
    const history=button('history earlier',tr('지난 대화','History','Беседа'),()=>{
     log.scrollTop=log.scrollTop>4?0:log.scrollHeight

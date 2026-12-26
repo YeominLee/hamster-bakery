@@ -174,7 +174,8 @@ const home=(()=>{
   closePhoto?.()
   if((statusKey==='wrongMix'||statusKey==='orderDone')&&tab!=='orders')msg('welcome')
   set('keepsakeTitle',text('추억 앨범','Memories','Воспоминания'))
-  set('photoMode',text('사진 남기기 · 탭해서 돌아오기','Save portrait · Tap to return','Сделать фото · Коснитесь для выхода'))
+  set('photoMode',text('사진 남기기','Take photo','Снять фото'))
+  $('photoMode').ariaLabel=text('사진 남기기 · 탭해서 돌아오기','Save portrait · Tap to return','Сделать фото · Коснитесь для выхода')
   if(tab==='collect'&&section===6)memories.album()
   if(tab==='collect'&&panels(tab)[section]===$('guestBook'))bakerPath.guestBook()
   const list=panels(tab),base=tab==='bakery'?1:0

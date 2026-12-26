@@ -1,7 +1,19 @@
 const bakeryReleases=[
  {
-  "version":"6.1",
+  "version":"6.1.1",
   "build":53,
+  "title":["손님과 함께하는 첫 수업","Your first baking lesson","Первый урок в пекарне"],
+  "summary":["손님이 차례로 찾아와요. 첫 오븐은 초록에서 잠깐 기다려요.","Guests take turns. Your first oven pauses briefly in green.","Гости приходят по очереди. В первый раз печь ждёт на зелёном."],
+  "highlights":[["가게 아래 화살표로 이동해요.","Tap the arrows below the shop.","Стрелки внизу меняют вкладку."],
+   ["첫 수업에서는 오븐이 기다려요.","The first lesson gives you time to tap.","На первом уроке печь подождёт."],
+   ["토리의 편지에 고른 맛이 남아요.","Tori remembers the topping.","Тори запомнит ваш выбор."]],
+  "notes":[["대기하는 손님이 겹치지 않도록 고쳤어요. 첫 수업은 초록에서 빵을 눌러요.","The queue now favors distinct guests. Tap the bread in green on your first bake.","Теперь в очереди разные гости. На первом уроке нажмите хлеб на зелёном."],
+   ["반죽은 더 짧게, 보상과 다음 목표는 더 쉽게 확인해요.","Less kneading, clearer rewards and goals.","Меньше замеса, понятнее награды и цели."],
+   ["화살표를 눌러 이동하고 토리의 새 답장도 읽어 보세요.","Tap the arrows to switch tabs and read Tori’s new replies.","Листайте вкладки стрелками и читайте новые ответы Тори."]]
+ },
+ {
+  "version":"6.1",
+  "build":52,
   "title":["손끝으로 여는 빵집","A shop at your fingertips","Пекарня в одно касание"],
   "summary":["그림을 눌러 빵을 굽고 팔아요. 달력은 출석, 트로피는 대회로 이어져요.","Tap the oven to bake or the case to sell. The calendar and trophy open daily gifts and cups.","Печь и витрина для выпечки и продаж. Календарь для подарков, кубок для турниров."],
   "highlights":[["오븐과 진열대를 직접 눌러 보세요.","Tap the oven or bread case.","Коснитесь печи или витрины."],

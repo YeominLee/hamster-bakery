@@ -113,7 +113,13 @@ const menuTour=(()=>{
   })
   host.append(node('strong','',tr('첫 빵 완성! 다른 메뉴도 배워 볼까요?','First bake done! Explore the menus?','Первая выпечка готова! Изучим меню?')),
    node('small','',tr('메뉴마다','Per menu','За меню')+' +'+perPage+' G · '+tr('모두 방문','All visited','За все')+' +'+completion+' G'),later,yes)
-  receipt.append(host)
+  // Give the guest the last word. Append below the actions so the invite
+  // never shifts a delivery or close button under a player's finger.
+  const card=receipt.closest('.celebrate-card')
+  setTimeout(()=>{
+   if(player!==s||!receipt.isConnected||$('celebrate').hidden||s.orders!==1||running())return
+   card.querySelector('.receiptHome')?.after(host)
+  },1800)
  }
  function reveal(el){
   requestAnimationFrame(()=>{

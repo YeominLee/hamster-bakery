@@ -23,6 +23,11 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   for(let i=0;i<12&&await p.locator('#ingredientButtons .wanted').count();i++)await tap('#ingredientButtons .wanted')
   await tap('#specialBakeButton')
   for(let i=0;i<14&&await p.evaluate(()=>s.kitchenStage<3);i++)await require('./gesture-test.cjs').work(p)
+  // The first untimed cookie pauses in green for beginners, then finishes
+  // on its own. Assert the pause instead of relaxing the completion deadline.
+  await p.waitForSelector('#heatControl.idealHeat')
+  await p.waitForTimeout(1100)
+  assert(await p.isVisible('#heatControl.idealHeat'),'first oven held for a new player')
   await p.waitForSelector('#finishChoices button')
   await p.waitForTimeout(2500)
   await tap('#finishChoices button:nth-child(2)')
@@ -38,7 +43,7 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
   }))
   const result=await p.evaluate(()=>{
    const d=s.memories.tori,first=d.rows[0],out=[]
-   for(const top of [0,2]){
+   for(const top of [0,2,1]){
     first.top=top
     const view=node('div','')
     first.date='2020-01-02';tori.archive(view);out.push(view.textContent)
@@ -46,7 +51,8 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
    first.top=1;first.date=day()
    return out
   })
-  assert.notEqual(...result)
+  assert.notEqual(result[0],result[1])
+  assert.equal(new Set(result.map(line=>line.split('\n').at(-1))).size,3,'three distinct cookie memories')
   await tap('.receiptNext');await p.waitForSelector('.startGuestBake');await tap('.hallBack')
   await tap('#storefront nav button:nth-child(4)')
   assert.match(await p.locator('#pages .toriLog summary').first().innerText(),/1\/7/)

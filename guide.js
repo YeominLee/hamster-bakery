@@ -203,7 +203,7 @@ const bakeCoach=(()=>{
   const mode=c&&!c.done?(c.ready?'now':active()?'wait':''):''
   if(!mode){prompt.hidden=true;return}
   if(prompt.dataset.mode!==mode)prompt.dataset.mode=mode
-  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
+  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):c.st===1?tr('밀어도 돼요 · 초록은 보너스','Swipe anytime · green is a bonus','Водите сразу · зелёный даёт бонус'):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
   set('breadSignal',word)
   const hint=mode==='now'?action():''
   if(prompt.dataset.hint!==hint)prompt.dataset.hint=hint

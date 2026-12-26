@@ -31,7 +31,12 @@ console.log(keys.length,'independent WebP files, alpha, unique bytes, total',tot
   p.on('pageerror',e=>errors.push(e.message))
   await p.route(/^https?:/,r=>r.abort())
   await p.goto(url);await require('./tools/first-visit.cjs')(p);await p.tap('#trial')
-  await p.evaluate(()=>{s.ovenLevel=10;home.navigate('orders',1)})
+  await p.evaluate(()=>{s.ovenLevel=10})
+  // Enter the free workbench through the oven. The empty orders route
+  // now greets a customer instead of opening the old workshop tab.
+  await p.tap('#storefront .spot-oven')
+  await p.tap('.stationFree')
+  await p.waitForSelector('#leaveBench')
   for(let i=0;i<10;i++){
    for(let top=0;top<3;top++){
     const file='assets/finish/'+i+'-'+top+'.webp'

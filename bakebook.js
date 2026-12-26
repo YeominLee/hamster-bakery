@@ -177,7 +177,7 @@ const bakebook=(()=>{
  }
  function clearReceipt(){
   $('celebrate').classList.remove('breadReceipt')
-  $('celebrate').querySelectorAll('.receiptBody,.receiptNext,.receiptHome,.receiptWay').forEach(e=>e.remove())
+  $('celebrate').querySelectorAll('.receiptBody,.receiptNext,.receiptHome,.receiptWay,.tourOffer').forEach(e=>e.remove())
  }
  // Only the amount actually credited belongs here. Do not re-quote after
  // a level, combo, daily gift or weekly reward has changed the player's state.
@@ -236,12 +236,31 @@ const bakebook=(()=>{
   const body=node('div','receiptBody')
   const summary=node('div','payLine')
   summary.append(node('b','',bakerPath.dish(o)+' × '+o.qty),node('strong','','+'+fmt(earned)+' G'))
-  body.append(summary,breakdown(payout))
+  body.append(summary)
+  const batch=s.fest.batch
+  if(!batch.quick){
+   const hits=count(r.bits)
+   const mark=node('div','skillResult')
+   mark.classList.toggle('mastered',hits===4)
+   const parts=[tr('손기술 ','Skills ','Навыки ')+hits+'/4']
+   if(batch.extra)parts.push(tr('추가 빵 +','Extra bread +','Доп. хлеб +')+batch.extra)
+   if(batch.postmark)parts.push(tr('오늘의 도장 획득','Stamp earned','Печать дня'))
+   mark.textContent=parts.join(' · ')
+   body.append(mark)
+  }
+  body.append(breakdown(payout))
+  // Explain the actual multipliers separately from the per-gold ledger.
+  if(payout.fever||payout.cake){
+   const factors=[payout.fever&&tr('피버 ×3','Fever ×3','Жар ×3'),payout.cake&&tr('케이크 ×3','Cake ×3','Торт ×3')].filter(Boolean)
+   body.append(node('small','craftFactors',tr('수제 수당','Handmade pay','Ручная работа')+' · '+factors.join(' · ')))
+  }
   const note=node('details','receiptDetails')
   note.append(node('summary','',tr('제빵 기록과 보상 보기','Bake details & rewards','Выпечка и награды')))
   if(counter.note(o))note.append(node('small','friendNote',counter.note(o)))
   const milestone=memories.milestone(s.orders)
   if(milestone)note.append(node('strong','receiptGift',milestone))
+  const goal=memories.goal()
+  note.append(node('small','nextMilestone',tr('다음 목표','Next goal','Дальше')+' · '+goal.title+' · '+goal.progress))
   const label=saved?.times===1?tr('앨범에 저장','In album','В альбоме'):
    tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
   const notes=[r.i===9&&cakeStudio.rare(),r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня'),label].filter(Boolean)

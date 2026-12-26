@@ -102,6 +102,7 @@ const storefront=(()=>{
     tr('오븐 업그레이드','Upgrade oven','Улучшить печь')+' · '+fmt(ovenCost())+' G',()=>{
      $('upgrade').click();paintStation()
     },$('upgrade').disabled)
+   if(s.ovenLevel<100)body.append(node('small','stationBenefit',upgradePreview(true)))
    const pair=node('div','stationPair')
    pair.append(action('stationQuick',tr('간편 굽기','Quick bake','Быстро'),leave(()=>act(()=>startBake())),!!s.job||rest||busy),
     action('stationFree',ready?tr('이어서 만들기','Resume','Продолжить'):tr('직접 만들기','Bake by hand','Вручную'),leave(()=>{
@@ -192,7 +193,7 @@ const storefront=(()=>{
       .flavored{position:absolute;inset:0}
       .dish .flavored img+img{width:42%;height:48%;inset:auto 7% 0 auto}
       :host{font-family:var(--game-font);line-height:normal;text-align:left}
-      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:calc(min(var(--usable),var(--visible-height,100vh) - var(--safe-t) - var(--safe-b)) - var(--tour-height,0px));
+      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:calc(var(--visible-height,100vh) - var(--safe-t) - var(--safe-b) - var(--tour-height,0px));
        grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(120px,17%,168px) 22px max(64px,9.8%)}
       @media(max-width:480px){
        :host #bakery[data-theme]{width:100%;border:0}
@@ -207,10 +208,14 @@ const storefront=(()=>{
       #bakery header .compact{margin:0 1.5cqw 0 3cqw;padding:0 1.6cqw 0 8.5cqw}
       #bakery .gold img{width:clamp(32px,9.4vw,48px);left:-5px}
       #bakery .gold.compact img{width:clamp(29px,8.5vw,44px)}
-      #bakery .frontRail{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;line-height:1;color:#a96058;background:var(--nav)}
+      #bakery .frontRail{display:flex;align-items:center;justify-content:center;gap:0;font-size:16px;line-height:1;color:#a96058;background:var(--nav);position:relative;z-index:2}
+      .frontRail button{display:grid;place-items:center;min-height:24px;width:44px;touch-action:manipulation}
+      .frontRail button.railDot{width:24px}
+      .frontRail .railDot:nth-child(3){margin-right:6px}
+      .frontRail button:active{transform:scale(.91)}
       .frontRail .navArrow{width:34px;height:17px;pointer-events:none}
       .frontRail i{width:7px;height:7px;border-radius:50%;border:1px solid #b68770}
-      .frontRail i:first-of-type{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
+      .frontRail [aria-current=page] i{background:#bc4760;border-color:#bc4760;box-shadow:0 0 0 2px #f9d2d0}
       @media(max-height:640px){:host #bakery[data-theme]{min-height:0;grid-template-rows:54px minmax(0,1fr) 118px 20px 58px}}
       #bakery header .menu{width:44px;min-width:44px;margin-left:6px}
       #bakery header .menu:before{inset:0}
@@ -335,12 +340,10 @@ const storefront=(()=>{
       <button class="name"><svg viewBox="0 0 24 24"><path d="M12 22 3.2 13.3C-4.1 6 5.6-2.4 12 5.4 18.4-2.4 28.1 6 20.8 13.3Z"/></svg><span></span></button>
      </section>
      <section class="orders"><div class="welcomeHeading"><button class="heading"><span></span><small></small></button><button class="target"><img alt=""><b></b><strong></strong></button></div><div class="tickets"></div></section>
-     <div class="frontRail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+     <div class="frontRail" role="group"></div>
      <nav></nav>
     </div>`
    for(const item of root.querySelectorAll('.spot'))item.onclick=()=>openStation(item.dataset.spot)
-   const rail=find('.frontRail')
-   rail.prepend(cozyNav.arrow(true));rail.append(cozyNav.arrow())
    find('.audioMenu').onclick=bakeryAudio.open
    find('.menu').onclick=find('.gold').onclick=cozyNav.open
    find('.heading').onclick=counterHall.documentPage
@@ -383,7 +386,27 @@ const storefront=(()=>{
      find('.menu').ariaLabel=tr('빵집 메뉴','Bakery menu','Меню пекарни')
      find('.character').ariaLabel=f.name+' · '+stationTitle('pet')
      for(const item of root.querySelectorAll('.spot'))item.querySelector('span').textContent=stationTitle(item.dataset.spot)
-     find('nav').replaceChildren(...Array.from($('dock').children,(el,i)=>{
+     const rail=find('.frontRail'),tabs=Array.from($('dock').children)
+     rail.setAttribute('aria-label',$('pager').getAttribute('aria-label'))
+     const arrow=left=>{
+       const b=document.createElement('button')
+       b.type='button'
+       const source=$(left?'backDot':'forwardDot')
+       b.ariaLabel=source.ariaLabel
+       b.append(cozyNav.arrow(left))
+       b.onclick=()=>source.click()
+       return b
+     }
+     rail.replaceChildren(arrow(true),...tabs.map((el,i)=>{
+       const dot=document.createElement('button')
+       dot.className='railDot';dot.type='button'
+       dot.ariaLabel=el.textContent.trim()
+       if(!i)dot.setAttribute('aria-current','page')
+       dot.append(document.createElement('i'))
+       dot.onclick=()=>el.click()
+       return dot
+     }),arrow(false))
+     find('nav').replaceChildren(...tabs.map((el,i)=>{
        const copy=el.cloneNode(true)
        copy.setAttribute('aria-pressed',String(i===0))
        copy.onclick=()=>el.click()
@@ -395,6 +418,8 @@ const storefront=(()=>{
    previewArt.compact(find('.target img'),goal.icon)
    update(find('.target b'),goal.title)
    update(find('.target strong'),goal.progress)
+   const goalHint=tr('다음 목표','Next goal','Дальше')+' · '+goal.title+' · '+goal.progress
+   if(find('.target').ariaLabel!==goalHint)find('.target').ariaLabel=goalHint
    update(find('.heading span'),(bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')
    update(find('.heading small'),bakeryDays.progress())
    const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')

@@ -346,7 +346,7 @@ const memories=(()=>{
   const pages=node('div','');pages.id='pages'
   panel.append(title,pages);$('collect').append(panel)
   const camera=node('button','quiet');camera.id='photoMode'
-  $('roomScene').before(camera)
+  $('roomSpot').after(camera)
   const scene=$('roomScene')
   function close(){
    if(!scene.classList.contains('photoView'))return
@@ -371,7 +371,11 @@ const memories=(()=>{
   scene.addEventListener('click',e=>{
    if(scene.classList.contains('photoView')){e.stopPropagation();close()}
   },true)
-  document.addEventListener('keydown',e=>{if(['Escape','Enter',' '].includes(e.key)&&scene.classList.contains('photoView')){e.preventDefault();close()}})
+  document.addEventListener('keydown',e=>{
+   if(!scene.classList.contains('photoView'))return
+   if(e.key==='Tab'){e.preventDefault();scene.focus({preventScroll:true})}
+   if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();close()}
+  })
   return close
  }
  function snapshot(p){
