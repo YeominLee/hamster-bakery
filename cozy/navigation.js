@@ -51,6 +51,7 @@ const cozyNav=(()=>{
   drawer.showModal()
   drawer.scrollTop=0
   drawer.querySelector('.dismissMenu').focus({preventScroll:true})
+  menuTour.prepare(drawer,groups)
  }
  function build(groups){
   const head=node('div','menuHead')
@@ -104,13 +105,14 @@ const cozyNav=(()=>{
    $('language').onchange()
   })
   footer.append(button('menuAccount',account.textContent,act(()=>account.click())),
-   button('menuGuide',$('tutorialOpen').textContent,act(()=>$('tutorialOpen').click())),langSelect,
+   button('menuGuide',$('tutorialOpen').textContent,act(()=>{menuTour.pause();$('tutorialOpen').click()})),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
-  drawer.replaceChildren(head,body,footer)
+  drawer.replaceChildren(head,menuTour.link(),body,footer)
  }
  function init(){
   drawer=node('dialog','')
   drawer.id='menuDrawer'
+  drawer.addEventListener('close',()=>{if(!drawer.open)menuTour.dismiss()})
   drawer.setAttribute('aria-labelledby','drawerTitle')
   drawer.addEventListener('click',e=>{
    if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()
@@ -132,6 +134,7 @@ const cozyNav=(()=>{
  function receipt(){
   shownReceipt={batch:s.fest.batch,owner:s}
   const parent=$('celebrate').querySelector('.celebrate-card')
+  menuTour.offer(parent.querySelector('.receiptBody'))
   const main=button('receiptHome',tr('메인 메뉴로 돌아가기','Back to main menu','В главное меню'),toShop)
   $('celebrateClose').after(main)
   const rail=node('div','wayStrip receiptWay')

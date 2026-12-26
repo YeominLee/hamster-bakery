@@ -18,6 +18,7 @@ const coach=(()=>{
   set('tutorialTitle',done===5?tr('다시 연습하기','Practice again','Повторить'):tr('첫 빵부터 내 가게까지','From dough to storefront','От теста до пекарни'))
   set('tutorialText',tr('빨간 테두리를 따라 빵 굽기부터 가게 경영까지 배워요. 게임 가이드에서 이어 할 수 있어요.','Follow the red outlines to bake and run your shop. Resume from Guide.','Следуйте красным рамкам, чтобы освоить выпечку и управление. Продолжить можно через руководство.'))
   set('tutorialSkip',tr('건너뛰기','Skip','Пропустить'))
+  $('tutorialNext').classList.add('tourMark')
   set('tutorialNext',done&&done<5?tr('이어서 하기','Resume','Продолжить'):tr('직접 해보기','Try it','Начать'))
   set('tutorialTip',done===5?tr('연습은 추가 보상이 없어요.','Practice gives no extra rewards.','Без повторных наград.'):tr('수업별 20~60 G · 완주 100 G · 총 250 G','20–60 G per lesson · 100 G finish · 250 G total','20–60 G за урок · 100 G за финиш · всего 250 G'))
   const image=artImage(PORTRAITS[s.skin],'tutorial-photo');image.loading='eager';image.decoding='sync';$('tutorialIcon').replaceChildren(image)
@@ -138,14 +139,41 @@ const coach=(()=>{
 const bakeCoach=(()=>{
  const tr=(...a)=>a[li()]
  const active=()=>!s.orders&&!s.empire.handmadeOrders&&!s.tutorialSeen&&
-  !s.memories.counter.coachDone&&$('lesson').hidden
- let prompt,skip,press
+  !s.memories.counter.coachDone&&$('lesson').hidden&&!menuTour.running()
+ let prompt,skip,press,marked
+ function focus(el){
+  // Ingredient counters repaint their class name even when another scoop is due.
+  if(marked===el&&(!el||el.classList.contains('tourMark')))return
+  marked?.classList.remove('tourMark')
+  marked=el
+  if(!el)return
+  el.classList.add('tourMark')
+  requestAnimationFrame(()=>{
+   if(marked!==el||!el.isConnected||!el.getClientRects().length||!document.body.classList.contains('bakingPage')||$('serviceFloor'))return
+   const box=el.getBoundingClientRect()
+   if(box.top<0||box.bottom>innerHeight-6)el.scrollIntoView({block:'center',behavior:'instant'})
+  })
+ }
+ function nextTarget(st){
+  if(s.fest.batch.parcel)return
+  if(st===0){
+   const need=kitchenNeeds()
+   if(s.mix.some((n,i)=>n>need[i]))return $('undoMix')
+   const i=need.findIndex((n,i)=>s.mix[i]<n)
+   return i<0?$('specialBakeButton'):$('ingredientButtons').children[i]
+  }
+  if(st===1||st===2&&s.kitchenHits<shapeGoal())return $('workArt')
+  if(st===4){
+   if(cakeStudio.pending()||donutGlaze.pending())return $('workArt')
+   return $('finishChoices').children[festival.target()]
+  }
+ }
  const action=()=>tr('빵이나 초록 바를 톡!','Tap the bread or green bar!','Нажмите хлеб или зелёный участок!')
  function step(st){
   const help=active()&&s.kitchenRecipe>=0&&st<5
   $('workshop').classList.toggle('firstBake',help)
   skip.hidden=!help
-  $('workshop').classList.toggle('mixReady',help&&st===0&&sameMix(s.mix,kitchenNeeds()))
+  focus(help?nextTarget(st):null)
   if(help){
    set('skipBakeCoach',tr('안내 끄기','Skip','Пропуск'))
    set('benchGuest',tr('첫 수업','First bake','Урок')+' '+(st+1)+'/5 · '+t('stage'+st))
@@ -164,6 +192,10 @@ const bakeCoach=(()=>{
  }
  function paint(c){
   if(!prompt)return
+  if(c&&c.st!==1&&active()){
+   // Let the player wait without a blinking invitation to press early.
+   focus(c.ready?$('workArt'):c.st===2&&c.done?$('specialBakeButton'):null)
+  }
   const mode=c&&!c.done?(c.ready?'now':active()?'wait':''):''
   if(!mode){prompt.hidden=true;return}
   if(prompt.dataset.mode!==mode)prompt.dataset.mode=mode
@@ -204,7 +236,7 @@ const bakeCoach=(()=>{
   prompt.id='breadSignal';prompt.hidden=true;prompt.setAttribute('role','status')
   art.append(prompt)
   skip=node('button','quiet');skip.type='button';skip.id='skipBakeCoach';skip.hidden=true
-  skip.onclick=()=>{s.memories.counter.coachDone=true;save();render.prev='';render()}
+  skip.onclick=()=>{focus(null);s.memories.counter.coachDone=true;save();render.prev='';render()}
   $('benchHead').append(skip)
   for(const target of [art,$('timingMeter'),$('workProgress')]){
    target.addEventListener('pointerdown',begin)

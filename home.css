@@ -141,7 +141,7 @@ body #dock img{height:39px;width:39px}
 #lesson div{flex:1}
 #lesson b{display:block;color:#a32b17;margin-bottom:2px}
 #lesson button{padding:6px;min-height:44px;width:auto;font-size:12px;max-width:26%;overflow-wrap:anywhere}
-body .guided{outline:3px solid #ed2822!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 5px #fff6d6,0 0 0 2px #fff7d7,0 0 11px #ee321ca1!important}
+body .guided{outline:3px solid #ed2822;outline-offset:-3px!important;box-shadow:inset 0 0 0 5px #fff6d6,0 0 0 2px #fff7d7,0 0 11px #ee321ca1!important}
 body #bake.guided{outline-offset:-5px!important;border-radius:21px}
 body #bake.guided:before{content:'';position:absolute;inset:3px;border-radius:17px;border:4px solid #ed2822;pointer-events:none;z-index:5}
 main:has(#lesson:not([hidden])){padding-bottom:calc(var(--bar,120px) + 145px)}

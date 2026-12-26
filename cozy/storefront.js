@@ -83,7 +83,7 @@ const storefront=(()=>{
       .flavored{position:absolute;inset:0}
       .dish .flavored img+img{width:42%;height:48%;inset:auto 7% 0 auto}
       :host{font-family:var(--game-font);line-height:normal;text-align:left}
-      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:min(var(--usable),calc(var(--visible-height,100vh) - var(--safe-t) - var(--safe-b)));
+      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:calc(min(var(--usable),var(--visible-height,100vh) - var(--safe-t) - var(--safe-b)) - var(--tour-height,0px));
        grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(120px,17%,168px) 22px max(64px,9.8%)}
       @media(max-width:480px){
        :host #bakery[data-theme]{width:100%;border:0}
@@ -129,7 +129,6 @@ const storefront=(()=>{
        .accept{height:5.35cqh;font-size:3.83cqw}.name,.speech{font-size:3.95cqw}
        nav button{font-size:3.28cqw}.purse{font-size:4.1cqw}.profile b{font-size:2.8cqw}
       }
-      #bakery.firstOrder .welcomeStrip{outline:2px solid #fff9df;outline-offset:-5px}
       /* The host already reserves the hardware insets. Never let the old
          artwork minimum push the nav off a short or resized phone. */
       :host #bakery[data-theme]{min-height:0;padding:0}
@@ -272,6 +271,8 @@ const storefront=(()=>{
    update(find('.speech'),happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):first?tr('아래에서 손님을 맞아 봐요!','Greet our first guest below!','Встретим гостя внизу!'):s.skin===2?
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
    counter.draw(find('.tickets'),true)
+   const start=find('.welcomeStrip')
+   if(start)start.part.toggle('tourMark',bakeCoach.active()&&!tools)
  }
  return {init,draw,visitor,payout,manage:mode}
 })()

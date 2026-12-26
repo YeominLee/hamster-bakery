@@ -91,6 +91,7 @@ const pocket=(()=>{
   const raw=read(),has=!!raw
   set('resumeBakery',tr('내 빵집 이어하기','Continue my bakery','Продолжить игру'))
   $('resumeBakery').hidden=!has
+  $('trial').classList.toggle('tourMark',!has&&!join&&!home.active)
   set('trial',has?tr('새로 시작','Start over','Начать заново'):tr('바로 놀러 가기','Play now','Играть сразу'))
   set('trialNote',tr('이 브라우저에 자동 저장 · 가입하면 기록을 옮길 수 있어요.','Autosaved in this browser. Transfer when signing up.','Автосохранение в браузере. Перенос при регистрации.'))
   set('trialJoin',tr('가입 · 로그인','Join · Sign in','Регистрация · Вход'))
@@ -111,7 +112,7 @@ const pocket=(()=>{
   }catch{warning()}
  }
  function ledger(row){
-  return claims.filter(k=>typeof row.guestClaims?.[k]==='string'&&row.guestClaims[k].length<=24).map(k=>[k,row.guestClaims[k]])
+  return [...claims,...menuTour.claims()].filter(k=>typeof row.guestClaims?.[k]==='string'&&row.guestClaims[k].length<=24).map(k=>[k,row.guestClaims[k]])
  }
  function start(resume){
   const raw=read()

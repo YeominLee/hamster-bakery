@@ -206,7 +206,7 @@ const counterHall=(()=>{
   const again=s.activeOrder===slot&&s.kitchenOrderId===o.id&&s.kitchenStage<5
   const go=button('buy startGuestBake',again?tr('이어서 굽기','Resume','Продолжить'):tr('빵 만들기','Start baking','Испечь'),bake)
   if(o.i===9)go.append(node('small','',cakeStudio.rare()))
-  go.classList.toggle('firstBake',bakeCoach.active())
+  go.classList.toggle('tourMark',bakeCoach.active())
   opts.append(go)
   deck.append(header,log,answers,opts)
   requestAnimationFrame(()=>{if(log.isConnected)log.scrollTop=log.scrollHeight})
@@ -309,7 +309,9 @@ const counterHall=(()=>{
    const label=p.packed?tr('손님에게 건네기','Hand it over','Передать гостю'):tr('상자에 담고 리본 묶기','Box it and tie a bow','Упаковать и завязать бант')
    pack.setAttribute('aria-label',label)
    body(p.packed?tr('리본까지 예쁘게 묶어 주셨네요!','What a lovely bow!','Какой красивый бант!'):tr('와, 고소한 냄새! 선물처럼 포장해 주실래요?','That smells lovely! Could you wrap it like a gift?','Как вкусно пахнет! Упакуете как подарок?'))
-   deck.append(button('buy wrapAction',label,()=>pack.click()))
+   const wrapButton=button('buy wrapAction',label,()=>pack.click())
+   if(!stockOnly&&bakeCoach.active())wrapButton.classList.add('tourMark')
+   deck.append(wrapButton)
   }
   function hand(){
    if(!live()||!p.packed||!stockOnly&&(!match()||s.fest.batch.parcel!==p))return enter()

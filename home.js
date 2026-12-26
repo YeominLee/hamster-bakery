@@ -21,6 +21,7 @@ const home=(()=>{
  let closePhoto,offerInstall=()=>{}
  const ledger=new Map()
  function clean(a,b){
+  if(a.menuTour)b.menuTour=menuTour.clean(a.menuTour)
   const level=int(a.home?.level,1,3)
   const items=Array(4).fill(-1)
   for(let i=0;i<=level;i++){
@@ -191,6 +192,7 @@ const home=(()=>{
    b.setAttribute('aria-pressed',String(i===j));b.lastChild.textContent=text(...labels[j])
   }
   lastTab=tab;lastLang=lang
+  menuTour.navigated()
  }
  function sync(){
   if(!mounted||!active)return
