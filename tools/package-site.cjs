@@ -41,6 +41,10 @@ assert(files.has('assets/renewal/welcome-16.webp'),'Welcome artwork missing')
 assert(files.has('assets/guests/11-enter.webp'),'Mochi guest artwork missing')
 for(let i=0;i<16;i++)for(const mood of ['joy','sad'])assert(files.has('assets/guests/'+i+'-'+mood+'.webp'))
 for(let tier=1;tier<=15;tier++)assert(files.has('assets/shop/tier-'+tier+'.webp'))
+for(const asset of ['corner-silk','weathered-frame']){
+ const path='assets/shop/'+asset+'.webp'
+ assert(files.has(path)&&!shell.includes(path),'Missing or unnecessarily preloaded shop art '+path)
+}
 const ready = JSON.parse(fs.readFileSync('assets/v50/ready.js','utf8').trim().slice('window.v50Files='.length,-1))
 for (const f of [...shell,...Object.values(ready),'icon-512.png','attic.webp','assets/fonts/BakeryNames.woff2','assets/fonts/Pretendard-LICENSE.txt']){
   assert(files.has(f.split('?')[0]),'Missing from release '+f)

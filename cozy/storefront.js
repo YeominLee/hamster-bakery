@@ -158,7 +158,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=94">
+    <link rel="stylesheet" href="./counter.css?v=95">
     <style>
       .blink,.smile{display:none}
       .blinking .blink,.nuzzle .smile{display:block}
@@ -327,7 +327,19 @@ const storefront=(()=>{
       <button class="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
      </header>
      <section class="scene" style="--room:none">
-      <div class="room"><svg class="windowLight" aria-hidden="true" viewBox="0 0 250 310" preserveAspectRatio="none"><path/></svg></div><div class="counter"></div>
+      <div class="room">
+       <svg class="windowLight" aria-hidden="true" viewBox="0 0 250 310" preserveAspectRatio="none">
+        <path id="shopGlass"/>
+        <defs><clipPath id="paneEdges"><use href="#shopGlass"/></clipPath></defs>
+        <g clip-path="url(#paneEdges)" class="glassDamage">
+         <g class="fracture">
+          <path fill="#182632b8" stroke="#fcf4d9" stroke-width=".6" d="M-7 -8L-1 -4L4 -8L5 -2L11 1L5 4L2 11L-1 5L-5 7L-4 2L-10 -2L-5 -3Z"/>
+          <path fill="none" stroke="#fff8e4" stroke-width=".75" d="M-7 -8L-14 -14L-14 -18L-27 -29M-1 -4L1 -19L-4 -26L-3 -33M4 -8L14 -16L16 -22L30 -28M11 1L18 -4L26 0L43 -4M5 4L14 9L15 17L26 22L33 34M2 11L-2 18L0 23L-5 36M-5 7L-15 16L-26 15L-31 22M-10 -2L-20 3L-28 0"/>
+         </g>
+        </g>
+       </svg>
+      </div><div class="counter"></div>
+      <div class="shopWear" aria-hidden="true"></div>
       <div class="props"><img class="seasonal" alt=""></div>
       ${Object.entries({calendar:'assets/shop/calendar.webp',trophy:window.v50Files['icons/trophy'],
         oven:window.v50Files['icons/oven-flame'],shelf:'assets/shop/showcase.webp'}).map(([id,src])=>

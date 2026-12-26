@@ -125,5 +125,29 @@
     "reference": "assets/v50/customers/6.webp",
     "method": "ImageGen",
     "prompt": "Create the gently disappointed reaction pose of the EXACT SAME animal shop guest in this reference for a premium cozy storybook game, isolated on genuine transparent background. Keep the same adorable face, outfit incl. all original accessories, head-to-body ratio, fur pattern and eye colour. A very cute 'oh... okay, I'll come back next time' expression, tiny closed downturned pout, big glistening eyes looking down wistfully, inner eyebrows tipped up, slightly bowed head, drooping ears, shoulders slumped. Tender and hopeful. No grin or smile, no visible tears or streaks. Retain the exact same prop held a little lower and keep all original paws anatomically correct. The figure stands still, shyly shuffling one tiny foot. High detail tactile fur, soft cinematic upper left lighting identical to source, warm palette. Full body including both feet, no clipping, centered in square, fill 95 percent, one character, no other elements, no ground or shadow, no graphics, no text, no marks."
+  },
+  {
+    "path": "assets/shop/weathered-frame.webp",
+    "width": 1000,
+    "height": 1250,
+    "source": [
+      1122,
+      1402
+    ],
+    "bytes": 260876,
+    "method": "ImageGen",
+    "prompt": "A single premium hand-painted 2.5D game asset, portrait 4:5, true transparent PNG overlay for a cozy storybook bakery management game. A foreground framing layer of the neglected inside edges of an old European bakery, viewed squarely head on. It must touch the left, top and right image edges with no outer margin. The central 62 percent width is an entirely transparent opening from directly below the lintel all the way to the bottom edge; through that opening the game will show its own bakery. Absolutely NO backdrop or room in the center. No bottom border. A very thin, chipped warm dark chestnut beam spans the very top. On both upper corners attach unmistakable elegant old cobwebs with luminous silvery ivory silk, scalloped and sagging fine strands catching the light, draping down unevenly to the upper third. No spiders. Along the leftmost 15 percent of the image, a splintered old timber post and cracked ochre plaster crumbling to reveal a few worn brick-red bricks, a few wisps of dried ivy. Along the rightmost 20 percent of the image a narrow, tall, inset dark honey wooden side window with clearly BROKEN pale blue glass. The most noticeable shattered pane and large missing angular glass hole should sit halfway down the right edge, very visible at game scale, still showing midnight teal behind the cool blue reflective glass shards and glistening cracks. One weathered skewed repair plank nailed across the lower part of that window. A little flour dust and dry leaves on its sill. The worn posts and side wall are cut off flush at the outer canvas edges. Beautiful authentic old bakery materials, softly rounded bevels, dimensional carved wood, soft golden light from upper left, richly painted, soft shadows, tactile realistic textures, visually appealing even in disrepair, tender and wistful. Sharply readable silhouettes and larger shapes for a small mobile display. NO characters, no animals, no food, no text, no lettering, no interface elements, no Halloween theme or horror. The open middle must have real alpha transparency, no floor or black or white fill."
+  },
+  {
+    "path": "assets/shop/corner-silk.webp",
+    "width": 440,
+    "height": 440,
+    "source": [
+      1254,
+      1254
+    ],
+    "bytes": 65206,
+    "method": "ImageGen",
+    "prompt": "One single premium mobile game asset on a completely transparent background: a delicate old cobweb spanning just the TOP LEFT corner of a completely empty square image, a sideways triangular fan shape with ornate scalloping. The web is directly attached to the TOP edge and LEFT edge of the image, stretching toward the middle: the anchoring silk threads reach all the way to these canvas edges. Nothing is attached to right or bottom edges. Big loose bowed strands, a few elegantly dangling frayed threads, an uneven little break in the lower net and some tiny glistening beads of dust catching soft amber morning light. Fine ivory pearlescent silk with very pale gold highlights, a little silver shading so that the strands feel tangible. Hand-painted cozy children's storybook realism, premium cutout overlay. At mobile size make the lines thick enough to read clearly, 5 to 7 concentric curved rows of silk, a simple clear silhouette, no wall or architecture, no wooden frame, no background color, no spider, no bugs, no text, no other objects. All spaces between the fine threads must be true alpha transparent. Do not make it scary."
   }
 ]

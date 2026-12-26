@@ -1,5 +1,13 @@
 const bakeryReleases=[
  {
+  "version":"6.1.4",
+  "build":58,
+  "title":["다시 환해지는 빵집","A little care for the bakery","Снова уютная пекарня"],
+  "summary":["가게의 모습이 평판에 따라 달라져요. 단골과 함께 빵집을 다시 가꿔 봐요.","Your bakery shows its reputation. Bring it back to life with your regulars.","Вид пекарни зависит от репутации. Верните ей уют вместе с постоянными гостями."],
+  "notes":[["평판이 20보다 낮으면 구석에 거미줄이 생겨요. 10보다 낮으면 창문도 깨져요.","Below 20 reputation, cobwebs gather in the corners. Below 10, the window breaks too.","Если репутация ниже 20, в углах появляется паутина. Ниже 10 разбивается окно."],
+   ["평판을 회복하면 차양과 벽, 창문이 차례로 고쳐져요. 수리 비용은 없어요.","As reputation recovers, the awning, wall and window are repaired in turn, free of charge.","По мере восстановления репутации навес, стену и окно починят по очереди. Ремонт бесплатный."]]
+ },
+ {
   "version":"6.1.3",
   "build":57,
   "title":["다시 찾은 빵 냄새","The scent of bread returns","Снова пахнет хлебом"],

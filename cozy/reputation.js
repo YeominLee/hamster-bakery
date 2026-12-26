@@ -161,9 +161,16 @@ const shopRep=(()=>{
   ['M61 35Q120 65 198 35L187 133Q128 151 71 133Z M80 0H179Q137 28 80 0Z',111,47,138,47],
   ['M68 145V90Q69 38 125 30Q181 38 183 90V145Z',54,54,199,52]
  ]
+ // Impact points in the same coordinates as the window openings. Keep cracks
+ // on the glass, including the skylights and the two arched shop fronts.
+ const impacts=[[113,70],[97,56],[83,70],[74,87],[151,32],
+  [115,49],[95,64],[86,88],[91,79],[94,89],
+  [90,32],[93,62],[79,86],[78,64],[83,73]]
  function interior(shop,tier){
   const [opening,x,y,u,v]=interiors[tier-1]||interiors[0]
   shop.querySelector('.windowLight path').setAttribute('d',opening)
+  const [ix,iy]=impacts[tier-1]||impacts[0]
+  shop.querySelector('.fracture').setAttribute('transform','translate('+ix+' '+iy+')')
   shop.style.setProperty('--lamp-a',x/2.5+'% '+(y/3.1).toFixed(1)+'%')
   shop.style.setProperty('--lamp-b',u/2.5+'% '+(v/3.1).toFixed(1)+'%')
  }
@@ -176,6 +183,10 @@ const shopRep=(()=>{
   shop.style.setProperty('--exposure',exposure.toFixed(3))
   shop.style.setProperty('--warmth',warmth.toFixed(3))
   shop.toggleAttribute('data-chandelier',rep>=80)
+  // The +3, +3 and +4 recovery tasks repair the awning, wall and window.
+  // Derive the artwork from reputation so it survives reloads without a new save field.
+  if(rep<20)shop.dataset.wear=rep===0?'ruin':rep<6?'broken':rep<10?'repair':'dust'
+  else delete shop.dataset.wear
  }
  function light(shop){
   const a=state(),run=mission(),mood=run?'sad':recovered()?'joy':''

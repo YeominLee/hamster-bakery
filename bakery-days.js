@@ -186,7 +186,9 @@ const counterHall=(()=>{
   memories.light(stage)
   const door=node('div','shopDoor')
   door.append(img(asset('door'),'doorPanel'))
-  stage.append(img(asset('entry'),'shopInside'),door)
+  const wear=node('div','shopWear')
+  wear.setAttribute('aria-hidden','true')
+  stage.append(img(asset('entry'),'shopInside'),door,wear)
   face=img(mode==='failed'?counter.disappointed(ticket):counter.portrait(ticket),'walkIn')
   face.alt=visitor.name;face.onerror=()=>{face.onerror=null;face.src=counter.portrait(ticket,false)}
   const profile=node('div','guestBadge')
@@ -347,6 +349,7 @@ const counterHall=(()=>{
    act(()=>{done=counter.decline(slot,ticket.id)})
    if(!done)return enter()
    busy=true
+   shopRep.illuminate(scene.querySelector('.hallView'))
    face.src=farewell
    body(person.declines===3?tr('그동안 고마웠어요… 안녕히 계세요.','Thank you for everything… Goodbye.','Спасибо за всё… Прощайте.'):tr('힝… 알겠어요… 다음에 올게요…','Aww… okay… I’ll come back later…','Эх… ладно… Загляну в другой раз…'))
    scene.dataset.mode='leaving';speak('sad')
@@ -438,6 +441,7 @@ const counterHall=(()=>{
     }
     const paid=s.gold-before-(bakeryDays.week().report!==old?bakeryDays.week().report.paid:0)
     face.src=counter.portrait(ticket,true)
+    shopRep.illuminate(scene.querySelector('.hallView'))
     scene.dataset.mode='paid';speak('joy')
     scene.querySelector('.guestBadge span').textContent='♥ '+counter.bond(ticket).heart
     scene.querySelector('.serviceTop strong').textContent=bakeryDays.label()

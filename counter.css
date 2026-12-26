@@ -323,6 +323,42 @@ body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:no
  .scene:before{transition:opacity 1.35s}
  .windowLight{transition:fill 2s}
 }
+/* Keep the worn frame behind the characters, interactive props and bills.
+   Do not fetch its transparent artwork for a healthy bakery. */
+.shopWear,.glassDamage{display:none;pointer-events:none}
+[data-wear]>.shopWear{display:block;position:absolute;inset:0;pointer-events:none}
+.scene[data-wear]>.shopWear{z-index:1;top:5.5%;bottom:19.7%}
+.hallView[data-wear]>.shopWear{bottom:18.6%}
+[data-wear]>.shopWear:before,[data-wear]>.shopWear:after{
+ content:"";position:absolute;left:0;top:0;width:36%;height:39%;
+ background:url("assets/shop/corner-silk.webp") left top/100% 100% no-repeat;
+ opacity:.92;filter:drop-shadow(0 1px 1px #492d1bb3)
+}
+[data-wear]>.shopWear:after{display:none}
+[data-wear=ruin]>.shopWear:after{display:block;left:auto;right:0;transform:scaleX(-1);width:30%;height:31%}
+[data-wear]:not([data-wear=dust])>.shopWear{
+ background:url("assets/shop/weathered-frame.webp") center/100% 100% no-repeat,
+   radial-gradient(ellipse 10% 23% at 95% 48%,#233544 35%,#425967 68%,transparent);
+ filter:brightness(.91) saturate(.82)
+}
+[data-wear=repair]>.shopWear{
+ -webkit-mask-image:linear-gradient(to right,transparent 48%,black 71%);
+ mask-image:linear-gradient(to right,transparent 48%,black 71%)
+}
+[data-wear=repair]>.shopWear:before{display:none}
+.scene[data-wear]:not([data-wear=dust]) .glassDamage{display:inline;filter:drop-shadow(.5px .5px .4px #213138)}
+.scene[data-wear]:not([data-wear=dust]) .motes{visibility:hidden}
+.scene[data-wear]:not([data-wear=dust]) .canopy{filter:sepia(.26) saturate(.68) brightness(.9)}
+.scene[data-wear=ruin] .canopy{filter:sepia(.42) saturate(.5) brightness(.78)}
+.scene[data-wear=ruin] .canopy i:nth-child(3n){
+ clip-path:polygon(0 0,100% 0,100% 80%,72% 68%,64% 96%,35% 40%,29% 70%,0 64%)
+}
+.scene[data-wear=ruin] .canopy i:nth-child(4n+1){transform-origin:top;transform:rotate(7deg) scaleY(1.2)}
+[data-wear=ruin]>.shopWear{filter:brightness(.83) saturate(.68)}
+.scene[data-wear=ruin] .room,.scene[data-wear=ruin] .counter,
+.hallView[data-wear=ruin] .shopInside,.hallView[data-wear=ruin] .doorPanel{
+ filter:brightness(var(--exposure)) saturate(.55)
+}
 .reputationCard{
  display:grid;gap:7px;width:100%;padding:13px 12px;border-radius:18px;
  color:#66432e;border:1px solid #e7c699;background:linear-gradient(140deg,#fff6de,#ffead4)
