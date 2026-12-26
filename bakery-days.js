@@ -173,12 +173,17 @@ const counterHall=(()=>{
   if(!s.orderQty[k])return
   if(mode==='arrive'&&bakeryDays.week().report?.unread)return documentPage()
   if(match()){k=s.activeOrder;mode='parcel'}
-  if(order(k).closed)return
+  const o=order(k)
+  if(o.closed)return
+  showGuest(o,k,mode)
+ }
+ function failed(result){showGuest(result.o,-1,'failed',result.delta)}
+ function showGuest(o,k,mode,delta=0){
   mount()
-  slot=k;ticket=order(k);visitor=storefront.visitor(ticket)
+  slot=k;ticket=o;visitor=storefront.visitor(ticket)
   const stage=node('div','hallView')
   stage.append(img(asset('entry'),'shopInside'),img(asset('door'),'shopDoor'))
-  face=img(counter.portrait(ticket),'walkIn')
+  face=img(mode==='failed'?counter.disappointed(ticket):counter.portrait(ticket),'walkIn')
   face.alt=visitor.name;face.onerror=()=>{face.onerror=null;face.src=counter.portrait(ticket,false)}
   const profile=node('div','guestBadge')
   profile.append(node('b','',visitor.name),node('span','', '♥ '+counter.bond(ticket).heart))
@@ -191,13 +196,24 @@ const counterHall=(()=>{
   if(!s.sound){
    const enable=button('enableGuestAudio',tr('소리 켜기','Sound on','Вкл. звук'),()=>{
     if(!s.sound)$('sfx').click()
-    enable.remove();speak(scene.dataset.mode==='paid'?'joy':'hello')
+    enable.remove();speak(scene.dataset.mode==='paid'?'joy':['failed','leaving'].includes(scene.dataset.mode)?'sad':'hello')
    })
    stage.append(enable)
   }
   deck=node('div','serviceDeck')
   scene.append(stage,deck)
   scene.dataset.mode=mode
+  if(mode==='failed'){
+   bill.lastElementChild.textContent='0 G'
+   body(tr('아… 오늘은 못 먹는구나. 다음엔 꼭 부탁해요.','Oh… no pastry today. I was looking forward to it.','Эх… Сегодня без выпечки. А я так ждал этого дня.'))
+   const loss=node('div','bakeLoss')
+   loss.setAttribute('role','status')
+   loss.append(node('strong','',tr('제빵 실패','Batch spoiled','Выпечка не удалась')+' · 0 G · '+tr('평판 ','Rep ','Реп. ')+(delta?'−'+Math.abs(delta):'0')),
+    node('small','',tr('불 조절과 토핑을 모두 놓쳤어요.','Both the heat and topping were missed.','Не удалось настроить нагрев и выбрать декор.')))
+   deck.append(loss,button('buy nextCustomer',tr('다음 손님 맞이하기','Next guest','Следующий гость'),next))
+   speak('sad')
+   return
+  }
   if(mode==='parcel'){wrap();return}
   if(mode==='refuse'){refuse();return}
   bakeryAudio.prepare(counter.key(ticket),mode)
@@ -311,8 +327,7 @@ const counterHall=(()=>{
  }
  function refuse(){
   bakeryAudio.prepare(counter.key(ticket),'refuse')
-  const farewell=ticket.neighbor!=null?'assets/guests/'+ticket.neighbor+'-sad.webp':
-   ticket.arrival?counter.portrait(ticket,false):asset('sad-'+visitor.id)
+  const farewell=counter.disappointed(ticket)
   const preview=new Image();preview.src=farewell
   const rep=s.memories.counter.rep
   body(tr('이번 주문을 거절할까요?','Decline this order?','Отказать гостю?')+' · '+tr('평판 ','Reputation ','Репутация ')+rep+' → '+Math.max(0,rep-2))
@@ -495,5 +510,5 @@ const counterHall=(()=>{
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&scene&&!busy){close();home.navigate('bakery')}
  })
- return {enter,strip,restore,hold,documentPage,canReturn,returnFrom}
+ return {enter,strip,restore,hold,failed,documentPage,canReturn,returnFrom}
 })()

@@ -158,7 +158,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=91">
+    <link rel="stylesheet" href="./counter.css?v=92">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}
       .blink,.smile{display:none}
@@ -327,7 +327,7 @@ const storefront=(()=>{
       <button class="audioMenu" style="width:44px;height:44px;border-radius:50%;background:#fff8eb;color:#803a39;font-size:23px">♫</button>
       <button class="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
      </header>
-     <section class="scene">
+     <section class="scene" style="--room:none">
       <div class="room"></div><div class="counter"></div>
       <div class="props"><img class="seasonal" alt=""></div>
       ${Object.entries({calendar:'assets/shop/calendar.webp',trophy:window.v50Files['icons/trophy'],
@@ -372,7 +372,25 @@ const storefront=(()=>{
    document.body.classList.toggle('shopFront',active)
    if(!active){closeStation();return}
    paintStation()
-   memories.light(find('.scene'))
+   const shop=find('.scene')
+   if(shop.dataset.tier!==String(s.room)){
+    const tier=String(s.room)
+    // Avoid downloading the old home art on first paint. Keep the current scene
+    // visible while the next expansion loads, and ignore superseded requests.
+    shop.dataset.tier=tier
+    const interior=new Image()
+    interior.onerror=()=>{
+     if(shop.dataset.tier===tier){
+      shop.style.removeProperty('--room')
+      window.addEventListener('online',()=>{if(shop.dataset.tier===tier)delete shop.dataset.tier},{once:true})
+     }
+    }
+    interior.onload=()=>{
+     if(shop.dataset.tier===tier)shop.style.setProperty('--room','url("'+interior.src+'")')
+    }
+    interior.src='assets/shop/tier-'+tier+'.webp'
+   }
+   memories.light(shop)
    bakebook.showcase(root)
    const key=lang+':'+s.skin
    if(last!==key){

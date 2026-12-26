@@ -1,5 +1,17 @@
 const bakeryReleases=[
  {
+  "version":"6.1.2",
+  "build":55,
+  "title":["한 번 더, 맛있게","A second chance","Второй шанс"],
+  "summary":["불 조절을 놓쳐도 주문한 토핑을 맞히면 빵을 살릴 수 있어요.","Missed the heat? Save the batch with the requested topping.","Пропустили нагрев? Спасите выпечку нужным декором."],
+  "highlights":[["토핑으로 빵을 살려요.","Rescue a bake with the right topping.","Спасите выпечку декором."],
+   ["햄찌들의 표정이 바뀌어요.","See how your guests feel.","Новые эмоции гостей."],
+   ["확장할 때마다 새 빵집을 만나요.","Each expansion has a new interior.","Новый интерьер с каждым расширением."]],
+  "notes":[["손님 주문에서 불 조절과 토핑을 모두 놓치면 그 빵은 팔 수 없고 평판이 2 내려가요. 첫 수업과 간편 제빵은 안심하세요.","Missing both heat and topping on a guest order costs 2 reputation and pays nothing. The first lesson and quick bakes are safe.","Ошибки и в нагреве, и в декоре оставят заказ без оплаты. Репутация снизится на 2. Первый урок и быстрая выпечка безопасны."],
+   ["햄찌 손님 16명이 기뻐하거나 아쉬워하는 모습을 볼 수 있어요. 찰떡이는 빈손으로 찾아와요.","All 16 hamster guests show joy and disappointment. Mochi comes empty-handed.","У всех 16 хомячков появились радостные и грустные эмоции. Моти приходит без хлеба."],
+   ["작은 빵집부터 햄스터 제국까지 확장 단계에 따라 가게가 바뀌어요.","See 15 interiors from the tiny bakery to the hamster empire.","Откройте 15 интерьеров от маленькой пекарни до империи."]]
+ },
+ {
   "version":"6.1.1",
   "build":54,
   "title":["손님과 함께하는 첫 수업","Your first baking lesson","Первый урок в пекарне"],

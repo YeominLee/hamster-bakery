@@ -22,7 +22,7 @@ body #welcome{box-shadow:0 15px 52px #681d2f60,inset 0 0 0 5px #fffaf0,inset 0 0
 body #welcome::backdrop,body #friendProfile::backdrop{background:#49251b75;backdrop-filter:blur(5px)}
 body #gateForm button[aria-pressed=true]{background:#ffe0e3;color:#972943}
 body #gateForm #trial{font-weight:720;text-decoration:none;background:#e6efd9;color:#365a3a}
-.coverArt{background:linear-gradient(#692f33b0,#fecbcb16 56%),url(assets/v50/backgrounds/atelier-2.webp) center/cover;box-shadow:0 4px 0 #efc3b0}
+.coverArt{background:linear-gradient(#692f33b0,#fecbcb16 56%),url(assets/shop/tier-1.webp) center/cover;box-shadow:0 4px 0 #efc3b0}
 .coverArt strong{font-size:11px;letter-spacing:2px}
 .coverArt h1{color:#fffaf0}
 body #gateForm{padding-block-start:18px}

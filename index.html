@@ -71,7 +71,7 @@ body{background:radial-gradient(ellipse at 50% 0,#fff7e9 0%,#f4ddc4 55%,#ead1b5 
 /* Compact illustrated navigation; the bakery art is visible earlier on a phone. */
 main{max-width:610px}header{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:11px}header .header-actions{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:6px;width:100%;align-items:stretch}.header-actions .quiet{min-height:39px;font-size:13px;padding:6px 5px}.header-actions .language{max-width:none;width:100%}header h1{font-size:26px;margin:1px 0}.stats .stat{padding:9px 12px}.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}.tabs button{min-height:59px;padding:4px 2px;font-size:12px;line-height:1.15;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}.tabs button b{line-height:0}.nav-art{width:33px;height:33px;object-fit:cover;border-radius:9px;border:1px solid #d6aa73}.tabs button[aria-selected=true]{background:linear-gradient(#ffedc8,#e9be7b);border-color:#b58547;color:#58381f;box-shadow:0 3px 0 #b58a57}.tabs button[aria-selected=true] .nav-art{outline:1px solid #fff6d9}.scene{margin-top:10px}.stat small{font-size:12px}.stat strong{font-size:24px}.kicker{font-size:10px}main{padding-top:12px}.hero-title{font-weight:800}
 @media(max-width:350px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tabs button{font-size:10px;min-height:58px}.nav-art{width:28px;height:28px}.header-actions .quiet{font-size:11px}.header-actions{gap:4px}}@media(min-width:650px){header{grid-template-columns:1fr auto;align-items:center}header .header-actions{width:auto;grid-template-columns:110px 100px 74px}}
-</style><link rel="stylesheet" href="./friends.css?v=31" media="print" onload="this.media='all'"><link rel="stylesheet" href="./festival.css?v=78" media="print" onload="this.media='all'"><link rel="stylesheet" href="./home.css?v=106"><link rel="stylesheet" href="./journal.css?v=62" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy-ui.css?v=63"><link rel="preload" href="./assets/fonts/BakeryText.woff2?v=51" as="font" type="font/woff2" crossorigin>
+</style><link rel="stylesheet" href="./friends.css?v=31" media="print" onload="this.media='all'"><link rel="stylesheet" href="./festival.css?v=78" media="print" onload="this.media='all'"><link rel="stylesheet" href="./home.css?v=106"><link rel="stylesheet" href="./journal.css?v=62" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy-ui.css?v=64"><link rel="preload" href="./assets/fonts/BakeryText.woff2?v=51" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:BakeryText;src:url("./assets/fonts/BakeryText.woff2?v=51") format("woff2");font-weight:45 930;font-display:swap}
 @font-face{font-family:BakeryNames;src:url("./assets/fonts/BakeryNames.woff2") format("woff2");font-weight:45 930;font-display:swap;unicode-range:U+0000-1FFF,U+3130-318F,U+AC00-D7A3}
@@ -81,7 +81,7 @@ button,input,select{font-weight:600}
 h1,h2,h3,strong,b{font-weight:750}
 :lang(ko) :is(h1,h2,h3,button,p,small){word-break:keep-all;overflow-wrap:anywhere}
 #stats,.stats,.timer,.bioLevel,.friendCard,#orderList,.v4-day{font-variant-numeric:tabular-nums}
-</style><link rel="stylesheet" href="./renewal.css?v=78"><link rel="stylesheet" href="./workbench.css?v=100" media="print" onload="this.media='all'"><link rel="stylesheet" href="./studio.css?v=99"><link rel="stylesheet" href="./counter.css?v=91" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy/navigation.css?v=97" media="print" onload="this.media='all'">
+</style><link rel="stylesheet" href="./renewal.css?v=78"><link rel="stylesheet" href="./workbench.css?v=100" media="print" onload="this.media='all'"><link rel="stylesheet" href="./studio.css?v=99"><link rel="stylesheet" href="./counter.css?v=92" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy/navigation.css?v=97" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="./cozy/viewport.css?v=108">
 <link rel="stylesheet" href="./cozy/arrival.css?v=110">
 </head><body>
@@ -110,7 +110,7 @@ h1,h2,h3,strong,b{font-weight:750}
  <div class="diaryHead"><h2 id="diaryTitle"></h2><button type="button" id="diaryClose">×</button></div>
  <div id="diaryEntries"></div>
 </dialog>
-<script src="./cozy/releases.js?v=54"></script><script src="./cozy/arrival.js?v=111"></script>
+<script src="./cozy/releases.js?v=55"></script><script src="./cozy/arrival.js?v=111"></script>
 <dialog id="friendProfile" aria-labelledby="bakerName"></dialog>
 <dialog id="installOffer" aria-labelledby="offerTitle" aria-describedby="offerHint">
  <img src="icon-192.png" width="76" height="76" alt="">
@@ -165,7 +165,7 @@ h1,h2,h3,strong,b{font-weight:750}
 @keyframes dust{to{transform:translateY(-34px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bake[data-phase=baking]::after{display:none}#bake[data-phase=baking] #heroPortrait{transform:none}#heroPortrait{transition:none}}
 </style>
-<script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=94"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=64"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=89"></script><script src="./bakery-days.js?v=111"></script><script src="./counter.js?v=110"></script><script src="./cozy/storefront.js?v=113"></script><script src="./tori.js?v=101"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=106"></script><script src="./bakebook.js?v=101"></script><script src="./pastry.js?v=106"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=105"></script><script src="./memories.js?v=101"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=62"></script><script src="./festival.js?v=105"></script><script src="./sync.js?v=106"></script><script src="./cozy/navigation.js?v=108"></script><script src="./home.js?v=108"></script><script src="./guide.js?v=107"></script><script src="./cozy/tour.js?v=108"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=106"></script><script>
+<script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=94"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=64"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=89"></script><script src="./bakery-days.js?v=112"></script><script src="./counter.js?v=111"></script><script src="./cozy/storefront.js?v=114"></script><script src="./tori.js?v=102"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=106"></script><script src="./bakebook.js?v=101"></script><script src="./pastry.js?v=106"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=105"></script><script src="./memories.js?v=101"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=62"></script><script src="./festival.js?v=106"></script><script src="./sync.js?v=106"></script><script src="./cozy/navigation.js?v=108"></script><script src="./home.js?v=108"></script><script src="./guide.js?v=107"></script><script src="./cozy/tour.js?v=108"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=106"></script><script>
 'use strict';
 const WORK_STAGES=6;
 const REAL_WORK=Array.from({length:WORK_STAGES},(_,i)=>window.v50Files['backgrounds/REAL_WORK'+i]);
@@ -455,7 +455,7 @@ for(let k=0;k<3;k++){
   b.acceptedAt[k]=Number.isFinite(start)&&start>0&&start<b.orderDue[k]?start:b.orderDue[k]-orderLimit(k,b.orderIds[k],b.tools,b.orderKind[k],0)
  }else b.orderDue[k]=0
  const prev=a.lastOrder?.[k]
- if(['COMPLETED','EXPIRED','DECLINED'].includes(prev?.state))b.lastOrder[k]={id:int(prev.id),state:prev.state}
+ if(['COMPLETED','EXPIRED','DECLINED','FAILED'].includes(prev?.state))b.lastOrder[k]={id:int(prev.id),state:prev.state}
 }
 b.checkDate=typeof a.checkDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.checkDate)?a.checkDate:'';b.claimedAchievements=Array.isArray(a.claimedAchievements)?a.claimedAchievements.filter(x=>Number.isInteger(x)&&x>=0&&x<8):[];b.sound=a.sound===true;b.music=a.music===true;b.energy=Number.isFinite(a.energy)?Math.max(0,Math.min(100,a.energy)):100;const j=a.job;if(j&&Number.isInteger(j.i)&&j.i>=0&&(j.i<Math.min(10,b.ovenLevel)||j.mode==='special'&&b.tasting.batch>=0&&j.i===b.kitchenRecipe)&&Number.isFinite(j.start)&&Number.isFinite(j.end)&&j.end>j.start&&j.end-j.start<=10000&&j.start<=Date.now()&&j.end<=Date.now()+10000&&Number.isInteger(j.qty)&&j.qty>=1&&j.qty<=155)b.job={baker:j.baker,i:j.i,qty:j.qty,start:j.start,end:j.end,mode:([5,6,7,8,9,10,11,12].includes(a.version))&&j.mode==='special'?'special':'normal',slot:Number.isInteger(j.slot)?int(j.slot,-1,2):-1,orderId:int(j.orderId,-1,1e8)};if(b.kitchenStage===3&&b.job?.mode!=='special'){b.kitchenStage=0;b.kitchenHits=0;b.mix.fill(0)}b.restUntil=Number.isFinite(a.restUntil)?Math.max(0,Math.min(Date.now()+10000,a.restUntil)):0;if([6,7,8,9,10,11,12].includes(a.version)){b.signatureSeals=b.signatureSeals.map((_,i)=>int(a.signatureSeals?.[i],0,SIGNATURE_BREADS[i][7]));const target=int(a.signatureTarget,0,15),r=SIGNATURE_BREADS[target-2];if(target===b.room+1&&r&&b.kitchenRecipe===r[4]&&b.activeOrder===-1&&b.ovenLevel>=RECIPES[r[4]][4])b.signatureTarget=target;}b.kitchenReadyAt=b.kitchenStage===4&&Number.isFinite(a.kitchenReadyAt)?Math.max(0,Math.min(Date.now(),a.kitchenReadyAt)):0;b.recovery=normalizeRecovery(a.recovery);b.v4=normalizeV4(a.v4);bakerPath.restore(a,friendAlbum.restoreFriends(a,normalizeEmpire(a,b)));return journal.restore(a,growth.restore(a,home.clean(a,festival.restore(a,b))))}
 function restore(){try{const raw=localStorage.getItem(KEY);if(raw){s=normalize(JSON.parse(raw));if(JSON.parse(raw).version!==12&&!localStorage.getItem(KEY+'-v4-backup'))localStorage.setItem(KEY+'-v4-backup',raw);if(JSON.parse(raw).version!==11&&!localStorage.getItem(KEY+'-v32-backup'))localStorage.setItem(KEY+'-v32-backup',raw);if(JSON.parse(raw).version!==10&&!localStorage.getItem(KEY+'-v31-backup'))localStorage.setItem(KEY+'-v31-backup',raw);if(JSON.parse(raw).version!==9&&!localStorage.getItem(KEY+'-v26-backup'))localStorage.setItem(KEY+'-v26-backup',raw);if(JSON.parse(raw).version!==8&&!localStorage.getItem(KEY+'-v25-backup'))localStorage.setItem(KEY+'-v25-backup',raw);if(JSON.parse(raw).version!==7&&!localStorage.getItem(KEY+'-v24-backup'))localStorage.setItem(KEY+'-v24-backup',raw);if(JSON.parse(raw).version!==6&&!localStorage.getItem(KEY+'-v23-backup'))localStorage.setItem(KEY+'-v23-backup',raw);if(JSON.parse(raw).version!==5&&JSON.parse(raw).version!==6&&!localStorage.getItem(KEY+'-v22-backup'))localStorage.setItem(KEY+'-v22-backup',raw);if(JSON.parse(raw).version!==3&&!localStorage.getItem(KEY+'-v2-backup'))localStorage.setItem(KEY+'-v2-backup',raw);if(!JSON.parse(raw).version&&!localStorage.getItem(KEY+'-v02-backup'))localStorage.setItem(KEY+'-v02-backup',raw)}}catch(e){storageOK=false;try{const raw=localStorage.getItem(KEY);if(raw&&!localStorage.getItem(KEY+'-invalid-backup'))localStorage.setItem(KEY+'-invalid-backup',raw)}catch(_) {}}}
@@ -510,7 +510,8 @@ function kneadGoal(){
 function shapeGoal(){if(s.fest.batch.quick||s.kitchenRecipe===4)return 1;if(s.kitchenRecipe===9)return 3;if(trainingBatch())return 2;return Math.max(2,4+Math.floor(s.kitchenRecipe/4)-Math.floor(s.tools[1]/3)-growth.taps(15))}
 function validKitchenOrder(now=Date.now()){const k=s.activeOrder;return k>=0&&s.orderState[k]==='ACCEPTED'&&s.orderIds[k]===s.kitchenOrderId&&s.orderRecipe[k]===s.kitchenRecipe&&(s.calm[k]||s.orderDue[k]>now)}
 function initKitchen(i,slot=-1){if(slot!==-1&&(s.orderState[slot]!=='ACCEPTED'||!s.calm[slot]&&s.orderDue[slot]<=Date.now()||s.orderRecipe[slot]!==i))return false;if(s.job||s.kitchenStage===4)return false;s.fest.batch=festival.batch();if(i===9)s.fest.batch.cream=0;if(i===4)s.fest.batch.glaze=0;s.fest.batch.baker=s.skin;s.fest.batch.skill=growth.tier(s.skin);s.signatureTarget=0;s.tasting.batch=s.tasting.cards[slot]??-1;s.kitchenRecipe=i;s.activeOrder=slot;s.kitchenOrderId=slot<0?-1:s.orderIds[slot];s.path.flavor=slot>=0?bakerPath.taste(order(slot)):-1;s.kitchenStage=0;s.kitchenHits=0;s.kitchenQty=0;s.kitchenReadyAt=0;resetMix();if(i<s.ovenLevel)s.selected=i;return true}
-function cancelWork(){if(s.job||s.kitchenStage===4)return false;s.signatureTarget=0;s.kitchenRecipe=-1;s.activeOrder=-1;s.kitchenOrderId=-1;s.kitchenStage=0;s.kitchenHits=0;s.kitchenQty=0;s.kitchenReadyAt=0;resetMix();return true}
+function cancelWork(){if(s.job||s.kitchenStage===4)return false;return clearWork()}
+function clearWork(){s.signatureTarget=0;s.kitchenRecipe=-1;s.activeOrder=-1;s.kitchenOrderId=-1;s.kitchenStage=0;s.kitchenHits=0;s.kitchenQty=0;s.kitchenReadyAt=0;resetMix();return true}
 function finishWork(now=Date.now(),pick=-1,drop=null,parcel=null){
  const batch=s.fest.batch
  if(batch.parcel!==undefined&&batch.parcel!==parcel||parcel&&(!parcel.packed||parcel!==batch.parcel))return false
@@ -520,6 +521,16 @@ function finishWork(now=Date.now(),pick=-1,drop=null,parcel=null){
  const judgedAt=parcel?.at??now
  const storyOrder=tori.active(),story=storyOrder&&pick!=='plain'
  const correct=story||pick===festival.target()
+ // Resolve once, before reserving a parcel, adding stock or awarding progress.
+ // Already packed orders (including restored saves) keep their original outcome.
+ if(!parcel&&!correct&&festival.atRisk(now)){
+  const owner=s,result=counter.spoil(slot,now)
+  s.combo=0;festival.finishChain(false)
+  clearWork();s.tasting.batch=-1;s.path.flavor=-1
+  s.fest.batch=festival.batch();s.fest.heat=0
+  queueMicrotask(()=>{if(s===owner&&s.lastOrder[slot]?.id===result.o.id)counterHall.failed(result)})
+  return true
+ }
  const perfect=story||correct&&s.kitchenReadyAt>0&&judgedAt>=s.kitchenReadyAt&&judgedAt<=festival.toppingDeadline()
  const skilled=perfect&&s.fest.heat===2,hot=!batch.quick&&festival.finishChain(skilled,true)
  const baseline=s.kitchenQty+(hot?2:0)+(perfect?2:correct?1:0)+(s.fest.heat===2?1:0)
@@ -882,8 +893,12 @@ $('bakeHint').onclick=()=>$('bake').click();$('bake').onclick=e=>{
   tapBakeryHamster();
 };$('rest').onclick=()=>act(()=>restHamster());
 $('kitchenRest').onclick=()=>act(()=>restHamster());$('freeBake').onclick=()=>act(()=>{if(s.kitchenRecipe>=0&&(s.job?.mode==='special'||s.kitchenStage===4||!!activeSignature()&&s.kitchenStage<5)||initKitchen(s.selected)){tab='orders';for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==tab;for(const x of document.querySelectorAll('[data-tab]'))x.setAttribute('aria-selected',String(x.dataset.tab===tab));render.prev='';}});$('undoMix').onclick=()=>act(undoIngredient);$('clearMix').onclick=()=>act(()=>{if(s.kitchenStage===0&&!s.job)resetMix()});$('specialBakeButton').onclick=()=>{if(!readyForBenchButton())return;act(kitchenAction)};$('repeatBake').onclick=()=>act(()=>{const i=s.kitchenRecipe,k=s.activeOrder;if(i>=0&&s.kitchenStage===5&&(i<s.ovenLevel||validKitchenOrder())){if(activeSignature())startSignature();else{
- const secret=s.fest.batch.secret
- if(initKitchen(i,validKitchenOrder()?k:-1)&&secret)festival.toggleSecret()
+ const secret=s.fest.batch.secret,continuing=validKitchenOrder()
+ if(initKitchen(i,continuing?k:-1)){
+  // Another tray for the same guest still needs a verdict and handover.
+  if(continuing)s.fest.batch.front=true
+  if(secret)festival.toggleSecret()
+ }
 }}});
 // Double-tap is never a zoom shortcut in the game. Preserve native pinch
 // zoom outside precision controls, scrolling and normal double activations.

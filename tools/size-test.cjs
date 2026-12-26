@@ -56,6 +56,7 @@ async function measure(browser,locale,month) {
     assert(requests.includes('assets/fonts/BakeryText.woff2'))
     assert(!requests.some(x=>/PretendardVariable|BakeryNames|attic\.webp|^assets\/(sound\/characters|v41)\//.test(x)))
     assert(!requests.some(x=>x.endsWith('/REAL_BACKGROUND.webp')))
+    assert.deepEqual(requests.filter(x=>/\/(tier|atelier)-\d+\.webp$/.test(x)),['assets/shop/tier-1.webp'],'Only the current shop should load, once')
     for(const state of ['idle','baking','celebrate'])assert(requests.includes('assets/v50/hamsters/0/'+state+'.webp'))
     const mini=requests.filter(x=>x.startsWith('assets/v50/mini/'))
     const expected=await page.evaluate(()=>[...$('storefront').shadowRoot.querySelectorAll('img[srcset]')].map(i=>i.srcset.split(' ')[0]))
@@ -96,7 +97,7 @@ async function measure(browser,locale,month) {
     await page.locator('#storefront .spot-shelf').tap()
     await page.waitForSelector('.stationSell')
     await page.locator('.stationClose').tap()
-    const optional = ['assets/shop/calendar.webp','assets/shop/showcase.webp','assets/v50/icons/oven-flame.webp','assets/v50/icons/trophy.webp',...mini,'attic.webp','assets/fonts/BakeryNames.woff2','assets/sound/characters/0-joy.mp3']
+    const optional = ['assets/shop/tier-1.webp','assets/shop/calendar.webp','assets/shop/showcase.webp','assets/v50/icons/oven-flame.webp','assets/v50/icons/trophy.webp',...mini,'attic.webp','assets/fonts/BakeryNames.woff2','assets/sound/characters/0-joy.mp3']
     const check = files=>page.evaluate(async list=>Promise.all(list.map(async file=>{
       const response = await fetch(file)
       return response.ok && (await response.arrayBuffer()).byteLength>0 && !!(await caches.match(file))

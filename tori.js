@@ -47,7 +47,7 @@ const tori=(()=>{
   const a=data().rows
   return a.length<7&&(!a.length||a.at(-1).date<today(now))
  }
- const chapter=o=>!!o&&(o.regular===0||o.id===0&&o.card===0&&o.regular<0)
+ const chapter=o=>!!o&&!o.arrival&&o.neighbor==null&&o.familiar==null&&(o.regular===0||o.id===0&&o.card===0&&o.regular<0)
  function active(){
   const k=s.activeOrder
   return k>=0&&s.calm[k]&&s.orderIds[k]===s.kitchenOrderId&&chapter(order(k))&&due()&&$('lesson').hidden

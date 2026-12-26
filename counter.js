@@ -128,10 +128,21 @@ const counter=(()=>{
   const b=bond(o)
   return loyal(b)&&(o.id*31+b.count*17)%100<Math.min(100,30+b.heart)
  }
+ // Guest art stays independent of baking props and the selected baker skin.
+ function guestPortrait(o,mood){
+  const id=o.arrival.friend
+  if(mood!=='enter'||id===11)return 'assets/guests/'+id+'-'+mood+'.webp'
+  return window.v50Files['hamsters/'+id+'/idle']
+ }
+ function disappointed(o){
+  if(o.arrival)return guestPortrait(o,'sad')
+  if(o.neighbor!=null)return 'assets/guests/'+o.neighbor+'-sad.webp'
+  return 'assets/shop/sad-'+storefront.visitor(o).id+'.webp'
+ }
  function portrait(o,happy=smiling(o)){
   if(o.neighbor!=null)return 'assets/guests/'+o.neighbor+(happy?'-joy':'-hello')+'.webp'
   const id=storefront.visitor(o).id
-  if(o.arrival)return window.v50Files['hamsters/'+o.arrival.friend+'/'+(happy?'celebrate':'idle')]
+  if(o.arrival)return guestPortrait(o,happy?'joy':'enter')
   return happy?'assets/guests/'+id+'.webp':window.v50Files['customers/'+id]
  }
  function change(amount){
@@ -230,6 +241,15 @@ const counter=(()=>{
   receipt={owner:s,id:o.id,text:parts.join(' · ')}
  }
  function note(o){return receipt?.owner===s&&receipt.id===o.id?receipt.text:''}
+ // A spoiled bake consumes a visit, never a refusal, delivery, or tip.
+ function spoil(k,now){
+  const o=order(k,now)
+  const delta=change(-2)
+  finishVisit(o)
+  state().skip=k
+  closeOrder(k,'FAILED',now)
+  return {o,delta}
+ }
  function decline(k,id){
   if(s.orderIds[k]!==id||s.orderState[k]!=='WAITING'||k!==tastingMenu.front()[0])return false
   const o=order(k)
@@ -432,5 +452,5 @@ const counter=(()=>{
   if(waiting)card.append(refusal(k,o))
   host.replaceChildren(card)
  }
- return {key,displayName,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
+ return {key,displayName,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,disappointed,spoil,note,medal,decline,goal,draw,label}
 })()

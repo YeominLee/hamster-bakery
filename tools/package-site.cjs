@@ -23,6 +23,9 @@ function checkReferences(f,full){
 for(const f of files)checkReferences(f,f)
 const sw = fs.readFileSync('sw.js','utf8')
 const shell = JSON.parse(sw.match(/const SHELL=(\[.*?\])\.map/)[1].replaceAll("'",'"'))
+for(const [,file] of fs.readFileSync('cozy/storefront.js','utf8').matchAll(/<link rel="stylesheet" href="\.\/([^"]+)"/g)){
+  assert(shell.includes(file),'Missing storefront stylesheet in offline shell: '+file)
+}
 // A release and its player-facing update notes travel in the same Pages artifact.
 const history = JSON.parse(fs.readFileSync('cozy/releases.js','utf8').trim().slice('const bakeryReleases='.length,-1))
 const build = Number(sw.match(/hamster-bakery-shell-v6-cozy-(\d+)/)[1])
@@ -35,6 +38,9 @@ for(const entry of history){
  assert(/^\d+\.\d+(?:\.\d+)?$/.test(entry.version)&&localized(entry.title)&&entry.notes.length&&entry.notes.every(localized),'Invalid diary entry for '+entry.version)
 }
 assert(files.has('assets/renewal/welcome-16.webp'),'Welcome artwork missing')
+assert(files.has('assets/guests/11-enter.webp'),'Mochi guest artwork missing')
+for(let i=0;i<16;i++)for(const mood of ['joy','sad'])assert(files.has('assets/guests/'+i+'-'+mood+'.webp'))
+for(let tier=1;tier<=15;tier++)assert(files.has('assets/shop/tier-'+tier+'.webp'))
 const ready = JSON.parse(fs.readFileSync('assets/v50/ready.js','utf8').trim().slice('window.v50Files='.length,-1))
 for (const f of [...shell,...Object.values(ready),'icon-512.png','attic.webp','assets/fonts/BakeryNames.woff2','assets/fonts/Pretendard-LICENSE.txt']){
   assert(files.has(f.split('?')[0]),'Missing from release '+f)

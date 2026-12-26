@@ -1,0 +1,678 @@
+{
+  "generator": "Built-in imagegen",
+  "delivery": "WebP via sharp. Render each portrait or interior separately.",
+  "entries": [
+    {
+      "file": "assets/guests/11-enter.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 142540,
+      "prompt": "Edit target Image 1, same original Hamster Bakery character Mochi. Only remove all surrounding objects from the cutout: erase the flour sack, bowl, dough, wicker basket, towel and every loaf of bread on both sides. Keep the single complete hamster standing, hands folded naturally with arms crossed exactly as the source, white headband, confident brow, cream shirt, beautiful linen indigo pinstripe apron with tiny tools tucked inside the pockets, exact fur and face proportions, whiskers and bare feet. Clean silhouette where the props were. No new objects, no shadows on the ground, no ground, no background, no text. Real transparent alpha PNG, square 1024px. Preserve fine soft golden rim light, lifelike fluffy fur, cozy premium 3D storybook game render. Entire character uncut, centered.",
+      "reference": "assets/v50/hamsters/11/idle.webp"
+    },
+    {
+      "file": "assets/guests/0-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 106230,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: ears lowered, paws folded anxiously at apron hem, round wet eyes. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/0/idle.webp"
+    },
+    {
+      "file": "assets/guests/0-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 113584,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: wide beaming grin, throws his two little paws straight up in a cheer; show the forehead heart. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/0/idle.webp"
+    },
+    {
+      "file": "assets/guests/1-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 152468,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: sleepy half closed eyes, lip quivering, shoulders slump and paws rest together, preserve extraordinary long fluffy hair. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/1/idle.webp"
+    },
+    {
+      "file": "assets/guests/1-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 156652,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: eyes squeezed into crescents with a blissful sleepy laugh cuddling cheek in both paws; wonderfully long fluffy hair. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/1/idle.webp"
+    },
+    {
+      "file": "assets/guests/2-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 94936,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: pink beret tilted, shy frown, paws picking at lace edge of skirt, ears drooping. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/2/idle.webp"
+    },
+    {
+      "file": "assets/guests/2-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 92708,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: blushing with both paws touching cheeks, open candy sweet delighted smile, tiny tiptoe twirl. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/2/idle.webp"
+    },
+    {
+      "file": "assets/guests/3-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 88416,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: drooping oven mitts hanging at both sides, disappointed worried eyes wide and tiny frown. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/3/idle.webp"
+    },
+    {
+      "file": "assets/guests/3-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 100176,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: one blue mitt triumphantly raised, his other on hip, exuberant joyful wink and laugh. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/3/idle.webp"
+    },
+    {
+      "file": "assets/guests/4-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 96544,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: ears flattened, pulls polka dot scarf to mouth, eyebrows pinched, no basket. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/4/idle.webp"
+    },
+    {
+      "file": "assets/guests/4-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 94948,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: tender happy smile, paws clasped under chin, eyes twinkling, no basket. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/4/idle.webp"
+    },
+    {
+      "file": "assets/guests/5-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 125456,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: usually determined eyebrows slope up in the middle, hanging head, arms heavy by sides, remove paddle. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/5/idle.webp"
+    },
+    {
+      "file": "assets/guests/5-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 143512,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: thick brows lifted, toe tapping, pumps one fist with proud broad grateful smile, remove paddle. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/5/idle.webp"
+    },
+    {
+      "file": "assets/guests/6-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 108728,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: clutches closed burgundy book to chest, downcast behind round glasses, sad tiny frown. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/6/idle.webp"
+    },
+    {
+      "file": "assets/guests/6-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 112786,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: one paw adjusting glasses, book tucked to side, big round amazed eyes and disbelieving joyful smile. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/6/idle.webp"
+    },
+    {
+      "file": "assets/guests/7-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 110762,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: curls bouncing, shy dejected pout, touches skirt with lowered paws. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/7/idle.webp"
+    },
+    {
+      "file": "assets/guests/7-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 134836,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: twirls lavender tutu with raised paws, delighted laughing face and sparkly star catchlights. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/7/idle.webp"
+    },
+    {
+      "file": "assets/guests/8-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 124974,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: handlebar moustache drooping, head bowed with tweed cap against his belly in both paws, soft sad eyes. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/8/idle.webp"
+    },
+    {
+      "file": "assets/guests/8-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 120336,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: jovial belly laugh, both paws over his round belly, cap tipped up and moustache curling up. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/8/idle.webp"
+    },
+    {
+      "file": "assets/guests/9-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 133800,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: no salute; looks wistfully down at his compass, ears sagging, tearful furrowed brow. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/9/idle.webp"
+    },
+    {
+      "file": "assets/guests/9-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 124688,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: bounds up on one foot, closed eyes with joyful open mouth, raises both fists like a victorious explorer. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/9/idle.webp"
+    },
+    {
+      "file": "assets/guests/10-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 115570,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: wings gently droop, eyes still closed, sad mouth, holds daisy pointing to the ground. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/10/idle.webp"
+    },
+    {
+      "file": "assets/guests/10-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 137982,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: floats up facing us with flower near her heart, radiant smile with crescent shaped closed eyes, glistening petal wings. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/10/idle.webp"
+    },
+    {
+      "file": "assets/guests/11-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 117298,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: uncross arms, shoulders sag, clenched little paws hang low, glum downturned gaze, cloth headband stays, completely alone NO loaves or baskets or bowls on either side. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/11/idle.webp"
+    },
+    {
+      "file": "assets/guests/11-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 125694,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: still wearing the headband, his stern face becomes an enormous sunny grin with closed eyes, both hands at waist, proud puffed chest, completely alone NO loaves baskets or bowls on sides. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/11/idle.webp"
+    },
+    {
+      "file": "assets/guests/12-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 131278,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: bushy white brows drooping wistfully, ears down, sorrowful amber eyes, wizard wand pointing down and dim. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/12/idle.webp"
+    },
+    {
+      "file": "assets/guests/12-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 158600,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: laughing with mischievous delight, delighted golden eyes, wand raised in triumph, elegant flowing purple cloak. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/12/idle.webp"
+    },
+    {
+      "file": "assets/guests/13-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 94932,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: graceful soft frown, golden curls, teary eyes down, holding hands in front of satin waist, sad head tilt. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/13/idle.webp"
+    },
+    {
+      "file": "assets/guests/13-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 102534,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: gentle golden smile with eyes closed, gracious little curtsey lifting edges of golden skirt. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/13/idle.webp"
+    },
+    {
+      "file": "assets/guests/14-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 139404,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: the king's head bows under the crown, very disappointed pout, one paw on the cheek, remove the stamp and cushion. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/14/idle.webp"
+    },
+    {
+      "file": "assets/guests/14-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 130522,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: royally delighted round laughing face with eyes squeezed shut, paws clapping in front of his chest, remove stamp and cushion. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/14/idle.webp"
+    },
+    {
+      "file": "assets/guests/15-sad.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 77126,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel visibly disappointed, sad, let down, adorably crestfallen, no smile, no melodramatic crying. New pose: suave but disappointed, one lowered paw adjusting bow tie, sorrowful eyes looking aside, lips turned down. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/15/idle.webp"
+    },
+    {
+      "file": "assets/guests/15-joy.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        680,
+        680
+      ],
+      "bytes": 81914,
+      "prompt": "Edit target: Image 1. Make a new full-body expressive reaction portrait of this EXACT same adorable hamster as a visiting customer in our cozy bakery game. They just saw their order and feel ecstatic, thankful and VERY happy. New pose: one eye winks, charming wide grateful smile, hand over his heart and graceful bow, preserve elegant side part. Preserve identity, exact costume, age, head to body proportions, same markings, same fine fluffy fur and beautiful warm soft golden cinematic lighting. Ultra polished tactile 3D picture book render. Two short arms, two tiny feet, four digits per visible paw. One character only, no food in hands, no bakery goods around, no additional props, no other objects on the sides, no symbols, no ground, no lettering, no cast shadow or background glow. Square centered cutout on genuine transparent alpha. Show whole body including headwear, feet and whiskers inside frame with a narrow transparent margin.",
+      "reference": "assets/v50/hamsters/15/idle.webp"
+    },
+    {
+      "file": "assets/shop/tier-1.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 225562,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A humble sunlit countryside starter bakery, honey pine beams, a small blue gingham curtain either side of a simple square cottage window with green meadow outdoors, flour sacks and a few crusty rolls on rustic floating wooden shelves, a little vase of daisies. Simple, modest and lovingly handmade. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-2.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 293000,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A friendly village bake shop on a cobblestone street, mint beadboard and buttercream walls, broad multi-pane bay window overlooking pastel village shop awnings, warm handwoven baskets brimming with baguettes, brass scale, potted geraniums, hanging copper pans and lace. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-3.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 289880,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: An inviting bakery cafe, warm walnut-paneled walls and arched windows in a soft peach city lane, copper espresso machine and stacked porcelain cups on left, tiered patisserie cabinet and cafe tables on right, round globe pendants. Visibly more sophisticated. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-4.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 305886,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A fabulous botanical garden cafe in a bright airy glass conservatory, white wrought iron arched glass rooftop with cascading wisteria, trailing ivy, distant rose garden, sage ceramic planters, cakes under bell jars, a beautiful natural oak counter. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-5.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 301560,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A cozy two-storey patisserie with a distinctive walnut spiral staircase rising at the left to a second storey book-lined balcony and a high double-height window beyond, amber wood rafters, well stocked baskets of brioche at sides. Leave empty centre. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-6.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 328410,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A grand artisanal bread hall with tall cathedral timber trusses, warm ochre patterned tile walls, glowing brick bread oven with copper hood on left, very tall racks of artisan loaves at sides, clerestory light rays, rich butcher block. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-7.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 229208,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A refined Parisian dessert boutique. Signature powder pink scalloped moldings, jewel-like petits fours and pastel macarons on glass displays, brass rose sconces and crystal teardrop lamps, muted raspberry velvet drapes and delicate peonies. Light rosy veined marble countertop. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-8.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 319460,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A distinguished flagship bakery in a restored Art Nouveau building, forest-green lacquer cabinets, brass wheat reliefs, glowing amber stained-glass fanlight and elaborate arched bread shelves either side, gleaming walnut countertop. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-9.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 281702,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A prosperous bakery franchise headquarters with a grand handpainted miniature town model and little matching shops on the side shelves, gallery of framed shopfront paintings with no visible words, vaulted maple ceiling and petrol blue wood, elegant pendant lights. Always a bakery. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-10.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 255572,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A magnificent whimsical master bread factory tasting counter, copper and brass baking ovens on sides, big copper mixer, softly glowing curved pipes high up, visible racks of golden rolls, blue tile details, cream timber ceiling with skylight. Warm clean artisanal mood, no industrial gloom. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-11.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 295866,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A charming premium bakery dispatch hall, honeywood crates of ribbon-wrapped pastry parcels on both sides, iron arched station roof with glass skylights and quaint blue delivery train outside loading arch, bread baskets, antique lanterns, inviting warm afternoon. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-12.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 243838,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A palatial hotel patisserie lobby, carved ivory stone arches, red velvet drapes, grand crystal chandelier, twin sweeping marble stairs in distance, gold glass vitrines of cream cakes, cream-and-gold marble countertop. Serene elegance. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-13.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 312964,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: An overseas bakery showroom on a Mediterranean harbor, white plaster double arches opening toward a turquoise bay with little sailboats, sun-washed azulejo tiles, lemons and olive trees, gilt pastry shelves and lively bread baskets. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-14.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 271190,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A luxurious global bakery headquarters penthouse above a luminous pastel metropolis at sunset, panoramic curved glass window, deep teal marble and bronze columns, collector's brass globe and immaculate pastry displays on the sides, glamorous architectural scale. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    },
+    {
+      "file": "assets/shop/tier-15.webp",
+      "source": [
+        1254,
+        1254
+      ],
+      "webp": [
+        1050,
+        1050
+      ],
+      "bytes": 257104,
+      "prompt": "Image 1 is a layout and lighting reference only. Create one NEW premium cozy mobile game BACKGROUND painting. Entirely redesign the location as follows: A regal miniature hamster bakery palace high above the clouds, soaring warm ivory carved cake-like towers visible through a colossal glowing arch, rich burgundy silk swags, spectacular crystal and gold chandeliers, tiny crown and wheat ornaments, sophisticated jewel pastries and rich cakes, polished warm ivory marble counter with gold trim. Magical culmination, readable and refined. Photorealistic miniature diorama, beautiful cinematic warm natural lighting, handcrafted details, soft textures, pastel storybook realism just like the reference. Square 1:1 composition, straight-on camera. IMPORTANT: the bottom 20 percent of the frame across the entire width is a BLANK, CLEAN FLAT countertop touching the bottom edge, no objects on it. Keep the central 46 percent quiet with airy depth as a character will be composited there later. Put distinctive architecture and exciting details on the left and right, readable at phone size. No lettering, no people, no animals, no characters, no text, no UI or borders, no collage.",
+      "reference": "assets/v50/backgrounds/atelier-2.webp"
+    }
+  ]
+}

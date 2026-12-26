@@ -288,6 +288,12 @@ const festival=(()=>{
  // handoff needs a pause. The saved oven deadline still determines the target.
  const toppingDelay=()=>s.fest.batch.quick||[4,9].includes(s.kitchenRecipe)?0:500
  const toppingDeadline=()=>s.kitchenReadyAt+toppingDelay()+windowMs()
+ // Only full hand-baked customer orders. Free bakes, the first lesson,
+ // express jobs and story choices stay forgiving. A late correct pick still saves it.
+ function atRisk(now=Date.now()){
+  return s.kitchenStage===4&&s.fest.heat!==2&&!!s.fest.batch.front&&!s.fest.batch.quick&&
+   validKitchenOrder(now)&&!trainingBatch()&&!tori.active()&&!activeSignature()
+ }
  function finishPanel(){
   const panel=$('finishChoices'),ready=s.kitchenReadyAt
   panel.hidden=s.kitchenStage!==4||cakeStudio.pending()||donutGlaze.pending()
@@ -296,7 +302,7 @@ const festival=(()=>{
   result.hidden=panel.hidden||!toppingDelay()
   if(!result.hidden)set('ovenResult',s.fest.heat===2
    ?tr('불 조절 성공 · 빵 +1개','Perfect heat · +1 pastry','Точный нагрев · +1 к выпечке')
-   :tr('빵이 다 구워졌어요!','Fresh from the oven!','Выпечка готова!'))
+   :atRisk()?tr('불 조절을 놓쳤어요','Heat missed','Нагрев упущен'):tr('빵이 다 구워졌어요!','Fresh from the oven!','Выпечка готова!'))
   const key=lang+':'+ready+':'+s.kitchenRecipe
   if(!panel.hidden&&panel.dataset.key===key&&panel.childElementCount)return
   panel.dataset.key=key
@@ -396,9 +402,18 @@ const festival=(()=>{
   }
   const box=$('freshTiming')
   box.hidden=stage!==4||!!s.fest.batch.quick||cakeStudio.pending()||donutGlaze.pending()
-  if(!box.hidden&&tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
+  const risk=!box.hidden&&atRisk(now)
+  box.classList.toggle('atRisk',risk)
   if(box.hidden)return
+  if(tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
   const pick=target()
+  if(risk){
+   const topping=bakebook.finishName(s.kitchenRecipe,pick)
+   const loss=Math.min(2,s.memories.counter.rep)
+   set('freshTiming',tr(topping+' 토핑으로 살려요','Save it with '+topping,'Спасите выпечку · '+topping)+'\n'+
+    tr('다른 선택은 실패 · 0 G','Other choices fail · 0 G','Иначе провал · 0 G')+(loss?tr(' · 평판 −',' · Rep −',' · реп. −')+loss:''))
+   return
+  }
   const left=Math.max(0,toppingDeadline()-now)
   set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+bakebook.finishName(s.kitchenRecipe,pick)+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
  }
@@ -427,5 +442,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {holdLesson,ovenRatio,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
+ return {holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
 })()
