@@ -269,8 +269,8 @@ const keepsake=(()=>{
   const m=s.memories.studio,b=s.memories.crew[s.skin]
   if(b?.i>=0){
    const best=Object.values(s.memories.book).filter(r=>r.baker===s.skin).sort((a,b)=>b.times-a.times)[0]
-   if(best&&best.times>=3)return name(RECIPES[best.i])+tr(' 벌써 ',' ×',' ×')+best.times+tr('번이야!',' together!',' вместе!')
-   return name(RECIPES[b.i])+tr(' 또 만들자!',' again?',' ещё раз?')
+   if(best&&best.times>=3)return bakebook.title(best)+tr(' 벌써 ',' ×',' ×')+best.times+tr('번이야!',' together!',' вместе!')
+   return bakebook.title(b)+tr(' 또 만들자!',' again?',' ещё раз?')
   }
   return growth.message(s.skin)
  }

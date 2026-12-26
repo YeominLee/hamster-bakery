@@ -62,7 +62,7 @@ const bakebook=(()=>{
   const n=count(r.bits)
   return r.quick?quickNote():[rank(n)+' · '+skills(n),...misses(r).map(([skill,tip])=>skill+' · '+tip)].join('\n')
  }
- function result(r,batch){
+ function result(r,batch,miss){
   const section=node('div','qualityReport')
   if(r.quick){section.append(node('strong','',quickNote()));return section}
   const n=count(r.bits),mark=node('div','skillResult'+(n===4?' mastered':''))
@@ -72,7 +72,16 @@ const bakebook=(()=>{
   section.append(mark)
   if(n<4){
    const hints=skillHints(misses(r))
-   const heading=tr('놓친 기술 · 다음엔 이렇게','Missed skills · try this next time','Что улучшить в следующий раз')
+   let heading=tr('놓친 기술 · 다음엔 이렇게','Missed skills · try this next time','Что улучшить в следующий раз')
+   if(miss){
+    const wanted=finishName(r.i,miss.target)
+    const reason=miss.late?tr('토핑 시간 초과','Topping too late','Время вышло'):
+     tr('정답은 '+wanted,'Wanted '+wanted,'Нужен декор «'+wanted+'»')
+    heading=reason+' · '+tr('놓친 보너스 ','Missed bonus ','Упущено ')+fmt(miss.total)+'\u00a0G'
+    const parts=node('div','missedParts')
+    for(const [label,value] of miss.parts)parts.append(node('span','',label+' '+fmt(value)+'\u00a0G'))
+    hints.prepend(parts)
+   }
    if(batch&&matchMedia('(max-height:740px)').matches){
     const more=node('details','skillHelp')
     more.append(node('summary','',heading),hints)
@@ -257,16 +266,32 @@ const bakebook=(()=>{
  }
  // Only the amount actually credited belongs here. Do not re-quote after
  // a level, combo, daily gift or weekly reward has changed the player's state.
- function breakdown(payout){
-  const split=node('div','receiptSplit')
-  const labels={
-   base:tr('기본','Base','Заказ'),hand:tr('수제 수당','Handmade','Вручную'),
+ function payLabels(tasting){
+  return {
+   base:tr('기본','Base','Заказ'),hand:tasting?tr('시식 수제 수당','Tasting pay','За дегустацию'):tr('수제 수당','Handmade','Вручную'),
    starter:tr('새내기 수당','New baker bonus','Бонус новичка'),
    topping:tr('토핑','Topping','Декор'),premium:tr('성장·특기','Mastery & skills','Мастерство'),
    skill:tr('완벽 제빵','Perfect bake','Идеал'),fever:tr('피버','Fever','Жар'),
    cake:tr('레어 케이크','Rare cake','Редкий торт'),combo:tr('연속 납품','Streak','Серия'),
    speed:tr('빠른 납품','Speed','Скорость'),tip:tr('VIP 팁','VIP tip','Чаевые VIP')
   }
+ }
+ function missedBonus(miss,payout){
+  if(!miss)return
+  // Only show the difference that would actually fit at the gold limit.
+  const parts=[]
+  let left=miss.room-payout.earned,total=0
+  for(const [key,label] of Object.entries(payLabels(false))){
+   const amount=Math.min(left,(miss.ideal[key]||0)-(payout[key]||0))
+   if(amount<=0)continue
+   parts.push([label,amount])
+   total+=amount;left-=amount
+  }
+  return total?{...miss,parts,total}:null
+ }
+ function breakdown(payout,tasting){
+  const split=node('div','receiptSplit')
+  const labels=payLabels(tasting)
   let left=payout.earned,capped=false
   for(const [key,label] of Object.entries(labels)){
    const value=payout[key]||0
@@ -300,7 +325,7 @@ const bakebook=(()=>{
   window.addEventListener('pointerdown',cancel,true)
   setTimeout(cancel,700)
   if(modal.dataset.effect!=='fever'){
-   if(count(r.bits)===4)set('celebrateTitle',tr('네 기술 모두 성공!','All four mastered!','Все четыре готовы!'))
+   if(count(r.bits)===4)set('celebrateTitle',tr('네 기술 모두 성공!','All four mastered!','Все 4 навыка освоены!'))
    else if(r.grade===2)set('celebrateTitle',tr('불 조절과 토핑 성공!','Heat & topping mastered!','Нагрев и декор удались!'))
   }
   $('celebrateIcon').append(print(r))
@@ -315,13 +340,22 @@ const bakebook=(()=>{
   summary.append(node('b','',bakerPath.dish(o)+' × '+o.qty),node('strong','','+'+fmt(earned)+' G'))
   body.append(summary)
   const batch=s.fest.batch
-  body.append(result(r,batch))
-  if(counter.note(o,true))body.append(node('strong','revivalResult',counter.note(o,true)))
-  body.append(breakdown(payout))
+  const report=result(r,batch,missedBonus(o.missedStarter,payout))
+  body.append(report)
+  // On short screens share the quality report's expandable section with the ledger.
+  const compact=matchMedia('(max-height:740px)').matches
+  const breakdownHost=compact?report:body
+  if(counter.note(o,true))breakdownHost.append(node('strong','revivalResult',counter.note(o,true)))
+  const ledger=breakdown(payout,o.tasting)
+  breakdownHost.append(ledger)
   // Explain the actual multipliers separately from the per-gold ledger.
   if(payout.fever||payout.cake){
    const factors=[payout.fever&&tr('피버 ×3','Fever ×3','Жар ×3'),payout.cake&&tr('케이크 ×3','Cake ×3','Торт ×3')].filter(Boolean)
-   body.append(node('small','craftFactors',tr('수제 수당','Handmade pay','Ручная работа')+' · '+factors.join(' · ')))
+   const base=payout.hand+payout.topping+payout.premium+payout.skill
+   const final=base+payout.fever+payout.cake
+   const exact=base*(payout.fever?3:1)*(payout.cake?3:1)===final&&!ledger.querySelector('.capNote')
+   const math=exact?fmt(base)+' G · '+factors.join(' · ')+' = '+fmt(final)+' G':factors.join(' · ')
+   breakdownHost.append(node('small','craftFactors',math))
   }
   const note=node('details','receiptDetails')
   note.append(node('summary','',tr('제빵 기록과 보상 보기','Bake details & rewards','Выпечка и награды')))
@@ -342,15 +376,25 @@ const bakebook=(()=>{
   }
   note.append(node('div','',[...details,$('feverLabel').textContent].filter(Boolean).join('\n')))
   if(home.guest&&s.orders===1)note.append(pocket.button())
-  body.append(note);tori.reward(body);line.after(body)
+  breakdownHost.append(note);tori.reward(body);line.after(body)
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
   next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
   $('keepBakery').before(next)
   set('celebrateClose',tr('완성한 빵 보기','See my bake','Моя выпечка'))
   cozyNav.receipt()
   const card=modal.querySelector('.celebrate-card')
+  // On short screens separate the missing gold from the longer technique tips.
+  const help=body.querySelector('.skillHelp')
+  if(help&&compact){
+   const summary=note.querySelector('summary')
+   const parts=help.querySelector('.missedParts')
+   summary.textContent=tr('제빵 팁과 보상 보기','Baking tips & rewards','Советы и награды')
+   summary.after(help.querySelector('.skillHints'))
+   if(parts)help.append(parts)
+   else help.remove()
+  }
   card.scrollTop=0
   next.focus({preventScroll:true})
  }
- return {chipArt,chipThumb,chocolateChip,print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src,qualityGuide,qualityText,result}
+ return {title,chipArt,chipThumb,chocolateChip,print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src,qualityGuide,qualityText,result}
 })()

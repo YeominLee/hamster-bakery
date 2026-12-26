@@ -158,7 +158,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=95">
+    <link rel="stylesheet" href="./counter.css?v=96">
     <style>
       .blink,.smile{display:none}
       .blinking .blink,.nuzzle .smile{display:block}
@@ -307,7 +307,10 @@ const storefront=(()=>{
        #bakery .guided{animation:shopGuide 2.6s ease-in-out infinite}
        @keyframes shopGuide{50%{outline-color:#dd213c50}}
       }
-      #bakery .character[part~=tourMark]{border-radius:32%}
+      /* Keep the tour target between the four counter shortcuts. */
+      #bakery .scene .character[part~=tourMark]{inset-inline:28%;width:44%;border-radius:42%}
+      #bakery .scene .character[part~=tourMark] .hero{width:220%;max-width:none}
+      #bakery .scene .character[part~=tourMark] .speech{width:max-content;max-width:152%}
       @container (max-height:300px){
        #bakery .spot-calendar,#bakery .spot-trophy{top:9%}
        #bakery .spot span{font-size:10.5px;bottom:-3px;padding:1px 4px}

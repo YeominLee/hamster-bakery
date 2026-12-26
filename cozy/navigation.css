@@ -22,6 +22,7 @@ body:has(#menuDrawer[open]){overflow:hidden}
 #menuDrawer :is(button,select,summary){touch-action:manipulation;cursor:pointer;min-height:44px;font-weight:700;margin:0;line-height:1.2;overflow-wrap:anywhere}
 #menuDrawer :is(button,select){min-width:0;border:1px solid #efccba;background:#fffaf2;color:#66372b;border-radius:14px;font-size:14px;box-shadow:0 2px 0 #b8755715;padding:6px}
 #menuDrawer button:active{background:#ffdbdf;scale:.98}
+#menuDrawer .drawerSettings{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#884737}
 #menuDrawer .dismissMenu{width:44px;height:44px;border-radius:50%;font-size:25px;padding:0;color:#923d50}
 .menuList,.menuExtras{display:grid;gap:9px;padding:14px}
 .menuGroup{background:#fffefa;border-radius:18px;overflow:hidden;border:1px solid #efd0be;box-shadow:0 3px 5px #803e2e09}
@@ -48,7 +49,7 @@ body:has(#menuDrawer[open]){overflow:hidden}
 .menuExtras{padding-top:0}
 #menuDrawer .menuExtras :is(button,select){width:100%;font-size:13px;background-color:#fffdf8;text-align:center}
 #menuDrawer .menuExtras .menuAccount{background-color:#476e54;color:white;border-color:#476e54}
-#menuDrawer #menuLanguage{font-size:16px;text-align-last:center}
+#menuDrawer #menuLanguage{max-width:none;font-size:16px;text-align-last:center}
 @media(max-width:350px),(max-height:660px){
  .menuList,.menuExtras{padding:8px;gap:6px}
  .menuGroup summary img{width:32px;height:32px}
@@ -159,3 +160,66 @@ dialog.shopSheet{padding:0;border:1px solid #dda771;border-radius:26px;
 body.shopFront:has(#lesson:not([hidden])) #storefront{--tour-height:100px}
 body.shopFront #lesson{bottom:calc(var(--safe-b) + 6px)}
 body.servingGuest #lesson{visibility:hidden}
+
+/* Keep the same four destinations as the bottom bar above the open page list.
+   Native summaries still toggle with the keyboard. Older engines keep the accordion. */
+#menuDrawer{scroll-padding-block:calc(94px + var(--safe-t)) calc(8px + var(--safe-b))}
+#menuDrawer:not(:has(.tourHeader)) .menuHead{position:sticky;top:0;z-index:3}
+#menuDrawer .menuHelp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 14px 10px}
+#menuDrawer .menuHelp .tourChoices{display:contents}
+#menuDrawer .menuHelp :is(.tourChoices button,.rankLink,.menuDiary){margin:0;width:100%;padding:5px;font-size:14px;line-height:1.2}
+#menuDrawer .menuHelp .menuDiary{display:grid;justify-content:center;gap:1px;background:#fffaf2;text-align:center}
+#menuDrawer .menuHelp .menuDiary small{font-size:12px}
+#menuDrawer .menuExtras{border-top:1px dashed #dfbda9;padding-top:10px}
+#menuDrawer .menuHelp:has(.tourLink:not([hidden]) + .tourExtra[hidden]) .tourLink{grid-column:1/-1}
+#menuDrawer .menuHelp:has(.rankLink[hidden]) .menuDiary{grid-column:1/-1;display:flex;gap:8px}
+@supports selector(details::details-content){
+ #menuDrawer .menuList{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px}
+ #menuDrawer .menuGroup{display:contents}
+ #menuDrawer .menuGroup::details-content{grid-row:2;grid-column:1/-1}
+ #menuDrawer .menuGroup:not([open])::details-content{display:none}
+ #menuDrawer .menuGroup summary{
+  grid-row:1;flex-direction:column;justify-content:center;min-width:0;gap:2px;
+  padding:5px 1px;font-size:14px;letter-spacing:-.02em;background:#fffaf4;
+  border:1px solid #edd6c4;border-radius:15px;color:#753f36
+ }
+ #menuDrawer .menuGroup[open] summary{background:#ffdfdd;border-color:#e5a598;color:#922a48}
+ #menuDrawer summary .rewardDot{top:1px;right:1px;translate:none}
+ #menuDrawer .menuGroup summary:after{display:none}
+ #menuDrawer .menuGrid{padding:0}
+ #menuDrawer .menuItem:not([aria-current]){background:#fffdf9;border-color:#efd1bd}
+}
+@media(max-width:420px),(max-height:740px){
+ #menuDrawer{width:min(96vw,402px);scroll-padding-top:calc(56px + var(--safe-t))}
+ #menuDrawer .menuHead{padding:max(5px,var(--safe-t)) 10px 5px;gap:6px}
+ #menuDrawer .menuHead img{width:43px;height:44px}
+ #menuDrawer h2{font-size:19px}
+ #menuDrawer :is(.menuList,.menuExtras,.menuHelp){padding-inline:9px}
+ #menuDrawer .menuList{padding-block:8px}
+ #menuDrawer :is(.menuGrid,.menuHelp,.menuExtras){gap:5px}
+ #menuDrawer .menuGroup summary{font-size:13px}
+ #menuDrawer .menuGroup summary img{width:32px;height:31px}
+ #menuDrawer .menuHelp :is(.tourChoices button,.rankLink,.menuDiary),
+ #menuDrawer .menuGrid .menuItem{font-size:13px;padding:4px}
+ #menuDrawer .menuGrid .menuItem:has(.rewardDot){padding-inline:13px}
+ #menuDrawer .menuHelp{padding-bottom:8px}
+ #menuDrawer .menuExtras{padding-block:8px 0}
+}
+
+@media(max-height:600px){
+ body #menuDrawer{padding-bottom:calc(4px + var(--safe-b))}
+ #menuDrawer .menuHead{padding-block:max(3px,var(--safe-t)) 3px}
+ #menuDrawer :is(.menuGrid,.menuHelp,.menuExtras){gap:4px}
+ #menuDrawer .menuList{padding-block:5px;row-gap:5px}
+ #menuDrawer .menuHelp{padding-bottom:5px}
+ #menuDrawer .menuExtras{padding-top:5px}
+ #menuDrawer .menuHelp .menuDiary small{display:none}
+ #menuDrawer .menuGroup summary{padding-block:3px}
+}
+@media (max-height:360px) and (min-width:410px){
+ #menuDrawer .menuGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#menuDrawer .menuKeys{display:none}
+#menuDrawer:not(:has(.tourHeader)):has(:is(summary,.menuItem,.dismissMenu,.drawerSettings):focus-visible) .menuKeys{
+ display:block;font-size:12px;letter-spacing:0;line-height:1.15;font-weight:600;color:#834538
+}

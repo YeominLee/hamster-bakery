@@ -20,6 +20,7 @@ async function firstDay(p){
  await p.tap('.receiptNext')
  await p.tap('.startGuestBake')
  await p.waitForSelector('#quickBake')
+ assert.match(await p.innerText('#quickTerms'),/새내기 수당 80 G.*없어요/)
  assert(await p.evaluate(()=>s.kitchenRecipe===7&&s.memories.book[7].times===1&&s.memories.tori.rows[0].date===day()))
  await p.tap('#ingredientButtons button')
  assert(!await p.isVisible('#quickBake'))

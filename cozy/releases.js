@@ -1,7 +1,7 @@
 const bakeryReleases=[
  {
   "version":"6.2.0",
-  "build":59,
+  "build":60,
   "title":["마음을 굽는 빵집","Baked with heart","Выпечка с душой"],
   "summary":["손님과 나눈 말이 포장과 작별 인사, 다음 만남으로 이어져요.","From the first chat to the next visit, your guests remember your words.","Гости помнят ваши слова и при получении заказа, и при следующей встрече."],
   "highlights":[["손님과 나눈 이야기를 앨범에서 다시 읽어요.","Revisit conversations in your album.","Перечитайте беседы в альбоме."],
@@ -12,7 +12,9 @@ const bakeryReleases=[
    ["익숙한 빵은 간편하게 만들 수 있어요. 숙련도 3부터는 성형도 건너뛸 수 있어요.","Quick bake familiar recipes. At mastery 3 you can skip shaping, too.","Знакомую выпечку можно готовить быстрее. С мастерства 3 можно пропустить и формовку."],
    ["영업일과 실제 날짜를 구분했어요. 토리의 편지에는 고른 토핑 이름이 남아요.","Shop days and calendar dates are labeled separately. Tori remembers the exact topping.","Игровой день и календарная дата различаются. Тори помнит выбранную начинку."],
    ["받을 출석 선물과 미션 보상에 빨간 점이 떠요. 메뉴 탐방은 핵심 다섯 곳부터 시작해요.","Red dots mark check-in gifts and mission rewards. Start the tour with five essentials.","Красные точки отмечают доступные подарки и награды. Экскурсия начинается с пяти основных мест."],
-   ["빵집과 다락방이 모두 1단계라면 2~7번째 납품 중 일반 수제 주문에 제때 토핑을 올려 최대 15 G를 더 받아요.","At shop and attic level 1, earn up to 15 G extra on deliveries 2–7 for topping ordinary handmade orders on time.","Пока пекарня и комната первого уровня, вовремя украсьте обычный ручной заказ со 2-го по 7-й и получите до 15 G."],
+   ["작은 화면에서 네 가지 메뉴를 한눈에 보고, 위쪽 톱니바퀴로 설정을 열 수 있어요.","See all four sections together on small screens. Tap the gear at the top for settings.","На маленьких экранах видны все четыре раздела. Настройки открываются шестерёнкой вверху."],
+   ["빵집과 방이 모두 1단계일 때 2~7번째 납품에 새내기 수당이 있어요. 일반 주문을 직접 구워 제때 맞는 토핑을 올리면 순서대로 80, 60, 40, 20, 15, 15 G를 더 받아요. 간편 제작과 재고 납품은 제외돼요.","While your shop and room are level 1, deliveries 2–7 can earn 80, 60, 40, 20, 15 and 15 G respectively. Bake a regular order by hand and add the right topping on time. Quick bakes and stock deliveries do not qualify.","Пока пекарня и комната на первом уровне, за выдачи со 2-й по 7-ю можно получить 80, 60, 40, 20, 15 и 15 G соответственно. Выполните обычный заказ вручную и вовремя добавьте нужный декор. Быстрая выпечка и выдача из запасов не учитываются."],
+   ["처음 만나는 시식 케이크의 기본 수제 수당은 36 G예요. 케이크와 피버 보너스는 각각 3배로 유지돼요. 이미 만들기 시작한 케이크와 이후 VIP 케이크는 기존 수당을 받아요.","Handmade pay for the opening tasting cake starts at 36 G. The cake and fever multipliers remain ×3 each. Cakes already in progress and later VIP cakes keep their original rates.","Базовая доплата за первый дегустационный торт — 36 G. Бонусы за торт и жар по-прежнему дают по ×3. Для уже начатых тортов и следующих VIP-заказов ставки прежние."],
    ["방을 넓히면 장미 응접실과 바다 테라스가 열려요. 빵집이 위기에 빠지면 먼저 단골을 찾고, 없으면 이웃이 도와줘요.","Unlock the rose parlor and sea terrace. In a crisis, regulars come first and neighbors can help too.","Вас ждут розовая гостиная и терраса у моря. В кризис сначала приходят завсегдатаи, а если их нет, помогут соседи."]]
  },
  {

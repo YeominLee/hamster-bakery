@@ -194,13 +194,26 @@ const bakeCoach=(()=>{
    if(count)status.replaceChildren(document.createTextNode(label+' '),count)
   }
  }
+ let earlyOven
+ function waitForHeat(now){
+  const cue=festival.cue(now)
+  if(cue?.st!==3||cue.ready||cue.done)return
+  earlyOven=s.job
+  paint(cue)
+ }
  function paint(c){
   if(!prompt)return
+  if(c?.st===3&&s.fest.heat===1){
+   prompt.dataset.mode='miss'
+   set('breadSignal',tr('불 조절을 놓쳤어요 · 토핑으로 살려요','Missed heat · save it with topping','Нагрев упущен · поможет декор'))
+   prompt.hidden=false
+   return
+  }
   if(c&&c.st!==1&&active()){
    // Let the player wait without a blinking invitation to press early.
    focus(c.ready?$('workArt'):c.st===2&&c.done?$('specialBakeButton'):null)
   }
-  const mode=c&&!c.done?(c.ready?'now':active()?'wait':''):''
+  const mode=c&&!c.done?(c.ready?'now':active()||c.st===3&&earlyOven===s.job?'wait':''):''
   if(!mode){prompt.hidden=true;return}
   if(prompt.dataset.mode!==mode)prompt.dataset.mode=mode
   const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):c.st===1?tr('밀어도 돼요 · 초록은 보너스','Swipe anytime · green is a bonus','Водите сразу · зелёный даёт бонус'):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
@@ -228,7 +241,10 @@ const bakeCoach=(()=>{
   press=null
   if(a.batch!==s.fest.batch||a.st!==s.kitchenStage||a.hits!==s.kitchenHits||
    Math.hypot(e.clientX-a.x,e.clientY-a.y)>14||Date.now()-a.time>550)return
-  if(!a.ready)return
+  if(!a.ready){
+   if(a.st===3)waitForHeat(Date.now())
+   return
+  }
   act(()=>{
    if(a.batch!==s.fest.batch||a.st!==s.kitchenStage||!festival.cue(a.time)?.ready)return
    if(a.st===3)festival.controlHeat(a.time)
@@ -263,5 +279,5 @@ const bakeCoach=(()=>{
    if(e.target.closest('#workArt,#timingZone,#workProgress,#ingredientButtons,#finishChoices,button'))e.preventDefault()
   },{passive:false})
  }
- return {active,step,paint,connect}
+ return {active,step,paint,waitForHeat,connect}
 })()

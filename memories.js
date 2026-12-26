@@ -106,8 +106,7 @@ const memories=(()=>{
   ['크루아상 끝이 제일 바삭하잖아. 한쪽은 너 주려고 남겨 뒀어.','The tips of a croissant are the crispiest. I saved one for you.','Кончики круассана такие хрустящие. Один я оставил тебе.'],
   ['네가 쓰다듬어 주면 오븐 소리도 멀어져. 오늘은 우리 조금 천천히 가자.','When you pet me, even the oven goes quiet. Let’s take our time today.','Когда ты меня гладишь, даже печка затихает. Давай сегодня не спешить.']
  ]
- const bread=r=>tastingMenu.label(r.card)||(r.flavor>=0?inameSafe(r.flavor)+' ':'')+name(RECIPES[r.i])
- const inameSafe=i=>name(INGREDIENTS[i])
+ const bread=r=>bakebook.title(r)
  function line(fallback,now=new Date()){
   if(s.skin!==0){
    const last=s.memories.crew[s.skin]

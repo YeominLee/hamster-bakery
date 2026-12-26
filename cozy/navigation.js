@@ -95,14 +95,40 @@ const cozyNav=(()=>{
   drawer.scrollTop=0
   drawer.querySelector('.dismissMenu').focus({preventScroll:true})
   menuTour.prepare(drawer,groups)
+  // Native dialog focus & details layout can each reset scroll in WebKit.
+  // Scroll only this drawer and leave a guided tour in control of its target.
+  if(!menuTour.running())requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!drawer.open||menuTour.running()||document.activeElement!==drawer.querySelector('.dismissMenu'))return
+   const route=drawer.querySelector('[aria-current="page"]')
+   if(!route?.getClientRects().length)return
+   const inset=parseFloat(getComputedStyle(drawer).paddingBottom)||0
+   const overflow=route.getBoundingClientRect().bottom+inset-drawer.getBoundingClientRect().bottom
+   if(overflow>0)drawer.scrollTop+=Math.ceil(overflow)
+  }))
  }
  function build(groups){
   const head=node('div','menuHead')
   const heading=node('h2','',label())
   heading.id='drawerTitle'
+  heading.setAttribute('aria-label',label())
+  heading.append(node('small','menuKeys','← → · Home / End'))
   const x=button('dismissMenu','×',()=>drawer.close())
   x.ariaLabel=tr('닫기','Close','Закрыть')
-  head.append(artImage(regalia.src(s.skin)),heading,x)
+  function openSettings(){
+   home.navigate('daily',3)
+   if(menuTour.running())return
+   const sound=$('sfx')
+   sound.focus({preventScroll:true})
+   requestAnimationFrame(()=>{
+    if(document.activeElement!==sound)return
+    const overflow=sound.getBoundingClientRect().bottom+6-$('bottomBar').getBoundingClientRect().top
+    if(overflow>0)window.scrollBy({top:Math.ceil(overflow),behavior:'instant'})
+   })
+  }
+  const settings=button('drawerSettings','',()=>{drawer.close();openSettings()})
+  settings.title=settings.ariaLabel=tr('설정','Settings','Настройки')
+  settings.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M19.8 10.1 22.4 10.4 22.4 13.6 19.8 13.9 18.9 16.1 20.5 18.2 18.2 20.5 16.1 18.9 13.9 19.8 13.6 22.4 10.4 22.4 10.1 19.8 7.9 18.9 5.8 20.5 3.5 18.2 5.1 16.1 4.2 13.9 1.6 13.6 1.6 10.4 4.2 10.1 5.1 7.9 3.5 5.8 5.8 3.5 7.9 5.1 10.1 4.2 10.4 1.6 13.6 1.6 13.9 4.2 16.1 5.1 18.2 3.5 20.5 5.8 18.9 7.9Z"/><circle cx="12" cy="12" r="3.5"/></svg>'
+  head.append(artImage(regalia.src(s.skin)),heading,settings,x)
   const diary=button('menuDiary',bakeryArrival.diaryLabel(),()=>{
    drawer.close()
    bakeryArrival.openDiary()
@@ -112,9 +138,14 @@ const cozyNav=(()=>{
   const act=fn=>()=>{drawer.close();fn()}
   const group=(name,icon)=>{
    const item=node('details','menuGroup')
+   item.name='bakeryRoutes'
    const tag=node('summary','')
    tag.append(artImage(window.v50Files['icons/'+icon]),node('strong','',name))
    const grid=node('div','menuGrid')
+   // The compact row behaves like tabs. Keep the active panel on a repeat tap.
+   if(CSS.supports('selector(details::details-content)'))tag.addEventListener('click',e=>{
+    if(item.open)e.preventDefault()
+   })
    item.append(tag,grid)
    item.addEventListener('toggle',()=>{
     if(!item.open||!item.isConnected)return
@@ -127,9 +158,7 @@ const cozyNav=(()=>{
    const grid=group(label,icon)
    for(const row of items){
     const route=row.id+':'+row.n
-    const b=button('menuItem',row.label,act(()=>{
-     home.navigate(row.id,row.n)
-    }))
+    const b=button('menuItem',row.label,act(route==='daily:3'?openSettings:()=>home.navigate(row.id,row.n)))
     b.dataset.route=route
     grid.append(b)
    }
@@ -147,7 +176,9 @@ const cozyNav=(()=>{
   footer.append(button('menuAccount',account.textContent,act(()=>account.click())),
    button('menuGuide',$('tutorialOpen').textContent,act(()=>{menuTour.pause();$('tutorialOpen').click()})),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
-  drawer.replaceChildren(head,menuTour.link(),rankTour.link(),diary,body,footer)
+  const help=node('div','menuHelp')
+  help.append(menuTour.link(),rankTour.link(),diary)
+  drawer.replaceChildren(head,body,help,footer)
   drawerRewards()
  }
  function init(){
@@ -155,6 +186,21 @@ const cozyNav=(()=>{
   drawer.id='menuDrawer'
   drawer.addEventListener('close',()=>{if(!drawer.open)menuTour.dismiss()})
   drawer.setAttribute('aria-labelledby','drawerTitle')
+  drawer.setAttribute('aria-keyshortcuts','Home End ArrowLeft ArrowRight')
+  drawer.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||menuTour.running())return
+   if(!e.target.matches('summary,.menuItem,.dismissMenu,.drawerSettings'))return
+   const tabs=[...drawer.querySelectorAll('.menuGroup summary')]
+   const active=tabs.findIndex(t=>t.parentElement.open)
+   const index=tabs.indexOf(e.target)
+   const i=index<0?Math.max(0,active):index
+   const jump={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}
+   if(!Object.hasOwn(jump,e.key))return
+   e.preventDefault()
+   const target=tabs[jump[e.key]]
+   for(const tab of tabs)tab.parentElement.open=tab===target
+   target.focus()
+  })
   drawer.addEventListener('click',e=>{
    if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()
   })

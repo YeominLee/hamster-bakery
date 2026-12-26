@@ -16,6 +16,10 @@ const festival=(()=>{
   if(!owns(b,b.fest.title))b.fest.title=-1
   const q=v.batch||{},d=b.fest.batch=batch()
   d.baker=q.baker
+  // In-progress introductory cakes baked before build 60 keep the quoted rate.
+  // Never carry that exception into a retry, another ticket or a new batch.
+  if(b.kitchenRecipe===9&&b.activeOrder>=0&&b.tasting.batch===2&&b.kitchenStage<5)
+   d.tastingRate=q.tastingRate===true
   d.quick=b.kitchenRecipe!==9&&q.quick===true&&[2,3].includes(b.kitchenStage)&&b.activeOrder>=0&&b.calm[b.activeOrder]&&b.tasting.batch<7&&b.tasting.regulars[b.activeOrder]<0&&!!b.memories.book[b.kitchenRecipe]
   if(b.kitchenRecipe>=0){
    d.secret=q.secret===true&&b.activeOrder===-1&&!b.signatureTarget&&b.path.mastery[b.kitchenRecipe]>0
@@ -149,7 +153,9 @@ const festival=(()=>{
   }
  }
  const target=()=>((s.kitchenRecipe+Math.floor(s.kitchenReadyAt/1000))%3)
- const windowMs=()=>s.kitchenRecipe===9?5000:Math.max(1200,2200-s.kitchenRecipe*100)+growth.workPower(2)*150
+ const beginnerSeconds=4
+ const windowMs=(grant=bakerPath.activeStarter())=>s.kitchenRecipe===9?5000:
+  (grant?beginnerSeconds*1000:Math.max(1200,2200-s.kitchenRecipe*100))+growth.workPower(2)*150
  // The regular knead/oven controls always advance. A well-timed action adds
  // stock at the single finishWork settlement, never from an animation.
  function rhythm(now){
@@ -309,7 +315,7 @@ const festival=(()=>{
  // Cake and doughnut have their own decorating steps. Only a direct oven
  // handoff needs a pause. The saved oven deadline still determines the target.
  const toppingDelay=()=>s.fest.batch.quick||[4,9].includes(s.kitchenRecipe)?0:500
- const toppingDeadline=()=>s.kitchenReadyAt+toppingDelay()+windowMs()
+ const toppingDeadline=grant=>s.kitchenReadyAt+toppingDelay()+windowMs(grant)
  // Only full hand-baked customer orders. Free bakes, the first lesson,
  // express jobs and story choices stay forgiving. A late correct pick still saves it.
  function atRisk(now=Date.now()){
@@ -431,16 +437,25 @@ const festival=(()=>{
   box.classList.toggle('atRisk',risk)
   if(box.hidden)return
   if(tori.active()){set('freshTiming',tr('정답은 없어요 · 토핑에 따라 편지가 달라져요','Any topping · your choice changes the letter','Любой декор изменит письмо'));return}
-  const pick=target()
+  const pick=target(),grant=bakerPath.activeStarter()
+  const left=Math.max(0,toppingDeadline(grant)-now)
+  const time=(Math.min(left,windowMs(grant))/1000).toFixed(1)+tr('초','s',' с')
+  const bonus=grant&&left?' · +'+grant+' G · '+time:''
   if(risk){
    const topping=bakebook.finishName(s.kitchenRecipe,pick)
    const loss=shopRep.loss()
-   set('freshTiming',tr(topping+' 토핑으로 살려요','Save it with '+topping,'Спасите выпечку · '+topping)+'\n'+
+   const rescue=grant&&!left
+    ?tr('보너스 종료 · '+topping+'로 살려요','Bonus expired · '+topping+' still saves it','Бонус истёк · спасёт декор «'+topping+'»')
+    :tr(topping+' 토핑으로 살려요','Save it with '+topping,'Спасите выпечку · '+topping)+bonus
+   set('freshTiming',rescue+'\n'+
     tr('다른 선택은 실패 · 0 G','Other choices fail · 0 G','Иначе провал · 0 G')+(loss?tr(' · 평판 −',' · Rep −',' · реп. −')+loss:''))
    return
   }
-  const left=Math.max(0,toppingDeadline()-now)
-  set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+bakebook.finishName(s.kitchenRecipe,pick)+' · '+(stage===3?tr('완성 후 ','After baking ','После выпечки '):'')+(left?(Math.min(left,windowMs())/1000).toFixed(1)+'s':t('freshMiss')))
+  const wanted=bakebook.finishName(s.kitchenRecipe,pick)
+  if(grant){
+   const expired=tr('시간 초과 · 새내기 수당 없음','Too late for the new baker bonus','Время вышло · без бонуса новичка')
+   set('freshTiming',left?wanted+bonus:expired+' · '+wanted)
+  }else set('freshTiming',tr('토핑 선택 · ','Topping · ','Добавка · ')+wanted+' · '+(left?time:t('freshMiss')))
  }
  const effects={
   timeout:[4,'·','#97776b'],
@@ -467,5 +482,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,feverRule,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
+ return {holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,feverRule,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,beginnerSeconds,toppingDeadline,tr}
 })()

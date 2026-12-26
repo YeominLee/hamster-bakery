@@ -80,7 +80,7 @@ const menuTour=(()=>{
   const box=panel(),copy=node('div','tourText')
   box.hidden=false
   document.body.classList.add('touring')
-  copy.append(node('strong','',row.title+' · '+name(course)+' '+progress(lists.basic)),node('span','',tr('빨간 테두리를 눌러 보세요.','Tap the red outline.','Коснитесь красной рамки.')))
+  copy.append(node('strong','',row.title+' · '+name(course)+' '+progress(lists.basic)),node('span','',aiming==='manage'?tr('가운데 햄찌를 눌러 보세요.','Tap your baker in the middle.','Коснитесь хомячка в центре.'):tr('빨간 테두리를 눌러 보세요.','Tap the red outline.','Коснитесь красной рамки.')))
   box.replaceChildren(copy,button('tourPause',skip(),pause))
  }
  function touched(key){

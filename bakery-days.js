@@ -125,7 +125,7 @@ const counterHall=(()=>{
  function close(){
   if(scene&&scene.dataset.mode!=='paid')bakeryAudio.hush()
   timers.forEach(clearTimeout);timers=[]
-  scene?.remove();scene=null;busy=false
+  scene?.remove();scene=null;busy=false;owner=null
   document.body.classList.remove('servingGuest')
   document.querySelector('main')?.removeAttribute('inert')
  }
@@ -155,7 +155,7 @@ const counterHall=(()=>{
   cozyNav.service(scene)
   back.focus({preventScroll:true})
  }
- const request=()=>bakerPath.dish(ticket)+' × '+ticket.qty
+ const request=()=>bakerPath.dish(ticket)+' ×\u00a0'+ticket.qty
  function body(text){
   deck.replaceChildren()
   const log=node('div','chatLog')
@@ -204,7 +204,9 @@ const counterHall=(()=>{
     if(!s.sound)$('sfx').click()
     enable.remove();speak(scene.dataset.mode==='paid'?'joy':['failed','leaving'].includes(scene.dataset.mode)?'sad':'hello')
    })
-   stage.append(enable)
+   enable.title=enable.ariaLabel=enable.textContent
+   enable.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9a4.5 4.5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>'
+   scene.querySelector('.serviceTop').append(enable)
   }
   deck=node('div','serviceDeck')
   scene.append(stage,deck)
@@ -215,7 +217,7 @@ const counterHall=(()=>{
    const loss=node('div','bakeLoss')
    loss.setAttribute('role','status')
    loss.append(node('strong','',tr('제빵 실패','Batch spoiled','Выпечка не удалась')+' · 0 G · '+tr('평판 ','Rep ','Реп. ')+(delta?'−'+Math.abs(delta):'0')),
-    node('small','',tr('불 조절과 토핑을 모두 놓쳤어요.','Both the heat and topping were missed.','Не удалось настроить нагрев и выбрать декор.')))
+    node('small','',tr('불 조절과 토핑을 모두 놓쳤어요. 콤보와 연속 성공이 초기화됐어요.','Both the heat and topping were missed. Combo and streak reset.','Не удалось настроить нагрев и выбрать декор. Комбо и серия сброшены.')))
    deck.append(loss,button('buy nextCustomer',tr('다음 손님 맞이하기','Next guest','Следующий гость'),next))
    speak('sad')
    return
@@ -257,10 +259,36 @@ const counterHall=(()=>{
   const header=node('div','guestDetail')
   const fever=s.fest.fever>0||s.fest.chain>=2
   const info=node('span','',run?shopRep.task(run.step,b):f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food)
-  if(!run&&(o.i===9||fever)){
+  function updateBonuses(){
+   if(run)return
+   info.querySelector('.serviceBonus')?.remove()
+   const grant=bakerPath.starterPay(o)
+   const tasting=bakerPath.tastingPay(o)
+   const base=tasting?tr('시식 수제 수당 ','Tasting pay ','За дегустацию ')+tasting+' G':tr('수제 수당','Handmade','За ручную работу')
    const bonuses=[o.i===9&&tr('케이크 ×3','Cake ×3','Торт ×3'),fever&&tr('완벽 시 피버 ×3','Perfect → fever ×3','Идеал → жар ×3')]
-   info.append(node('strong','serviceBonus',tr('수제 수당','Handmade','За ручную работу')+' · '+bonuses.filter(Boolean).join(' · ')))
+   const hints=[]
+   if(o.i===9||fever)hints.push(base+' · '+bonuses.filter(Boolean).join(' · '))
+   if(grant){
+    const sec=festival.beginnerSeconds
+    const free=tori.chapter(o)&&tori.due()&&(o.state==='ACCEPTED'?s.calm[slot]:!timed)
+    const rule=free?tr('직접 굽고 토핑 선택','Handmade, any topping','Вручную, любой декор'):
+     tr('직접 굽고 토핑 '+sec+'초 안에 정답','Bake by hand · right topping in '+sec+'s','Вручную · верный декор за '+sec+' с')
+    hints.push(rule)
+   }
+   if(hints.length){
+    const note=node('strong','serviceBonus',hints.join(' · '))
+    if(grant)note.append(' ',node('span','','+'+grant+' G'))
+    if(tasting){
+     const waiting=o.state==='WAITING'
+     const ticket=waiting?{...o,remain:timed?orderLimit(slot,o.id):0}:o
+     const tip=(waiting?o.type===2:bakerPath.tip(slot,Date.now()))?bakerPath.tipGold(o):0
+     const estimate=Math.min(LIMIT-s.gold,bakerPath.quote(ticket,true,true,fever,tip))
+     note.append(' · ',tr('완벽 예상 ','Perfect ~','Идеал ~'),node('span','',fmt(estimate)+' G'))
+    }
+    info.append(note)
+   }
   }
+  updateBonuses()
   header.append(info)
   if(view.history.length>1){
    const history=button('history earlier',tr('지난 대화','History','Беседа'),()=>{
@@ -279,7 +307,7 @@ const counterHall=(()=>{
   }
   if(!run&&o.state==='WAITING'&&!bakeCoach.active()&&$('lesson').hidden){
    const seconds=Math.ceil(orderLimit(slot,o.id)/1000)
-   const clock=button('timeChoice','',()=>{timed=!timed;sync()})
+   const clock=button('timeChoice','',()=>{timed=!timed;sync();updateBonuses()})
    function sync(){
     clock.setAttribute('aria-pressed',String(timed))
     clock.textContent=(timed?'✓ ':'')+tr('도전 ','Timed ','На время ')+seconds+tr('초','s',' с')
@@ -530,5 +558,7 @@ const counterHall=(()=>{
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&scene&&!busy){close();home.navigate('bakery')}
  })
- return {enter,strip,restore,hold,failed,documentPage,canReturn,returnFrom}
+ // A profile or backup may change while a handoff animation is pending.
+ function releaseStale(){if(scene&&owner!==s)close()}
+ return {enter,strip,restore,hold,failed,documentPage,canReturn,returnFrom,releaseStale}
 })()

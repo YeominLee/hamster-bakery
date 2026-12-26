@@ -408,13 +408,27 @@ const bakerPath=(()=>{
   const angle=Math.atan2(dy,dx),target='→↘↓↙←↖↑↗'.indexOf(cue())*Math.PI/4
   return Math.cos(angle-target)>.85
  }
- // Help with the first attic until its seven-order discount. Pay once per
- // on-time handmade delivery, outside the skill, fever and cake multipliers.
+ function tastingPay(o){
+  // Tori can also choose the same recipe in her later letter chapters.
+  if(o.card!==2||o.i!==9)return 0
+  const source=s.tasting.source
+  if(source&&source.id===o.id&&source.card!==2)return 0
+  if(s.activeOrder>=0&&s.kitchenOrderId===o.id&&s.fest.batch.tastingRate===false)return 0
+  return 36
+ }
+ // Taper by successful delivery, not attempts. No skill/fever multiplication.
+ // The first attic discount takes over at seven.
+ const starterGrants=[0,80,60,40,20,15,15]
  function starterPay(o){
-  if(s.orders<1||s.orders>=7||s.home.level!==1||s.room!==1)return 0
+  if(!starterGrants[s.orders]||s.home.level!==1||s.room!==1)return 0
   if(o.i===9||o.card>=7||![0,1,3].includes(o.type)||special(o))return 0
   if(s.fest.batch.quick&&s.activeOrder>=0&&s.kitchenOrderId===o.id)return 0
-  return Math.min(15,Math.round(o.reward*.2))
+  return starterGrants[s.orders]
+ }
+ function activeStarter(){
+  const k=s.activeOrder
+  if(k<0||!starterGrants[s.orders]||s.orderIds[k]!==s.kitchenOrderId)return 0
+  return starterPay({id:s.kitchenOrderId,i:s.kitchenRecipe,type:s.orderKind[k],card:s.tasting.batch})
  }
  function quote(o,hand=false,perfect=false,hot=false,tip=0,skilled=perfect,payout){
   const extra=Math.round(o.reward*(Math.min(10,s.combo)*.025+(o.remain>=20000?.1:0)))
@@ -449,5 +463,5 @@ const bakerPath=(()=>{
   return group
  }
  function dish(o){const k=taste(o);return bakebook.chocolateChip(o.i,o.card,k)?secretName(7):tastingMenu.label(o.card)||(k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
- return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,starterPay,activeStarter,tastingPay,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
 })()

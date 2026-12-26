@@ -83,7 +83,7 @@ body #workshop.hasBatch :is(#workArt:not([data-stage="5"]),#timingZone,#workProg
  box-shadow:0 0 0 2px #fff9d9,0 0 0 4px #659d56
 }
 #workshop #workProgress.timedBake{height:24px;cursor:pointer;border-radius:12px}
-body.bakingPage #workshop.hasBatch #heatControl:not(.idealHeat):not(:disabled){background:#886147}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #heatControl:not(.idealHeat):not(:disabled){background:#886147;box-shadow:0 3px #603e2a}
 #workshop.firstBake #benchPortrait{display:none}
 body #workshop #benchHead #skipBakeCoach{
  grid-column:3;grid-row:1;min-height:44px;padding:3px;font-size:12px;border:1px solid #cfaa88;
@@ -214,4 +214,10 @@ body #gateForm .rankGate strong{min-width:0;overflow-wrap:anywhere}
 #celebrate .nextMilestone{display:block;font-weight:700;font-size:13px;color:#46624a;padding:4px}
 #shopSheet .stationBenefit{display:block;font-weight:650;font-size:13px;color:#476551;line-height:1.4;text-align:center}
 
-.guestDetail .serviceBonus{display:block;color:#973f53;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.guestDetail .serviceBonus{display:block;color:#973f53;font-size:12px;line-height:1.35;overflow-wrap:anywhere;text-wrap:balance;word-break:keep-all}
+.guestDetail .serviceBonus span{white-space:nowrap}
+#workshop :is(#freshTiming,#ovenResult,#heatControl,#breadSignal,#bakerCue,#kitchenStatus):lang(ko),.bakeLoss:lang(ko),.qualityReport:lang(ko){word-break:keep-all;text-wrap:balance}
+#workshop #breadSignal[data-mode=miss]{color:#832d22;background:#fff0d8;border-color:#ad6443}
+
+/* Focus navigation must reserve the measured dock, including system insets. */
+:root:has(body.cozyVisit #daily:not([hidden])){scroll-padding-bottom:calc(var(--bar,106px) + 5px)}

@@ -23,6 +23,10 @@ const tastingMenu=(()=>{
   const valid=(n,i)=>Number.isInteger(n)&&specials[n]&&specials[n][0]===i?n:-1
   data.cards=data.cards.map((_,k)=>valid(v.cards?.[k],a.orderRecipe?.[k]))
   data.batch=valid(v.batch,a.kitchenRecipe)
+  // Keep Tori's two choices and the ticket's original pricing across reloads.
+  const src=v.source
+  if(src&&Number.isInteger(src.id)&&a.orderIds?.includes(src.id)&&Number.isInteger(src.i)&&src.i>=0&&src.i<RECIPES.length)
+   data.source={id:src.id,i:src.i,card:valid(src.card,src.i)}
   data.next=int(v.next,-1,7)
   data.seasonDay=/^\d{4}-\d\d-\d\d$/.test(v.seasonDay)?v.seasonDay:''
   data.regulars=data.regulars.map((_,k)=>[0,1,3].includes(v.regulars?.[k])?v.regulars[k]:-1)
@@ -46,6 +50,7 @@ const tastingMenu=(()=>{
  }
  function refill(k,now,completed){
   const v=s.tasting,prior=v.cards[k],date=new Date(now)
+  if(v.source&&!s.orderIds.includes(v.source.id))delete v.source
   v.cards[k]=v.regulars[k]=-1
   if(prior>=0&&prior<7&&v.next<7){
    assign(k,completed?v.next++:prior)

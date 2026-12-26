@@ -130,7 +130,8 @@ const tori=(()=>{
   $('workshop').classList.toggle('storyPrep',!!offer)
   if(!offer)return
   const batch=s.fest.batch,level=s.path.mastery[s.kitchenRecipe]||0
-  const key=[lang,k,s.kitchenOrderId,s.kitchenRecipe,n,story,level].join(':')
+  const grant=story?0:bakerPath.starterPay(order(k))
+  const key=[lang,k,s.kitchenOrderId,s.kitchenRecipe,n,story,level,grant].join(':')
   if(panelBatch===batch&&el.dataset.key===key){for(const b of el.querySelectorAll('.toriBreads button'))b.disabled=s.mix.some(Boolean);return}
   panelBatch=batch;el.dataset.key=key;el.replaceChildren()
   if(!story){
@@ -145,6 +146,7 @@ const tori=(()=>{
     tr('숙련도 '+level+'/10 · 자동 성형','Mastery '+level+'/10 · Shaped for you','Мастерство '+level+'/10 · Форма готова'):
     tr('완벽 제빵 '+progress+' · 달성하면 바로 굽기','Perfect bakes '+progress+' · then skip shaping','Идеально '+progress+' · затем сразу в печь')))
    const note=node('small','',tr('손기술 보너스와 숙련도 상승은 직접 만들 때만!','Only full bakes earn skill bonuses and mastery.','Бонусы за технику и рост мастерства — только вручную.'))
+   if(grant)note.textContent=tr('간편 제작은 새내기 수당 '+grant+' G와 숙련도·손기술 보너스가 없어요.','Quick bake skips the '+grant+' G bonus, mastery and skill rewards.','Без бонуса '+grant+' G, роста мастерства и наград за технику.')
    note.id='quickTerms';b.setAttribute('aria-describedby',note.id)
    b.onclick=()=>{if(b.isConnected&&!b.disabled&&batch===s.fest.batch)act(quick)}
    el.append(b,note);return
@@ -152,19 +154,31 @@ const tori=(()=>{
   if(n)el.append(node('p','reply',tr('언니의 답장 · ','Her reply · ','Ответ · ')+reply(n-1)))
   el.append(node('strong','',tr(...wishes[n])))
   const picks=node('div','toriBreads')
-  const base=recipes.indexOf(s.kitchenRecipe)
+  const ticket=order(k)
+  const source=s.tasting.source?.id===ticket.id?s.tasting.source:{id:ticket.id,i:ticket.i,card:ticket.card}
+  const base=recipes.indexOf(source.i)
   const choices=pairs[n].includes(base)?pairs[n]:[base,pairs[n][0]]
-  for(const card of choices){
-   const i=card<0?s.kitchenRecipe:recipes[card]
+  const options=choices.map(card=>{
+   const i=card===base?source.i:recipes[card]
+   const code=card===base?source.card:card
+   return {i,card:code,extra:bakerPath.starterPay({...ticket,i,card:code})}
+  })
+  for(const {i,card,extra} of options){
    const b=node('button','quiet')
    const priceLine=node('span','',dish({i}))
    const basePay=orderBase(i,s.orderQty[k],s.orderKind[k])
    priceLine.append(node('small','',tr('기본 ','Base ','База ')+fmt(basePay)+' G'))
    priceLine.lastChild.style.display='block'
+   if(options.some(opt=>opt.extra)){
+    const tag=node('small','',tr('새내기 ','New baker ','Бонус ')+'+'+extra+' G')
+    tag.style.display='block'
+    priceLine.append(tag)
+   }
    b.append(artImage(i===7?bakebook.chipThumb:BREAD_ART[i]),priceLine)
    b.disabled=s.mix.some(Boolean);b.setAttribute('aria-pressed',String(i===s.kitchenRecipe))
    b.onclick=()=>act(()=>{
     if(!active()||k!==s.activeOrder||s.mix.some(Boolean)||s.kitchenStage!==0||s.job||s.kitchenRecipe===i)return
+    s.tasting.source=source
     s.tasting.regulars[k]=0;s.tasting.cards[k]=card;s.orderRecipe[k]=i
     const atCounter=s.fest.batch.front
     if(initKitchen(i,k)&&atCounter)s.fest.batch.front=true
@@ -203,7 +217,7 @@ const tori=(()=>{
    const n=d.rows.length
    preview.textContent=tr('세 손님에게 빵을 건넸어요. ','Three guests served. ','Три гостя ушли с хлебом. ')+
     (n>0&&n<7?tr('실제 내일 토리의 편지 · ','Tomorrow’s letter (local date) · ','Письмо завтра по календарю · ')+tr(...titles[n]):tr('보리와 잠시 쉬어요.','Rest with Barley.','Отдохните с Колоском.'))
-   $('roomScene').before(preview)
+   $('roomItems').after(preview)
   }
   b.onclick=()=>act(()=>{d.show=!d.show})
   if(d.show){

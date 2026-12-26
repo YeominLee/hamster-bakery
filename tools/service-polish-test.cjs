@@ -78,9 +78,11 @@ async function test(){
    else{
     await tap('.receiptNext')
     await p.waitForSelector('.startGuestBake')
+    if(n===1)assert.match(await p.innerText('.serviceBonus'),/토핑 4초 안에 정답 \+80 G/)
     if(n===2){
      const line=await p.innerText('.serviceBonus')
-     assert.match(line,/케이크 ×3.*피버 ×3/)
+     assert.match(line,/시식 수제 수당 36 G.*케이크 ×3.*피버 ×3/)
+     assert.match(line,/완벽 예상 977 G/)
      await snap('cake')
     }
     await tap('.startGuestBake')
@@ -130,18 +132,25 @@ async function test(){
     await tap('.tourLater')
    }
    if(n===2){
-    assert.match(await p.innerText('.craftFactors'),/피버 ×3.*케이크 ×3/)
+    assert.match(await p.innerText('.craftFactors'),/89 G.*피버 ×3.*케이크 ×3 = 801 G/)
     await snap('payout')
+    assert(await p.evaluate(()=>{
+     const bottom=document.querySelector('.celebrate-card').getBoundingClientRect().bottom
+     return ['.receiptHome','#celebrateClose','.receiptNext','.dayGift'].every(q=>{
+      const box=document.querySelector(q)?.getBoundingClientRect()
+      return box&&box.height>=44&&box.bottom<=bottom
+     })
+    }),'all day-one cake actions visible before scrolling')
    }
   }
   assert.equal(new Set(days).size,3)
   const read=()=>p.evaluate(()=>[s.orders,s.gold,s.stock,s.orderIds,s.memories.tori.rows])
   const saved=await read()
-  assert.equal(saved[1],2886)
+  assert.equal(saved[1],1404)
   await p.reload();await tap('#resumeBakery')
   assert.deepEqual(await read(),saved)
   assert.deepEqual(errors,[])
-  console.log(engine.name(),'3 sizes, room, arrows, oven, 3 orders, 3 faces, 2886 G and reload OK')
+  console.log(engine.name(),'3 sizes, room, arrows, oven, 3 orders, 3 faces, 1404 G and reload OK')
  }finally{await b.close()}
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

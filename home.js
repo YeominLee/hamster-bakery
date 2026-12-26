@@ -120,6 +120,7 @@ const home=(()=>{
  function choices(group){
   const names={
    'collect:6':text('추억 앨범','Memories','Воспоминания'),
+   'collect:2':text('특별한 빵','Signature bakes','Фирменная выпечка'),
    'bakery:0':text('빵집 홈','Bakery home','Пекарня'),
    'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
    'attic:0':text(...labels[2]),
@@ -204,6 +205,7 @@ const home=(()=>{
   menuTour.navigated()
  }
  function sync(){
+  counterHall.releaseStale()
   if(!mounted||!active)return
   const digits=String(fmt(Math.floor(s.gold)).length)
   if($('gold').style.getPropertyValue('--digits')!==digits)$('gold').style.setProperty('--digits',digits)
@@ -266,6 +268,7 @@ const home=(()=>{
    }
   }
  }
+ const shortGifts={15:['정원','Garden','Сад'],35:['레이스','Lace','Роза'],25:['신사곰','Dapper','Фрак'],45:['전구','Lamp','Лампа']}
  function drawRoom(){
   const a=s.home
   slot=Math.min(slot,a.level)
@@ -293,7 +296,9 @@ const home=(()=>{
   for(const i of new Set([0,1,2,3,4,...memories.gifts(s.orders),...s.owned])){
    if(!DECORS[i]||[7,8].includes(DECOR_META[i].cat))continue
    const b=node('button','roomChoice')
-   b.append(itemArt('furniture',i),node('span','',name(DECORS[i])))
+   const full=name(DECORS[i]),short=shortGifts[i]
+   b.append(itemArt('furniture',i),node('span','',short?text(...short):full))
+   if(short)b.setAttribute('aria-label',text(...short)+' · '+full)
    const gift=memories.gifts(s.orders).indexOf(i)
    if(gift>=0){
     b.classList.add('roomGift')
@@ -344,7 +349,9 @@ const home=(()=>{
   offerInstall=()=>{
    const b=$('keepBakery')
    b.hidden=installed||seen||!supported()||s.orders<1||b.closest('.breadReceipt')&&guest&&s.orders===1||!$('lesson').hidden
-   b.textContent=text('홈 화면에 보리 데려가기','Add Barley to Home Screen','Добавить Колоска на главный экран')
+   b.textContent=b.closest('.breadReceipt')&&matchMedia('(max-height:740px)').matches
+    ?text('홈 화면에 추가','Add to Home Screen','На главный экран')
+    :text('홈 화면에 보리 데려가기','Add Barley to Home Screen','Добавить Колоска на главный экран')
   }
   $('keepBakery').onclick=()=>{
    $('celebrate').hidden=true
@@ -477,7 +484,8 @@ const home=(()=>{
    barFrame=requestAnimationFrame(()=>{
     barFrame=0
     const height=$('bottomBar').offsetHeight
-    if(height&&main.style.getPropertyValue('--bar')!==height+'px')main.style.setProperty('--bar',height+'px')
+    const root=document.documentElement
+    if(height&&root.style.getPropertyValue('--bar')!==height+'px')root.style.setProperty('--bar',height+'px')
    })
   }).observe($('bottomBar'))
   $('pagePick').onchange=e=>{const [key,n]=e.target.value.split(':');navigate(key,Number(n))}

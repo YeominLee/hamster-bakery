@@ -37,10 +37,14 @@ function simulate(locale){
   }
   s.fest.heat=heat?2:0
   const pick=miss?'plain':festival.target(),hot=festival.finishChain(heat,true)
-  // v6.1 calm-order price, calculated before changes in combo, skill or reputation.
-  // Neither opening menu has a timed ticket or a VIP tip.
+  // Freeze the previous build's ledger independently of the new tasting rate.
+  // First-day recipe, full topping, no mastery or VIP, unupgraded bakery.
   check(!o.remain&&o.type!==2,'unexpected tip or speed pay')
-  const old=o.reward+Math.round(o.reward*s.combo*.025)+craftPay(o,true,heat,hot)
+  const formerBase=o.reward>80?80+Math.round((o.reward-80)*.28):o.reward
+  const regular=formerBase+Math.round(formerBase*.5)
+  const formerCraft=(heat?Math.round(regular*(s.orders?1.65:1.25)):regular)*(heat&&hot?3:1)*(o.i===9?3:1)
+  const formerGrant=s.orders&&[0,1,3].includes(o.type)&&o.i!==9?Math.min(15,Math.round(o.reward*.2)):0
+  const old=o.reward+Math.round(o.reward*s.combo*.025)+formerCraft+formerGrant
   const slip={},quote=bakerPath.quote(o,true,true,hot,0,heat,slip)
   check(finishWork(now,pick)&&s.gold===cash,'wrap or spoil')
   if(miss){
@@ -50,11 +54,17 @@ function simulate(locale){
   const parcel=b.parcel
   check(parcel&&!finishWork(now,pick,null,parcel),'no payment before wrapping')
   parcel.packed=true
+  if(mode==='packed')return JSON.parse(JSON.stringify(s))
   check(finishWork(now,parcel.pick,parcel.drop,parcel)&&!finishWork(now,pick,null,parcel),'single payment')
   const paid=s.gold-cash
   check(paid===Math.min(quote,LIMIT-cash)&&Object.values(slip).reduce((a,n)=>a+n,0)===quote,'quote / receipt mismatch')
-  check(quote>=old&&quote-old<=15&&quote-old===slip.starter,'starter cap')
-  if(o.i===9)check(paid===old,'rare cake changed')
+  if(o.i===9){
+   check(slip.hand===36&&slip.cake===2*(slip.hand+slip.topping+slip.skill+slip.fever)&&!slip.starter,'cake ledger')
+   check(paid<old,'tasting cake not adjusted')
+  }else{
+   const grant=formerGrant?[0,80,60][s.orders-1]:0
+   check(quote===old-formerGrant+grant&&slip.starter===grant,'opening support')
+  }
   return {i:o.i,old,paid}
  }
  function dayOne(menu,heatMask,attendance){
@@ -98,13 +108,19 @@ function simulate(locale){
    return p.starter
   }
   check(!bonus(o,false)&&!bonus(o,true,false),'stock or late topping')
-  check(bonus()===14&&bonus({...o,reward:500})===15,'limit before fever')
+  check(bonus()===80&&bonus({...o,reward:500})===80,'flat grant before fever')
+  check(festival.windowMs()===4000,'opening topping window')
+  for(const [n,want] of [0,80,60,40,20,15,15,0].entries()){
+   s.orders=n
+   check(bonus()===want,'grant on delivery '+(n+1))
+  }
+  s.orders=1
   for(const type of [2,4,5,6])check(!bonus({...o,type}),'premium guest '+type)
   check(!bonus({...o,card:7})&&!bonus({...o,i:9}),'seasonal or cake')
   s.empire.renovations=1;check(!bonus({...o,id:8,card:-1}),'special')
   s.room=2;check(!bonus(),'expanded bakery');s.room=1
   s.home.level=2;check(!bonus(),'expanded attic');s.home.level=1
-  s.orders=6;check(bonus()===14,'seventh order')
+  s.orders=6;check(bonus()===15,'seventh order')
   s.orders=7;check(!bonus()&&memories.roomCost()===400,'discount cutoff')
   s.orders=1;s.fest.batch.quick=true
   check(!bonus()&&s.gold===cash,'quick or quote side effect')
@@ -113,6 +129,36 @@ function simulate(locale){
   check(finishWork(now,'plain')&&s.gold-cash===quickPay&&!finishWork(now,'plain'),'quick settlement')
   reset();bake(true);bake(false,'spoiled')
   check(s.orders===1&&s.gold===104,'failed ordinary bake')
+  // Reload identical wrapped orders with and without the new rate marker.
+  reset();bake(true);bake(true)
+  const packed=bake(true,'packed')
+  for(const legacy of [false,true]){
+   const raw=JSON.parse(JSON.stringify(packed))
+   if(legacy)delete raw.fest.batch.tastingRate
+   s=normalize(raw)
+   s=normalize(JSON.parse(JSON.stringify(s)))
+   const before=s.gold,parcel=s.fest.batch.parcel
+   check(parcel?.packed&&finishWork(now,parcel.pick,parcel.drop,parcel),'packed cake reload')
+   check(!finishWork(now,parcel.pick,parcel.drop,parcel)&&s.gold-before===(legacy?2525:977),'preserve pending rate once')
+  }
+  // A correct topping after the window still saves the pastry. The missed
+  // items must explain exactly the gap to the matching on-time run.
+  for(const heat of [0,2]){
+   reset();bake(true)
+   const k=tastingMenu.front()[0],o=order(k),before=s.gold
+   check(acceptOrder(k,o.id)&&initKitchen(o.i,k),'late order')
+   s.fest.batch.front=true;s.kitchenQty=specialYield();s.kitchenStage=4
+   s.kitchenReadyAt=now-4501;s.fest.heat=heat
+   $('tutorialModal').hidden=true
+   check(finishWork(now,festival.target())&&s.gold===before,'rescue')
+   const p=s.fest.batch.parcel
+   p.packed=true
+   check(finishWork(now,p.pick,p.drop,p)&&s.gold-before===140,'late pay')
+   const parts=[...document.querySelectorAll('.missedParts span')].map(el=>Number(el.textContent.replace(/\D/g,'')))
+   check(parts.join(',')===(heat?'80,35,68':'80,35'),'missed parts '+parts)
+   check(parts.reduce((n,v)=>n+v,140)===(heat?323:255),'missed total')
+   $('celebrate').hidden=true;$('tutorialModal').hidden=false
+  }
   // Exercise the translated receipt, save restore and a credit clipped to the gold cap.
   for(const capped of [false,true]){
    reset();bake(true)
@@ -121,9 +167,9 @@ function simulate(locale){
    const {paid}=bake(true)
    const lines=[...document.querySelectorAll('.receiptSplit span')]
    const ledger=lines.reduce((n,line)=>n+Number(line.querySelector('b').textContent.replace(/\D/g,'')),0)
-   check(ledger===paid&&paid===(capped?50:257),'visible receipt total')
+   check(ledger===paid&&paid===(capped?50:323),'visible receipt total')
    const label={ko:'새내기 수당',en:'New baker bonus',ru:'Бонус новичка'}[locale]
-   if(!capped)check(lines.some(line=>line.textContent.includes(label)&&line.textContent.includes('14 G')),'starter receipt')
+   if(!capped)check(lines.some(line=>line.textContent.includes(label)&&line.textContent.includes('80 G')),'starter receipt')
    const saved=normalize(JSON.parse(JSON.stringify(s)))
    check(saved.gold===s.gold&&saved.earned===s.earned&&saved.orders===2,'saved assets')
    $('celebrate').hidden=true;$('tutorialModal').hidden=false
@@ -164,11 +210,23 @@ async function run(){
    const perfect=rows.find(r=>r.heatMask===7&&!r.attendance)
    if(perfect)console.log(menu,'perfect heat: old -> new',perfect.old,perfect.gold,perfect.rows)
    if(menu==='cake'){
-    assert.deepEqual(perfect.rows.map(r=>r.paid),[104,257,2525])
-    assert.equal(perfect.old,2872)
-    console.log('Cake share %',...[perfect.old,perfect.gold].map(n=>(100*2525/n).toFixed(2)))
+    assert.deepEqual(perfect.rows.map(r=>r.old),[104,257,2525])
+    assert.deepEqual(perfect.rows.map(r=>r.paid),[104,323,977])
+    assert.equal(perfect.old,2886)
+    const same=(other,row)=>reference.find(r=>r.menu===other&&r.heatMask===row.heatMask&&r.attendance===row.attendance)
+    for(const row of rows){
+     assert(row.rows[2].paid / row.gold < .7,'cake share under 70%')
+     assert(row.gold<2*same('ordinary',row).gold,'all opening routes within 2x')
+     assert(row.rows[2].paid>same('loaf',row).rows[2].paid,'rare cake still valuable')
+    }
+    console.log('Cake share %',...['old','paid'].map(k=>(100*perfect.rows[2][k]/perfect.rows.reduce((n,r)=>n+r[k],0)).toFixed(2)))
    }
-   if(menu==='spoiled'||menu==='declined')assert.equal(rows[0].gold,361)
+   if(menu==='ordinary'){
+    assert.equal(perfect.old,743)
+    assert.equal(perfect.gold,860)
+    assert(perfect.gold>=800,'attic without cake or attendance')
+   }
+   if(menu==='spoiled'||menu==='declined')assert.equal(rows[0].gold,427)
    for(const attendance of [0,30,40,70]){
     const matches=rows.filter(r=>r.attendance===attendance)
     if(!matches.length)continue
