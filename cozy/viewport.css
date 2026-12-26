@@ -162,3 +162,42 @@ body:has(#menuDrawer[open]) :is(main,.tourNote) .tourMark,
 body:has(#menuDrawer[open]) #storefront::part(tourMark){
  outline-color:transparent!important;animation:none!important
 }
+
+/* Optional ranking lesson, separate from the menu visit rewards. */
+#menuDrawer .rankLink,.tourNote .rankLink{
+ min-height:44px;font-size:14px;font-weight:750;color:#8a3a47;background:#ffede7;
+ border:1px solid #e7ad9f;border-radius:15px;line-height:1.3;overflow-wrap:anywhere
+}
+#menuDrawer .rankLink{width:calc(100% - 28px);margin:9px 14px 0}
+.tourNote .rankLink{max-width:46vw;padding:6px 8px}
+.rankLesson{
+ width:min(calc(100% - 24px),365px);max-width:100%;box-sizing:border-box;
+ max-height:calc(100dvh - 28px - var(--safe-t,0px) - var(--safe-b,0px));
+ padding:15px 18px;border:2px solid #efc291;background:#fff8eb;
+ color:#623c31;text-align:center;border-radius:26px;box-shadow:0 14px 45px #5935283b;
+ font:inherit;overflow:auto;overscroll-behavior:contain;word-break:keep-all;overflow-wrap:anywhere
+}
+.rankLesson::backdrop{background:#3424158c;backdrop-filter:blur(4px)}
+.rankLesson>img{width:75px;height:75px;object-fit:contain;display:block;margin:auto}
+.rankLesson h2{font-size:22px;line-height:1.3;margin:6px auto 10px}
+.rankPhase{display:block;font-size:16px;color:#92464b}
+.rankLesson p{font-size:15px;line-height:1.45;margin:7px 0 11px}
+.rankLesson .online-input,.rankLesson button{
+ font:inherit;font-size:16px;display:block;width:100%;box-sizing:border-box;min-height:46px;
+ margin:8px 0 0;border-radius:14px;border:1px solid #d9af90;background:white;color:#583628;
+ padding:8px 12px;touch-action:manipulation
+}
+.rankLesson button{font-weight:750;cursor:pointer}
+.rankLesson .rankAction{background:#42694e;color:white;border-color:#385440}
+.rankLesson .rankSkip{font-size:14px;background:transparent;border:none}
+.rankError:not(:empty){display:block;color:#9b2d27;margin:8px auto;line-height:1.4}
+.rankGate{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;scroll-margin-top:var(--safe-t);
+ padding:6px 10px;border-radius:15px;background:#ffefdd;color:#873f33;font-size:14px
+}
+#gateForm .rankGate .rankSkip{width:auto;min-height:44px;background:#fff9ee;font-weight:bold}
+@media(max-height:450px){.rankLesson>img{display:none}}
+
+body #gateForm.rankingGate :is(#trial,#trialNote,#resumeBakery){display:none!important}
+body #gateForm .rankGate .rankSkip{flex:none;white-space:nowrap}
+body #gateForm .rankGate strong{min-width:0;overflow-wrap:anywhere}

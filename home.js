@@ -22,6 +22,7 @@ const home=(()=>{
  const ledger=new Map()
  function clean(a,b){
   if(a.menuTour)b.menuTour=menuTour.clean(a.menuTour)
+  if(a.rankTourDone===true)b.rankTourDone=true
   const level=int(a.home?.level,1,3)
   const items=Array(4).fill(-1)
   for(let i=0;i<=level;i++){
@@ -395,6 +396,7 @@ const home=(()=>{
    if(active||pocket.pending)return
    const data=pocket.start(resume)
    if(data){
+    rankTour.stopGate()
     enter(true,data.value)
     if(s.music||s.sound)activateAudio()
    }
@@ -440,6 +442,7 @@ const home=(()=>{
     go:direction=>cycle(primary()?direction:-direction)
   }))
   authLabels();welcome();if(pocket.returning())$('joinTab').click()
+  rankTour.resume()
   window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
  }
  return {categories,paintPager,offerInstall:()=>offerInstall(),locations,furnishing,init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}

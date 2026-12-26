@@ -105,6 +105,7 @@ const menuTour=(()=>{
   const target=list.find(x=>!seen.includes(x.id))
   const link=drawer.querySelector('.tourLink')
   link.hidden=active||!target
+  drawer.querySelector('.rankLink').hidden=active||!!s.rankTourDone
   link.textContent=name()+' · '+progress(list)
   drawer.querySelector('.tourHeader')?.remove()
   for(const item of drawer.querySelectorAll('.menuItem')){
@@ -182,6 +183,7 @@ const menuTour=(()=>{
     else cozyNav.open()
    })
    box.replaceChildren(line,more)
+   if(done&&!s.rankTourDone)box.append(rankTour.link())
    if(!done)box.append(button('tourPause',tr('쉬어가기','Pause','Пауза'),pause))
    if(paid||bonus)sound('reward')
    save()

@@ -107,7 +107,7 @@ const cozyNav=(()=>{
   footer.append(button('menuAccount',account.textContent,act(()=>account.click())),
    button('menuGuide',$('tutorialOpen').textContent,act(()=>{menuTour.pause();$('tutorialOpen').click()})),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
-  drawer.replaceChildren(head,menuTour.link(),body,footer)
+  drawer.replaceChildren(head,menuTour.link(),rankTour.link(),body,footer)
  }
  function init(){
   drawer=node('dialog','')

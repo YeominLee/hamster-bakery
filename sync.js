@@ -16,19 +16,20 @@ const bakerySync=(()=>{
   $('socialShow').hidden=!hidden
   $('socialUnpublish').hidden=hidden
  }
- function run(mode='auto'){
+ function run(mode='auto',proof=null){
   const seq=social.seq
   if(!valid(seq))return
   if(pending?.seq===seq){
    if(mode==='auto')return pending.promise
-   return pending.promise.catch(()=>{}).then(()=>valid(seq)&&run(mode))
+   return pending.promise.catch(()=>{}).then(()=>valid(seq)&&run(mode,proof))
   }
   const task={seq}
   pending=task
-  task.promise=sync(seq,mode).finally(()=>{if(pending===task)pending=null})
+  task.promise=sync(seq,mode,proof).finally(()=>{if(pending===task)pending=null})
   return task.promise
  }
- async function sync(seq,mode){
+ async function sync(seq,mode,proof){
+  const checking=mode==='rankReward'
   const {F}=social.sdk,uid=scopeUid
   const profile=F.doc(social.db,'profiles',uid),backup=F.doc(social.db,'saves',uid)
   const input=$('socialNick'),draft=input.value,rename=mode==='rename'?draft.trim():''
@@ -58,7 +59,24 @@ const bakerySync=(()=>{
    const nick=rename||remote?.nick||old?.bakeryName||defaultName(uid)
    const version=cloud.exists()?revision(cloud.data()):null
    const conflict=mode!=='force'&&cloud.exists()&&(!version||version!==s.syncRev)
+   // Keep the one-time claim inside the private cloud save. Never grant
+   // from a cached rank or replace a newer device's progress to award it.
+   if(proof?.tour&&conflict)throw Error('rank conflict')
+   if(checking){
+    if(proof?.owner!==s||proof.seq!==seq||proof.uid!==uid||social.auth?.currentUser?.uid!==uid||
+       !remote||remote.nick!==proof.nick||proof.nick===defaultName(uid)||
+       !Number.isSafeInteger(remote.score)||remote.score!==proof.score||!Number.isSafeInteger(proof.place)||proof.place<1)
+     throw Error('rank changed')
+    if(old?.rankTourDone===true||s.rankTourDone)return {claimed:true}
+    if(conflict||!old)throw Error('rank conflict')
+    if(s.gold>LIMIT-rankTour.reward)throw Error('gold limit')
+    const payload=JSON.stringify({...s,gold:s.gold+rankTour.reward,earned:Math.min(LIMIT,s.earned+rankTour.reward),
+      bakeryHidden:false,bakeryName:nick,rankTourDone:true,syncRev:rev})
+    tx.set(backup,{payload,updatedAt:F.serverTimestamp()})
+    return {claimed:false}
+   }
    const meta={bakeryHidden:hidden,bakeryName:nick}
+   if(old?.rankTourDone===true||s.rankTourDone)meta.rankTourDone=true
    if(!conflict||mode!=='auto'){
     const payload=JSON.stringify(conflict?{...old,...meta,syncRev:version||rev}:{...s,...meta,syncRev:rev})
     tx.set(backup,{payload,updatedAt:F.serverTimestamp()})
@@ -72,10 +90,18 @@ const bakerySync=(()=>{
     if(!remote||Object.keys(next).some(k=>JSON.stringify(next[k])!==JSON.stringify(remote[k])))
      tx.set(profile,{...next,updatedAt:F.serverTimestamp()})
    }
-   return {next,nick,conflict}
+   return {next,nick,conflict,rankTourDone:meta.rankTourDone}
   })
   if(!valid(seq))return
   last=Date.now()
+  if(checking){
+   if(s!==proof.owner||social.auth?.currentUser?.uid!==uid)return
+   s.rankTourDone=true
+   if(!result.claimed){s.syncRev=rev;gold(rankTour.reward)}
+   save()
+   return result
+  }
+  if(result.rankTourDone)s.rankTourDone=true
   if(!result.conflict){s.syncRev=rev;save()}
   social.mine=result.next
   if(input.value===draft&&(mode==='rename'||!draft||draft===input.dataset.saved))input.value=result.nick
@@ -85,8 +111,9 @@ const bakerySync=(()=>{
   socialUI()
   if(mode!=='auto'){
    socStatus(mode==='hide'?t('onlineUnpublished'):mode==='force'?t('onlineBackupOK'):socText('저장했어요.','Saved.','Сохранено.'))
-   if(mode!=='force')await socialRank()
+   if(mode!=='force'&&!proof?.tour)await socialRank()
   }
+  return result
  }
  async function auto(){
   const seq=social.seq
@@ -104,5 +131,5 @@ const bakerySync=(()=>{
  setInterval(()=>{if(!document.hidden&&Date.now()-last>=120000)auto()},15000)
  window.addEventListener('online',auto)
  document.addEventListener('visibilitychange',()=>{if(Date.now()-last>15000)auto()})
- return {run,auto,display}
+ return {run,auto,display,defaultName}
 })()
