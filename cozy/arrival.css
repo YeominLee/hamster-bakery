@@ -49,6 +49,23 @@ body:has(#arrival[open],#devDiary[open],#bakeryLoad:not([hidden])){overflow:hidd
 #arrivalVersion{font-size:14px;color:#754527}
 #arrivalNotes{background:transparent;color:#9f3e50;font-size:14px;margin:0;padding:0 0 0 4px;border:0}
 #arrivalSummary{grid-column:1/-1;margin:0;font-size:14px;color:#704536;line-height:1.42}
+#arrival.returning .ovenNews{
+ border:1px solid #efd9bf;padding:2px 15px 14px;
+ background:linear-gradient(#fff4e5,#faeddb);border-radius:18px
+}
+#arrival.returning #arrivalVersion{color:#80492c}
+#arrival.returning #arrivalNotes{font-size:15px}
+#arrivalHighlights:not([hidden]){
+ grid-column:1/-1;display:grid;gap:7px;list-style:none;
+ border-top:1px dashed #dfbd9b;margin:0;padding:12px 0 0;
+ color:#63412e;font-size:15px;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere
+}
+#arrivalHighlights li{position:relative;padding-left:15px}
+#arrivalHighlights li::before{
+ content:"";position:absolute;top:.5em;left:0;width:6px;height:6px;border-radius:50%;background:#d87575
+}
+#arrivalHighlights li:nth-child(2)::before{background:#699878}
+#arrivalHighlights li:nth-child(3)::before{background:#d89739}
 #arrival #arrivalEnter{display:block;background:#416c53;color:#fff;width:100%;border:1px solid #355a46;border-radius:17px;margin:0;padding:12px 10px;min-height:50px;font-size:17px;box-shadow:0 3px #2e493a}
 #arrival button:active,#devDiary button:active{transform:translateY(1px);animation:none}
 @media(prefers-reduced-motion:no-preference){
@@ -85,6 +102,8 @@ body:has(#arrival[open],#devDiary[open],#bakeryLoad:not([hidden])){overflow:hidd
  #arrivalTitle{font-size:19px}#arrivalHint{font-size:14px;margin:2px 0 6px}
  .ovenNews{margin:8px 0;padding:0 10px 7px}
  #arrivalSummary,#arrivalVersion,#arrivalNotes{font-size:13px}
+ #arrival.returning .ovenNews{padding:0 11px 10px}
+ #arrivalHighlights:not([hidden]){gap:5px;font-size:13px;padding-top:8px}
  #arrival #arrivalEnter{min-height:44px;padding:9px}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:540px){

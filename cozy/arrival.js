@@ -7,8 +7,17 @@ const bakeryArrival=(()=>{
  const langs=['ko','en','ru']
  const seenKey='hb.welcome.build'
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}}
- const preferred=read('hamster-bakery-language')||(navigator.language||'en').split('-')[0]
- const first=read(seenKey)!==String(release.build)
+ const savedLang=read('hamster-bakery-language')
+ const preferred=langs.includes(savedLang)?savedLang:(navigator.language||'en').split('-')[0].toLowerCase()
+ // Older installs can have a bakery but no welcome marker. Only inspect key names.
+ function visited(){
+  if(read(seenKey)||langs.includes(savedLang))return true
+  try{
+   return Object.keys(localStorage).some(k=>k==='hb.studio.local.1'||k==='hamster-bakery-web-v01'||
+    k.startsWith('hamster-bakery-web-v01-account-'))
+  }catch{return false}
+ }
+ const first=!visited()
  const ui=(row,l=lang)=>row[langs.includes(l)?langs.indexOf(l):1]
  const local=/^(localhost|127\.0\.0\.1)$|\.ts\.net$/.test(location.hostname)||location.protocol==='file:'
  const journalName=['개발일지','Developer diary','Дневник разработки']
@@ -142,11 +151,9 @@ const bakeryArrival=(()=>{
   if(!ok)hero.hidden=true
   step(.69)
  }
- if(first){
-  hero.onload=()=>artDone(true)
-  hero.onerror=()=>artDone(false)
-  hero.src='assets/renewal/welcome-16.webp?v=46'
- }else artDone(true)
+ hero.onload=()=>artDone(true)
+ hero.onerror=()=>artDone(false)
+ hero.src='assets/renewal/welcome-16.webp?v=47'
  function run(now){
   if(ready&&loaded)phase=1
   // Parsing the rest of the page can delay the first paint on a busy phone.
@@ -161,7 +168,7 @@ const bakeryArrival=(()=>{
   if(progress<1)requestAnimationFrame(run)
   else{
    layer.hidden=true
-   if(first)welcome()
+   welcome()
   }
  }
  function finish(){
@@ -170,25 +177,38 @@ const bakeryArrival=(()=>{
  }
  function welcome(){
   const panel=$id('arrival')
-  const options=[...panel.querySelectorAll('[lang]')]
+  if(!first){
+   panel.classList.add('returning')
+   panel.querySelector('.languageChips').remove()
+   $id('arrivalHint').remove()
+  }
+  const options=[...panel.querySelectorAll('.languageChips button')]
+  const highlights=$id('arrivalHighlights')
+  highlights.hidden=first||!release.highlights?.length
+  $id('arrivalSummary').hidden=!highlights.hidden
   let selected=lang
   function refresh(){
    const tr=(...a)=>ui(a,selected)
    panel.lang=selected
-   $id('arrivalTitle').textContent=tr('방문해주셔서 감사합니다!','Thanks for stopping by!','Спасибо, что заглянули!')
-   $id('arrivalHint').textContent=tr('언어를 선택해주세요','Choose your language','Выберите язык')
+   $id('arrivalTitle').textContent=first?tr('방문해주셔서 감사합니다!','Thanks for stopping by!','Спасибо, что заглянули!'):
+    tr('다시 만나서 반가워요!','Welcome back!','С возвращением!')
+   if(first)$id('arrivalHint').textContent=tr('언어를 선택해주세요','Choose your language','Выберите язык')
    $id('arrivalVersion').textContent=version+(local?tr(' 미리보기',' Preview',' · Тест'):'')
    $id('arrivalNotes').textContent=ui(journalName,selected)+' ›'
    $id('arrivalSummary').textContent=ui(release.summary,selected)
-   $id('arrivalEnter').textContent=tr('한국어로 계속하기','Continue in English','Продолжить на русском')
+   if(!highlights.hidden)highlights.replaceChildren(...release.highlights.map(row=>node('li','',ui(row,selected))))
+   $id('arrivalEnter').textContent=first?tr('한국어로 계속하기','Continue in English','Продолжить на русском'):
+    tr('확인','OK','Хорошо')
    hero.alt=tr('보리와 햄찌 친구들 16명이 환영해요','All 16 hamster bakers welcome you','Вас встречают все 16 хомячков')
    options.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===selected)))
   }
   for(const b of options)b.onclick=()=>{selected=b.lang;refresh()}
   $id('arrivalNotes').onclick=()=>openDiary(selected)
   $id('arrivalEnter').onclick=()=>{
-   $id('gateLanguage').value=selected
-   $id('gateLanguage').onchange()
+   if(first){
+    $id('gateLanguage').value=selected
+    $id('gateLanguage').onchange()
+   }
    try{localStorage.setItem(seenKey,String(release.build))}catch{}
    panel.close()
   }
