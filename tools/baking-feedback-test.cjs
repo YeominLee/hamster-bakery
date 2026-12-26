@@ -13,7 +13,7 @@ async function order(browser,locale,width,elapsed,capped=false){
  const ko=locale==='ko-KR',win=elapsed===2000
  const snap=name=>p.screenshot({path:'output/feedback-'+name+'.png'})
  try{
-  await p.goto(url)
+  await p.goto(url);await require('./first-visit.cjs')(p)
   await p.tap('#trial')
   await guestBake(p)
   assert.equal(await p.evaluate(()=>lang),locale.slice(0,2))

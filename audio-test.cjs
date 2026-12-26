@@ -35,7 +35,7 @@ async function test(engine,width,fallback=false){
   }
  })
  p.setDefaultTimeout(6000)
- await p.goto(url+'index.html')
+ await p.goto(url+'index.html');await require('./tools/first-visit.cjs')(p)
  const tap=q=>p.locator(q).tap()
  await tap('#trial')
  assert(await p.evaluate(()=>s.sound&&!s.music))

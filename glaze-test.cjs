@@ -36,7 +36,7 @@ const wk=process.argv.includes('--webkit')
    else await p.mouse.up()
   }
   const mask=()=>p.evaluate(()=>s.fest.batch.glaze)
-  await p.goto(url);await p.tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await p.tap('#trial')
   await p.evaluate(()=>{
    s.ovenLevel=10;s.orders=8;s.tasting.next=7
    initKitchen(4);s.kitchenStage=2;home.navigate('orders',1);render()

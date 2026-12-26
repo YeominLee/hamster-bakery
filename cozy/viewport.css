@@ -113,9 +113,10 @@ body .tourMark:not(:disabled),body .guided,#storefront::part(tourMark){
 }
 @media(prefers-reduced-motion:no-preference){
  body .tourMark:not(:disabled),body .guided,#storefront::part(tourMark){
-  animation:lessonPulse 1.2s ease-in-out infinite
+  animation:lessonPulse 2.6s ease-in-out infinite
  }
- @keyframes lessonPulse{0%,100%{outline-color:#e11336}50%{outline-color:#ff26432b}}
+ body button.tourMark,body button.guided,#storefront::part(tourMark){--hint-opacity:.83}
+ @keyframes lessonPulse{0%,100%{outline-color:#e11336}50%{outline-color:#ff264346;opacity:var(--hint-opacity,1)}}
 }
 body .tourMark:active,body .guided:active,#storefront::part(tourMark):active{
  animation:none!important;outline-color:transparent!important

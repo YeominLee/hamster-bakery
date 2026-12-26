@@ -30,7 +30,7 @@ console.log(keys.length,'independent WebP files, alpha, unique bytes, total',tot
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   await p.route(/^https?:/,r=>r.abort())
-  await p.goto(url);await p.tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await p.tap('#trial')
   await p.evaluate(()=>{s.ovenLevel=10;home.navigate('orders',1)})
   for(let i=0;i<10;i++){
    for(let top=0;top<3;top++){

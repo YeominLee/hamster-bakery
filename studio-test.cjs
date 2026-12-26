@@ -17,7 +17,7 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
  }
  try{
   fs.mkdirSync('output',{recursive:true})
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   await snap('home')
   await require('./gesture-test.cjs').guestBake(p)
   for(const j of [1,1,3,4])await tap('#ingredientButtons button:nth-child('+j+')')

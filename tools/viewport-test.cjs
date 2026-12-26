@@ -46,7 +46,7 @@ async function run(){
   }
   const tap=sel=>p.locator(sel).first().tap()
   const snap=async name=>p.screenshot({path:'output/safe-'+name+'.png'})
-  await p.goto(pathToFileURL(process.cwd()+'/index.html').href)
+  await p.goto(pathToFileURL(process.cwd()+'/index.html').href);await require('./first-visit.cjs')(p)
   await resize(profiles[3])
   await check('#trial',true)
   await tap('#trial')

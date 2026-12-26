@@ -47,6 +47,7 @@ async function measure(browser,locale,month) {
     const start = total
     assert(!requests.some(x=>x.startsWith('assets/sound/')),'Sound before the first touch')
     assert(!requests.some(x=>x.endsWith('/baking.webp')||x.endsWith('/celebrate.webp')),'Preloading while still at login')
+    await require('./first-visit.cjs')(page)
     await page.locator('#trial').tap()
     await page.waitForSelector('#storefront .character')
     await page.waitForFunction(()=>document.querySelector('#storefront')?.shadowRoot?.querySelector('.blink')?.naturalWidth > 0)

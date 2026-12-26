@@ -9,7 +9,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  await p.route(/^https?:/,r=>r.abort())
  p.setDefaultTimeout(4000)
  const open=async()=>{
-  await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
+  await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href);await require('./tools/first-visit.cjs')(p)
   await p.tap('#trial')
  }
  await open()

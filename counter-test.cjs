@@ -15,7 +15,7 @@ const url=process.env.BAKERY_PREVIEW||require('node:url').pathToFileURL(process.
    await p.waitForTimeout(400)
    await p.screenshot({path:'output/counter-'+(wk?'wk-':'')+label+'.png'})
   }
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   assert.equal(await p.locator('#storefront .welcomeStrip').count(),1)
   assert.match(await p.locator('#storefront .guestName b').innerText(),/^토리/)
   await snap('home')

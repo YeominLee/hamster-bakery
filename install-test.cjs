@@ -11,7 +11,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  },ua)
  p.setDefaultTimeout(3500)
  await p.route(/^https?:/,r=>r.abort())
- await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
+ await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href);await require('./tools/first-visit.cjs')(p)
  assert(await p.isHidden('#installOffer'))
  assert(await p.isVisible('#trial')&&await p.isHidden('#gateMail'))
  await p.tap('#loginTab')

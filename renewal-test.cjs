@@ -8,7 +8,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  p.on('pageerror',e=>errors.push(e.message))
  await p.route(/^https?:/,r=>r.abort())
  p.setDefaultTimeout(4000)
- await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
+ await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href);await require('./tools/first-visit.cjs')(p)
  assert.equal(await p.evaluate(()=>lang),locale.slice(0,2))
  if(await p.isVisible('#installOffer'))await p.tap('#offerLater')
  const start=Date.now()

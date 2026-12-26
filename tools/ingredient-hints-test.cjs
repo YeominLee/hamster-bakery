@@ -33,7 +33,7 @@ async function play(browser){
   await p.waitForSelector('#finishChoices button:enabled')
  }
  const hint='#ingredientHint'
- await p.goto(url)
+ await p.goto(url);await require('./first-visit.cjs')(p)
  await tap('#trial')
  await guestBake(p)
  await loaded('.toriBreads img',mini)

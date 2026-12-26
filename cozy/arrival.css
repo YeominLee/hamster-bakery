@@ -1,0 +1,96 @@
+/* First paint, before the rest of the shop is ready. */
+#bakeryLoad:not([hidden]){
+ position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation;
+ background:radial-gradient(ellipse at center,#fff9eb 32%,transparent 83%),
+ linear-gradient(90deg,#f8bd9e20 50%,transparent 50%),linear-gradient(#f8bd9e20 50%,transparent 50%),#fff2db;
+ background-size:100% 100%,32px 32px,32px 32px,auto;color:#7f4129
+}
+#bakeryLoad::before,#bakeryLoad::after{
+ content:"";position:absolute;left:0;right:0;height:10px;
+ background:repeating-linear-gradient(90deg,#f19991 0 28px,#f9d9a8 28px 56px)
+}
+#bakeryLoad::before{top:0}#bakeryLoad::after{bottom:0}
+.bootCenter{text-align:center;width:min(78vw,326px)}
+.bootBrand{font:700 clamp(16px,5vw,21px) Georgia,serif;letter-spacing:.12em}
+#bootText{display:block;font-weight:650;color:#805239;font-size:15px;margin-top:16px}
+#ovenTrack{position:relative;--baked:0%;--sprite:92px;padding-top:90px}
+#pixelBaker{
+ position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;
+ width:var(--sprite);height:auto;bottom:8px;left:var(--baked);transform:translateX(calc(-1 * var(--baked)))
+}
+.bootRail{background:#f7e2bc;border:2px solid #874726;border-radius:20px;height:14px;padding:2px;box-shadow:0 3px #8549191a}
+.bootRail i{display:block;border-radius:12px;width:var(--baked);height:100%;background:repeating-linear-gradient(112deg,#df723e 0 9px,#ffad45 9px 16px)}
+body:has(#arrival[open],#devDiary[open],#bakeryLoad:not([hidden])){overflow:hidden}
+#arrival,#devDiary{
+ --cover-limit:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+ width:min(94vw,428px);max-width:none;max-height:94vh;max-height:var(--cover-limit);
+ margin:auto;padding:0;color:#603526;background:#fffaf0;border:2px solid #ffe5c1;border-radius:26px;
+ box-shadow:0 18px 64px #46241261;overscroll-behavior:contain;text-align:center;line-height:1.36;overflow:auto
+}
+#arrival::backdrop,#devDiary::backdrop{background:#3d1f179e;backdrop-filter:blur(6px)}
+#arrival img:not([hidden]){display:block;width:100%;height:auto;object-fit:contain}
+.welcomePaper{padding:18px 18px 16px}
+#arrivalTitle,#diaryTitle{font-size:clamp(19px,5.55vw,24px);letter-spacing:-.04em;margin:0;font-weight:800}
+#arrivalHint{margin:3px 0 12px;color:#82513c;font-size:15px}
+#arrival button,#devDiary button,#devDiary summary,#menuDrawer .menuDiary{
+ min-height:44px;cursor:pointer;touch-action:manipulation;font-weight:720;font-family:var(--game-font);line-height:1.2
+}
+.languageChips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#arrival .languageChips button{
+ margin:0;padding:6px 2px;min-width:0;border-radius:15px;
+ font-size:clamp(13px,3.9vw,16px);background:#fff9f0;border:1px solid #ddbea2;color:#744434
+}
+#arrival .languageChips button[aria-pressed=true]{color:#922f4c;background:#ffe4e0;border:2px solid #dc6678}
+.ovenNews{
+ display:grid;grid-template-columns:1fr auto;align-items:center;margin:13px 0;
+ background:#f8ecdb;padding:0 13px 12px;border-radius:16px;text-align:left
+}
+#arrivalVersion{font-size:14px;color:#754527}
+#arrivalNotes{background:transparent;color:#9f3e50;font-size:14px;margin:0;padding:0 0 0 4px;border:0}
+#arrivalSummary{grid-column:1/-1;margin:0;font-size:14px;color:#704536;line-height:1.42}
+#arrival #arrivalEnter{display:block;background:#416c53;color:#fff;width:100%;border:1px solid #355a46;border-radius:17px;margin:0;padding:12px 10px;min-height:50px;font-size:17px;box-shadow:0 3px #2e493a}
+#arrival button:active,#devDiary button:active{transform:translateY(1px);animation:none}
+@media(prefers-reduced-motion:no-preference){
+ #arrival #arrivalEnter:not(:active),#welcome #welcomeDone:not(:active),#welcome #installNow:not(:active),#welcome #pickLanguage button:not(:active){animation:warmInvite 2.6s ease-in-out infinite}
+ #arrival .languageChips [aria-pressed=true]:not(:active){animation:berryInvite 2.6s ease-in-out infinite}
+ @keyframes warmInvite{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+ @keyframes berryInvite{0%,100%{box-shadow:0 0 0 0 #db627233}50%{box-shadow:0 0 0 4px #db627217}}
+}
+#menuDrawer .menuDiary{
+ margin:9px 14px 0;width:calc(100% - 28px);padding:8px 13px;color:#693927;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;
+ background:#fff url(../assets/v50/icons/books.webp) no-repeat left 11px center / 32px auto;
+ padding-left:50px;text-align:left;font-size:15px
+}
+#menuDrawer .menuDiary small{color:#973d51;font-size:14px;white-space:nowrap}
+#devDiary{background:#fff7ea;text-align:left}
+.diaryHead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 20px;gap:10px;
+ background:linear-gradient(90deg,#fff5 50%,transparent 50%),linear-gradient(#fff5 50%,transparent 50%),#fbdcd5;background-size:24px 24px}
+#diaryClose{font-size:23px;border-radius:50%;width:44px;flex:none;border:1px solid #dcaa96;color:#8e3a45;background:#fffaf0}
+#diaryEntries{padding:14px;display:grid;gap:12px}
+.diaryPage{padding:10px 15px;border-radius:15px;background:#fffdf8;border:1px solid #ecd2b6;font-size:15px}
+.diaryPage summary{display:grid;grid-template-columns:1fr auto;align-items:center;color:#643323;gap:5px}
+.diaryPage summary::-webkit-details-marker{display:none}
+.diaryPage summary small{color:#984354;font-size:13px}
+.diaryPage summary strong{grid-column:1;font-size:17px}
+.diaryPage summary::after{content:"＋";grid-area:1/2/3/3;font-size:19px;color:#84372b}
+.diaryPage[open] summary::after{content:"−"}
+.diaryPage ul{border-top:1px dashed #e3c099;margin:10px 0 0;padding:0 0 0 18px}
+.diaryPage li{margin:10px 0 6px;line-height:1.5;word-break:keep-all}
+.diaryPage li::marker{color:#bc5560}
+@media(max-height:680px),(max-width:350px){
+ #arrival{width:min(94vw,calc((var(--cover-limit) - 289px)*1.5));min-width:min(94vw,302px)}
+ .welcomePaper{padding:10px 12px 11px}
+ #arrivalTitle{font-size:19px}#arrivalHint{font-size:14px;margin:2px 0 6px}
+ .ovenNews{margin:8px 0;padding:0 10px 7px}
+ #arrivalSummary,#arrivalVersion,#arrivalNotes{font-size:13px}
+ #arrival #arrivalEnter{min-height:44px;padding:9px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:540px){
+ #arrival[open]{display:grid;grid-template-columns:43% 57%;align-items:center;width:min(94vw,800px);padding-left:8px}
+ #arrival img{border-radius:18px}
+ #arrival img[hidden]+.welcomePaper{grid-column:1/-1}
+}
+
+#arrivalTitle:focus{outline:none}

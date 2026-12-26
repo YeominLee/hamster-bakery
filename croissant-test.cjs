@@ -8,7 +8,7 @@ async function run(engine,width){
   await p.route(/^http/,r=>r.abort())
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
-  await p.goto(url)
+  await p.goto(url);await require('./tools/first-visit.cjs')(p)
   const tap=q=>p.locator(q).first().tap()
   await tap('#trial');await require('./gesture-test.cjs').guestBake(p)
   const seed=()=>p.evaluate(()=>{

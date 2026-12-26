@@ -47,6 +47,7 @@ async function measure(browser,site){
   const startBytes=requests.reduce((s,x)=>s+x[1],0)
   const fcp=await p.evaluate(()=>Math.round(performance.getEntriesByName('first-contentful-paint')[0].startTime))
   await p.evaluate(()=>document.querySelector('#trial').addEventListener('click',()=>window.started=performance.now(),{capture:true,once:true}))
+  await require('./first-visit.cjs')(p)
   await p.tap('#trial')
   await p.waitForSelector('#storefront .character')
   const shop=await p.evaluate(async()=>{

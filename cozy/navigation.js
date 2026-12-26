@@ -60,6 +60,11 @@ const cozyNav=(()=>{
   const x=button('dismissMenu','×',()=>drawer.close())
   x.ariaLabel=tr('닫기','Close','Закрыть')
   head.append(artImage(regalia.src(s.skin)),heading,x)
+  const diary=button('menuDiary',bakeryArrival.diaryLabel(),()=>{
+   drawer.close()
+   bakeryArrival.openDiary()
+  })
+  diary.append(node('small','',bakeryArrival.version+'  ›'))
   const body=node('div','menuList')
   const act=fn=>()=>{drawer.close();fn()}
   const group=(name,icon)=>{
@@ -107,7 +112,7 @@ const cozyNav=(()=>{
   footer.append(button('menuAccount',account.textContent,act(()=>account.click())),
    button('menuGuide',$('tutorialOpen').textContent,act(()=>{menuTour.pause();$('tutorialOpen').click()})),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
-  drawer.replaceChildren(head,menuTour.link(),rankTour.link(),body,footer)
+  drawer.replaceChildren(head,menuTour.link(),rankTour.link(),diary,body,footer)
  }
  function init(){
   drawer=node('dialog','')

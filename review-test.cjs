@@ -10,7 +10,7 @@ async function run(engine,width,locale){
   await p.route(/^http/,r=>r.request().url().startsWith(url)?r.continue():r.abort())
   p.setDefaultTimeout(9500)
   const tap=q=>p.locator(q).first().tap()
-  await p.goto(url)
+  await p.goto(url);await require('./tools/first-visit.cjs')(p)
   await tap('#trial')
   const audio=await p.locator('#storefront .audioMenu').boundingBox()
   const menu=await p.locator('#storefront .menu').boundingBox()

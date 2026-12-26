@@ -136,7 +136,7 @@ async function run(){
    const body=execFileSync('git',['show','5d0f7fd:'+file],{maxBuffer:16000000,windowsHide:true})
    return route.fulfill({body,contentType:(file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':'text/html')+';charset=utf-8'})
   })
-  await p.goto(pathToFileURL(join(__dirname,'index.html')).href)
+  await p.goto(pathToFileURL(join(__dirname,'index.html')).href);await require('./tools/first-visit.cjs')(p)
   for(const sel of ['#pickLanguage button[lang=ko]','#welcomeDone','#trial','#tutorialSkip'])await p.click(sel)
   const result=await p.evaluate(simulate)
   assert.equal(result.samples.length,7)

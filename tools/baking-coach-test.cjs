@@ -11,7 +11,7 @@ async function run(engine){
    p.setDefaultTimeout(7500)
    p.on('pageerror',e=>errors.push(e.message))
    await p.route(/^https?:/,r=>r.request().url().startsWith(url)?r.continue():r.abort())
-   await p.goto(url);await p.tap('#trial')
+   await p.goto(url);await require('./first-visit.cjs')(p);await p.tap('#trial')
    await p.waitForSelector('#storefront .firstOrder .accept')
    return p
   }

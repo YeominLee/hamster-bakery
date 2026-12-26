@@ -14,7 +14,7 @@ async function check(engine,width,height,locale){
   p.on('request',r=>{if(r.url().includes('assets/finish/'))images.add(r.url().split('/').pop())})
   const tap=q=>p.locator(q).first().tap({timeout:4500})
   const snap=async tag=>{await p.waitForTimeout(310);await p.screenshot({path:'output/artisan-'+width+'-'+tag+'.png'})}
-  await p.goto(url);await tap('#trial');await require('./gesture-test.cjs').guestBake(p)
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial');await require('./gesture-test.cjs').guestBake(p)
   await p.evaluate(()=>{
    s.orderIds[0]=75;s.orderRecipe[0]=8;s.orderQty[0]=33;s.orderKind[0]=4;s.orders=51;s.tools[0]=15;s.tools[1]=15
    s.tasting.cards[0]=-1;s.tasting.regulars[0]=-1

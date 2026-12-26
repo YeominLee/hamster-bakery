@@ -28,7 +28,7 @@ async function run(){
    await p.mouse.move(a.x,a.y);await p.mouse.down()
    await p.mouse.move(b.x,b.y,{steps:10});await p.mouse.up()
   }
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   await snap('shop')
   await require('./gesture-test.cjs').guestBake(p)
   const flour=await middle('#ingredientButtons button'),bowl=await middle('#workArt')

@@ -24,7 +24,7 @@ const wk=process.argv.includes('--webkit')
    await reply.tap()
    assert.equal(await p.locator('.chatLog .me div').last().innerText(),text)
   }
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   const balance=()=>p.evaluate(()=>[s.gold,s.orders,s.memories.counter.rep,s.memories.counter.people[0].heart,s.orderState[0]])
   const before=await balance()
   await chat();await snap('hello')

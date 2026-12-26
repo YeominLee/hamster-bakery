@@ -1,0 +1,23 @@
+const bakeryReleases=[
+ {
+  "version":"6.1","build":43,
+  "title":["함께 배우는 첫 빵","Your first bake together","Первая выпечка вместе"],
+  "summary":["첫 제빵부터 메뉴와 랭킹까지, 빨간 테두리를 따라 배우고 보상을 받아요.","Follow the red outline to bake, explore the menus and check your rank for rewards.","Красная рамка подскажет, как испечь хлеб, изучить меню и получить награды за рейтинг."],
+  "notes":[
+   ["빵이나 초록 구간을 누를 때가 되면 ‘지금이야!’가 떠요. 재료를 잘못 넣으면 되돌릴 곳을 알려줘요.","Look for “Now!” to tap the bread or green bar. If you add the wrong ingredient, look for Undo.","Когда появится «Сейчас!», нажмите на хлеб или зелёную полоску. Ошиблись с ингредиентом? Подсказка покажет, как отменить шаг."],
+   ["첫 주문을 마치면 메뉴 탐방을 선택할 수 있어요. 새 메뉴마다 10 G, 전부 둘러보면 100 G를 더 받아요.","After your first delivery, try the menu tour. Earn 10 G per new stop and 100 G for finishing.","После первого заказа можно изучить меню. За каждый новый раздел дают 10 G, за все вместе ещё 100 G."],
+   ["‘내 첫 랭킹’에서 닉네임을 저장하고 등록을 확인하면 계정당 한 번 200 G를 받아요.","Save a nickname and verify your place in My first ranking for a one-time 200 G reward.","Сохраните имя и проверьте место в разделе «Мой первый рейтинг», чтобы один раз получить 200 G."],
+   ["같은 손님을 두 번 거절하면 알려드려요. 세 번째 거절 뒤에는 그 손님이 찾아오지 않아요.","After two refusals you’ll see a warning. The third time, that guest stops visiting.","После двух отказов появится предупреждение. После третьего гость перестанет приходить."],
+   ["작은 화면에서도 화면 아래 버튼이 잘 보이도록 다듬었어요. 이제 전체 메뉴에서 개발일지를 열 수 있어요.","Controls fit better on small phones. Find the developer diary in All menus.","Кнопки удобнее на маленьких экранах. Дневник разработки доступен в общем меню."]
+  ]
+ },
+ {
+  "version":"6.0",
+  "title":["햄찌와 손님이 만나는 빵집","A bakery full of friends","Пекарня, полная друзей"],
+  "notes":[
+   ["카운터에서 손님 한 명씩 이야기를 듣고, 직접 구운 빵을 포장해 건네요.","Chat to guests one at a time, wrap your bakes and hand them over at the counter.","Поговорите с гостем за прилавком, упакуйте выпечку и вручите заказ."],
+   ["빵마다 다른 손동작으로 모양을 내고 초코칩 쿠키와 케이크를 완성해요.","Shape each pastry with its own gesture and finish chocolate chip cookies and cakes.","У каждой выпечки свои движения. Приготовьте печенье с шоколадом и торты."],
+   ["빵집, 햄찌, 내 방, 앨범을 옆으로 밀어서 오갈 수 있어요.","Swipe between the bakery, your hamsters, the room and the album.","Смахивайте вбок, чтобы переходить между пекарней, хомячками, комнатой и альбомом."]
+  ]
+ }
+];

@@ -89,7 +89,7 @@ async function layouts(p){
  }
  const next='#specialBakeButton'
  try{
-  const response=await p.goto(url)
+  const response=await p.goto(url);await require('./tools/first-visit.cjs')(p)
   if(preview)assert.equal(response.status(),200)
   await tap('#trial')
   assert.deepEqual(await p.evaluate(()=>s.tasting.cards.slice(0,2)),[0,1])

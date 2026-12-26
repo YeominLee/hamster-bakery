@@ -10,7 +10,7 @@ async function check(engine){
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   await p.route(/^https?:/,r=>r.abort())
-  await p.goto(url);await p.tap('#trial')
+  await p.goto(url);await require('./first-visit.cjs')(p);await p.tap('#trial')
   const fixture=(st,language='ko')=>p.evaluate(([st,language])=>{
    lang=language
    s=fresh();s.ovenLevel=10;s.orders=25;s.tools[1]=12;s.tutorialSeen=true;ensureOrders()

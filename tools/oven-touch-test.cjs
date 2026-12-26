@@ -13,7 +13,7 @@ async function run(engine){
   p.on('pageerror',e=>errors.push(e.message))
   await p.route(/^https?:/,r=>r.abort())
   await p.clock.install({time:new Date(2026,10,10,12)})
-  await p.goto(url)
+  await p.goto(url);await require('./first-visit.cjs')(p)
   await p.tap('#trial')
   // First guest, normal packing flow. Only shorten the oven wait in this fixture.
   await require('../gesture-test.cjs').guestBake(p)

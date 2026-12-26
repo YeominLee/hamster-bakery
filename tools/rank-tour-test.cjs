@@ -36,7 +36,7 @@ async function test(){
   return route.abort()
  })
  try{
-  await p.goto(preview||pathToFileURL(process.cwd()+'/index.html').href)
+  await p.goto(preview||pathToFileURL(process.cwd()+'/index.html').href);await require('./first-visit.cjs')(p)
   await tap('#trial')
   await start()
   await mark('.rankLesson .rankAction')

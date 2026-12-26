@@ -24,7 +24,7 @@ const {stroke}=require('./gesture-test.cjs')
    const a=await p.locator('#workArt').boundingBox()
    await p.touchscreen.tap(a.x+x*a.width/360,a.y+y*a.height/360)
   }
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   const sample=await p.evaluate(()=>{
    s=fresh();s.ovenLevel=10;s.tasting.next=7
    const counts=[]

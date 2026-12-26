@@ -40,7 +40,7 @@ async function test(engine,locale,width,height){
    home.session(user)
   })
   const resume=async()=>{await p.reload();if(account)await signIn();else await tap('#resumeBakery')}
-  await p.goto(url)
+  await p.goto(url);await require('./first-visit.cjs')(p)
   if(account)await signIn()
   else{await mark('#trial');await tap('#trial')}
   await mark('#storefront .accept');await tap('#storefront .accept')

@@ -34,7 +34,7 @@ async function run(engine){
    },positions)
    await p.waitForTimeout(275)
   }
-  await p.goto(pathToFileURL(process.cwd()+'/index.html').href)
+  await p.goto(pathToFileURL(process.cwd()+'/index.html').href);await require('./first-visit.cjs')(p)
   await tap('#trial')
   const checkArrows=async selector=>{
    const rail=p.locator(selector)

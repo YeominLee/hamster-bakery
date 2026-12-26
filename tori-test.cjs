@@ -12,7 +12,7 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
  const snap=async n=>{await p.waitForTimeout(210);await p.screenshot({path:'output/tori-'+tag+'-'+n+'.png'})}
  fs.mkdirSync('output',{recursive:true})
  try{
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   await require('./gesture-test.cjs').guestBake(p)
   await p.waitForSelector('#toriChoice button')
   await snap('choose')

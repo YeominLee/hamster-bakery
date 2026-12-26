@@ -23,6 +23,18 @@ function checkReferences(f,full){
 for(const f of files)checkReferences(f,f)
 const sw = fs.readFileSync('sw.js','utf8')
 const shell = JSON.parse(sw.match(/const SHELL=(\[.*?\])\.map/)[1].replaceAll("'",'"'))
+// A release and its player-facing update notes travel in the same Pages artifact.
+const history = JSON.parse(fs.readFileSync('cozy/releases.js','utf8').trim().slice('const bakeryReleases='.length,-1))
+const build = Number(sw.match(/hamster-bakery-shell-v6-cozy-(\d+)/)[1])
+const historyPath = 'cozy/releases.js?v='+build
+assert(history[0].build===build && shell.includes(historyPath) && fs.readFileSync('index.html','utf8').includes('./'+historyPath+'"'),'Add an entry for the new cache build in cozy/releases.js')
+const localized = a=>Array.isArray(a)&&a.length===3&&a.every(t=>typeof t==='string'&&t.trim().length>0)
+assert(localized(history[0].summary),'Missing welcome summary')
+assert(new Set(history.map(e=>e.version)).size===history.length,'Repeated diary version')
+for(const entry of history){
+ assert(/^\d+\.\d+(?:\.\d+)?$/.test(entry.version)&&localized(entry.title)&&entry.notes.length&&entry.notes.every(localized),'Invalid diary entry for '+entry.version)
+}
+assert(files.has('assets/renewal/welcome-16.webp'),'Welcome artwork missing')
 const ready = JSON.parse(fs.readFileSync('assets/v50/ready.js','utf8').trim().slice('window.v50Files='.length,-1))
 for (const f of [...shell,...Object.values(ready),'icon-512.png','attic.webp','assets/fonts/BakeryNames.woff2','assets/fonts/Pretendard-LICENSE.txt']){
   assert(files.has(f.split('?')[0]),'Missing from release '+f)

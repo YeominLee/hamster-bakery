@@ -12,7 +12,7 @@ const wk=process.argv.includes('--webkit')
   const tap=sel=>p.locator(sel).first().tap()
   const snap=async(tag,ms=330)=>{await p.waitForTimeout(ms);await p.screenshot({path:'output/service-'+(wk?'wk-':'')+tag+'.png'})}
   p.setDefaultTimeout(7500)
-  await p.goto(url);await tap('#trial')
+  await p.goto(url);await require('./tools/first-visit.cjs')(p);await tap('#trial')
   await p.evaluate(()=>{
    window.clips=[];window.speech=[]
    const speak=bakeryAudio.voice
