@@ -42,7 +42,12 @@ const shopRep=(()=>{
   ['완벽 제빵으로 납품하기','Deliver a perfect bake','Идеально испеките заказ']
  ]
  const points=[3,3,4]
- const task=n=>tr(...tasks[n])+' · +'+points[n]
+ function task(n,b){
+  let label=tr(...tasks[n])
+  if(n===0&&(!b||!counter.loyal(b)))label=tr('이웃에게 직접 구워 주기','Hand-bake for a neighbor','Испеките для соседа')
+  if(n===1&&(!b||b.count))label=tr('손님에게 빵 건네기','Serve a guest','Угостите гостя')
+  return label+' · +'+points[n]
+ }
  const success=()=>tr('빵집에 온기가 돌아왔어요!','The bakery feels warm again!','В пекарне снова уютно!')
  const recovered=()=>recoveries.has(state())
  // Called only by the committed delivery, never by a quote or a wrapping step.
@@ -86,6 +91,11 @@ const shopRep=(()=>{
   if(!run||run.step===2)return preferred
   const people=state().people
   if(run.step===1&&ids.some(i=>i!==run.first))ids=ids.filter(i=>i!==run.first)
+  // Once the roster is filtered, prefer a real regular over an unserved
+  // visitor with chat hearts. Never force a blocked guest back into the queue.
+  if(run.step===0&&ids.some(i=>counter.loyal(people[i])))ids=ids.filter(i=>counter.loyal(people[i]))
+  else if(run.step===0&&ids.some(i=>people[i].count))ids=ids.filter(i=>people[i].count)
+  else if(ids.some(i=>!people[i].count&&!people[i].declines))ids=ids.filter(i=>!people[i].count&&!people[i].declines)
   const score=i=>run.step===0?people[i].heart*1000001+people[i].count:-people[i].count
   return ids.reduce((pick,i)=>score(i)>score(pick)?i:pick,ids.includes(preferred)?preferred:ids[0])
  }
@@ -115,8 +125,11 @@ const shopRep=(()=>{
      'We’ll help until you reach 10 reputation. One step per order. You can always retry.',
      'Мы с вами до 10 очков репутации. Один заказ — один шаг. Можно пробовать снова.')))
    if(practice())panel.append(node('p','',tr('손님이 없는 동안 연습 제빵으로 미션을 이어 가요.','Practice bakes count when no one can visit.','Пока нет гостей, задания можно пройти на тренировке.')))
+   const slot=tastingMenu.front()[0]
+   const ticket=s.orderQty[slot]?order(slot):null
+   const guest=ticket&&!ticket.closed?counter.bond(ticket):null
    for(let i=0;i<tasks.length;i++){
-    const row=node('div','recoveryStep',(i<run.step?'✓ ':i+1+'. ')+task(i))
+    const row=node('div','recoveryStep',(i<run.step?'✓ ':i+1+'. ')+task(i,i===run.step?guest:null))
     if(i===run.step)row.setAttribute('aria-current','step')
     panel.append(row)
    }
@@ -126,8 +139,18 @@ const shopRep=(()=>{
   }
   return panel
  }
- function conversation(step,answered){
-  const prompt=[
+ function conversation(step,answered,b){
+  const newcomer=step===0&&!b?.count
+  const returning=step===1&&b?.count
+  const prompt=newcomer?[
+   tr('길을 지나다 빵 냄새에 이끌려 왔어요. 갓 구운 빵을 맛볼 수 있을까요?','I followed that lovely smell. Could I try something fresh?','Я иду на запах хлеба. Можно попробовать что-нибудь из печи?'),
+   tr('어서 오세요. 지금 구워 드릴게요.','Welcome! I’ll bake one now.','Добро пожаловать! Уже пеку.'),
+   tr('그럼 여기서 빵이 부푸는 걸 보고 있을게요!','I’ll stay here and watch it rise!','Тогда я посмотрю, как поднимается тесто!')
+  ]:returning?[
+   tr('또 왔어요. 오늘은 친구랑 나눠 먹으려고요.','I’m back, this time to share with a friend.','Я снова здесь. Сегодня угощу и друга.'),
+   tr('둘이 나눠 먹기 좋게 담을게요.','I’ll pack it for two.','Упакую для двоих.'),
+   tr('고마워요. 다음엔 같이 올게요!','Thanks! Next time we’ll come together.','Спасибо! В следующий раз придём вместе!')
+  ]:[
    [tr('요즘 무슨 일 있어요? 전 아직도 여기 빵이 제일 좋아요. 한 번 더 구워 줄래요?',
      'Is everything okay? This is still my favorite bakery. Will you bake for me again?',
      'Всё хорошо? Здесь всё ещё самая вкусная выпечка. Испечёте для меня?'),

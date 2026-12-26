@@ -163,7 +163,7 @@ body #bake #heroPortrait{transform-origin:center}
 #orders .vipTime{color:#974217;font-weight:800}
 #roomScene .pet{left:33%;bottom:22%;height:31%;width:32%;transform:none;background:none;border:none}
 #roomScene>.itemArt{left:73%;top:36%;width:15%;height:auto;margin:0}
-#roomScene .petNote{left:48%;top:47%;background:#fffae6;border-radius:14px;padding:5px 10px;white-space:nowrap}
+#roomScene .petNote{left:50%;top:47%;width:max-content;font-size:14px;background:#fffae6;border-radius:14px;padding:5px 10px;white-space:normal;overflow-wrap:anywhere}
 .roomStatus{display:flex;justify-content:space-between;margin:8px 3px 0;color:#805435;font-size:13px}
 #workArt:is([data-stage="1"],[data-stage="2"]){touch-action:none;cursor:grab}
 #workshop #specialBakeButton{position:sticky;bottom:calc(var(--bar,120px) + 5px);z-index:6}
@@ -393,14 +393,63 @@ html[lang=ru] :is(#dock button,.stat,.ordercard,.workcontrols button,#lesson div
 body:has(#bottomBar){overflow-x:clip}
 
 /* Keep the five starter objects reachable above the phone's navigation. */
-body.inAttic .roomRow #photoMode{margin:0;flex:none;min-height:44px;padding:4px 8px;font-size:12px}
+body.inAttic .roomRow #photoMode{margin:0;flex:none;min-height:44px;min-width:48px;padding:4px 8px;font-size:12px}
 body.inAttic #roomTitle{min-width:0;overflow-wrap:anywhere}
-body.inAttic #roomSpot{flex:none;font-size:12px}
 body.inAttic #roomItems{scroll-padding-inline:1px;scroll-margin-bottom:calc(var(--bar,98px) + 8px)}
 body.inAttic #roomItems button.roomChoice{flex-basis:calc((100% - 20px)/5);min-width:48px;padding-inline:2px}
 body.inAttic .roomRow button{min-height:44px}
+body.inAttic .roomIdentity{flex:1;min-width:0;line-height:1.25}
+body.inAttic .roomIdentity>*{display:block}
+body.inAttic #roomSpot{margin-top:2px;color:#8b5546;font-size:12px}
+body.inAttic #attic .roomRow #roomUp{flex:0 0 auto;min-width:31%;padding:3px 9px;line-height:1.3;font-size:13px;white-space:nowrap}
+body.inAttic #attic .roomRow #roomUp small{display:block;font-size:12px;font-weight:600}
+body.inAttic #attic .roomRow #roomUp:enabled{background:linear-gradient(#cb536a,#ad314c);box-shadow:inset 0 1px #fff5,0 2px #942d42}
+body.inAttic #attic .roomRow:first-child{margin-bottom:8px}
+body.inAttic #attic :is(#roomClear,#roomShop){flex:1}
+body.inAttic #routineBar button{display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.2}
+body.inAttic #routineBar img{width:clamp(20px,7vw,30px);aspect-ratio:1;object-fit:contain}
+body.inAttic #routineBar button:disabled img{filter:grayscale(.7)}
+body.inAttic #routineBar button.untried{position:relative;background:#fff0cf;border-color:#d98d48;box-shadow:inset 0 0 0 1px #f7ce90}
+body.inAttic #routineBar button.untried::after{content:"";position:absolute;right:1px;top:1px;width:16px;aspect-ratio:1;background:url(assets/v50/icons/sparkles.webp) center/contain no-repeat}
+body.inAttic #routineBar button[aria-pressed=true]{background:#ffe0df;color:#8b2c44;border-color:#cc5d71;box-shadow:inset 0 0 0 1px #ea8493}
+body.inAttic #routineBar small{flex:3;font-size:12px}
+@media(max-width:365px){
+ body.inAttic #roomTitle{font-size:14px}
+ body.inAttic #attic .roomRow #roomUp{font-size:12px;padding-inline:6px}
+ body.inAttic #routineBar button{gap:2px;font-size:12px}
+ body.inAttic #roomSpot{font-size:11px}
+}
+
+/* Retain the attic floor and rug. Crop to the windows above the skirting
+   board so the new view lines up with the furniture in the room and prints. */
+[data-room="2"]{--room-view:url(assets/shop/tier-7.webp) 51% 51% / 182% auto}
+[data-room="3"]{--room-view:url(assets/shop/tier-13.webp) 62% 51% / 191% auto}
+:is(#roomScene,.roomPrint)[data-room]:not([data-room="1"])::before{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:var(--room-view) no-repeat;
+ -webkit-mask-image:linear-gradient(#000 49%,transparent 54%);
+ mask-image:linear-gradient(#000 49%,transparent 54%)
+}
+#roomScene::after{border-radius:inherit}
+:is(#roomScene,.roomPrint)[data-room]:not([data-room="1"]) img[src$="/bed.webp"]{left:49%!important;top:58%!important}
+#roomScene:not(.photoView) .roomSpot:empty{display:grid;place-items:center;outline:none}
+#roomScene .roomSpot:empty::before{
+ content:"+";display:grid;place-items:center;width:clamp(24px,8vw,34px);aspect-ratio:1;
+ border:2px dashed #fffbce;border-radius:50%;background:#562d1799;color:#fff9ef;font:700 22px/1 var(--game-font)
+}
+#roomScene .roomSpot:empty[aria-pressed=true]::before{background:#fff2d4;color:#8b3446;border-color:#fff;box-shadow:0 0 0 3px #a54d3b99}
+@media(prefers-reduced-motion:no-preference){
+ #roomScene[data-room="2"]::before{animation:openLounge .7s ease-out}
+ #roomScene[data-room="3"]::before{animation:openTerrace .7s ease-out}
+ @keyframes openLounge{from{opacity:.2;background-size:202% auto}}
+ @keyframes openTerrace{from{opacity:.2;background-size:211% auto}}
+}
+/* Reserve space for the visible header, scene controls and furniture strip. */
+body.inAttic #roomScene:not(.photoView){max-width:max(145px,calc(var(--usable,100dvh) - var(--bar,98px) - var(--room-tools,366px)))}
+@media(max-height:790px){body.inAttic #roomScene{--room-tools:340px}}
+@media(max-height:740px){body.inAttic #roomScene{--room-tools:328px}}
 @media(max-height:640px){
- body.inAttic #roomScene:not(.photoView){width:min(100%,34dvh, max(145px,calc(100dvh - var(--bar,98px) - 305px)))}
+ body.inAttic #roomScene{--room-tools:314px}
  body.inAttic #roomItems .roomChoice{height:68px;padding-block:2px}
  body.inAttic #roomItems .roomChoice .itemArt{height:42px}
 }

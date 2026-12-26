@@ -1,5 +1,21 @@
 const bakeryReleases=[
  {
+  "version":"6.2.0",
+  "build":59,
+  "title":["마음을 굽는 빵집","Baked with heart","Выпечка с душой"],
+  "summary":["손님과 나눈 말이 포장과 작별 인사, 다음 만남으로 이어져요.","From the first chat to the next visit, your guests remember your words.","Гости помнят ваши слова и при получении заказа, и при следующей встрече."],
+  "highlights":[["손님과 나눈 이야기를 앨범에서 다시 읽어요.","Revisit conversations in your album.","Перечитайте беседы в альбоме."],
+   ["손기술 네 가지를 모두 익혀 걸작에 도전해요.","Try all four skills for a masterpiece.","Освойте четыре навыка для шедевра."],
+   ["방을 넓혀 새로운 풍경을 만나 보세요.","Expand your room to enjoy a new view.","Расширьте комнату, чтобы сменить вид."]],
+  "notes":[["손님 31명이 저마다 포장을 부탁해요. 대화에서 고른 답에 따라 마지막 인사와 다음 만남의 이야기가 달라져요.","Each of 31 guests has a wrapping request. Your replies shape their farewells and next visits.","У каждого из 31 гостя своя просьба об упаковке. От ваших ответов зависят прощание и следующая встреча."],
+   ["제빵 품질을 다섯 단계로 나눴어요. 손기술을 놓치면 다음에 시도할 방법을 알려드려요.","Five quality levels and tips show how to improve your next bake.","Пять уровней качества и подсказки помогут в следующий раз."],
+   ["익숙한 빵은 간편하게 만들 수 있어요. 숙련도 3부터는 성형도 건너뛸 수 있어요.","Quick bake familiar recipes. At mastery 3 you can skip shaping, too.","Знакомую выпечку можно готовить быстрее. С мастерства 3 можно пропустить и формовку."],
+   ["영업일과 실제 날짜를 구분했어요. 토리의 편지에는 고른 토핑 이름이 남아요.","Shop days and calendar dates are labeled separately. Tori remembers the exact topping.","Игровой день и календарная дата различаются. Тори помнит выбранную начинку."],
+   ["받을 출석 선물과 미션 보상에 빨간 점이 떠요. 메뉴 탐방은 핵심 다섯 곳부터 시작해요.","Red dots mark check-in gifts and mission rewards. Start the tour with five essentials.","Красные точки отмечают доступные подарки и награды. Экскурсия начинается с пяти основных мест."],
+   ["빵집과 다락방이 모두 1단계라면 2~7번째 납품 중 일반 수제 주문에 제때 토핑을 올려 최대 15 G를 더 받아요.","At shop and attic level 1, earn up to 15 G extra on deliveries 2–7 for topping ordinary handmade orders on time.","Пока пекарня и комната первого уровня, вовремя украсьте обычный ручной заказ со 2-го по 7-й и получите до 15 G."],
+   ["방을 넓히면 장미 응접실과 바다 테라스가 열려요. 빵집이 위기에 빠지면 먼저 단골을 찾고, 없으면 이웃이 도와줘요.","Unlock the rose parlor and sea terrace. In a crisis, regulars come first and neighbors can help too.","Вас ждут розовая гостиная и терраса у моря. В кризис сначала приходят завсегдатаи, а если их нет, помогут соседи."]]
+ },
+ {
   "version":"6.1.4",
   "build":58,
   "title":["다시 환해지는 빵집","A little care for the bakery","Снова уютная пекарня"],

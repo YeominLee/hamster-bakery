@@ -408,6 +408,14 @@ const bakerPath=(()=>{
   const angle=Math.atan2(dy,dx),target='→↘↓↙←↖↑↗'.indexOf(cue())*Math.PI/4
   return Math.cos(angle-target)>.85
  }
+ // Help with the first attic until its seven-order discount. Pay once per
+ // on-time handmade delivery, outside the skill, fever and cake multipliers.
+ function starterPay(o){
+  if(s.orders<1||s.orders>=7||s.home.level!==1||s.room!==1)return 0
+  if(o.i===9||o.card>=7||![0,1,3].includes(o.type)||special(o))return 0
+  if(s.fest.batch.quick&&s.activeOrder>=0&&s.kitchenOrderId===o.id)return 0
+  return Math.min(15,Math.round(o.reward*.2))
+ }
  function quote(o,hand=false,perfect=false,hot=false,tip=0,skilled=perfect,payout){
   const extra=Math.round(o.reward*(Math.min(10,s.combo)*.025+(o.remain>=20000?.1:0)))
   // Round combo and speed together as before, then attribute only the actual increase.
@@ -416,7 +424,9 @@ const bakerPath=(()=>{
    Object.assign(payout,{base:o.reward,combo,speed:extra-combo})
   }
   const craft=hand?craftPay(o,perfect,skilled,hot,payout):0
-  return o.reward+extra+craft+tip
+  const starter=hand&&perfect?starterPay(o):0
+  if(payout)payout.starter=starter
+  return o.reward+extra+craft+tip+starter
  }
  function estimate(row,k,now){
   const o=order(k,now),el=row.querySelector('.estimate')

@@ -11,7 +11,79 @@ const bakebook=(()=>{
  const cleanMarks=marks=>Array.isArray(marks)?marks.slice(0,10).map(point).filter(Boolean):[]
  const slot=r=>r.card>=7?r.card+3:r.i
  const count=bits=>[1,2,4,8].filter(bit=>bits&bit).length
- const steps=i=>[i===9?tr('반죽 섞기','Whisk','Взбивание'):t('stage1'),[8,9].includes(i)?tr('예열','Preheat','Разогрев'):tr('발효','Proof','Расстойка'),tr('불 조절','Heat','Нагрев'),tr('토핑','Finish','Декор')]
+ const steps=i=>[i===9?tr('반죽 섞기','Whisk','Взбивание'):t('stage1'),[8,9].includes(i)?tr('예열','Preheat','Разогрев'):tr('발효','Proof','Расстойка'),tr('불 조절','Heat','Нагрев'),tr('토핑','Topping','Декор')]
+ // The four recorded skills describe quality. The older grade still drives
+ // perfect-bake progress and must never be used as an index into this list.
+ const ranks=[
+  ['일반','Standard','Обычная'],['양호','Good','Хорошая'],['우수','Excellent','Отличная'],
+  ['최상급','Exceptional','Превосходная'],['장인의 걸작','Masterpiece','Шедевр мастера']
+ ]
+ const rank=n=>tr(...ranks[n])
+ const skills=n=>tr('손기술 ','Skills ','Навыки ')+n+'/4'
+ const quickNote=()=>tr('간편 제작 · 손기술 평가 없음','Quick bake · no skill rating','Быстрая выпечка · без оценки')
+ const perfectRule=()=>tr('완벽 제빵 보너스 · 불 조절과 토핑 모두 성공','Perfect bake bonus · get heat and topping right','Бонус за идеальную выпечку · точный нагрев и декор')
+ function challenges(i,freeChoice){
+  const tips=[
+   tr('초록이 올 때마다 한 번씩, 두 번 톡!','Tap once on each of two green passes.','По нажатию на двух зелёных тактах.'),
+   tr('성형 후 초록 구간에서 굽기','Start baking in green after shaping.','Начните печь в зелёной зоне.'),
+   tr('오븐 바가 초록일 때 불 조절','Set heat when the oven bar reaches green.','Настройте жар в зелёной зоне.'),
+   freeChoice?tr('토리의 편지에는 어떤 토핑이든 좋아요','For Tori’s letter, choose any topping.','Для Тори — любой декор.'):
+    tr('시간 안에 표시된 토핑 고르기','Choose the shown topping before time runs out.','Успейте выбрать указанный декор.')
+  ]
+  return steps(i).map((label,j)=>[label,tips[j]])
+ }
+ function misses(r){
+  return r.quick?[]:challenges(r.i,r.freeChoice).filter((_,j)=>!(r.bits&(1<<j)))
+ }
+ function qualityGuide(){
+  const sheet=node('dialog','qualityGuide'),close=node('button','',tr('닫기','Close','Закрыть'))
+  const heading=node('h3','',tr('손기술로 정해지는 빵의 품질','How skills set bake quality','Как навыки влияют на качество'))
+  sheet.setAttribute('aria-label',heading.textContent)
+  const scale=node('div','qualityScale')
+  ranks.forEach((_,n)=>{
+   const row=node('span',n===4?'mastered':'')
+   row.append(node('b','',n+'/4'),node('span','',rank(n)))
+   scale.append(row)
+  })
+  sheet.append(heading,scale,skillHints(challenges(s.kitchenRecipe,tori.active())),
+   node('strong','',perfectRule()),node('p','',festival.feverRule()))
+  if($('toriChoice')&&!$('toriChoice').hidden&&!tori.active())sheet.append(node('p','',quickNote()))
+  sheet.append(close)
+  close.onclick=()=>sheet.close()
+  sheet.onclose=()=>sheet.remove()
+  document.body.append(sheet);sheet.showModal();sheet.scrollTop=0
+ }
+ function skillHints(rows){
+  const list=node('dl','skillHints')
+  for(const [skill,tip] of rows)list.append(node('dt','',skill),node('dd','',tip))
+  return list
+ }
+ function qualityText(r){
+  const n=count(r.bits)
+  return r.quick?quickNote():[rank(n)+' · '+skills(n),...misses(r).map(([skill,tip])=>skill+' · '+tip)].join('\n')
+ }
+ function result(r,batch){
+  const section=node('div','qualityReport')
+  if(r.quick){section.append(node('strong','',quickNote()));return section}
+  const n=count(r.bits),mark=node('div','skillResult'+(n===4?' mastered':''))
+  mark.append(node('strong','qualityName',rank(n)),' ',node('span','',skills(n)))
+  if(batch?.extra)mark.append(' ',node('span','',tr('추가 빵 +','Extra pastries +','Доп. хлеб +')+batch.extra))
+  if(batch?.postmark)mark.append(' ',node('span','',tr('오늘의 도장 획득','Stamp earned','Печать дня')))
+  section.append(mark)
+  if(n<4){
+   const hints=skillHints(misses(r))
+   const heading=tr('놓친 기술 · 다음엔 이렇게','Missed skills · try this next time','Что улучшить в следующий раз')
+   if(batch&&matchMedia('(max-height:740px)').matches){
+    const more=node('details','skillHelp')
+    more.append(node('summary','',heading),hints)
+    section.append(more)
+   }else{
+    hints.prepend(node('strong','',heading))
+    section.append(hints)
+   }
+  }
+  return section
+ }
  function restore(rows){
   const book={}
   for(let k=0;k<14;k++){
@@ -21,12 +93,15 @@ const bakebook=(()=>{
    book[k]={hand:a.hand===true,ribbon:a.ribbon===true,i:a.i,card:a.card,date:a.date,baker:int(a.baker,0,15),top:int(a.top,-1,2),
     flavor:int(a.flavor,-1,7),grade:int(a.grade,0,2),marks:cleanMarks(a.marks),drop:point(a.drop),
     bits:int(a.bits,0,15),best:int(a.best,0,4),times:int(a.times,1,99999)}
+   if(a.quick===true)book[k].quick=true
+   if(a.freeChoice===true)book[k].freeChoice=true
   }
   return book
  }
  function current(){
   const d=s.fest.batch
   return {hand:(d.hand||0)>=shapeGoal(),i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.kitchenRecipe===7&&d.secret?5:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
+   ...(d.quick&&{quick:true}),...(d.freeChoice&&{freeChoice:true}),
    marks:cleanMarks(d.marks),drop:point(d.drop),grade:d.grade,bits:(d.beats===2?1:0)|(d.proof?2:0)|(s.fest.heat===2?4:0)|(d.onTime?8:0)}
  }
  function record(){
@@ -108,12 +183,11 @@ const bakebook=(()=>{
   frame.dataset.key=key
   prior?.remove();art.append(frame)
  }
- function scorecard(r,earnedOnly=false){
+ function scorecard(r){
   const el=node('div','craftScore')
   steps(r.i).forEach((label,i)=>{
    const earned=r.bits&(1<<i)
-   if(earnedOnly&&!earned)return
-   const chip=node('span',earned?'earned':'',(earned?'✓ ':'')+label)
+   const chip=node('span',earned?'earned':'',(earned?'✓ ':'× ')+label)
    el.append(chip)
   })
   return el
@@ -153,18 +227,20 @@ const bakebook=(()=>{
   const h=node('h3','',tr('함께 구운 빵','Our bakes','Мы испекли')+' · '+rows.length+'/14')
   const grid=node('div','bakeGrid')
   for(const r of rows){
-   const b=node('button','bakePrint')
-   b.classList.toggle('mastered',r.best===4)
-   b.append(print(r),node('b','',title(r)),node('small','',tr('최고 ','Best ','Лучший ')+r.best+'/4'))
+   const b=node('button','bakePrint'),best=r.best??count(r.bits)
+   b.classList.toggle('mastered',best===4)
+   b.append(print(r),node('b','',title(r)),node('small','',tr('최고 ','Best ','Рекорд ')+best+'/4 · '+rank(best)))
    b.onclick=()=>{
     const viewer=node('dialog','bakeViewer'),close=node('button','quiet',tr('닫기','Close','Закрыть'))
     const label=node('h3','',title(r))
     const byline=growth.nickname(r.baker)+' · '+r.date+' · ×'+r.times
     viewer.setAttribute('aria-label',title(r))
-    viewer.append(label,node('small','',byline),print(r),scorecard(r),pinButton(r,()=>viewer.close()),close)
+    viewer.append(label,node('small','',byline),print(r),result(r))
+    if(!r.quick)viewer.append(scorecard(r))
+    viewer.append(pinButton(r,()=>viewer.close()),close)
     close.onclick=()=>viewer.close()
     viewer.onclose=()=>viewer.remove()
-    document.body.append(viewer);viewer.showModal()
+    document.body.append(viewer);viewer.showModal();viewer.scrollTop=0
    }
    if(s.memories.display===slot(r))b.append(node('strong','onDisplay',tr('진열 중','On display','На витрине')))
    if(r.ribbon)b.append(node('small','ribbon',tr('손맛 인증','Hand-shaped','Вручную')))
@@ -177,7 +253,7 @@ const bakebook=(()=>{
  }
  function clearReceipt(){
   $('celebrate').classList.remove('breadReceipt')
-  $('celebrate').querySelectorAll('.receiptBody,.receiptNext,.receiptHome,.receiptWay,.tourOffer').forEach(e=>e.remove())
+  $('celebrate').querySelectorAll('.receiptBody,.receiptNext,.receiptHome,.receiptWay,.tourOffer,.tourSpace').forEach(e=>e.remove())
  }
  // Only the amount actually credited belongs here. Do not re-quote after
  // a level, combo, daily gift or weekly reward has changed the player's state.
@@ -185,6 +261,7 @@ const bakebook=(()=>{
   const split=node('div','receiptSplit')
   const labels={
    base:tr('기본','Base','Заказ'),hand:tr('수제 수당','Handmade','Вручную'),
+   starter:tr('새내기 수당','New baker bonus','Бонус новичка'),
    topping:tr('토핑','Topping','Декор'),premium:tr('성장·특기','Mastery & skills','Мастерство'),
    skill:tr('완벽 제빵','Perfect bake','Идеал'),fever:tr('피버','Fever','Жар'),
    cake:tr('레어 케이크','Rare cake','Редкий торт'),combo:tr('연속 납품','Streak','Серия'),
@@ -224,7 +301,7 @@ const bakebook=(()=>{
   setTimeout(cancel,700)
   if(modal.dataset.effect!=='fever'){
    if(count(r.bits)===4)set('celebrateTitle',tr('네 기술 모두 성공!','All four mastered!','Все четыре готовы!'))
-   else if(r.grade===2)set('celebrateTitle',tr('불 조절과 토핑 성공!','Perfect heat & topping!','Нагрев и декор удались!'))
+   else if(r.grade===2)set('celebrateTitle',tr('불 조절과 토핑 성공!','Heat & topping mastered!','Нагрев и декор удались!'))
   }
   $('celebrateIcon').append(print(r))
   const line=$('celebrateText')
@@ -238,16 +315,7 @@ const bakebook=(()=>{
   summary.append(node('b','',bakerPath.dish(o)+' × '+o.qty),node('strong','','+'+fmt(earned)+' G'))
   body.append(summary)
   const batch=s.fest.batch
-  if(!batch.quick){
-   const hits=count(r.bits)
-   const mark=node('div','skillResult')
-   mark.classList.toggle('mastered',hits===4)
-   const parts=[tr('손기술 ','Skills ','Навыки ')+hits+'/4']
-   if(batch.extra)parts.push(tr('추가 빵 +','Extra bread +','Доп. хлеб +')+batch.extra)
-   if(batch.postmark)parts.push(tr('오늘의 도장 획득','Stamp earned','Печать дня'))
-   mark.textContent=parts.join(' · ')
-   body.append(mark)
-  }
+  body.append(result(r,batch))
   if(counter.note(o,true))body.append(node('strong','revivalResult',counter.note(o,true)))
   body.append(breakdown(payout))
   // Explain the actual multipliers separately from the per-gold ledger.
@@ -266,8 +334,8 @@ const bakebook=(()=>{
    tr('최고 ','Best ','Рекорд ')+(saved?.best??count(r.bits))+'/4'
   const notes=[r.i===9&&cakeStudio.rare(),r.hand&&tr('손맛 인증','Hand-shaped','Вручную'),s.fest.batch.postmark&&tr('오늘의 도장 획득','Daily stamp earned','Печать дня'),label].filter(Boolean)
   note.append(node('small','craftNotes',notes.join(' · ')))
-  if(r.bits)note.append(scorecard(r,true))
   if(!s.fest.batch.quick){
+   note.append(scorecard(r),node('small','perfectRule',perfectRule()))
    const bonus=r.bits&2?tr('타이밍 보너스 성공','Timing bonus earned','Бонус за точность получен'):
     tr('추가 빵 보너스 없음','No extra pastry bonus','Без дополнительной выпечки')
    note.append(node('div','riseResult',steps(r.i)[1]+' · '+bonus))
@@ -277,12 +345,12 @@ const bakebook=(()=>{
   body.append(note);tori.reward(body);line.after(body)
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
   next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
-  $('celebrateClose').before(next)
+  $('keepBakery').before(next)
   set('celebrateClose',tr('완성한 빵 보기','See my bake','Моя выпечка'))
   cozyNav.receipt()
   const card=modal.querySelector('.celebrate-card')
   card.scrollTop=0
   next.focus({preventScroll:true})
  }
- return {chipArt,chipThumb,chocolateChip,print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src}
+ return {chipArt,chipThumb,chocolateChip,print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src,qualityGuide,qualityText,result}
 })()

@@ -113,7 +113,12 @@ body.cozyVisit #staffAlbum:has(.firstBaker){display:block}
  display:flex;flex-wrap:wrap;gap:1px;border:1px solid #eacda8;border-radius:14px;overflow:hidden;
  background:#f2dabe;color:#774124;text-align:center;line-height:1.35;font-variant-numeric:tabular-nums
 }
-.receiptSplit span{display:grid;align-content:center;flex:1 0 84px;padding:6px 4px;background:#fff8e9}
+.receiptSplit span{display:grid;align-content:center;flex:1 0 63px;min-width:min-content;padding:6px 4px;background:#fff8e9}
+#celebrate .qualityReport .skillHelp summary{min-height:44px;line-height:1.4;padding:12px 2px 8px;color:#8c4431;font-weight:680;cursor:pointer}
+@media(max-height:740px){
+ #celebrate .receiptSplit span{padding-block:3px}
+ #celebrate.breadReceipt .receiptBody .payLine{padding-block:4px}
+}
 .receiptSplit small{font-size:12px;font-weight:620;color:#80563e}
 .receiptSplit b{font-size:15px;white-space:nowrap}
 .receiptSplit .capNote{width:100%;padding:5px}
@@ -133,4 +138,19 @@ body.cozyVisit #staffAlbum:has(.firstBaker){display:block}
 @media(prefers-reduced-motion:no-preference){
  #celebrate .skillResult.mastered{animation:stampIn .46s ease-out}
  @keyframes stampIn{0%{transform:scale(1.09);opacity:0}68%{transform:scale(.97)}}
+}
+
+#pages .guestLetters details{border-top:1px dashed #e4bfa4;padding-bottom:6px;overflow-wrap:anywhere}
+#pages .guestLetters details summary{font-weight:670;font-size:14px;line-height:1.35;padding-block:9px}
+#pages .guestLetters details small{display:block;margin:5px 0 4px;text-align:right;color:#8d3753}
+#pages .guestLetters details p{background:#faead9;border-radius:4px 12px 12px;padding:8px 10px;line-height:1.4}
+#pages .guestLetters details strong{display:block;color:#3f684c;margin:8px 0}
+
+/* Pair secondary actions on shorter phones, keeping the primary action full-width. */
+@media(max-height:740px){
+ body #celebrate.breadReceipt :is(#celebrateClose,.receiptHome){
+  width:calc(50% - 4px);display:inline-block;min-height:46px;vertical-align:middle;
+  padding:5px 3px;margin:3px 0 4px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere
+ }
+ body #celebrate.breadReceipt #celebrateClose{margin-right:6px}
 }

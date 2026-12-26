@@ -230,6 +230,22 @@ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt[data-stage="4"]
 #keepsakes .bakePrint:has(.onDisplay){background:#fff0d7;border:2px solid #ce8c4b}
 body:has(#collect:not([hidden]) #keepsakes:not(.away) .bakeShelf) main>:is(#stats,.topline,#xpMeter,#status){display:none}
 #workshop #benchTimer{color:#914734}
+#workshop #toriChoice:has(#quickBake){text-align:center;gap:5px;background:#fffbec}
+#workshop #toriChoice #quickBake{
+ flex-direction:column;gap:2px;line-height:1.25;background:#e3f0d7;color:#315b39;
+ border:1px solid #89ad7f;box-shadow:0 2px #afc89f;touch-action:manipulation
+}
+#quickBake strong{font-size:15px}
+#quickBake small,#quickTerms{font-size:13px;line-height:1.25;font-weight:550;text-wrap:balance}
+#workshop #toriChoice #quickBake:disabled{background:#f2ecdc;border-color:#cab895;color:#70472d;box-shadow:none}
+#workshop #toriChoice #quickBake:active{transform:translateY(2px);box-shadow:none}
+#workshop.quickOven #workProgress.timedBake{background:#ead7be;cursor:default}
+#workshop.quickOven #workProgress.timedBake i{background:#649268;border:0}
+@media(max-width:370px),(max-height:620px){
+ #workshop #toriChoice:has(#quickBake){padding:4px;gap:3px}
+ #quickBake strong{font-size:14px}
+ #quickBake small,#quickTerms{font-size:12px}
+}
 .bakeViewer .pinBake{padding:8px}
 @media(prefers-reduced-motion:reduce){
  #workshop .ingbtn,#workshop #workArt,#workshop #workArt *,#celebrate.breadReceipt *{animation:none!important;transition:none!important}

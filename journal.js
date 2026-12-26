@@ -89,7 +89,7 @@ const journal=(()=>{
   return {label:t(label),n:d[k],goal,base}
  }
  function period(k){
-  if(k==='special')return s.v4.week.id.padStart(10,'0')
+  if(k==='special'||k==='weekly')return s.v4.week.id.padStart(10,'0')
   if(k==='return')return String(s.journal.returnAt).padStart(15,'0')
   return s.daily.date
  }
@@ -101,15 +101,42 @@ const journal=(()=>{
  function allDone(){
   return missions.every(([k])=>claimed(k)||scopeLedger(k)===s.daily.date)
  }
+ // Use the same read-only checks for the menu, the journal and reward actions.
+ // Only the action can record a claim in the ledger.
+ function canCheckIn(date=day()){
+  return s.checkDate<date&&onceAvailable('attendance',date)
+ }
+ function canClaimDaily(date=day()){
+  return s.daily.date===date&&s.v4.allDaily!==date&&allDone()&&s.gold<=LIMIT-dailyPay(250)&&onceAvailable('daily-all',date)
+ }
+ function canClaimWeek(points){
+  return !s.v4.week.claimed&&points>=100&&s.gold<=LIMIT-500&&onceAvailable('weekly',period('weekly'))
+ }
+ function mission(k,details=task(k)){
+  const {label,n,goal,base}=details,pay=dailyPay(base),p=period(k)
+  const done=claimed(k)||!onceAvailable(k,p),ready=n>=goal
+  return {label,n,goal,pay,p,done,ready,available:ready&&!done&&s.gold<=LIMIT-pay}
+ }
+ function rewards(points){
+  const today=day(),attendance=canCheckIn(today),bonus=canClaimDaily(today),season=canClaimWeek(points)
+  // Skip ledger reads for unfinished goals. Keep each eligible ID in the
+  // daily view key so one payout crossing the gold cap refreshes its own row.
+  function eligible(k){
+   const info=task(k)
+   return info.n>=info.goal&&mission(k,info).available
+  }
+  const goals=s.daily.date===today?['pick','visit',...missions.map(([k])=>k)].filter(eligible):[]
+  return {attendance,bonus,season,goals,special:eligible('special')}
+ }
  function claim(k,expected=period(k)){
   dailyRoll();rollWeek()
-  if(expected!==period(k)||claimed(k))return false
-  const {n,goal,base}=task(k),amount=dailyPay(base)
-  if(n<goal||s.gold>LIMIT-amount||!markOnce(k,expected))return false
+  if(expected!==period(k))return false
+  const {available,pay}=mission(k)
+  if(!available||!markOnce(k,expected))return false
   if(k==='special')s.v4.week.special=true
   else if(k==='return'){s.journal.lastReturn=s.journal.returnAt;s.journal.returnAt=0}
   else s.daily.claimed.push(k)
-  gold(amount);xp(k==='special'?40:10);msg('reward');sound('reward')
+  gold(pay);xp(k==='special'?40:10);msg('reward');sound('reward')
   return true
  }
  function startPick(expected){
@@ -136,8 +163,7 @@ const journal=(()=>{
   root.setAttribute('aria-label',t('v4Calendar'))
  }
  function row(root,k){
-  const {label,n,goal,base}=task(k),pay=dailyPay(base),p=period(k)
-  const done=claimed(k)||!onceAvailable(k,p),ready=n>=goal
+  const {label,n,goal,pay,p,done,ready,available}=mission(k)
   const detail=Math.min(goal,n)+'/'+goal+' · +'+fmt(pay)+' G'
   const recipe=k==='pick'||(k==='sell'&&!s.daily.legacy&&ordinal(s.daily.date)%4===2)
   const action=done?t('claimed'):ready?t('claim'):recipe?tr('굽기','Bake','Печь'):k==='visit'?tr('주문','Orders','Заказы'):t('claim')
@@ -145,7 +171,7 @@ const journal=(()=>{
    if(ready)claim(k,p)
    else if(recipe)startPick(p)
    else if(k==='visit')bakerPath.orders()
-  },done||(ready?s.gold>LIMIT-pay:!recipe&&k!=='visit'))
+  },done||(ready?!available:!recipe&&k!=='visit'))
   const card=root.lastElementChild
   card.dataset.mission=k
   if(k==='pick'){
@@ -207,5 +233,5 @@ const journal=(()=>{
   const gift=!!s.journal.returnAt&&canReturn()
   set('openDaily',gift?tr('복귀 선물','Welcome gift','Подарок'):s.checkDate!==day()?tr('오늘 출석','Check in','Отметиться'):tr('오늘의 빵','Daily bake','Выпечка дня'))
  }
- return {fresh,daily,restore,checkIn,complete,invite,away,claim,allDone,calendar,draw,links,wire}
+ return {fresh,daily,restore,checkIn,complete,invite,away,claim,allDone,canClaimDaily,canClaimWeek,rewards,calendar,draw,links,wire}
 })()

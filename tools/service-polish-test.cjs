@@ -137,11 +137,11 @@ async function test(){
   assert.equal(new Set(days).size,3)
   const read=()=>p.evaluate(()=>[s.orders,s.gold,s.stock,s.orderIds,s.memories.tori.rows])
   const saved=await read()
-  assert.equal(saved[1],2872)
+  assert.equal(saved[1],2886)
   await p.reload();await tap('#resumeBakery')
   assert.deepEqual(await read(),saved)
   assert.deepEqual(errors,[])
-  console.log(engine.name(),'3 sizes, room, arrows, oven, 3 orders, 3 faces, 2872 G and reload OK')
+  console.log(engine.name(),'3 sizes, room, arrows, oven, 3 orders, 3 faces, 2886 G and reload OK')
  }finally{await b.close()}
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

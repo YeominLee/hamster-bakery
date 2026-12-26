@@ -41,7 +41,7 @@ const storefront=(()=>{
  }
  function openStation(id){
   if(!home.active||document.querySelector('dialog[open]')||!$('celebrate').hidden||$('serviceFloor'))return
-  if(id==='calendar')return home.navigate('daily')
+  if(id==='calendar')return home.navigate('daily',cozyNav.calendarPage())
   if(id==='trophy')return home.navigate('contest')
   if(!sheet){
    sheet=node('dialog','shopSheet')
@@ -293,7 +293,7 @@ const storefront=(()=>{
        padding:2px 7px;border:1px solid #e1b477;border-radius:13px;color:#733922;background:#fff3dbeF;
        font-size:clamp(11px,3.15cqw,15px);font-weight:790;line-height:1.22;box-shadow:0 2px 3px #66301340}
       .spot-calendar,.spot-trophy{top:10%;--spot-size:min(16cqw,16cqh);height:min(17cqw,16cqh)}
-      .spot-calendar{left:2.5%}.spot-trophy{right:2.5%}
+      .spot-calendar{left:2.5%;--reward-inset:max(0px,50% - max(22px,var(--spot-size)/2))}.spot-trophy{right:2.5%}
       #bakery .spot-calendar span,#bakery .spot-trophy span{flex:1}
       @container (min-height:280px) and (max-height:430px){
        #bakery .scene .character .speech{top:9%}
@@ -415,6 +415,7 @@ const storefront=(()=>{
      find('.name span').textContent=f.name
      find('.audioMenu').ariaLabel=tr('음악과 효과음','Music and sound','Музыка и звуки')
      find('.menu').ariaLabel=tr('빵집 메뉴','Bakery menu','Меню пекарни')
+     spot('calendar').ariaLabel=stationTitle('calendar')
      find('.character').ariaLabel=f.name+' · '+stationTitle('pet')
      for(const item of root.querySelectorAll('.spot'))item.querySelector('span').textContent=stationTitle(item.dataset.spot)
      const rail=find('.frontRail'),tabs=Array.from($('dock').children)
@@ -474,5 +475,5 @@ const storefront=(()=>{
    const start=find('.welcomeStrip')
    if(start)start.part.toggle('tourMark',bakeCoach.active())
  }
- return {init,draw,visitor,payout,stationTitle,spot,openStation,closeStation}
+ return {init,draw,visitor,payout,stationTitle,spot,openStation,closeStation,get menu(){return find('.menu')}}
 })()

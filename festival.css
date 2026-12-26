@@ -118,3 +118,54 @@ body #workshop:has(#workArt:not([data-stage="0"])) .workcontrols{grid-template-c
  #workshop :is(#timingZone,#guestLine,#batchNote){font-size:12px;margin:3px 0;padding:4px 6px}
  #workshop #freshTiming{font-size:13px;margin:3px 0;padding:5px}
 }
+
+/* The guide shares the two mixing controls' row. No timed target moves. */
+#workshop .workcontrols #qualityHelp{background:#fff0cc;border:1px solid #cf9548;color:#704019}
+.qualityGuide{
+ width:min(94%,390px);padding:16px;border:2px solid #e1af70;border-radius:22px;
+ color:#59301e;background:#fffaf0;text-align:center;font-size:14px;line-height:1.4;
+ overflow-wrap:anywhere;word-break:keep-all
+}
+.qualityGuide::backdrop{background:#3e200f88}
+.qualityGuide h3{margin:0 0 10px;font-size:18px}
+.qualityGuide p{margin:5px 0 12px;font-size:13px}
+.qualityGuide button{width:100%;min-height:44px;border-radius:14px;color:white;background:#42694e}
+.qualityScale{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.qualityScale>span{
+ display:flex;align-items:center;justify-content:center;gap:5px;flex:1 0 auto;
+ border:1px solid #e6caa1;border-radius:10px;background:#ffefd4;padding:4px 7px;font-weight:700
+}
+.qualityScale b{color:#765337;font-variant-numeric:tabular-nums}
+.qualityReport{font-size:13px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+#celebrate .qualityReport .skillResult,.qualityReport .skillResult{
+ padding:5px 7px;border:1px solid #c1d6aa;border-radius:12px;
+ color:#335838;background:#f4f9e9;font-weight:700
+}
+.qualityReport .skillResult>*{display:inline-block;padding:0 2px}
+.qualityReport .qualityName{font-size:16px;font-weight:800}
+#celebrate .qualityReport .skillResult.mastered,.qualityReport .skillResult.mastered,.qualityScale>.mastered{
+ border-color:#d19b31;color:#6d360b;background:linear-gradient(115deg,#ffdc83,#fff9da 43%,#ffd565);
+ box-shadow:inset 0 0 0 2px #fff8cc
+}
+.skillResult.mastered .qualityName::before,.qualityScale>.mastered::before{content:'✦ ';color:#8b5009}
+.skillHints{
+ display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:baseline;
+ margin:5px 0;padding:7px 10px;border-radius:11px;background:#fff2df;color:#663d29;
+ text-align:left;word-break:keep-all;overflow-wrap:anywhere;white-space:normal
+}
+.skillHints strong{grid-column:1/-1;color:#8d3b2a}
+.skillHints dt{font-weight:740}
+.skillHints dd{margin:0}
+.qualityGuide .skillHints{margin:11px 0;padding:12px 10px;row-gap:8px}
+#celebrate .receiptDetails .perfectRule{display:block;font-size:13px;margin-bottom:5px}
+#workshop #batchNote:has(.qualityReport){padding:4px;border:0;background:transparent}
+#workshop #batchNote .qualityReport{margin-bottom:4px}
+.bakeViewer .craftScore{display:flex;justify-content:center;flex-wrap:wrap;margin-top:5px}
+.bakeViewer .craftScore span{padding:5px 8px}
+@media(max-height:620px){
+ .qualityGuide{padding:11px;font-size:13px}
+ .qualityGuide h3{font-size:16px;margin-bottom:7px}
+ .qualityGuide .skillHints{margin:7px 0;padding:7px;row-gap:4px}
+ .qualityGuide p{margin-bottom:7px}
+ #celebrate.breadReceipt .qualityReport .skillHints{gap:2px 6px;padding:6px 7px}
+}

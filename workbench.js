@@ -476,6 +476,16 @@ const workbench=(()=>{
   document.addEventListener('visibilitychange',wake)
  }
  function clock(now){
+  const quick=$('quickBake')
+  if(quick&&!quick.parentElement.hidden){
+   const low=s.restUntil>now||s.energy+1e-6<growth.cost()
+   if(quick.disabled!==low){
+    quick.disabled=low
+    const label=quick.lastElementChild
+    if(low)label.dataset.progress=label.textContent
+    label.textContent=low?tr('에너지 회복 후 가능','Rest to restore energy','Сначала отдохните'):label.dataset.progress
+   }
+  }
   if(donutGlaze.pending())donutGlaze.status()
   if(cakeStudio.pending()){
    const art=$('workArt'),phase=cakeStudio.phase()
@@ -536,6 +546,7 @@ const workbench=(()=>{
    else if(!sameMix(s.mix,need))set('kitchenStatus',!s.orders?
     tr('재료를 누르거나 볼에 끌어 놓아요.','Tap ingredients or drag them to the bowl.','Нажмите на продукты или перетащите в миску.'):
     guided?tr('남은 재료를 표시했어요.','Highlighted what’s left.','Нужные продукты выделены.'):
+    !$('toriChoice').hidden&&!tori.active()?tr('직접 만들려면 재료를 담아요.','Add ingredients to bake by hand.','Для ручной выпечки добавьте продукты.'):
      tr('레시피를 보고 재료를 담아요.','Follow the recipe above.','Сверяйтесь с рецептом.'))
    else set('specialBakeButton',tr('작업대로','To the board','К доске'))
   }
@@ -555,6 +566,7 @@ const workbench=(()=>{
   if(!canvas)connect()
   const i=s.kitchenRecipe,st=s.kitchenStage
   $('workshop').classList.toggle('hasBatch',i>=0)
+  $('workshop').classList.toggle('quickOven',st===3&&!!s.fest.batch.quick)
   cozyNav.stage(i,st)
   $('workshop').classList.toggle('kneadingNow',st===1&&$('lesson').hidden)
   const decorating=cakeStudio.pending()||donutGlaze.pending(),active=decorating||i>=0&&(st===1||st===2&&s.kitchenHits<shapeGoal())
@@ -603,7 +615,9 @@ const workbench=(()=>{
   set('benchRecipe',st===5?$('plateLabel').querySelector('span').textContent:o?bakerPath.dish(o)+' × '+o.qty:$('activeOrderTitle').textContent)
   const daily=keepsake.challenge()
   const focus=[2,2,3,4][daily[0]]
-  set('benchGuest',st===focus&&!s.memories.studio.stamps.includes(day())?
+  set('benchGuest',s.fest.batch.quick&&st===2?tr('모양을 잡으면 바로 구워요','Shape once to start baking','Один жест — и в печь'):
+   s.fest.batch.quick&&st===3?tr('간편 제작 · 자동 굽기','Quick bake · automatic heat','Быстрая выпечка · в печи'):
+   st===focus&&!s.memories.studio.stamps.includes(day())?
    tr('오늘의 도장 · ','Daily stamp · ','Печать дня · ')+daily[1]:v?v.name+' · '+t('stage'+Math.min(4,st)):growth.nickname(growth.worker()))
   const src=o?counter.portrait(o):window.v50Files['hamsters/'+growth.worker()+'/idle']
   if($('benchPortrait').getAttribute('src')!==src)$('benchPortrait').src=src

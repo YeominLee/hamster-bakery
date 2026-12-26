@@ -369,11 +369,11 @@ const guestStories=(()=>{
  토리도 옆에 앉아 한 입 같이 먹어요.|졸려도 둘이 마주 보면 웃음이 날 것 같아요.|언니가 제 꾸벅거리는 얼굴을 흉내 내서 둘이 한참 웃었어요.`,
  `Let’s find something light. Does she go straight to bed?|Yes. She slips in, takes a sip of water and falls asleep.
  Something to share? You must be tired too.|My eyes keep closing. I just want her to eat before she sleeps.
- Leave a note at the table so she can rest.|“Your breakfast is here.” She used to write that for me.|She went to work with my little note in her apron pocket.
+ Leave a note at the table so she can rest.|“Here’s your breakfast.” She used to write that for me.|She went to work with my little note in her apron pocket.
  Sit beside her and share a bite.|Even half asleep, we’ll smile at each other.|She copied my sleepy nod. We both laughed for ages.`,
  `Подберём что-то лёгкое. Она сразу ложится спать?|Да. Тихо заходит, пьёт глоток воды и засыпает.
  Выберем на двоих? Ты тоже устала?|Глаза слипаются. Только бы она поела перед сном.
- Оставь записку на столе, не буди её.|«Твой завтрак здесь». Раньше она писала мне так же.|Она унесла записку на работу в кармане фартука.
+ Оставь записку на столе, не буди её.|«Вот твой завтрак». Раньше она писала мне так же.|Она унесла записку на работу в кармане фартука.
  Сядь рядом и поешь вместе с ней.|Даже сонные мы улыбнёмся друг другу.|Сестра показала, как я клюю носом. Мы долго смеялись.`),
  scene(
  `가방에 자리가 얼마나 남았어요?|제 손바닥만 해요. 서류 옆이 딱 그만큼 비었어요.
@@ -861,6 +861,246 @@ const guestStories=(()=>{
   episodes.push(dialog.map(rows=>rows.slice(0,4)))
   closing.push(dialog.map(rows=>rows.slice(4)))
  }
+// One packing request and one farewell per guest. Rows are indexed by the
+// guest identity, not the order type (several seasonal visitors share art).
+const parcels=[
+`언니가 열기 쉽게 리본을 느슨하게 묶어 주세요.|한쪽만 당기면 되네요. 언니도 좋아하겠어요!
+역까지 뛰어도 괜찮게 묶어 주실래요?|이제 한 손으로 기차표도 꺼낼 수 있겠어요.
+책갈피로 쓸 수 있게 리본을 길게 남겨 주세요.|오늘 읽던 페이지에 딱 맞겠어요.
+소풍 바구니에 쏙 들어가게 부탁해요.|돗자리 펴자마자 몽글이랑 열어 볼게요.
+첫 향을 놓치기 싫어요. 뚜껑을 살짝 덮어 주세요.|수첩 첫 줄에 이 향부터 적어야겠어요.
+간식 모임에 가져갈 거예요. 같이 풀 수 있게 묶어 주세요.|이번엔 마지막 조각까지 다 같이 나눌게요!
+행진에 들고 갈 거예요. 리본도 춤추게 해 주세요.|큰북 소리가 들려요. 이제 출발할 시간이에요!
+눈길에도 젖지 않게 한 번만 더 감싸 주세요.|도토랑 눈을 털고 나눠 먹을게요.
+꽃 한 송이 꽂을 틈만 남겨 주실래요?|꽃병 옆에 두면 오늘은 저만의 꽃밭이겠어요.
+조개껍데기 옆에 넣을 거예요. 꼭 묶어 주세요.|파도 소리 들으면서 한입 먹을래요!
+단풍잎 하나 끼워도 될까요?|이 가을빛을 그대로 그려야겠어요.
+콧노래에 맞춰 매듭을 묶어 줄래?|리본까지 통통, 우리 가게 노래가 생겼어!
+낮잠 깨고 열어 볼래. 살살 묶어 줘.|꿈에서 먼저 한 입 먹을지도 몰라.
+리본 양쪽 길이를 똑같이 해 줄래?|딸기만큼 예쁜 매듭이야!
+결이 눌리지 않게 부탁할게.|상자 너머로 바삭한 소리가 들려!
+작은 조각도 다 챙겨 줄래?|조그만 한입도 보물이라구.
+김이 빠지게 뚜껑은 살짝만 닫아 줘.|화덕 앞 친구들한테도 이 향을 전할게!
+매듭을 한 번만 묶어 줄래? 세어 볼 게 있어.|오늘은 프레첼보다 예쁜 매듭이네.
+리본으로 토끼 귀를 만들어 줄래?|상자가 나한테 윙크했어!
+할머니가 풀기 쉽게 끈을 길게 빼 줘.|할머니가 웃으실 얼굴이 벌써 보여.
+배낭에 넣을 거야. 튼튼하게 부탁해!|언덕 꼭대기에서 열어 볼게!
+리본에 꽃잎이 앉을 자리만 남겨 줘.|꽃밭에서 같이 먹고 싶어졌어.
+납작해지면 안 돼. 넉넉한 상자에 담아 줘!|기다린 만큼 폭신해 보여!
+별빛이 새지 않게 꼭 묶어 줘.|어라, 리본 끝에서 별이 반짝여.
+친구들이랑 펼쳐 볼 거야. 뚜껑도 예쁘게 부탁해.|이번 상자도 우리만의 추억이 되겠어.
+왕관보다 멋진 매듭을 부탁하오.|오늘의 왕실 간식으로 정했소!
+찻잔 옆에 놓을 작은 선물처럼 부탁해요.|차를 우릴 동안 이 리본부터 감상할게요.
+꽃다발 옆에 놓고 싶어요. 손잡이를 만들어 줄래요?|꽃집에 빵 향기가 가득하겠어요!
+리본에 연필을 꽂아도 될까요?|그림을 다 그릴 때까지 한입만 참을게요.
+배달 가방에 넣게 단단히 묶어 주세요!|오늘은 제 몫도 따뜻하게 배달되겠어요!
+물방울이 튀어도 괜찮게 싸 주세요.|선장님 간식, 무사히 승선했어요!`,
+`Tie it loosely so my sister can open it easily.|One tug and it opens. She’ll love it!
+Can you tie it tight for my sprint to the station?|Now I have a free paw for my ticket.
+Please leave a long tail for a bookmark.|It’ll fit right between the pages.
+Can you make it fit my picnic basket?|Mongle and I will open it on the blanket.
+Close it gently. I want to catch that first scent.|That aroma gets the first line in my notebook.
+Tie it so we can open it together at snack club.|We’ll share every last crumb!
+Can the bow dance in our parade too?|There’s the drum. Time to march!
+An extra fold to keep the snow out, please.|Doto and I will share it after we brush off the snow.
+Leave room for one flower, please.|Beside the vase, it’ll be my own little garden.
+Tie it tight. My seashell is going beside it.|I’ll take a bite to the sound of the sea!
+May I tuck in a maple leaf?|I’ll paint these autumn colors just as they are.
+Tie the bow to the tune I’m humming?|The ribbon bounces too. Our shop has a song!
+A soft knot, please. I’ll open it after my nap.|I might get the first bite in my dreams.
+Could you make the loops exactly even?|That bow is as pretty as a strawberry!
+Please don’t squash the layers.|I can hear the crunch through the box!
+Can I have the tiny bits too?|Even the smallest bite is treasure.
+Leave a little gap for the steam.|I’ll take that scent back to the oven crew!
+One knot, please. I’m counting.|A knot prettier than a pretzel!
+Can you make bunny ears with the bow?|The box just winked at me!
+Leave a long end for Grandma to pull.|I can already see her smile.
+A sturdy knot for my backpack, please!|I’ll open it at the top of the hill!
+Leave a spot for a petal on the bow.|Now I want to eat in the garden.
+A roomy box so it won’t go flat!|Worth the wait! Look how fluffy it is.
+Tie it tight to keep the starlight in.|Look, a little star on the ribbon!
+Make the lid pretty too. My friends will see it.|Another box for our memories.
+A knot finer than my crown, please.|I hereby declare this the royal snack!
+Wrap it like a little gift for my tea table.|I’ll admire the ribbon while the tea steeps.
+Please add a handle so I can carry the bouquet too.|The flower shop will smell of bread!
+Can I tuck a pencil in the bow?|I’ll try not to nibble until my sketch is done.
+Tie it tight for my mailbag!|A warm delivery for me today!
+Keep the splashes out, please.|Captain’s snack safely aboard!`,
+`Завяжите свободно, чтобы сестре было легко открыть.|Стоит потянуть, и готово. Ей понравится!
+Завяжете покрепче? Мне бежать на станцию.|Теперь можно свободной лапкой достать билет.
+Оставьте длинную ленту для закладки.|Как раз для моей книги!
+Поместится в корзинку для пикника?|Расстелим плед и откроем вместе с Монгли.
+Прикройте крышку. Хочу сохранить аромат.|Первая строчка в блокноте будет об этом аромате.
+Завяжите так, чтобы мы открыли все вместе.|Поделим всё до последней крошки!
+Пусть бант тоже танцует на параде!|Слышите барабан? Пора выступать!
+Заверните поплотнее от снега.|Стряхнём снег и разделим угощение с Дото.
+Оставите место для одного цветка?|Рядом с вазой получится маленький сад!
+Завяжите покрепче. Рядом будет ракушка.|Буду лакомиться под шум прибоя!
+Можно добавить кленовый листик?|Нарисую эти краски осени!
+Завяжешь бант в такт моей песенке?|Лента тоже пляшет. У пекарни есть песня!
+Лёгкий узелок, пожалуйста. Открою после сна.|Первый кусочек попробую во сне.
+Сделаешь одинаковые петельки?|Бантик красивый, как клубничка!
+Только не примни слои.|Хруст слышно даже сквозь коробку!
+Соберёшь и маленькие кусочки?|Даже крошка — сокровище.
+Оставь щёлочку для пара.|Отнесу этот аромат друзьям у печки!
+Один узелок, пожалуйста. Я считаю.|Красивее, чем узел у кренделя!
+Сделаешь ушки из ленты?|Коробка мне подмигнула!
+Оставь длинный хвостик для бабушки.|Уже вижу её улыбку.
+Крепкий узелок для рюкзака, пожалуйста!|Открою на вершине холма!
+Оставь на банте место для лепестка.|Как хочется перекусить в саду!
+Коробку побольше, чтобы не помять!|Не зря ждали. Какое пышное!
+Завяжи потуже, а то звёздный свет убежит.|Ой, на ленточке звезда!
+Укрась и крышку, покажу друзьям.|Ещё одна коробка воспоминаний.
+Хочу бант краше моей короны!|Объявляю это королевским угощением!
+Упакуйте как подарок к чаю.|Буду любоваться бантом, пока чай заваривается.
+Сделаете ручку? Мне ещё букет нести.|В цветочной лавке запахнет хлебом!
+Можно вставить карандаш в бантик?|Постараюсь не откусить, пока не закончу рисунок.
+Завяжите покрепче для почтовой сумки!|Сегодня и мне доставят тёплую выпечку!
+Упакуйте так, чтобы не попали брызги.|Угощение капитана на борту!`
+].map(text=>text.split('\n').map(row=>row.split('|')))
+
+// A small promise for the chosen path. The payoff is heard on the next visit.
+const promises=[
+`바삭한 끝에 언니 이름, 잊지 않을게요!|첫입은 언니 차례예요!
+버터 골목에 이 향을 남기고 갈게요.|일곱 분 산책길에 딱 맞는 간식이에요.
+밤바다 같은 책갈피가 생겼네요.|노을빛이 책 사이로 비치겠어요.
+점박이한테 이름이 생겼다고 알려 줄게요!|오늘은 대장님한테 먼저 인사해야죠!
+이 향을 색연필로 남겨 볼게요.|첫입에 떠오른 풍경을 적어 볼게요.
+누구한테 나눠 줄지 벌써 궁금해요.|다 같이 한 조각씩 들고 건배할게요!
+큰북이 쉴 때 다 같이 인사할게요.|창가에서 박수 소리 기다릴게요!
+도토 몫의 차도 보온병에 담을게요.|오늘은 제가 눈길 마중을 나갈게요.
+거울 속 꽃도 한입 주고 싶네요.|눈뜨면 꽃이랑 이 향이 먼저 반겨 주겠죠?
+저 갈매기 웃음소리, 또 들려요!|돌아오는 배에 손을 흔들어 볼게요.
+‘오후 네 시의 파이’라고 서명할게요.|‘바삭한 가을’에 딱 맞는 향이네요.
+한입 먹고 마지막 박자에 짝!|노래 맨 끝에 딩, 꼭 넣을게!
+꿈에 그 구름이 나오면 이름부터 불러 볼게.|잠들기 전에 베개 밑에 종이부터 넣어야지.
+딸기 시계가 간식 시간을 알려 줄 거야.|딸기꽃 한가운데엔 제일 예쁜 걸 올릴래!
+눈 감고 첫 소리부터 들어 볼게.|결을 따라 손끝이 간질간질하겠어.
+옆집 문을 두드릴 용기가 났어!|아침부터 나온 친구들한테 달려갈게.
+쉿, 첫 번째 바삭 소리부터 같이 듣자.|다음 판은 이 노릇한 빛을 보고 구울게!
+얕은 홈까지 세고 답을 알려 줄게.|물기를 달리해서 다시 실험해 볼게.
+내가 먼저 윙크하면 따라 할까?|동그란 입으로 무슨 말을 할까?
+작은 파이 하나씩, 할머니랑 약속할래.|포크 두 개만 챙기면 준비 끝!
+새가 부르는 길로 다녀올게!|냇가에 발 담그고 첫입을 먹을래.
+오늘부터 꽃잎 한 장씩 그릴래.|내일도 같은 자리에서 찍어 볼게!
+다음엔 모래가 다 떨어질 때까지 기다릴게.|한 곡 끝날 때까지 오븐 앞을 지킬게!
+창가에 별이 앉을 자리를 내줄게.|별이 집에 가도록 지도를 그려 줄게.
+이 뚜껑은 꼭 액자에 걸어 둘게.|첫 초대장은 네 몫이야!
+오늘 첫 접시는 신하들 것이오.|회의 탁자 한가운데 놓겠소.
+보리차를 구수하게 우려야겠어요.|얼그레이랑 천천히 음미할게요.
+상자 옆에 ‘여기 네 아침이 있어’라고 적어 둘게요.|오늘은 언니 옆에 제 의자도 놓을게요.
+손잡이가 있으면 언니도 꺼내기 편하겠어요.|얇은 주머니째 가방에 쏙 넣을게요.
+꽃 그림 옆에 버터 향을 놓아둘게요.|산뜻한 향에 언니가 웃겠어요.
+답례 쪽지를 봉투가 있던 자리에 둘게요.|언니랑 봉투의 작은 흔적을 찾아볼게요.
+발소리가 나면 살짝 손을 흔들어 볼게요.|따뜻한 물 한 잔도 문 옆에 놓을게요.
+서로 골라 준 컵에 우유를 따를게요.|이름표 두 장이면 우리만의 식탁이에요.
+서로 첫 조각을 건네면 동시에 웃겠죠?|오늘 날짜를 적어서 오래오래 간직할게요.
+그 골목을 다시 걸어 볼게요.|집에 가면 골목길을 그려 볼게요.
+오늘은 고양이 뒤를 따라가 볼게요.|눈을 천천히 깜빡이며 인사할게요.
+같이 먹던 빵 이야기로 편지를 시작할게요.|보고 싶었다는 말부터 적어 볼게요.
+소원은 아직 비밀이에요!|내년의 저에게 오늘의 향을 적어 둘게요.
+엄마께 노란 튤립도 함께 드릴래요.|오늘은 저한테 꽃을 선물할래요.
+꿀빛 물감부터 꺼내야겠어요.|새벽 하늘빛을 먼저 칠할게요.
+꼬마들에게 편지가 잘 도착했다고 전할게요!|꼬마들에게 주소를 물어보고 올게요!
+버터호의 첫 간식이에요!|구름호에 싣고 출발할게요!
+창가의 데이지 소식을 토리한테 전할게요.|다음엔 그 자리에 토리랑 앉을래요.
+우표 귀퉁이에 도토의 꼬리가 쏙 들어가겠어요!|잼 발자국 우표라니, 달콤한 편지가 되겠어요!
+‘천천히 와도 돼’ 하고 전할게요.|다음 기차가 올 때까지 곁에 있을게요.
+나비와 연못에서 같이 띄울래요.|나비를 닮은 종이 선원이 생기겠네요!`,
+`I’ll write her name on the crisp end!|She gets the first bite!
+I’ll leave this scent on Butter Alley.|A snack for the seven-minute walk!
+A midnight sea between the pages.|A sunset tucked into my book!
+I’ll tell Dot about that new name!|Better salute the Captain first!
+I’ll capture this scent in color.|I’ll sketch the place this bite takes me.
+Who will the winner share with?|A toast with a crumb each!
+We’ll bow when the drum rests.|I’ll listen for claps at the window.
+I’ll pack some tea for Doto too.|My turn to go meet him in the snow.
+Even the flower in the mirror gets a bite.|Flowers and this scent to wake up to!
+I hear the gull laughing again!|I’ll wave to the returning boat.
+I’ll sign it Four O’Clock Pie.|Smells just like Crisp Autumn.
+One bite, then a clap!|A little ding to end my song!
+I’ll call that cloud by name in my dream.|Paper under the pillow before bed!
+My berry clock will tell us when to eat.|The best berry goes in the middle!
+Eyes shut. I’ll listen for the crunch.|I’ll trace the layers with one paw.
+Now I can knock on the neighbor’s door!|Off to share with the early shift!
+Let’s listen for that first crackle.|I’ll match that golden color next time!
+I’ll count the shallow grooves too.|I’ll try changing the moisture.
+Will it wink back at me?|What will that round mouth say?
+One little pie each for Grandma and me.|Two forks and we’re ready!
+I’ll follow the birdsong.|First bite with my feet in the stream!
+One petal a day, starting today.|Another picture from the same spot tomorrow!
+I’ll wait for the last grain of sand.|One whole song before I check the oven!
+I’ll save a window seat for the star.|I’ll draw the star a map home.
+I’ll frame this lid!|The first invitation is yours.
+My court shall have the first plate.|It goes in the middle of the council table.
+Time to brew some barley tea.|I’ll savor it with Earl Grey.
+I’ll leave a note saying “Here’s your breakfast.”|I’ll pull up a chair beside my sister.
+That handle will make it easy for her.|The slim pouch will fit in her bag.
+A buttery scent beside the drawing.|She’ll smile at that fruity scent.
+I’ll leave a thank-you where the bag was.|We’ll look for tiny clues on the bag.
+I’ll wave when I hear footsteps.|I’ll leave warm water by the door too.
+Milk in the cups we chose for each other!|Two place cards for our table.
+Let’s see who offers the first bite first!|I’ll write today’s date on the bag.
+I’ll walk down that lane again.|I’ll draw the lane from memory.
+I’ll follow the cat today.|I’ll try a slow blink.
+I’ll start my letter with the bread we shared.|I’ll write “I missed you” first.
+My wish is still a secret!|I’ll describe this scent to next year’s me.
+A yellow tulip for Mum too!|I’ll treat myself to a flower.
+Honey gold goes on first.|I’ll start with the blue of dawn.
+I’ll tell the children their letter arrived!|I’ll ask the children about that address.
+The Butter’s first picnic!|All aboard the Cloud!
+I’ll tell Tori about the daisy by the window.|I’ll sit there with Tori next time.
+Doto’s tail will fit in the corner of the stamp!|A jam paw print will make the sweetest stamp!
+I’ll write “Take your time.”|I’ll stay until the next train.
+Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
+`Напишу имя сестры на хрустящем краешке!|Первый кусочек сестре!
+В Масляном переулке запахнет выпечкой.|Перекус для семиминутной прогулки!
+Ночное море между страницами!|Закат спрячется в книге.
+Надо сказать утёнку, что у него есть имя!|Сначала отдам честь капитану!
+Передам этот аромат в красках.|Запишу, куда меня перенесёт первый кусочек.
+С кем же поделится победитель?|Поднимем по кусочку вместе!
+Поклонимся, когда барабан замолчит.|Буду ждать хлопков у окна.
+Возьму в термосе чай и для Дото.|Моя очередь идти навстречу по снегу.
+И цветку в зеркале достанется кусочек!|Проснусь среди цветов и этого аромата.
+Опять слышу смех чайки!|Помашу кораблю на обратном пути.
+Подпишу «Пирог в четыре часа».|Аромат хрустящей осени!
+Кусочек, и на последний такт хлоп!|Закончу песенку звоном печки!
+Во сне позову облачко по имени.|Положу листок под подушку.
+Ягодные часы покажут время полдника.|Лучшую ягодку положу в серединку!
+Закрою глаза и послушаю хруст.|Проведу лапкой по слоям.
+Теперь хватит смелости постучать к соседям!|Бегу угощать утреннюю смену!
+Послушаем первый треск корочки.|В следующий раз добьюсь такого же цвета!
+Посчитаю и мелкие бороздки.|Попробую изменить влажность.
+А вдруг мне подмигнут в ответ?|Что скажет этот круглый ротик?
+Нам с бабушкой по маленькому пирогу!|Две вилки, и мы готовы!
+Пойду на пение птиц.|Сяду у ручья и опущу лапки в воду.
+По лепестку в день!|Завтра сниму с того же места.
+Дождусь последней песчинки.|Спою целую песню у печи!
+Освобожу звёздочке место у окна.|Нарисую звёздочке дорогу домой.
+Вставлю крышку в рамку!|Первое приглашение тебе!
+Первое блюдо моим придворным!|Поставлю в центре стола совета.
+Заварю ячменный чай.|Буду смаковать с чаем эрл грей.
+Оставлю записку «Вот твой завтрак».|Поставлю стул рядом с сестрой.
+За ручку сестре будет легко достать.|Тонкий пакет поместится в сумку.
+Масляный аромат рядом с рисунком!|Фруктовый аромат вызовет улыбку.
+Оставлю записку там, где лежал пакет.|Поищем с сестрой следы на пакете.
+Помашу, когда услышу шаги.|Оставлю у двери тёплую воду.
+Налью молока в наши чашки.|Две карточки с именами на столе!
+Обменяемся первыми кусочками.|Напишу на пакете сегодняшнюю дату.
+Пройдусь по тому переулку.|Нарисую улицу по памяти.
+Пойду за котом.|Попробую медленно моргнуть.
+Начну письмо с нашей выпечки.|Сразу напишу, как скучаю.
+Моё желание пока в секрете!|Опишу этот аромат для себя через год.
+И жёлтый тюльпан для мамы!|Сегодня подарю цветок себе.
+Начну с медового цвета.|Сначала голубой цвет рассвета.
+Скажу малышам, что письмо доставлено!|Спрошу у малышей про адрес.
+Первый пикник на «Булочке»!|Все на борт «Облачка»!
+Расскажу Тори про ромашку у окна.|В следующий раз сяду там с Тори.
+Хвост Дото поместится в углу марки!|Сладкая марка со следом лапки в варенье!
+Напишу «Не спеши».|Подожду вместе до следующего поезда.
+Спустим с Наби кораблик на воду.|Бумажный моряк совсем как Наби!`
+].map(text=>text.split('\n').map(row=>row.split('|')))
+
  const validPick=n=>n===0||n===1
  function clean(raw,id){
   const choice=raw?.last,active=raw?.active
@@ -879,6 +1119,7 @@ const guestStories=(()=>{
    chat.active={ticket:active.ticket,scene:active.scene,picks:active.picks.slice()}
    if(active.scene>=linkAt)chat.active.variant=validPick(active.variant)?active.variant:2
   }
+  if(Array.isArray(raw?.pages))chat.pages=raw.pages.slice(-8).map(p=>cleanPage(p,validScene)).filter(Boolean)
   return chat
  }
  function episode(id,o,m){
@@ -887,7 +1128,7 @@ const guestStories=(()=>{
   if(linked&&linked.to===id&&!m.linked&&s.memories.counter.people[linked.from].count>0)
    return linkAt+id-counter.neighborStart
   // Let Tori have a life between letters without replacing a scheduled chapter.
-  const n=m.visits
+  const n=m.visits||m.pages?.length||0
   if(!n||n%5===0||m.last?.scene>=firstTori&&m.last.scene<side||
      m.last?.scene>=linkAt&&m.token==null)return ownScene(id)
   return side+(id+Math.floor(n/5)+n%5-1)%visits.length
@@ -917,7 +1158,11 @@ const guestStories=(()=>{
   const active=m.active?.ticket===o.id?m.active:null
   const n=active?.scene??episode(id,o,m),rows=episodes[n][li()],picks=active?.picks||[]
   const history=[]
-  if(m.last){
+  const recent=m.pages?.at(-1)
+  if(recent?.picks.length===1){
+   const old=episodes[recent.scene][li()][recent.picks[0]]
+   history.push({role:'memory',text:thoughts[li()][recent.scene],choice:old[0]})
+  }else if(m.last&&(!recent||recent.picks.length>=2)){
    const old=episodes[m.last.scene][li()][2+m.last.end]
    history.push({role:'memory',text:old[2],choice:old[0]})
   }
@@ -930,8 +1175,7 @@ const guestStories=(()=>{
   history.push({role:'guest',text:link?tr(...link.start[variant]):opening(n,profile)})
   const endings=[
    closing[n][li()][picks[1]??0],
-   [tr('다음에 뒷이야기도 들려주세요.','Tell me how it goes next time.','Расскажете потом, как всё прошло?'),
-    tr('약속할게요. 다음에 오면 그 얘기부터 할게요!','I promise. It’ll be the first thing I tell you!','Обещаю! В следующий раз начну с этого.')]
+   comeBack(n)
   ]
   const pairs=[rows.slice(0,2),rows.slice(2,4),endings]
   picks.forEach((p,i)=>{
@@ -947,5 +1191,377 @@ const guestStories=(()=>{
   if(view.scene>=linkAt)m.active.variant=view.variant
   return true
  }
- return {clean,script,choose,delivered}
+ // A second closing for every episode. The baker can ask about a
+ // particular thread instead of making every guest promise the same thing.
+ const followUps=scene(
+ `언니가 웃었는지 알려 줄래요?|표정까지 똑같이 흉내 내 볼게요!
+내일도 그 길로 와요?|네, 골목에서 재밌는 걸 찾으면 알려 드릴게요.
+다음에 그 책도 볼 수 있을까요?|책갈피가 꽂힌 장부터 보여 드릴게요.
+그 오리, 다음 소풍에도 올까요?|빈자리를 남겨 둘게요. 오면 꼭 알려 드릴게요!
+다음엔 수첩 한 줄만 읽어 주세요.|좋아요. 첫 독자는 사장님이에요.
+막내가 뭐라고 할까요?|그 애 반응은 제가 꼭 기억해 올게요.
+연습이 끝나면 들려주실래요?|다음엔 제가 박자를 들려드릴게요!
+도토는 좀 녹았는지 알려 줘요.|돌아가는 길에 우체통부터 들러 볼게요.
+튤립이 자리를 찾으면 알려 주세요.|그땐 고개를 어디로 기울였는지도요!
+파도 뒤의 소리도 들려주실래요?|다음에 조개를 들고 나란히 들어요.
+그 색으로 뭘 그릴 거예요?|다 그리면 여기 먼저 가져올게요.
+보리야, 다음에 들려줄래?|응, 오븐이 딩 하면 시작할게!
+다음 꿈도 이야기해 줄래?|깨자마자 달려올게. 아마도…
+딸기 배치를 꼭 보여 줘.|먹기 전에 그림부터 그려 둘게.
+다음에 나도 들어 봐도 돼?|좋아. 제일 바삭한 걸 골라 올게!
+다음에 한 줌만 보여 줄래?|주머니에서 부스러기가 새지 않게 해야겠다.
+연습이 끝나면 뭐부터 보여 줄 거야?|가장 잘 구워진 한 판을 들고 올게.
+결과가 나오면 알려 줄래?|소금 한 알까지 정확히 세어 줄게.
+다음엔 컵케이크 표정도 그려 줄래?|웃는 얼굴이면 내가 먼저 웃을지도 몰라.
+할머니 얘기도 들려줄래?|응, 할머니 옆에 꼭 붙어 있을 거야.
+어느 길로 갔는지 나중에 알려 줘.|빵집에서 출발하는 지도를 그려 올게!
+그 꽃은 어떤 향이야?|다음엔 꽃을 가져올게. 같이 맡아 보자!
+다음에도 같이 기다릴까?|응. 이번엔 내가 시간을 잴게!
+별 소식도 전해 줄래?|쉿, 너한테만 귀띔해 줄게.
+그 상자, 다시 보여 줄래?|좋아. 친구들 글씨도 같이 읽자!
+회의장 반응이 궁금한데요.|다음에 그대에게 먼저 들려주겠소.
+차와 빵이 잘 어울렸는지 알려 주세요.|다음에는 찻잔도 하나 더 챙겨 올게요.
+언니의 아침은 어땠는지 알려 줄래요?|내일은 언니 이야기를 꼭 챙겨 올게요.
+가방에 잘 맞았는지 알려 주세요.|언니가 어디서 꺼냈는지도 물어볼게요.
+다음에 그 꽃도 보여 줄래요?|창가에 핀 모습을 그려 올게요.
+그 봉투의 주인이 누굴까요?|알게 되면 여기로 제일 먼저 올게요.
+새벽에 무슨 일이 있었는지 들려줄래요?|첫 햇살이 들면 쪼르르 올게요.
+아침 식탁은 어떻게 꾸밀 거예요?|둘이 다 차리면 그림으로 보여 드릴게요.
+다음엔 셋이 같이 먹을까요?|의자 하나 더 놓을게요. 가운데 앉으세요!
+그 골목 이야기도 더 듣고 싶어요.|그때 먹던 빵 냄새부터 떠올려 볼게요.
+고양이가 인사를 받아 줄까요?|다음에 만났을 때 꼬리를 잘 볼게요.
+편지를 쓰고 나면 들러 주실래요?|봉투를 부치고 여기서 한숨 돌릴게요.
+다음 생일에도 올 거죠?|그럼요. 초 하나만 남겨 주세요.
+튤립은 오래 필까요?|마지막 꽃잎까지 잘 돌볼게요.
+그림이 마르면 보여 주실래요?|제일 먼저 이 창가에 걸어 볼게요!
+꼬마들한테 뭐라고 전할까요?|빵 냄새를 따라 여기까지 왔다고 할게요!
+첫 항해는 어디까지 갈까요?|다녀와서 항해 일지를 읽어 드릴게요.
+토리도 그 창가를 좋아할까요?|동생한테 물어보고 다음에 알려 드릴게요.
+새 우표도 보여 주실래요?|도토가 붙이기 전에 제일 먼저 보여 드릴게요!
+다음 열차엔 모두 탈 수 있을까요?|마지막 손님까지 보고 올게요.
+나비랑 보낸 하루도 들려주실래요?|나비가 그린 항해 일지를 들고 올게요!`,
+ `Will you tell me if she smiled?|I’ll do my best impression of her face!
+Same route tomorrow?|Yes! I’ll tell you what I spot in the lane.
+May I see that book someday?|I’ll show you the marked page first.
+Will the duck come to your next picnic?|I’ll save a spot and let you know!
+Read me a line next time?|You’ll be my very first reader.
+What will the little one say?|I’ll remember the reaction for you.
+Can I hear how rehearsal goes?|I’ll tap the beat for you next time!
+Let me know if Doto gets warm.|I’ll check at the mailbox on my way.
+Tell me where the tulip settles.|Even which way it tips its head!
+Can I hear what follows the waves?|Next time we’ll listen to the shell together.
+What will you paint in that color?|You get the first look.
+Barley, will you sing it for me?|Sure! My cue is the oven bell.
+Tell me your next dream too?|I’ll run over as soon as I wake up. Probably…
+Can I see the berry pattern?|I’ll draw it before we eat.
+Can I listen next time?|I’ll bring the crunchiest one!
+Can I see a handful next time?|I’d better check my pockets for holes.
+What will you show me after practice?|My best batch, straight from the oven!
+Will you tell me your results?|Down to the very last grain of salt.
+Can you draw that cupcake’s face?|If it smiles I might smile first.
+Tell me about Grandma too?|I’ll stay right by her side.
+Tell me which trail you take.|I’ll draw a map starting from the bakery!
+What does the flower smell like?|I’ll bring a flower next time. Let’s smell it together!
+Want company while you wait next time?|Yes! I’ll keep time.
+Will you bring me news of the star?|Shh, it’ll be our secret.
+May I see the box again?|Let’s read all the little notes together!
+I wonder what the court will say.|You shall be the first to hear.
+Tell me how the tea goes with your pastry.|I’ll bring an extra cup next time.
+Tell me how her breakfast goes?|Tomorrow I’ll bring you news of my sister.
+Let me know if it fits her bag.|I’ll ask where she took it out, too.
+Could you show me that flower?|I’ll draw it on the windowsill for you.
+Who left that bag?|As soon as I know, I’ll come right here.
+Tell me what happens at dawn?|I’ll hurry over at first light!
+How will you set the table?|Once we’re done, I’ll draw it for you.
+Breakfast for three next time?|One more chair, and you sit in the middle!
+I’d love to hear more about that lane.|I’ll start with the smell of the bread.
+Will the cat say hello?|I’ll watch its tail next time.
+Come by when the letter’s done?|I’ll post it and take a breather here.
+Will I see you next birthday?|Yes! Save a candle for me.
+How long will the tulips bloom?|I’ll care for them to the very last petal.
+Can I see it once the paint dries?|I’ll hang it in your window first!
+What shall we tell the children?|I’ll tell them the smell of bread led me here!
+How far will your first voyage take you?|I’ll read you my logbook when I get back.
+Will Tori like that window seat?|I’ll ask my little sister and let you know.
+Could I see the new stamp?|You’ll see it before Doto sticks it on!
+Will everyone catch the next train?|I’ll wait for the very last passenger.
+Tell me about your day with Nabi?|I’ll bring the logbook Nabi drew!`,
+ `Расскажешь, улыбнулась ли сестра?|Даже покажу её улыбку!
+Завтра тем же путём?|Да! Расскажу, что увижу в переулке.
+Можно как-нибудь посмотреть книгу?|Сначала покажу страницу с закладкой.
+Придёт утка на следующий пикник?|Оставлю ей место и расскажу!
+Прочтёте мне строчку в следующий раз?|Вы будете моим первым читателем.
+Что скажет младший?|Я запомню его реакцию для вас.
+Расскажете, как пройдёт репетиция?|В следующий раз отстучу ритм!
+Дайте знать, согрелся ли Дото.|Загляну к почтовому ящику по пути.
+Расскажите, где приживётся тюльпан.|Даже куда он наклонит головку!
+Дадите послушать, что слышно за волнами?|В следующий раз послушаем ракушку вместе.
+Что нарисуете этим цветом?|Сначала покажу вам.
+Колосок, споёшь мне потом?|Конечно! Начну со звонком печки.
+Расскажешь и следующий сон?|Прибегу, как проснусь. Наверное…
+Покажешь узор из клубники?|Нарисую его, прежде чем съесть.
+А мне можно послушать?|Принесу самое хрустящее!
+Покажешь горсточку в следующий раз?|Проверю, нет ли дырок в кармане.
+Что покажешь после тренировки?|Лучшую партию прямо из печи!
+Расскажешь о результатах?|Вплоть до последней крупинки соли.
+Нарисуешь лицо кекса?|Как бы мне не улыбнуться раньше него!
+Расскажешь и о бабушке?|Я буду сидеть рядом с ней.
+Расскажешь, какую тропу выберешь?|Нарисую карту от самой пекарни!
+Чем пахнет цветок?|Принесу цветок. Понюхаем вместе!
+Подождём в следующий раз вместе?|Да! Я засеку время.
+Расскажешь о звезде?|Тише, это наш секрет.
+Покажешь коробку ещё раз?|Прочтём все записки вместе!
+Интересно, что скажут придворные.|Обещаю сначала рассказать вам.
+Расскажете, подошёл ли чай к выпечке?|В следующий раз принесу вторую чашку.
+Расскажешь, как прошёл завтрак?|Завтра принесу весточку от сестры.
+Дай знать, вошло ли в сумку.|Ещё спрошу, где она достала завтрак.
+Покажешь мне цветок?|Нарисую его на подоконнике.
+Кто оставил пакет?|Как узнаю, сразу приду к вам.
+Расскажешь, что случится на рассвете?|Прибегу с первыми лучами солнца!
+Как вы накроете на стол?|Когда закончим, нарисую для вас.
+В следующий раз позавтракаем втроём?|Добавлю стул, а вы садитесь посередине!
+Расскажете ещё про переулок?|Начну с запаха того хлеба.
+Кот с вами поздоровается?|В следующий раз посмотрю на его хвост.
+Зайдёте, когда допишете письмо?|Отправлю письмо и передохну у вас.
+Увидимся в следующий день рождения?|Да! Оставьте мне свечку.
+Долго будут цвести тюльпаны?|Буду ухаживать за ними до последнего лепестка.
+Покажете, когда краски высохнут?|Сначала повешу картину в вашем окне!
+Что передать малышам?|Скажу, что нашёл дорогу по запаху хлеба!
+Далеко поплывёте в первый раз?|По возвращении прочту вам судовой журнал.
+Тори понравится место у окна?|Спрошу сестрёнку и расскажу вам.
+Покажете новую марку?|Да, пока Дото её не наклеил!
+Все успеют на следующий поезд?|Дождусь последнего пассажира.
+Расскажете, как прошёл день с Наби?|Принесу журнал с рисунками Наби!`
+ )
+ const comeBack=n=>followUps[li()][n]
+ // Keep the actual scene, recipe and choices. Rebuild text in the current
+// language. First dated entries stay in sync with the seven album stamps.
+ function cleanPage(p,validScene){
+  if(!validScene(p?.scene)||!Number.isInteger(p.ticket)||p.ticket<0||p.ticket>=1e8||
+     !Array.isArray(p.picks)||p.picks.length>3||!p.picks.every(validPick)||
+     typeof p.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(p.date)||day(new Date(p.date+'T12:00:00'))!==p.date||
+     !Number.isInteger(p.i)||!RECIPES[p.i])return null
+  return {date:p.date,ticket:p.ticket,scene:p.scene,stamp:p.stamp===true,picks:p.picks.slice(),i:p.i,card:Number.isInteger(p.card)&&p.card>=0&&p.card<=10?p.card:-1,top:[0,1,2].includes(p.top)?p.top:-1}
+ }
+ function remember(b,o,handmade,now){
+  const m=b.chat
+  if(!m||shopRep.mission())return
+  const id=counter.key(o),active=m.active?.ticket===o.id?m.active:null
+  const scene=active?.scene??episode(id,o,m),date=day(new Date(now))
+  const page={ticket:o.id,date,scene,picks:active?.picks.slice()||[],i:o.i,card:o.card??-1,top:handmade?s.fest.batch.topping:-1}
+  const pages=m.pages??=[]
+  if(pages.at(-1)?.ticket===o.id)return
+  // Keep the seven dated postcards. The rest of the eight-entry budget
+  // rotates through recent stock deliveries and same-day conversations.
+  const stamps=s.memories.studio.guestDays[id]
+  page.stamp=!!(handmade&&stamps&&stamps.length<7&&(!stamps.length||stamps.at(-1)<date))
+  if(pages.length>=8)pages.splice(Math.max(0,pages.findIndex(p=>!p.stamp)),1)
+  pages.push(page)
+ }
+ const extras=[
+  [['걸으면서도 들기 좋게 묶어 주세요.','Could you tie it for the walk?','Завяжете так, чтобы удобно было нести?'],['리본 색도 옛날 그 가게랑 같아요.','Even the ribbon is the same color as the old bakery’s.','Даже лента как в той самой пекарне.']],
+  [['리본은 상자 위에 짧게 묶어 주세요.','A short bow on top, please.','Сверху маленький бант, пожалуйста.'],['고양이가 꼬리인 줄 알고 쫓아오면 어쩌죠?','What if the cat thinks it’s a tail?','А вдруг кот примет его за хвост?']],
+  [['편지 한 장 끼워도 될까요?','Could I slip a letter under the bow?','Можно вложить письмо под ленту?'],['이제 첫 줄만 쓰면 돼요.','All I need now is the first line.','Осталось придумать первую строчку.']],
+  [['오늘만큼은 선물처럼 부탁해요.','Could you make it a gift today?','Сегодня упакуете как подарок?'],['생일에 직접 푸는 리본이라니!','A birthday bow just for me!','Именинный бант для меня!']]
+ ]
+ function parcel(o,packed){
+  const run=shopRep.mission()
+  if(run)return packed?tr('이 매듭처럼 우리도 힘을 합쳐요.','We’re in this together.','Вместе мы справимся.'):
+   tr('이 향을 이웃에게도 전하고 싶어요.','Let me take that aroma around the neighborhood.','Хочу поделиться этим ароматом с соседями.')
+  const m=counter.bond(o).chat||{visits:0},id=counter.key(o)
+  const n=m.active?.ticket===o.id?m.active.scene:episode(id,o,m)
+  const extra=extras[n-side]
+  return extra?tr(...extra[packed?1:0]):parcels[li()][id][packed?1:0]
+ }
+ // A short conversation can end after just one question. Leave a small,
+ // scene-specific thought without assuming the player chose a second reply.
+ const thoughts=[
+ `오늘은 제가 바삭한 끝을 양보할 차례예요.
+역까지 일곱 분, 오늘은 빵 냄새 따라 걸어갈래요.
+다음 장을 넘길 때마다 빵 생각이 나겠어요.
+점박이 오리가 또 돗자리 끝을 차지하겠죠?
+수첩에 한 칸 남겨 두길 잘했어요.
+막내한테 한 조각 더 챙겨 줄래요.
+큰북 소리에 맞춰 나눠 먹을게요!
+도토가 이 상자를 쥐면 발도 녹겠죠?
+튤립이 이쪽으로 고개를 돌린 것 같아요.
+조개를 귀에 대고 파도 소리를 더 들어 볼래요.
+파이 한 조각만큼 맛있는 색을 찾았어요.
+라라라… 이제 마지막 음이 떠오를 것 같아!
+오늘 밤엔 구름에서 이 빵을 먹는 꿈을 꿀래.
+동그라미 자리에 딸기를 하나씩 올려 봐야지.
+첫입에 어떤 소리가 날지 들어 봐야지!
+부스러기를 모으면 한 줌 더 생기겠지?
+벌써 다음 판을 연습하고 싶어졌어.
+프레첼을 한 번 더 들여다봐야겠어.
+그 컵케이크한테 먼저 인사하고 올게!
+할머니랑 한 접시를 사이에 두고 먹을래.
+갈림길에서 이걸 먹고 정해야지!
+꽃이 시들기 전에 기억해 둘게.
+그 오 분을 더 기다리길 잘했어.
+별이 집에 갈 때까지 같이 있어 줄 거야.
+이 리본도 그 상자에 넣어 둘게.
+회의장에 가져가면 다들 눈이 동그래지겠군.
+오늘의 차는 이 향에 맞춰 볼게요.
+언니가 잠들기 전에 아침을 꼭 챙겨 줄래요.
+가방 속 빈자리에 딱 맞을 것 같아요.
+하얀 꽃잎처럼 살며시 옆에 놓아 볼게요.
+오늘은 문턱을 잘 살펴볼게요.
+창가에서 기다릴 때 언니랑 나눠 먹을래요.
+둘만의 아침 식탁이 거의 다 차려졌어요.
+오늘은 언니랑 나란히 앉아서 먹을 거예요.
+학교 앞 빵집 창문이 떠오르는 향이에요.
+그 고양이가 오늘도 길을 알려 주려나요?
+친구한테 이 빵 얘기부터 해 볼까요?
+제 생일을 기억해 줘서 고마워요.
+엄마한테 노란 튤립이랑 같이 보여 드릴래요.
+오븐 불빛과 새벽빛을 나란히 칠해 볼게요.
+꼬마들 편지를 꼭 전하고 올게요!
+연못의 구름까지 싣고 떠나요!
+토리한테 데이지 소식을 더 물어봐야겠어요.
+꼬마들이 알아볼 만큼 크게 그려 볼게요!
+다음 기차가 올 때까지 여기서 기다릴래요.
+나비도 탈 방법을 생각해 볼게요.`,
+ `My turn to give her the crunchy end.
+Seven minutes to the station. I’ll follow the scent!
+Every page will remind me of the bakery.
+Will that speckled duck claim my blanket again?
+I’m glad I left one space in my notebook.
+An extra piece for the littlest one!
+We’ll share it to the beat of the drum.
+This box will warm Doto’s paws.
+I think my tulip just leaned this way.
+I’ll listen for those waves in the shell again.
+I’ve found a color as tasty as pie.
+La la la… I almost have that last note!
+Tonight I’ll dream of eating this on a cloud.
+One berry for each circle I drew!
+I can’t wait to hear the first crunch!
+I bet the crumbs will make another handful.
+I already want to practice on the next batch.
+Time to take a closer look at that pretzel.
+I’ll go say hi to that cupcake first!
+Grandma and I can share a plate.
+I’ll decide over a bite at the fork in the trail!
+I want to remember the flower before it fades.
+Those five extra minutes were worth it.
+I’ll stay with the star until it gets home.
+I’ll keep this ribbon in that box, too.
+The whole court will sit up when they see this!
+I’ll pick a tea to match this aroma.
+I’ll make sure she eats before she falls asleep.
+Just the size of that space in her bag.
+I’ll set it down as gently as a petal.
+I’ll check our doorstep tonight.
+We can share this on our watch by the window.
+The table for our little breakfast is almost ready.
+Today we’ll sit side by side to eat.
+That smells like the bakery by my school.
+Will that cat lead the way again today?
+Maybe I could write about this bread first.
+Thanks for remembering my birthday.
+I’ll show Mom the box with the yellow tulips.
+I’ll paint oven light and dawn side by side.
+I’ll deliver the children’s letter!
+Let’s take a cloud from the pond along!
+I’ll ask Tori more about the daisies.
+I’ll make it big enough for the little ones to see.
+I’ll wait here until the next train.
+I’ll find a way to fit Nabi on board.`,
+ `Сегодня я уступлю ей хрустящий краешек.
+До станции семь минут. Пойду на запах!
+Каждая страница напомнит мне о пекарне.
+Утка с пятнышком снова займёт край пледа?
+Хорошо, что в блокноте осталось место.
+Младшему отложу ещё кусочек!
+Разделим под бой барабана!
+Эта коробочка согреет лапки Дото.
+Кажется, мой тюльпан наклонился сюда.
+Ещё послушаю шум волн в ракушке.
+Нашёлся цвет, вкусный как пирог!
+Ля-ля-ля… почти слышу последнюю ноту!
+Мне приснится, как я ем на облаке.
+В каждый кружок положу по ягодке!
+Не терпится послушать первый хруст!
+Из крошек наберётся ещё горсть.
+Уже хочется потренироваться на следующей партии.
+Надо ещё раз рассмотреть крендель.
+Сначала поздороваюсь с тем кексом!
+Поделим с бабушкой одну тарелку.
+На развилке перекушу и решу!
+Хочу запомнить цветок, пока он не увял.
+Стоило подождать ещё пять минут!
+Побуду со звездой, пока она не вернётся домой.
+Эту ленту тоже положу в ту коробку.
+Вот придворные удивятся, когда увидят!
+Подберу чай под этот аромат.
+Покормлю сестру, пока она не уснула.
+Как раз поместится в её сумке.
+Положу рядом бережно, как лепесток.
+Сегодня присмотрюсь к порогу.
+Перекусим с сестрой на дежурстве у окна.
+Стол для нашего завтрака почти накрыт.
+Сегодня мы сядем завтракать рядом.
+Пахнет как в пекарне у моей школы.
+Может, и сегодня кот покажет мне дорогу?
+Начну письмо с рассказа об этой выпечке.
+Спасибо, что помните про мой день рождения.
+Покажу маме вместе с жёлтыми тюльпанами.
+Нарисую рядом огонь печи и рассвет.
+Обязательно доставлю письмо от малышей!
+Захватим с собой облако из пруда!
+Расспрошу Тори о маргаритках.
+Нарисую покрупнее, чтобы дети увидели!
+Подожду здесь до следующего поезда.
+Придумаю, как взять Наби на борт.`
+ ].map(text=>text.split('\n'))
+ function words(p,id){
+  if(p.picks.length>=2)return promises[li()][p.scene][p.picks[1]]
+  if(p.picks.length)return thoughts[li()][p.scene]
+  if(p.scene>=firstTori&&p.scene<side||extras[p.scene-side]||id>=11)return thoughts[li()][p.scene]
+  return counter.thanks({familiar:id})
+ }
+ function receipt(o,fallback){
+  const id=counter.key(o),p=counter.bond(o).chat?.pages?.at(-1)
+  const guest=counter.displayName(id)
+  if(!p||p.ticket!==o.id)return guest+'\n'+(counter.note(o,true)||counter.thanks(o))
+  const toriPage=p.scene>=firstTori&&p.scene<side
+  const [heading,,next]=(fallback||'').split('\n')
+  const days=s.memories.studio.guestDays[id]?.length
+  const title=toriPage&&heading?.includes('/7')?heading:guest+(days?' · '+days+'/7':'')
+  const message=words(p,id)
+  return [title,message,toriPage&&next].filter(Boolean).join('\n')
+ }
+ function caption(id,date){
+  const pages=s.memories.counter.people[id]?.chat?.pages
+  const p=pages?.find(r=>r.stamp&&r.date===date)||pages?.find(r=>r.date===date)
+  if(!p)return ''
+  const choice=p.picks.length?episodes[p.scene][li()][p.picks.length>1?2+p.picks[1]:p.picks[0]][0]:''
+  return [choice&&'“'+choice+'”',words(p,id)].filter(Boolean).join(' ')
+ }
+ function album(el){
+  const box=node('details','postBook guestLetters')
+  box.append(node('summary','',tr('카운터에 남긴 한마디','At the counter','За прилавком')))
+  const pages=s.memories.counter.people.flatMap((b,id)=>(b.chat?.pages||[]).map(p=>({id,p})))
+  if(!pages.length)return
+  pages.sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.p.ticket-a.p.ticket)
+  function draw(){
+   if(!box.open||box.children.length!==1)return
+   for(const {id,p} of pages){
+    const card=node('details','')
+    card.append(node('summary','',counter.displayName(id)+' · '+p.date+' · '+(tastingMenu.label(p.card)||name(RECIPES[p.i]))))
+    if(p.top>=0)card.append(node('small','',bakebook.finishName(p.i,p.top)))
+    const rows=episodes[p.scene][li()]
+    for(let i=0;i<p.picks.length;i++){
+     const pick=p.picks[i],pair=i===2?(pick?comeBack(p.scene):closing[p.scene][li()][p.picks[1]]):rows[2*i+pick]
+     card.append(node('small','',pair[0]),node('p','',pair[1]))
+    }
+    card.append(node('strong','',words(p,id)))
+    box.append(card)
+   }
+  }
+  box.addEventListener('toggle',draw)
+  el.append(box)
+ }
+ return {clean,script,choose,delivered,remember,receipt,parcel,caption,album}
 })()

@@ -235,7 +235,7 @@ const keepsake=(()=>{
   if(j===4)return tr('같은 자리에 놓고 그려 봤어요. ','I sketched these side by side. ','Я нарисовал их вместе. ')+detail+' + '+name(RECIPES[s.memories.studio.first>=0?s.memories.studio.first:0])
   return tr(...follow[j-1])
  }
- const number=o=>o.familiar??(o.card>=7?o.card:storefront.visitor(o).id)
+ const number=o=>counter.key(o)
  const who=i=>storefront.visitor({card:i>=7?i:-1,type:i,regular:-1,id:0}).name
  function visit(o,reply,now){
   const i=number(o),a=s.memories.studio.guestDays[i],today=day(new Date(now))
@@ -292,14 +292,15 @@ const keepsake=(()=>{
    const row=node('details','guestPages')
    if(i===0){
     row.append(node('summary','',who(i)))
-    a.forEach((d,j)=>row.append(node('p','',d+' · '+chapter(i,j))))
+    a.forEach((d,j)=>row.append(node('p','',d+' · '+(guestStories.caption(i,d)||chapter(i,j)))))
     visitors.append(row);return
    }
    row.append(node('summary','',who(i)+' · '+a.length+'/7'))
-   a.forEach((d,j)=>row.append(node('p','',d+' · '+chapter(i,j))))
+   a.forEach((d,j)=>row.append(node('p','',d+' · '+(guestStories.caption(i,d)||chapter(i,j)))))
    visitors.append(row)
   })
   el.append(visitors)
+  guestStories.album(el)
  }
  return {clean,record,visit,challenge,talk,album}
 })()
@@ -318,7 +319,9 @@ const atticStudio=(()=>{
   el.onpointerdown=e=>{
    if(!e.isPrimary||s.home.items[i]<0||$('roomScene').classList.contains('photoView'))return
    held={id:e.pointerId,x:e.clientX,y:e.clientY,side:$('roomScene').getBoundingClientRect().width}
-   e.preventDefault();el.setPointerCapture(e.pointerId)
+   // WebKit suppresses the tap that selects a slot after a cancelled touch.
+   if(e.pointerType!=='touch')e.preventDefault()
+   el.setPointerCapture(e.pointerId)
   }
   el.onpointermove=e=>{
    if(!held||held.id!==e.pointerId)return

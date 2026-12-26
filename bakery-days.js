@@ -234,16 +234,19 @@ const counterHall=(()=>{
    })
   }else chat()
  }
+ function showHearts(o){
+  const b=counter.bond(o),a=b.chat?.active,badge=scene.querySelector('.guestBadge span')
+  const pending=a?.ticket===o.id?Math.min(100-b.heart,a.picks.length):0
+  badge.textContent='♥ '+b.heart+(pending?' +'+pending:'')
+  badge.title=tr('빵을 건네면 대화 하트가 더해져요.','Chat hearts are added at delivery.','Сердечки за беседу начисляются при вручении.')
+ }
  function chat(answered=false){
   if(!live())return enter()
   const o=order(slot),b=counter.bond(o),id=counter.key(o),f=counter.profile(o)
   b.chat??=guestStories.clean()
   const run=shopRep.mission()
-  const view=run?shopRep.conversation(run.step,answered):guestStories.script(id,o,b,f)
-  const badge=scene.querySelector('.guestBadge span')
-  const pending=Math.min(100-b.heart,view.step)
-  badge.textContent='♥ '+b.heart+(pending?' +'+pending:'')
-  badge.title=tr('빵을 건네면 대화 하트가 더해져요.','Chat hearts are added at delivery.','Сердечки за беседу начисляются при вручении.')
+  const view=run?shopRep.conversation(run.step,answered,b):guestStories.script(id,o,b,f)
+  showHearts(o)
   scene.dataset.turn=view.step
   scene.dataset.mode='talk'
   if(view.step>=2)face.src=counter.portrait(o,true)
@@ -253,7 +256,7 @@ const counterHall=(()=>{
   log.tabIndex=0;log.setAttribute('role','log')
   const header=node('div','guestDetail')
   const fever=s.fest.fever>0||s.fest.chain>=2
-  const info=node('span','',run?shopRep.task(run.step):f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food)
+  const info=node('span','',run?shopRep.task(run.step,b):f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food)
   if(!run&&(o.i===9||fever)){
    const bonuses=[o.i===9&&tr('케이크 ×3','Cake ×3','Торт ×3'),fever&&tr('완벽 시 피버 ×3','Perfect → fever ×3','Идеал → жар ×3')]
    info.append(node('strong','serviceBonus',tr('수제 수당','Handmade','За ручную работу')+' · '+bonuses.filter(Boolean).join(' · ')))
@@ -397,6 +400,7 @@ const counterHall=(()=>{
   })
  }
  function wrap(stockOnly=false){
+  showHearts(ticket)
   const p=stockOnly?{packed:false}:s.fest.batch.parcel
   if(!p)return enter()
   bakeryAudio.prepare(counter.key(ticket),'parcel')
@@ -418,7 +422,7 @@ const counterHall=(()=>{
    scene.dataset.mode=p.packed?'give':'parcel'
    const label=p.packed?tr('손님에게 건네기','Hand it over','Передать гостю'):tr('상자에 담고 리본 묶기','Box it and tie a bow','Упаковать и завязать бант')
    pack.setAttribute('aria-label',label)
-   body(p.packed?tr('리본까지 예쁘게 묶어 주셨네요!','What a lovely bow!','Какой красивый бант!'):tr('와, 고소한 냄새! 선물처럼 포장해 주실래요?','That smells lovely! Could you wrap it like a gift?','Как вкусно пахнет! Упакуете как подарок?'))
+   body(guestStories.parcel(ticket,p.packed))
    const wrapButton=button('buy wrapAction',label,()=>pack.click())
    if(!stockOnly&&bakeCoach.active())wrapButton.classList.add('tourMark')
    deck.append(wrapButton)
@@ -447,7 +451,7 @@ const counterHall=(()=>{
     scene.querySelector('.serviceTop strong').textContent=bakeryDays.label()
     scene.querySelector('.serviceTop small').textContent=bakeryDays.progress()
     scene.querySelector('.till').textContent=fmt(Math.floor(s.gold))+' G'
-    body((counter.note(ticket,true)||tr('고마워요! 또 올게요!','Thank you! See you soon!','Спасибо! До встречи!'))+'  +'+fmt(paid)+' G')
+    body((counter.note(ticket,true)||counter.displayName(counter.key(ticket)))+'  +'+fmt(paid)+' G')
     for(let i=0;i<6;i++){
      const coin=img(window.v50Files['icons/coin'],'tenderCoin')
      coin.style.setProperty('--j',i);hall.append(coin)
@@ -499,6 +503,7 @@ const counterHall=(()=>{
    if(r.unread)act(()=>{r.unread=false})
   }else if(!shopRep.mission())box.append(node('p','',tr('일요일 영업을 마치면 최고의 빵과 보상을 알려 드려요.','Finish Sunday to see your best bake and reward.','В воскресенье после закрытия назовём лучшее изделие и награду.')))
   box.append(node('p','',bakeryDays.label()+' · '+bakeryDays.progress()),
+   node('small','',tr('손님을 모두 맞으면 다음 영업일이 돼요. 편지와 출석은 기기 날짜를 따라가요.','Serving all guests advances the shop day. Letters and check-ins use your local date.','После всех гостей начинается новый день пекарни. Письма и отметки зависят от даты на устройстве.')),
    shopRep.practice()?button('buy returnCounter',shopRep.practiceLabel(),()=>{close();shopRep.startPractice()}):
     button('buy returnCounter',shopRep.mission()?tr('회복 미션 시작','Help the bakery','Помочь пекарне'):counter.label(),()=>enter()),
    button('quiet returnHome',tr('빵집으로','Bakery','В пекарню'),()=>returnFrom()))

@@ -11,6 +11,11 @@ const home=(()=>{
  const keys=['shop','hamster','house','books']
  const labels=[['빵집','Bakery','Пекарня'],['햄찌','Bakers','Хомячки'],['내 방','My room','Комната'],['앨범','Album','Альбом']]
  const locations=[[15,68],[85,81],[25,93],[64,95]]
+ const rooms=[
+  ['햇살 다락방','Sunny attic','Мансарда'],
+  ['장미 응접실','Rose lounge','Гостиная'],
+  ['바다 테라스','Sea terrace','Терраса']
+ ]
  // Floor anchors and scale are shared by the interactive room and saved prints.
  function furnishing(i,item,layout){
   const model=[15,25,35,45].includes(item)
@@ -117,7 +122,7 @@ const home=(()=>{
    'collect:6':text('추억 앨범','Memories','Воспоминания'),
    'bakery:0':text('빵집 홈','Bakery home','Пекарня'),
    'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
-   'attic:0':text('햇살 다락방','Sunny attic','Мансарда'),
+   'attic:0':text(...labels[2]),
    'daily:0':text('출석 선물 · 미션','Gifts & goals','Подарки и цели'),
    'daily:1':text('주간 · 수익','Week & income','Неделя и доход'),
    'social:1':text('친구와 순위','Friends & ranks','Друзья и рейтинг'),
@@ -174,9 +179,9 @@ const home=(()=>{
   closePhoto?.()
   if((statusKey==='wrongMix'||statusKey==='orderDone')&&tab!=='orders')msg('welcome')
   set('keepsakeTitle',text('추억 앨범','Memories','Воспоминания'))
-  set('photoMode',text('사진 남기기','Take photo','Снять фото'))
+  set('photoMode',text('사진 남기기','Take photo','Фото'))
   $('photoMode').ariaLabel=text('사진 남기기 · 탭해서 돌아오기','Save portrait · Tap to return','Сделать фото · Коснитесь для выхода')
-  if(tab==='collect'&&section===6)memories.album()
+  if(tab==='collect'&&section===6)drawAlbum()
   if(tab==='collect'&&panels(tab)[section]===$('guestBook'))bakerPath.guestBook()
   const list=panels(tab),base=tab==='bakery'?1:0
   list.forEach((x,i)=>x.classList.toggle('away',section!==i+base))
@@ -230,26 +235,59 @@ const home=(()=>{
   box.dispatchEvent(new Event('change'))
   glide($(tab),dir*Math.min(120,innerWidth*.3))
  }
+ // Saved photos include one item entry per unlocked spot, even the empty ones.
+ // Reconstruct their original room without adding a field to old saves.
+ function drawAlbum(){
+  memories.album()
+  const prints=$('pages').querySelectorAll('.openPrint')
+  s.memories.photos.filter(p=>p.layout).forEach((p,i)=>{
+   const b=prints[i],level=String(p.layout.length-1)
+   b.querySelector('.roomPrint').dataset.room=level
+   b.addEventListener('click',()=>{
+    const full=document.querySelector('.printViewer[open] .roomPrint')
+    if(full)full.dataset.room=level
+   })
+  })
+ }
+ function roomActions(level){
+  const bar=$('routineBar')
+  if(s.skin!==0){
+   const pick=node('button','quiet',name(FRIENDS[0]))
+   pick.onclick=()=>friendAlbum.inspect({id:0})
+   bar.append(pick)
+   return
+  }
+  for(const b of bar.querySelectorAll('[data-action]')){
+   const id=b.dataset.action
+   b.prepend(artImage(window.v50Files['icons/'+({bed:'moon',sofa:'sofa',tea:'coffee'})[id]]))
+   if(level>1&&!b.disabled&&!s.memories.scenes[id]&&id!=='bed'){
+    b.classList.add('untried')
+    b.addEventListener('click',()=>b.classList.remove('untried'),{once:true})
+   }
+  }
+ }
  function drawRoom(){
   const a=s.home
   slot=Math.min(slot,a.level)
-  const next=JSON.stringify([a,memories.gifts(s.orders),s.memories.tori,s.memories.visits,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
+  const next=JSON.stringify([a,memories.roomCost(),memories.gifts(s.orders),s.memories.tori,s.memories.visits,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
   if(next===roomKey)return
   roomKey=next
   const area=$('roomScene'),list=$('roomItems')
   area.replaceChildren();list.replaceChildren()
+  area.dataset.room=String(a.level)
+  delete area.dataset.activity
   const ham=regalia.portrait(s.skin);ham.className='resident';area.append(ham);bakerPath.room(area,ham)
-  set('roomTitle',text('햇살 다락방','Sunny attic','Мансарда')+' · Lv. '+a.level)
-  set('roomSpot',text('자리','Spot','Место')+' '+(slot+1)+' / '+(a.level+1))
+  set('roomTitle',text(...rooms[a.level-1]))
+  set('roomSpot','Lv.'+a.level+' · '+text('자리','Spot','Место')+' '+(slot+1)+'/'+(a.level+1))
   locations.slice(0,a.level+1).forEach((_,i)=>{
    const {x,y,width,model}=furnishing(i,a.items[i],a.layout)
    const b=node('button','roomSpot'+(model?' miniature':''))
    b.style.width=width+'%'
    b.style.left=x+'%';b.style.top=y+'%'
    b.setAttribute('aria-pressed',String(i===slot))
-   b.setAttribute('aria-label',text('자리 ','Spot ','Место ')+(i+1))
+   const item=a.items[i]===-1?text('비어 있음','Empty','Свободно'):name(DECORS[a.items[i]])
+   b.setAttribute('aria-label',text('자리 ','Spot ','Место ')+(i+1)+' · '+item)
    if(a.items[i]!==-1)b.append(itemArt('furniture',a.items[i]))
-   else b.textContent='+'
    atticStudio.drag(b,i,x,y,()=>{slot=i});b.onclick=()=>{slot=i;drawRoom()};area.append(b)
   })
   for(const i of new Set([0,1,2,3,4,...memories.gifts(s.orders),...s.owned])){
@@ -270,11 +308,13 @@ const home=(()=>{
    })
    list.append(b)
   }
-  memories.room(area);atticStudio.tools(area,slot);tori.room(area)
+  memories.room(area);roomActions(a.level);atticStudio.tools(area,slot);tori.room(area)
   set('roomClear',text('치우기','Remove','Убрать'))
   set('roomShop',text('가구점','Shop','Магазин'))
-  $('roomUp').disabled=a.level===3
-  set('roomUp',a.level===3?text('확장 완료','Fully upgraded','Максимум'):text('집 확장','Expand','Расширить')+' · '+fmt(memories.roomCost())+' G')
+  const up=$('roomUp')
+  up.disabled=a.level===rooms.length
+  if(up.disabled)set('roomUp',text('확장 완료','Fully upgraded','Максимум'))
+  else up.replaceChildren(node('small','',text(...rooms[a.level])),node('span','',text('확장','Expand','Расширить')+' · '+fmt(memories.roomCost())+' G'))
  }
  function welcome(){
   const dialog=$('welcome'),picker=$('pickLanguage'),tips=$('installTips')
@@ -379,6 +419,11 @@ const home=(()=>{
   cozyUI.init()
   cozyNav.init()
   closePhoto=memories.init()
+  const roomIdentity=node('div','roomIdentity')
+  $('roomTitle').before(roomIdentity)
+  roomIdentity.append($('roomTitle'),$('roomSpot'))
+  roomIdentity.after($('roomUp'))
+  $('roomTitle').setAttribute('aria-live','polite')
   $('orderList').after($('friendTrack'))
   for(const [i,ids] of [['orderHelp','orderFreshHint'],['speedBakeHelp']].entries()){
    const box=panels('orders')[i],info=node('details','foldHelp')
@@ -413,9 +458,12 @@ const home=(()=>{
   $('roomShop').onclick=()=>navigate('interior')
   $('roomUp').onclick=()=>act(()=>{
    const a=s.home,cost=memories.roomCost()
-   if(a.level>=3)return
+   if(a.level>=rooms.length)return
    if(s.gold<cost){alert(text('골드가 부족해요.','Not enough gold.','Не хватает золота.'));return}
-   if(!confirm($('roomUp').textContent+'?')||!spend(cost))return
+   const room=text(...rooms[a.level]),price=fmt(cost)+' G'
+   const scene=a.level===1?text('보리의 소파','Barley’s sofa','Диван Колоска'):text('보리의 티타임','Tea with Barley','Чай с Колоском')
+   const offer=text(room+' 확장에 '+price+'를 쓸까요?','Open the '+room+' for '+price+'?','Открыть «'+room+'» за '+price+'?')
+   if(!confirm(offer+'\n'+text('가구 자리 +1','+1 furniture spot','+1 место для мебели')+' · '+scene)||!spend(cost))return
    slot=++a.level;sound('reward')
   })
   for(const [i,k] of keys.entries()){

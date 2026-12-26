@@ -229,8 +229,9 @@ const counter=(()=>{
   if(!pool.length)return null
   return a.pending={friend:pool[Math.floor(Math.random()*pool.length)],by:key(o)}
  }
- function served(o,handmade,perfect,skilled){
+ function served(o,handmade,perfect,skilled,now=Date.now()){
   const b=bond(o),prior=b.heart,was=loyal(b)
+  guestStories.remember(b,o,handmade,now)
   const talk=guestStories.delivered(b,o)
   state().lastGuest=key(o)
   state().skip=-1
@@ -468,5 +469,5 @@ const counter=(()=>{
   if(waiting&&!shopRep.mission())card.append(refusal(k,o))
   host.replaceChildren(card)
  }
- return {key,displayName,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,reserve,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,disappointed,spoil,note,medal,decline,goal,draw,label}
+ return {key,displayName,thanks,loyal,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,reserve,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,disappointed,spoil,note,medal,decline,goal,draw,label}
 })()

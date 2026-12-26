@@ -42,22 +42,35 @@ const menuTour=(()=>{
   return {seen:keys.filter(k=>ids.has(k)),complete:raw?.complete===true}
  }
  const state=()=>s.menuTour??=clean()
- const running=()=>owner===s&&home.active
- const name=()=>tr('메뉴 탐방','Menu tour','Экскурсия')
- let owner,note,showing
+ const running=()=>owner===s&&home.active&&!!course
+ const name=key=>key==='basic'?tr('핵심 탐방','Bakery basics','Основы'):tr('심화 탐방','More menus','Другие разделы')
+ const skip=()=>tr('탐방 건너뛰기','Skip tour','Пропустить тур')
+ let owner,note,showing,course
  const objects={manage:'pet','orders:1':'oven','orders:0':'shelf','contest:0':'trophy','daily:0':'calendar'}
  let aiming
  function pages(groups=home.categories()){
-  const physical=Object.entries(objects).map(([id,key])=>({id,title:storefront.stationTitle(key)}))
-  return physical.concat(groups.flatMap(g=>g.items.map(row=>({id:row.id+':'+row.n,title:row.label}))).filter(row=>!objects[row.id]))
+  // Keep the original IDs. A guest who joins can pick up the new account
+  // menus without losing any visits or earning the full-tour bonus again.
+  const basic=Object.entries(objects).map(([id,key])=>({id,title:storefront.stationTitle(key)}))
+  const extra=groups.flatMap(g=>g.items.map(row=>({id:row.id+':'+row.n,title:row.label}))).filter(row=>!objects[row.id])
+  return {basic,extra}
+ }
+ const unseen=row=>!s.menuTour?.seen.includes(row.id)
+ function target(lists,key){
+  const row=lists[key].find(unseen)
+  // A failed bonus write may leave every stop visited. Revisit just the
+  // final menu to retry the existing claim, even after a reload.
+  if(!row&&key==='extra'&&!s.menuTour?.complete&&!lists.basic.some(unseen))return lists.extra.at(-1)
+  return row
  }
  function unmark(){
   if(aiming)storefront.spot(objects[aiming]).part.remove('tourMark')
   aiming=null
  }
  function nextTarget(){
-  const list=pages(),row=list.find(x=>!s.menuTour?.seen.includes(x.id))
-  if(!row||!objects[row.id])return cozyNav.open()
+  if(course==='extra')return $('menuDrawer').open?prepare($('menuDrawer')):cozyNav.open()
+  const lists=pages(),row=target(lists,course)
+  if(!row)return pause()
   $('menuDrawer').close()
   unmark()
   aiming=row.id
@@ -67,8 +80,8 @@ const menuTour=(()=>{
   const box=panel(),copy=node('div','tourText')
   box.hidden=false
   document.body.classList.add('touring')
-  copy.append(node('strong','',row.title+' · '+progress(list)),node('span','',tr('빨간 테두리를 눌러 보세요.','Tap the red outline.','Коснитесь красной рамки.')))
-  box.replaceChildren(copy,button('tourPause',tr('쉬어가기','Pause','Пауза'),pause))
+  copy.append(node('strong','',row.title+' · '+name(course)+' '+progress(lists.basic)),node('span','',tr('빨간 테두리를 눌러 보세요.','Tap the red outline.','Коснитесь красной рамки.')))
+  box.replaceChildren(copy,button('tourPause',skip(),pause))
  }
  function touched(key){
   if(aiming&&objects[aiming]===key)navigated(aiming)
@@ -84,7 +97,7 @@ const menuTour=(()=>{
  }
  function pause(){
   unmark()
-  owner=null;showing=null
+  owner=null;showing=null;course=null
   if(note)note.hidden=true
   document.documentElement.style.removeProperty('--tour-height')
   document.body.classList.remove('touring')
@@ -93,10 +106,11 @@ const menuTour=(()=>{
  function dismiss(){
   if(owner&&(!note||note.hidden))pause()
  }
- function start(){
+ function start(key){
   if(!home.active)return
+  pause()
   coach.stop()
-  owner=s
+  owner=s;course=key
   nextTarget()
  }
  function offer(receipt){
@@ -104,21 +118,29 @@ const menuTour=(()=>{
    s.menuTour?.seen.length||!$('lesson').hidden)return
   const host=node('section','tourOffer')
   const player=s
-  const later=button('tourLater',tr('나중에','Later','Позже'),()=>host.remove())
-  const yes=button('tourAccept tourMark',tr('메뉴 둘러보기','Start tour','Начать тур'),()=>{
+  const later=button('tourLater',tr('건너뛰기','Skip','Пропустить'),()=>host.remove())
+  const yes=button('tourAccept tourMark',name('basic'),()=>{
    if(player!==s||$('celebrate').hidden||!host.isConnected||$('serviceFloor'))return
    $('celebrate').hidden=true
    home.navigate('bakery')
-   start()
+   start('basic')
   })
-  host.append(node('strong','',tr('첫 빵 완성! 다른 메뉴도 배워 볼까요?','First bake done! Explore the menus?','Первая выпечка готова! Изучим меню?')),
-   node('small','',tr('메뉴마다','Per menu','За меню')+' +'+perPage+' G · '+tr('모두 방문','All visited','За все')+' +'+completion+' G'),later,yes)
-  // Give the guest the last word. Append below the actions so the invite
-  // never shifts a delivery or close button under a player's finger.
+  host.append(node('strong','',tr('첫 빵 완성! 핵심 메뉴 5개를 둘러볼까요?','First bake done! Try a 5-stop tour?','Хлеб готов! Заглянем в 5 уголков пекарни?')),
+   node('small','',tr('한 곳마다','Each stop','За раздел')+' +'+perPage+' G · '+tr('심화까지 모두','Both tours','За оба тура')+' +'+completion+' G'),later,yes)
+  // Reserve the short-screen invite before any controls become tappable.
+  // Showing the delayed offer must never move a live button under a finger.
   const card=receipt.closest('.celebrate-card')
+  const compact=matchMedia('(max-height:740px)').matches
+  if(compact){
+   host.firstChild.textContent=tr('핵심 메뉴 5곳 · +50 G','Tour 5 menus · +50 G','5 разделов · +50 G')
+   host.querySelector('small').hidden=true
+   host.className='tourSpace'
+   card.querySelector('.receiptNext').after(host)
+  }
   setTimeout(()=>{
    if(player!==s||!receipt.isConnected||$('celebrate').hidden||s.orders!==1||running())return
-   card.querySelector('.receiptHome')?.after(host)
+   if(compact)host.className='tourOffer'
+   else card.querySelector('.receiptHome')?.after(host)
   },1800)
  }
  function reveal(el){
@@ -130,34 +152,51 @@ const menuTour=(()=>{
   })
  }
  function prepare(drawer,groups){
-  const list=pages(groups)
+  // Opening the drawer from the bakery is always a way out of the basics.
+  if(owner&&(owner!==s||course!=='extra'))pause()
+  const lists=pages(groups)
   const active=running()
   const seen=s.menuTour?.seen||[]
-  const target=list.find(x=>!seen.includes(x.id))
-  const link=drawer.querySelector('.tourLink')
-  link.hidden=active||!target
+  const basic=target(lists,'basic'),extra=target(lists,'extra')
+  const entry=(cls,key,visible)=>{
+   const el=drawer.querySelector(cls)
+   el.hidden=active||!visible
+   if(el.hidden)return
+   const title=label(key,lists[key])+' · ',count=progress(lists[key])
+   if(!el.firstElementChild||el.firstChild.textContent!==title){
+    el.replaceChildren(title,node('span','',count))
+    el.onclick=()=>start(key)
+   }else if(el.firstElementChild.textContent!==count)el.firstElementChild.textContent=count
+  }
+  entry('.tourLink',basic?'basic':'extra',basic||extra)
+  entry('.tourExtra','extra',basic&&extra)
   drawer.querySelector('.rankLink').hidden=active||!!s.rankTourDone
-  link.textContent=name()+' · '+progress(list)
   drawer.querySelector('.tourHeader')?.remove()
   for(const item of drawer.querySelectorAll('.menuItem')){
    const id=item.dataset.route
    item.classList.toggle('tourVisited',active&&seen.includes(id))
    item.classList.remove('tourMark')
   }
-  if(!active||!target)return
-  if(objects[target.id])return nextTarget()
+  if(!active||!extra)return
   const head=node('div','tourHeader')
-  head.append(node('strong','',name()+' '+progress(list)),
+  head.append(node('strong','',name('extra')+' '+progress(lists.extra)),
    button('tourPause',tr('쉬어가기','Pause','Пауза'),()=>{pause();drawer.close()}))
   drawer.querySelector('.menuHead').after(head)
-  const el=drawer.querySelector('[data-route="'+target.id+'"]')
+  const el=drawer.querySelector('[data-route="'+extra.id+'"]')
   const group=el.closest('details')
   for(const other of drawer.querySelectorAll('.menuGroup'))other.open=other===group
   el.classList.add('tourMark')
   reveal(el)
  }
+ function label(key,list){
+  const resume=list.some(row=>!unseen(row))
+  const verb=resume?tr(' 이어하기',' · Resume',' · Дальше'):key==='extra'?tr(' (선택)',' (optional)',' (на выбор)'):''
+  return name(key)+verb
+ }
  function link(){
-  return button('tourLink','',()=>{owner=s;coach.stop();prepare($('menuDrawer'),home.categories())})
+  const links=node('div','tourChoices')
+  links.append(button('tourLink','',null),button('tourExtra','',null))
+  return links
  }
  function panel(){
   if(note)return note
@@ -175,17 +214,25 @@ const menuTour=(()=>{
   if(markOnce(k,'1'))return gold(n)
   return scopeLedger(k)==='1'?0:null
  }
+ function intermission(box,line,lists){
+  const next=course==='basic'?'extra':'basic'
+  course=null
+  line.append(node('span','tourResume',tr('전체 메뉴에서 언제든 이어갈 수 있어요.','Resume anytime in All menus.','Продолжить можно в разделе «Все меню».')))
+  box.replaceChildren(line,
+   button('tourPause tourExit',tr('빵집으로','Back to bakery','В пекарню'),()=>{pause();home.navigate('bakery')}),
+   button('tourMore tourNextCourse',name(next)+' · '+progress(lists[next]),()=>start(next)))
+ }
  // Credit only a rendered page reached while touring. No awards on menu
  // expansion, re-renders, automatic restores or opening the same page twice.
  function navigated(touch){
-  if(owner&&owner!==s)pause()
+  if(owner&&(owner!==s||!course))pause()
   if(!running())return
-  const player=s,aim=aiming
+  const player=s,aim=aiming,key=course
   queueMicrotask(()=>{
-   if(s!==player||!running()||$('menuDrawer').open||!$('lesson').hidden||$('serviceFloor'))return
+   if(s!==player||key!==course||!running()||$('menuDrawer').open||!$('lesson').hidden||$('serviceFloor'))return
    const id=touch||$('pagePick').value
    if(aim!==aiming||aim&&aim!==id)return
-   const list=pages(),row=list.find(x=>x.id===id)
+   const lists=pages(),list=lists[key],row=list.find(x=>x.id===id)
    if(!row||!tips[id]||!document.querySelector('main').getClientRects().length)return
    unmark()
    const data=state()
@@ -196,29 +243,37 @@ const menuTour=(()=>{
     paid=pay(id,perPage)
     if(paid!==null)data.seen.push(id)
    }
-   const all=list.every(x=>data.seen.includes(x.id))
+   const all=!lists.basic.some(unseen)&&!lists.extra.some(unseen)
    if(all&&!data.complete){
     bonus=pay('complete',completion)
     if(bonus!==null)data.complete=true
    }
    const failed=paid===null||bonus===null
    const done=all&&data.complete
+   const milestone=!failed&&!done&&!list.some(unseen)
    const box=panel()
    box.hidden=false
    document.body.classList.add('touring')
    const line=node('div','tourText')
    const award=paid||bonus?' · +'+fmt(paid+bonus)+' G':''
-   line.append(node('strong','',(done?tr('메뉴 탐방 완료!','Tour complete!','Тур завершён!'):row.title)+' · '+progress(list)+award),
+   const heading=done?tr('메뉴 탐방 완료!','Tour complete!','Тур завершён!'):
+    milestone?name(key)+tr(' 완료!',' complete!',' пройдены!'):row.title
+   line.append(node('strong','',heading+' · '+progress(done?lists.basic.concat(lists.extra):list)+award),
     node('span','',failed?tr('저장이 중단됐어요. 다시 눌러 주세요.','Could not save. Please retry.','Сохранение недоступно. Повторите.'):
      done?tr('모든 메뉴를 둘러봤어요!','You visited every menu!','Вы открыли все разделы!')+' '+tr(...tips[id]):tr(...tips[id])))
-   const more=button('tourMore tourMark',failed?tr('재시도','Retry','Повторить'):done?tr('마치기','Done','Готово'):tr('다음 메뉴','Next menu','Дальше'),()=>{
-    if(failed){showing=null;nextTarget()}
-    else if(done)pause()
-    else nextTarget()
-   })
-   box.replaceChildren(line,more)
-   if(done&&!s.rankTourDone)box.append(rankTour.link())
-   if(!done)box.append(button('tourPause',tr('쉬어가기','Pause','Пауза'),pause))
+   if(milestone)intermission(box,line,lists)
+   else{
+    const more=button('tourMore tourMark',failed?tr('재시도','Retry','Повторить'):done?tr('마치기','Done','Готово'):tr('다음 메뉴','Next menu','Дальше'),()=>{
+     if(failed){showing=null;navigated(id)}
+     else if(done)pause()
+     else nextTarget()
+    })
+    box.replaceChildren(line,more)
+    if(done){
+     course=null
+     if(!s.rankTourDone)box.append(rankTour.link())
+    }else box.append(button('tourPause',key==='basic'?skip():tr('쉬어가기','Pause','Пауза'),pause))
+   }
    if(paid||bonus)sound('reward')
    save()
    render()

@@ -77,7 +77,7 @@ const tori=(()=>{
   const r=data().rows[j]
   if(!r)return ''
   const detail=(j===0&&breakfast[r.i]?.[r.top])||echoes[r.top]
-  return dish(r)+' · '+topping(r.top)+'\n'+[tr(...answers[j][branch(r)]),detail&&tr(...detail)].filter(Boolean).join(' ')
+  return dish(r)+' · '+(r.top>=0?bakebook.finishName(r.i,r.top):topping(-1))+'\n'+[tr(...answers[j][branch(r)]),detail&&tr(...detail)].filter(Boolean).join(' ')
  }
  function invitation(o){
   if(!chapter(o)||!due())return ''
@@ -91,7 +91,7 @@ const tori=(()=>{
   d.rows.push({date,i:o.i,top:[0,1,2].includes(pick)?pick:-1})
   if(j===2){d.gift=branch(d.rows[j]);d.show=true}
   const intro=tr('토리 · ','Tori · ','Тори · ')+(j+1)+'/7'
-  const next=j<6?tr('내일 · ','Tomorrow · ','Завтра · ')+tr(...titles[j+1]):tr('일곱 아침을 앨범에 담았어요.','Seven mornings in your album.','Семь утр в вашем альбоме.')
+  const next=j<6?tr('실제 내일 · ','Tomorrow (local) · ','Завтра по календарю · ')+tr(...titles[j+1]):tr('일곱 아침을 앨범에 담았어요.','Seven mornings in your album.','Семь утр в вашем альбоме.')
   return [intro,j===6?tr(...answers[j][branch(d.rows[j])]):tr('언니에게 꼭 전할게요.','I’ll bring it straight to her.','Передам сестре.'),next].join('\n')
  }
  function delivery(now){
@@ -101,17 +101,25 @@ const tori=(()=>{
   if(++d.count===3){d.gift=d.gift===1?0:1;d.show=true}
  }
  function todayCount(){return data().date===today()?data().count:0}
+ const autoAt=3
+ let panelBatch
  function familiar(){
-  if(shopRep.mission())return false
   const k=s.activeOrder
-  if(k<0||!s.calm[k]||!validKitchenOrder(Date.now())||s.kitchenStage!==0||s.job||s.mix.some(Boolean)||!$('lesson').hidden)return false
-  const o=order(k)
-  return o.i!==9&&o.card<7&&o.regular<0&&!chapter(o)&&!!s.memories.book[o.i]&&(s.path.mastery[o.i]>0||s.memories.book[o.i].times>=2)
+  if(k<0||!s.calm[k]||!validKitchenOrder()||s.kitchenStage!==0||s.job||s.mix.some(Boolean)||!$('lesson').hidden)return false
+  if(trainingBatch()||s.memories.counter.rep<10||shopRep.mission())return false
+  const o=order(k),book=s.memories.book[o.i]
+  if(!book||o.i===9||o.card>=7||o.regular>=0||chapter(o)||s.stock[o.i]>=LIMIT)return false
+  // Ticket zero without a tasting card predates the story. Later Tori visits stay personal.
+  if(counter.key(o)===0&&(o.id!==0||o.card>=0))return false
+  return s.path.mastery[o.i]>0||book.hand||book.ribbon||book.times>=2
  }
  function quick(){
   if(!familiar())return
-  if(s.restUntil>Date.now()||s.energy<growth.cost()){msg('needRest');return}
+  if(s.restUntil>Date.now()||s.energy+1e-6<growth.cost()){msg('needRest');return}
   s.fest.batch.quick=true;s.kitchenStage=2;s.kitchenHits=0
+  // Use the same one-shot oven start and energy cost as a final shaping gesture.
+  if(s.path.mastery[s.kitchenRecipe]>=autoAt)kitchenAction()
+  else sound('tap')
  }
  function panel(){
   let el=$('toriChoice')
@@ -121,12 +129,25 @@ const tori=(()=>{
   el.hidden=!offer
   $('workshop').classList.toggle('storyPrep',!!offer)
   if(!offer)return
-  const key=[lang,k,s.kitchenOrderId,s.kitchenRecipe,n,story].join(':')
-  if(el.dataset.key===key){for(const b of el.querySelectorAll('.toriBreads button'))b.disabled=s.mix.some(Boolean);return}
-  el.dataset.key=key;el.replaceChildren()
+  const batch=s.fest.batch,level=s.path.mastery[s.kitchenRecipe]||0
+  const key=[lang,k,s.kitchenOrderId,s.kitchenRecipe,n,story,level].join(':')
+  if(panelBatch===batch&&el.dataset.key===key){for(const b of el.querySelectorAll('.toriBreads button'))b.disabled=s.mix.some(Boolean);return}
+  panelBatch=batch;el.dataset.key=key;el.replaceChildren()
   if(!story){
-   const b=node('button','quiet',tr('익숙한 빵 · 성형 한 번으로 굽기','Familiar bake · shape once','Знакомый рецепт · одним жестом'))
-   b.onclick=()=>act(quick);el.append(b);return
+   const instant=level>=autoAt
+   const b=node('button','quiet')
+   b.id='quickBake'
+   b.append(node('strong','',instant?
+    tr('간편 제작 · 바로 굽기','Quick bake · straight to oven','Быстрая выпечка · сразу в печь'):
+    tr('간편 제작 · 성형 한 번','Quick bake · shape once','Быстрая выпечка · один жест')))
+   const progress=level+'/'+autoAt
+   b.append(node('small','',instant?
+    tr('숙련도 '+level+'/10 · 자동 성형','Mastery '+level+'/10 · Shaped for you','Мастерство '+level+'/10 · Форма готова'):
+    tr('완벽 제빵 '+progress+' · 달성하면 바로 굽기','Perfect bakes '+progress+' · then skip shaping','Идеально '+progress+' · затем сразу в печь')))
+   const note=node('small','',tr('손기술 보너스와 숙련도 상승은 직접 만들 때만!','Only full bakes earn skill bonuses and mastery.','Бонусы за технику и рост мастерства — только вручную.'))
+   note.id='quickTerms';b.setAttribute('aria-describedby',note.id)
+   b.onclick=()=>{if(b.isConnected&&!b.disabled&&batch===s.fest.batch)act(quick)}
+   el.append(b,note);return
   }
   if(n)el.append(node('p','reply',tr('언니의 답장 · ','Her reply · ','Ответ · ')+reply(n-1)))
   el.append(node('strong','',tr(...wishes[n])))
@@ -158,7 +179,7 @@ const tori=(()=>{
   box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7'))
   if(!n)box.append(node('p','',tr('토리에게 빵을 구워 주면 첫 편지가 도착해요.','Bake for Tori to start her story.','Испеките хлеб для Тори, чтобы начать историю.')))
   d.rows.forEach((r,i)=>{
-   box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('답장을 기다리고 있어요.','Waiting for a letter.','Ждём письмо.')))
+   box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('기기 날짜가 바뀌면 답장이 와요.','The reply arrives on the next local date.','Ответ придёт на следующий календарный день.')))
   })
   el.append(box)
  }
@@ -181,7 +202,7 @@ const tori=(()=>{
    preview.id='toriTomorrow'
    const n=d.rows.length
    preview.textContent=tr('세 손님에게 빵을 건넸어요. ','Three guests served. ','Три гостя ушли с хлебом. ')+
-    (n>0&&n<7?tr('내일 토리의 편지 · ','Tomorrow’s letter · ','Завтра письмо · ')+tr(...titles[n]):tr('보리와 잠시 쉬어요.','Rest with Barley.','Отдохните с Колоском.'))
+    (n>0&&n<7?tr('실제 내일 토리의 편지 · ','Tomorrow’s letter (local date) · ','Письмо завтра по календарю · ')+tr(...titles[n]):tr('보리와 잠시 쉬어요.','Rest with Barley.','Отдохните с Колоском.'))
    $('roomScene').before(preview)
   }
   b.onclick=()=>act(()=>{d.show=!d.show})

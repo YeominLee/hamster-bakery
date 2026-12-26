@@ -35,6 +35,15 @@ body:has(#menuDrawer[open]){overflow:hidden}
 .menuGrid,.menuExtras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .menuGrid{padding:0 10px 12px}
 #menuDrawer .menuItem{border:1px solid #f3e0cf;background:#fff6ea;font-size:14px;letter-spacing:-.015em}
+/* One static badge on both sides of the storefront's shadow boundary. */
+#storefront::part(rewardDot),.rewardDot{
+ position:absolute;top:0;right:var(--reward-inset,0);box-sizing:border-box;width:14px;height:14px;pointer-events:none;
+ border:2px solid #fffaf0;border-radius:50%;background:#e22238;box-shadow:0 1px 3px #7b251b70
+}
+.routeMenu,#menuDrawer :is(summary,.menuItem){position:relative}
+#menuDrawer summary .rewardDot{right:40px;top:50%;translate:0 -50%}
+#menuDrawer .menuItem .rewardDot{top:3px;right:3px}
+#menuDrawer .menuItem:has(.rewardDot){padding-inline:16px}
 #menuDrawer [aria-current=page],#menuDrawer .menuAccount{background:#fddfe0;color:#922a48;border-color:#eda6ac}
 .menuExtras{padding-top:0}
 #menuDrawer .menuExtras :is(button,select){width:100%;font-size:13px;background-color:#fffdf8;text-align:center}

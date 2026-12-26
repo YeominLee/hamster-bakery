@@ -33,6 +33,8 @@ const festival=(()=>{
     d.topping=Number.isInteger(q.topping)?int(q.topping,-1,2):-1;d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
     d.earnedXP=int(q.earnedXP,0,11)
     d.onTime=q.onTime===true;d.drop=bakebook.point(q.drop)
+    if(q.quick===true&&b.kitchenRecipe!==9)d.quick=true
+    if(q.freeChoice===true)d.freeChoice=true
    }
   }
   return b
@@ -181,33 +183,35 @@ const festival=(()=>{
  function assess(correct,skilled,capacity){
   const d=s.fest.batch
   const heat=s.fest.heat===2
+  // Remember the story exception before the delivery advances Tori's chapter.
+  if(tori.active())d.freeChoice=true
   d.grade=skilled?2:correct||heat||d.beats===2||d.proof?1:0
   d.extra=Math.min(bonusBread(correct),Math.max(0,capacity))
   d.found=skilled&&!bakerPath.variant(s.kitchenRecipe)
   return d.extra
  }
- function quality(showGrade=true){
+ function progressNote(){
   const d=s.fest.batch
-  if(d.grade<0)return ''
-  const grade=[['일반','Standard','Обычно'],['우수','Excellent','Отлично'],['완벽','Perfect','Идеально']][d.grade]
-  const line=[showGrade&&tr(...grade),d.extra>0&&tr('추가 빵 +','Extra pastries +','Ещё булочек +')+d.extra].filter(Boolean).join(' · ')
   const unlock=d.found&&tr('새 레시피 · ','New recipe · ','Новый рецепт · ')+bakerPath.secretName(s.kitchenRecipe)
   const baker=growth.worker()
   const experience=d.earnedXP&&growth.nickname(baker)+' Lv.'+growth.level(baker)+' · +'+d.earnedXP+' XP'
-  return [line,unlock,experience].filter(Boolean).join('\n')
+  return [unlock,experience].filter(Boolean).join('\n')
+ }
+ function quality(){
+  const d=s.fest.batch
+  if(d.grade<0)return ''
+  return [bakebook.qualityText(bakebook.current()),d.extra>0&&tr('추가 빵 +','Extra pastries +','Ещё булочек +')+d.extra,progressNote()].filter(Boolean).join('\n')
  }
  function deliverySummary(o,payout,perfect,skilled,hot){
   const {earned,tip}=payout
   const title=hot?tr('피버! 수제 수당 ×3','FEVER! Handmade ×3','ЖАР! Доплата ×3'):
    skilled?tr('완벽한 납품','Perfect delivery','Идеальный заказ'):t('orderDone')
-  const next=s.fest.heat!==2?tr('다음엔 초록 구간에서 불 조절!','Tap in green next time!','Ловите зелёную зону!'):
-   !perfect?tr('다음엔 토핑을 시간 안에 맞혀요!','Match the topping on time!','Успейте выбрать декор!'):''
   const lines=[
    o.story,memories.milestone(s.orders),
    bakerPath.dish(o)+' × '+o.qty+' · +'+fmt(earned)+' G',
    tr('기본 ','Base ','База ')+fmt(o.reward)+tr(' + 보너스 ',' + bonus ',' + бонус ')+fmt(earned-o.reward)+' G',
    tip&&tr('VIP 팁 포함 ','Includes VIP tip ','Включая чаевые VIP ')+fmt(tip)+' G',
-   [skilled&&bakerPath.badge(o.i),quality(!skilled)].filter(Boolean).join(' · '),next
+   quality()
   ]
   showCelebrate(perfect?'🏆':'🥐',title,lines.filter(Boolean).join('\n'),hot?'fever':skilled?'perfect':'')
    if(!$('celebrate').hidden){
@@ -216,7 +220,7 @@ const festival=(()=>{
     portrait.className='deliveryGuest'
     $('celebrateIcon').replaceChildren(portrait)
     drawChain()
-    bakebook.receipt(o,payout,lines.slice(5))
+    bakebook.receipt(o,payout,[skilled&&bakerPath.badge(o.i),progressNote()])
     home.offerInstall()
    }
  }
@@ -268,9 +272,27 @@ const festival=(()=>{
  }
  function results(){
   const d=s.fest.batch,i=s.kitchenRecipe,box=$('batchNote')
+  let guide=$('qualityHelp')
+  if(!guide){
+   guide=node('button','quiet')
+   guide.id='qualityHelp'
+   guide.setAttribute('aria-haspopup','dialog')
+   guide.onclick=bakebook.qualityGuide
+   $('clearMix').after(guide)
+  }
+  guide.hidden=i<0||s.kitchenStage!==0||!$('lesson').hidden
+  if(!guide.hidden)set('qualityHelp',tr('품질 기준','Quality guide','Качество'))
   const done=s.kitchenStage===5&&d.grade>=0
   box.hidden=!done
-  if(done)set('batchNote',quality()+' · '+bakerPath.badge(i))
+  if(done){
+   const r=bakebook.current()
+   const notes=[progressNote(),!d.quick&&bakerPath.badge(i)].filter(Boolean).join(' · ')
+   const key=JSON.stringify([lang,r.i,r.bits,d.quick,d.freeChoice,d.extra,d.postmark,notes])
+   if(box.dataset.key!==key){
+    box.dataset.key=key
+    box.replaceChildren(bakebook.result(r,d),node('div','',notes))
+   }
+  }
   const b=$('secretMix')
   b.hidden=i<0||s.kitchenStage!==0||s.activeOrder>=0||!!activeSignature()||!bakerPath.variant(i)
   if(!b.hidden){
@@ -342,7 +364,7 @@ const festival=(()=>{
  const degrees=(j,r)=>Math.round([195,230,215,180,175,170,210,165,190,160][j.i]+(r-.75)*100)
  function controlHeat(now=Date.now()){
   const j=s.job
-  if(s.kitchenStage!==3||j?.mode!=='special'||s.fest.heat||now<j.start||now>=j.end)return false
+  if(s.fest.batch.quick||s.kitchenStage!==3||j?.mode!=='special'||s.fest.heat||now<j.start||now>=j.end)return false
   const [start,end]=heatZone(j),ratio=ovenRatio(j,now)
   s.fest.batch.temp=degrees(j,ratio)
   s.fest.heat=ratio>=start&&ratio<=end?2:1
@@ -359,15 +381,18 @@ const festival=(()=>{
   f.chain=0;f.fever=2
   return true
  }
+ const feverRule=()=>tr('완벽 제빵 3연속부터 3회 동안 피버! 수제 수당 3배, 빵 +2개. 실패하면 초기화돼요.',
+  'Fever starts on your third perfect bake in a row. Get triple handmade pay and 2 extra pastries for 3 batches. A miss resets it.',
+  'С третьей идеальной выпечки подряд — жар на 3 партии. Доплата ×3 и +2 булочки. Ошибка сбрасывает серию.')
  function drawChain(){
   const {chain,fever}=s.fest,box=$('feverMeter')
   box.classList.toggle('hot',!!fever)
   set('feverLabel',fever?tr('피버 ×3 · 남은 횟수 ','FEVER ×3 · Batches left ','ЖАР ×3 · Осталось ')+fever:
    tr('완벽 제빵 ','Perfect bakes ','Идеальная выпечка ')+chain+' / 3')
   Array.from($('feverDots').children).forEach((dot,i)=>dot.classList.toggle('lit',i<(fever||chain)))
-  set('feverRule',tr('초록 구간 불 조절 + 제시간에 맞는 토핑! 3연속부터 3회 동안 수제 수당 3배 · 빵 +2. 실수하면 초기화돼요.',
-   'Green heat + correct topping on time. From the third straight success, get triple handmade pay and 2 extra pastries for 3 batches. A miss resets it.',
-   'Зелёная зона и верный декор вовремя. С третьего успеха подряд на 3 партии доплата ×3 и +2 булочки. Ошибка сбрасывает серию.'))
+  set('feverRule',tr('초록에서 불 조절하고 제시간에 토핑을 맞히면 완벽 제빵! ',
+   'A perfect bake needs green heat and the right topping on time. ',
+   'Для идеальной выпечки нужны нагрев в зелёной зоне и верный декор вовремя. ')+feverRule())
  }
  // Refresh only the visible timing cues between the 150 ms simulation ticks.
  // Tap scoring and save restoration use the same absolute timestamps.
@@ -442,5 +467,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
+ return {holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,feverRule,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
 })()

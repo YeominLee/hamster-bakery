@@ -34,6 +34,49 @@ const cozyNav=(()=>{
   $('routeHome').ariaLabel=shop()
   if(tab!=='orders'||s.kitchenStage!==5)shownReceipt=null
  }
+ // Keep the drawer and its focus intact when a reward changes during play.
+ let rewardKey,dailyHint='',weeklyHint='',allHints='',weeklyOnly=false
+ function markReward(el,hint){
+  const badge=el.querySelector('.rewardDot')
+  if(!hint){
+   badge?.remove()
+   el.removeAttribute('aria-description')
+   el.removeAttribute('title')
+   return
+  }
+  if(!badge){
+   const dot=node('i','rewardDot')
+   dot.setAttribute('aria-hidden','true')
+   dot.part.add('rewardDot')
+   el.append(dot)
+  }
+  el.setAttribute('aria-description',hint)
+  el.title=hint
+ }
+ function drawerRewards(){
+  const daily=drawer.querySelector('[data-route="daily:0"]')
+  if(!daily)return
+  markReward(daily.closest('details').querySelector('summary'),allHints)
+  markReward(daily,dailyHint)
+  markReward(drawer.querySelector('[data-route="daily:1"]'),weeklyHint)
+ }
+ function rewards({attendance,bonus,season,goals,special}){
+  const daily=bonus||goals.length>0,weekly=season||special
+  const key=[lang,attendance,daily,weekly].join('|')
+  if(key===rewardKey)return
+  rewardKey=key
+  weeklyOnly=weekly&&!attendance&&!daily
+  const check=attendance?tr('출석 보상 수령 가능','Check-in reward ready to claim','Можно забрать награду за вход'):''
+  const missions=daily?tr('일일 미션 보상 수령 가능','Daily reward ready to claim','Можно забрать награду за задания дня'):''
+  dailyHint=[check,missions].filter(Boolean).join(' · ')
+  weeklyHint=weekly?tr('주간 미션 보상 수령 가능','Weekly reward ready to claim','Можно забрать награду за задания недели'):''
+  allHints=[dailyHint,weeklyHint].filter(Boolean).join(' · ')
+  markReward(storefront.spot('calendar'),allHints)
+  markReward(storefront.menu,allHints)
+  markReward(trigger,allHints)
+  drawerRewards()
+ }
+ const calendarPage=()=>weeklyOnly&&!menuTour.running()?1:0
  let drawerKey
  function open(){
   if(drawer.open||!home.active)return
@@ -105,6 +148,7 @@ const cozyNav=(()=>{
    button('menuGuide',$('tutorialOpen').textContent,act(()=>{menuTour.pause();$('tutorialOpen').click()})),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
   drawer.replaceChildren(head,menuTour.link(),rankTour.link(),diary,body,footer)
+  drawerRewards()
  }
  function init(){
   drawer=node('dialog','')
@@ -243,5 +287,5 @@ const cozyNav=(()=>{
    now.go(Math.sign(dx))
   },{passive:false,capture:true})
  }
- return {init,title,open,bind,stage,service,receipt,arrow}
+ return {init,title,open,bind,stage,service,receipt,arrow,rewards,calendarPage}
 })()

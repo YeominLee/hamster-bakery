@@ -208,7 +208,7 @@ const memories=(()=>{
   ]}
  ]
  const guest=id=>id===1?tr('첫차 손님','Commuter','Пассажир'):id===0?tr('토리','Tori','Тори'):tr('곰돌이','Bruno','Бруно')
- const taleFor=o=>tales.find(v=>v.id===storefront.visitor(o).id)
+ const taleFor=o=>tales.find(v=>v.id===counter.key(o))
  function story(o,now=Date.now()){
   const tale=taleFor(o)
   if(!tale)return ''
@@ -234,7 +234,7 @@ const memories=(()=>{
   if(!log?.length)return ''
   if(log.length>=3)return tr('늘 먹던 빵이요!','The usual, please!','Мне как обычно!')
   const hint=log.length===2?topping(tales.find(t=>t.id===id).desired):id===0?tr('언니의 답장','Her sister’s reply','Ответ сестры'):id===3?tr('소풍 친구','Picnic friends','Друзья на пикнике'):tr('첫차의 인사','Station greetings','Встреча на станции')
-  return (log.at(-1).date===day()?tr('내일 · ','Tomorrow · ','Завтра · '):tr('다음 방문 · ','Next visit · ','Следующий визит · '))+hint
+  return (log.at(-1).date===day()?tr('실제 내일 · ','Tomorrow (local) · ','Завтра по календарю · '):tr('다음 방문 · ','Next visit · ','Следующий визит · '))+hint
  }
  function history(host){
   if(host.id==='tales')tori.archive(host)
@@ -245,7 +245,7 @@ const memories=(()=>{
     if(archive&&past.length){
      const notes=node('details','letter')
      notes.append(node('summary','',tr('토리의 지난 방문 기록','Tori’s past visits','Прошлые визиты Тори')))
-     past.forEach((r,i)=>notes.append(node('p','',r.date+' · '+tr(...tale.chapters[i]))))
+     past.forEach((r,i)=>notes.append(node('p','',r.date+' · '+(guestStories.caption(tale.id,r.date)||tr(...tale.chapters[i])))))
      if(past.length===3){
       const gift=itemArt('furniture',tale.gift)
       gift.className='gift';notes.append(gift)
@@ -257,7 +257,7 @@ const memories=(()=>{
    const log=s.memories.visits[tale.id],d=node('details','letter')
    d.append(node('summary','',guest(tale.id)+' · '+log.length+'/3'))
    if(!log.length)d.append(node('p','',tr('수제 빵을 건네면 이야기가 시작돼요.','Deliver a handmade order to begin.','Приготовьте заказ вручную.')))
-   log.forEach((r,i)=>d.append(node('small','',r.date+' · '+bread(r)+' '+topping(r.top)),node('p','',tr(...tale.chapters[i]))))
+   log.forEach((r,i)=>d.append(node('small','',r.date+' · '+bread(r)+' '+(r.top>=0?bakebook.finishName(r.i,r.top):topping(-1))),node('p','',guestStories.caption(tale.id,r.date)||tr(...tale.chapters[i]))))
    if(log.length&&log.length<3)d.append(node('p','nextVisit',nextVisit(tale.id)))
    if(log.length===3){
     const gift=itemArt('furniture',tale.gift)
