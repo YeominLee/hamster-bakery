@@ -1,5 +1,3 @@
-// Draw at native pixel resolution. Body, ears, paws and the flying scarf
-// move on separate beats, so the little baker can run without a sprite sheet.
 const bakeryArrival=(()=>{
  const $id=id=>document.getElementById(id)
  const layer=$id('bakeryLoad'),track=$id('ovenTrack'),runner=$id('pixelBaker')
@@ -14,80 +12,125 @@ const bakeryArrival=(()=>{
  const ui=(row,l=lang)=>row[langs.includes(l)?langs.indexOf(l):1]
  const local=/^(localhost|127\.0\.0\.1)$|\.ts\.net$/.test(location.hostname)||location.protocol==='file:'
  const journalName=['개발일지','Developer diary','Дневник разработки']
- const colours={b:'#64372d',w:'#fffaf0',c:'#f5dcc2',d:'#dfb28f',o:'#de792b',g:'#f3a13e',h:'#ffd078',p:'#fa9992',r:'#c86458',t:'#487c6c',s:'#295345',l:'#8ab59a',e:'#30191c'}
- // Facing right, with Barley's heart marking, white chef hat and green apron.
- const fur=[
- '      bbbb          bbbbbb',
- '    bbggggbb     bbbooggggbb',
- '   bghppppgob  bbggggggghhhgb',
- '   bgprrrppgobbgghhhoggoghhggb',
- '  bggprrrppogggghhhhoooghhgggb',
- '  bgggppppogggggghhhhohhhhggggb',
- '   booggooggghhhhhhhhhhgggggggb',
- '  bgggooggghhhhhhhhhhhhggggghhgb',
- '  bggghhhgggghhhheeegghhhhcwwwcb',
- ' bggghhhhggggghheweeeghhcwwwwwccbb',
- ' bogghhhggggghhheeeeeghcwwwwwwwppb',
- 'bogggggggghhhhhheeeecwwwwwwwwwwrb',
- 'bogggggghhpppphhcccwwwwwwwewwwcb',
- 'boggggghhhppphcwwwwwwwwwwweeecb',
- 'boogggggghhhhcwwwwwwwwwwwwppb',
- ' boooggggggggcwwwwwwwwwwwccbb',
- ' boooooggooooocwwwwwccccbb',
- '  bbooooooooooocccccccbb',
- '    bboooooooooooooobb',
- '      bbbbbbbbbbbbbb'
- ]
- const hat=[
- '      bbbbb',
- '  bbbbwwwwwbbbb',
- ' bwwwwwwwwwwwwwbb',
- 'bwwwwwwwwwwwwwwwcb',
- 'bwwwcwwwwwwwcwwwcb',
- 'bcccwwwwwwwwwwcccb',
- ' bbcwwcwwwwcwwcbb',
- '   bbbbbbbbbbbb',
- '   bwwwwwwwwccb',
- '   bccccccccccb',
- '   bbbbbbbbbbbb'
- ]
- const bib=['    sss','  sslllss',' ssllllttsss',' sttltllttttsss',' sttltlttttttttsss','sttsstttttttttttts','sttssttttttttttts',' sttttttttttttss','  ssssssssssss']
- const paw=[' bbb ','bpppb','brpppb',' bbbbb']
- function pixels(shape,x,y){
-  for(const [j,line] of shape.entries()){
-   for(let i=0;i<line.length;i++){
-    const c=colours[line[i]]
-    if(c){ctx.fillStyle=c;ctx.fillRect(x+i,y+j,1,1)}
-   }
+ // Hand-painted pixel layers. Coordinates are whole pixels, including on
+ // high-density displays. Both arms and the loaf move as one little hug.
+ const palette={
+  k:'#64342e',b:'#934326',d:'#be5d27',o:'#eb8235',g:'#ffa94e',h:'#ffd27c',
+  l:'#ffedb9',w:'#fffdf1',c:'#fbe3c4',s:'#e3b38f',p:'#ffa69d',r:'#ef777b',
+  j:'#ffc5b8',e:'#452329',m:'#8a3842',a:'#ed5069',t:'#28544c',v:'#468875',
+  u:'#80bba1',i:'#d2ead1',x:'#ffffff'
+ }
+ function bar(color,x,y,w=1,h=1){
+  ctx.fillStyle=palette[color];ctx.fillRect(x,y,w,h)
+ }
+ function stamp(x,y,rows){
+  rows.forEach((line,j)=>{
+   for(let i=0;i<line.length;i++)if(line[i]!==' ')bar(line[i],x+i,y+j)
+  })
+ }
+ function oval(color,x,y,rx,ry){
+  for(let j=-ry;j<=ry;j++){
+   const r=Math.floor((rx+.4)*Math.sqrt(1-(j/(ry+.4))**2))
+   bar(color,x-r,y+j,2*r+1)
   }
  }
- function leg(x,y,to,foot){
-  // Fill the short leg up to the toes, including the lifted part of a stride.
-  for(let j=0;j<=foot-y;j++){
-   const left=x+Math.round((to-x)*j/(foot-y))
-   pixels(['bgggb'],left,y+j)
+ const heart=[' aa aa ','axpapaa','apppaaa',' aaaaa ','  aaa  ','   a   ']
+ const tuft=[' ddd ddd ','ddooddddb','dddddddbb',' dddddbb ','  dddbb  ','   dbb   ','    b    ']
+ const eye=['  eeee  ',' eeeeee ',' ee  ee ','ee    ee']
+ const pink=[' pppppp ','pjjppppp','prrprrpp',' pppppp ']
+ function face(){
+  for(const x of [16,47]){
+   oval('k',x,17,7,7);oval('g',x,17,6,6)
+   oval('r',x,17,4,4);oval('p',x,18,4,3)
+   bar('h',x-3,12,5);bar('j',x-2,15,2)
   }
-  pixels(paw,to,foot)
+  // Wide cheeks with a cream muzzle, Bori's little forehead heart and happy eyes.
+  oval('k',32,26,21,15);oval('k',32,31,23,12)
+  oval('o',32,26,20,14);oval('c',32,31,22,10)
+  oval('g',32,25,19,13);oval('g',32,29,21,9)
+  oval('h',31,23,15,10);oval('g',33,24,15,10)
+  oval('w',23,33,11,6);oval('w',43,33,9,6);oval('w',34,34,12,6)
+  oval('w',35,30,6,4)
+  stamp(30,18,tuft)
+  stamp(21,25,eye);stamp(39,25,eye)
+  stamp(14,30,pink);stamp(45,30,pink)
+  stamp(30,29,[
+   '   rrrr   ',
+   '   rppp   ',
+   '    kk    ',
+   'e  eeee  e',
+   ' eeemmeee ',
+   '  emmmme  ',
+   '  eaprre  ',
+   '   eeee   '])
+  stamp(16,23,[' hh ','hh  ','h   '])
+  // Puffy white toque with a pleated band.
+  for(const [x,y,r] of [[23,10,6],[31,8,6],[40,10,6]])oval('k',x,y,r,r)
+  for(const [x,y,r] of [[23,10,5],[31,8,5],[40,10,5]])oval('c',x,y,r,r)
+  for(const [x,y,r] of [[23,10,4],[31,8,5],[39,10,4]])oval('w',x,y,r,r)
+  bar('c',25,10,1,3);bar('c',36,9,1,4)
+  bar('k',22,13,20,5);bar('c',23,14,18,3);bar('w',24,14,15,2)
+  bar('s',24,16,15)
+ }
+ function hug(){
+  // Golden bâtard with three pale scores and a toasted lower crust.
+  oval('k',36,47,16,9);oval('d',36,47,15,8)
+  oval('o',36,46,15,7);oval('g',36,45,14,6)
+  oval('h',36,44,12,4)
+  for(const x of [28,35,42])stamp(x,40,['   dd','  ddl',' ddlh','ddlh ','blh  ','dl   '])
+  bar('l',28,48,2);bar('l',39,47,2);bar('h',33,50,2);bar('h',44,48)
+  bar('o',33,52,5)
+  // The paws wrap over the rim and stay locked to it throughout the stride.
+  for(const side of [-1,1]){
+   const x=36+side*14
+   oval('k',x,47,5,4);oval('c',x,47,4,3);oval('w',x,47,4,2)
+   oval('j',x-side*2,47,2,2)
+   bar('r',x-side*3,47,2);bar('p',x-side*3,49,2)
+  }
+ }
+ function apron(){
+  oval('k',31,48,18,13);oval('o',31,48,17,12)
+  oval('g',31,47,16,11)
+  oval('t',31,51,16,10);oval('v',31,51,15,9)
+  oval('u',32,52,13,7);oval('v',33,51,12,7)
+  bar('i',23,58,17);bar('u',22,57,18)
+  for(const x of [17,46]){
+   oval('k',x,44,5,5);oval('o',x,44,4,4);oval('g',x,43,4,3)
+  }
+  stamp(16,52,['  vu',' vtu',' vt ','  v '])
+ }
+ // The planted foot tracks back along the rail while its partner lifts
+ // and swings forward. Keep both toes visible as the feet pass one another.
+ const swing=[4,3,1,0,-2,-3,-4,-3,-1,1,3,4]
+ const lift= [0,0,0,0,0,0,0,1,2,3,2,1]
+ function foot(x,n,far){
+  const heel=x+swing[n],floor=66-lift[n]
+  for(let y=55;y<floor-2;y++){
+   const pos=x+Math.round((heel-x)*(y-55)/(floor-57))
+   bar('k',pos-4,y,9);bar(far?'o':'g',pos-3,y,7)
+   bar(far?'s':'w',pos,y,4)
+  }
+  oval('k',heel+1,floor-3,4,3);oval(far?'s':'c',heel+1,floor-3,3,2)
+  oval('k',heel+3,floor-2,4,2);oval(far?'p':'j',heel+3,floor-2,3,1)
+  bar('r',heel+4,floor-3)
  }
  function pose(n){
-  const y=[1,0,-1,0,1,0,-1,0][n]
-  const stride=[-4,-3,0,3,4,3,0,-3][n]
-  ctx.clearRect(0,0,46,38)
-  leg(17,27+y,18-stride,n<4?33:31)
-  leg(21,27+y,21+stride,n<4?31:33)
-  pixels(paw,28+Math.round(stride*.6),26+y)
-  pixels([' bb','bwwb','bccb',' bb'],4,24+y)
-  pixels(fur,7,10+y)
-  pixels(hat,19,1+y+(n===3||n===7?1:0))
-  pixels(['sss','slts','ssttsss','  ssttts','    ssss'],2,22-y)
-  pixels(bib,11,24+y)
-  pixels(paw,22-stride,26+y+(n<4?1:0))
-  if(n===2||n===6){
-   ctx.fillStyle=colours.o;ctx.fillRect(3,33,2,2);ctx.fillRect(0,30,1,1)
-  }
+  const bob=[0,1,0,-1,-2,-1][n%6]
+  ctx.clearRect(0,0,runner.width,runner.height)
+  foot(39,(n+6)%12,true)
+  foot(21,n,false)
+  ctx.save()
+  ctx.translate([0,1,1,1,1,0,0,-1,-1,-1,-1,0][n],bob)
+  apron()
+  face()
+  hug()
+  ctx.restore()
+  const y=17-n
+  if(n>0&&n<11)stamp(57,y,heart)
+  stamp(3,32+Math.floor(n/4),[' h ','hlh',' h '])
  }
- const hero=$id('welcomeCast'),start=performance.now()
- let phase=.1,loaded=false,ready=false,progress=0,last=-1,previous=start
+ const hero=$id('welcomeCast')
+ let phase=.1,loaded=false,ready=false,progress=0,last=-1,previous=null
  const step=n=>{phase=Math.max(phase,n)}
  const status=$id('bootText')
  const labels=['오븐을 데우고 있어요','Warming the oven','Разогреваем печь']
@@ -105,11 +148,12 @@ const bakeryArrival=(()=>{
   hero.src='assets/renewal/welcome-16.webp?v=44'
  }else artDone(true)
  function run(now){
-  const age=Math.max(0,now-start)
   if(ready&&loaded)phase=1
-  const dt=Math.max(0,now-previous);previous=now
+  // Parsing the rest of the page can delay the first paint on a busy phone.
+  const dt=Math.min(90,Math.max(0,now-(previous??now)));previous=now
   progress=reduce.matches?phase:Math.min(phase,progress+dt/(first?1350:450))
-  const n=reduce.matches?0:Math.floor(age/86)%8
+  // Keep the stride in sync with distance, even when assets are still loading.
+  const n=reduce.matches?3:Math.floor(progress*(first?36:24))%12
   if(ctx&&n!==last){pose(n);last=n}
   const pct=Math.floor(progress*100)
   track.style.setProperty('--baked',pct+'%')

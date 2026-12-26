@@ -14,10 +14,10 @@
 .bootCenter{text-align:center;width:min(78vw,326px)}
 .bootBrand{font:700 clamp(16px,5vw,21px) Georgia,serif;letter-spacing:.12em}
 #bootText{display:block;font-weight:650;color:#805239;font-size:15px;margin-top:16px}
-#ovenTrack{position:relative;--baked:0%;--sprite:92px;padding-top:90px}
+#ovenTrack{position:relative;--baked:0%;--sprite:136px;padding-top:156px}
 #pixelBaker{
  position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;
- width:var(--sprite);height:auto;bottom:8px;left:var(--baked);transform:translateX(calc(-1 * var(--baked)))
+ width:var(--sprite);height:auto;bottom:12px;left:var(--baked);transform:translateX(calc(-1 * var(--baked)))
 }
 .bootRail{background:#f7e2bc;border:2px solid #874726;border-radius:20px;height:14px;padding:2px;box-shadow:0 3px #8549191a}
 .bootRail i{display:block;border-radius:12px;width:var(--baked);height:100%;background:repeating-linear-gradient(112deg,#df723e 0 9px,#ffad45 9px 16px)}

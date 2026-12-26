@@ -21,8 +21,12 @@ async function run(){
      const layer=document.getElementById('bakeryLoad'),baker=document.getElementById('pixelBaker')
      if(layer&&!layer.hidden&&baker){
       const r=baker.getBoundingClientRect()
-      const pixels=baker.getContext('2d').getImageData(0,0,46,38).data
-      frames.push([r.left,Number(document.getElementById('ovenTrack').getAttribute('aria-valuenow')),pixels.reduce((s,c,i)=>s+i*c,0)])
+      const pixels=baker.getContext('2d').getImageData(0,0,baker.width,baker.height).data
+      const sole=(baker.height-2)*baker.width*4
+      const onRail=x=>pixels[sole+4*x+3]>0
+      const leftFloor=Array.from({length:32},(_,i)=>i).some(onRail)
+      const rightFloor=Array.from({length:baker.width-32},(_,i)=>i+32).some(onRail)
+      frames.push([r.left,Number(document.getElementById('ovenTrack').getAttribute('aria-valuenow')),pixels.reduce((s,c,i)=>s+i*c,0),leftFloor,rightFloor,r.top,r.bottom])
      }else if(frames.length)return
      requestAnimationFrame(observe)
     }
@@ -34,8 +38,10 @@ async function run(){
     await p.waitForSelector('#arrival[open]')
     const frames=await p.evaluate(()=>runFrames)
     if(!reduce){
-     assert(frames.length>=4&&frames.at(-1)[0]-frames[0][0]>100,'runner must travel')
+     assert(frames.length>=4&&frames.at(-1)[0]-frames[0][0]>100,'runner must travel '+JSON.stringify([frames[0],frames.at(-1)]))
      assert(new Set(frames.map(f=>f[2])).size>=3,'runner needs distinct poses')
+     assert(frames.some(f=>f[3]&&!f[4])&&frames.some(f=>f[4]&&!f[3]),'either paw must be able to support the walk')
+     assert(frames.every(f=>f[5]>=0&&f[6]<=height),'baker outside viewport')
      assert(frames.every((f,i)=>!i||f[1]>=frames[i-1][1]),'progress regressed')
     }
     const lang=locale.slice(0,2)
