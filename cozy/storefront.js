@@ -37,8 +37,9 @@ const storefront=(()=>{
    function fit(){
     const viewport=window.visualViewport
     if(viewport&&Math.abs(viewport.scale-1)>.01)return
-    const height=Math.round(viewport?.height||innerHeight)
-    if(height>0)host.style.setProperty('--shop-height',height+'px')
+    const height=Math.floor(viewport?.height||innerHeight)
+    const style=document.documentElement.style
+    if(height>0&&style.getPropertyValue('--visible-height')!==height+'px')style.setProperty('--visible-height',height+'px')
    }
    fit()
    window.addEventListener('resize',fit)
@@ -82,7 +83,7 @@ const storefront=(()=>{
       .flavored{position:absolute;inset:0}
       .dish .flavored img+img{width:42%;height:48%;inset:auto 7% 0 auto}
       :host{font-family:var(--game-font);line-height:normal;text-align:left}
-      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:var(--shop-height,100dvh);
+      :host #bakery[data-theme]{width:min(100%,max(360px,50dvh),590px);max-height:1280px;height:min(var(--usable),calc(var(--visible-height,100vh) - var(--safe-t) - var(--safe-b)));
        grid-template-rows:max(54px,8.8%) minmax(0,1fr) clamp(120px,17%,168px) 22px max(64px,9.8%)}
       @media(max-width:480px){
        :host #bakery[data-theme]{width:100%;border:0}
@@ -127,6 +128,46 @@ const storefront=(()=>{
        .guest b,.summary{font-size:3.48cqw}.guest p{font-size:3.15cqw}
        .accept{height:5.35cqh;font-size:3.83cqw}.name,.speech{font-size:3.95cqw}
        nav button{font-size:3.28cqw}.purse{font-size:4.1cqw}.profile b{font-size:2.8cqw}
+      }
+      /* The host already reserves the hardware insets. Never let the old
+         artwork minimum push the nav off a short or resized phone. */
+      :host #bakery[data-theme]{min-height:0;padding:0}
+      @container (max-height:430px){
+       #bakery .scene .name{bottom:2px;min-height:44px;left:4px;translate:none;padding:0 9px;font-size:12px}
+       #bakery .scene .speech{top:5px;padding:.35em .7em}
+      }
+      @media (orientation:landscape) and (max-height:500px) and (min-width:400px){
+       :host #bakery[data-theme]{
+        width:min(100%,680px);grid-template-columns:48% minmax(0,1fr);
+        grid-template-rows:52px minmax(145px,1fr) 19px 52px;min-height:268px
+       }
+       #bakery :is(header,nav,.frontRail){grid-column:1/-1}
+       #bakery header .profile{width:46px;height:46px}
+       #bakery .welcomeHeading .heading small{font-size:11px}
+       #bakery .orders{justify-content:center;gap:6px;padding:5px 8px}
+       #bakery .welcomeHeading{flex-direction:column;gap:1px}
+       #bakery .welcomeHeading .heading,#bakery .welcomeHeading .target{max-width:100%;font-size:13px}
+       #bakery .welcomeHeading .heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+       #bakery .welcomeHeading .target{padding:0 9px;font-size:12px}
+       #bakery .tickets{flex:0 1 74px;min-height:49px}
+       #bakery .tickets .welcomeStrip{grid-template-columns:17% 1fr 17%;border-radius:15px}
+       #bakery .welcomeStrip .guestName strong{font-size:15px}
+       #bakery .welcomeStrip .guestName b{font-size:11px}
+       #bakery nav button{flex-direction:row;gap:7px;font-size:13px}
+       #bakery nav img{height:29px}
+      }
+      @media (orientation:landscape) and (max-height:350px) and (min-width:400px){
+       :host #bakery[data-theme]{grid-template-rows:47px minmax(96px,1fr) 18px 46px;min-height:207px}
+       #bakery .orders{gap:2px;padding:2px 5px 6px}
+       #bakery .welcomeHeading{flex-direction:row}
+       #bakery .welcomeHeading .heading,#bakery .welcomeHeading .target{max-width:50%;font-size:12px}
+       #bakery .welcomeHeading .target{padding-inline:3px;flex-wrap:wrap;justify-content:center}
+       #bakery .welcomeHeading .target img{display:none}
+       #bakery .tickets{flex-basis:62px}
+       #bakery .welcomeHeading .target,#bakery .welcomeHeading .heading{line-height:1.1}
+       #bakery .welcomeStrip .guestName strong{font-size:13px}
+       #bakery .welcomeStrip .guestName b{line-height:1.1}
+       #bakery nav button{gap:2px;font-size:12px}
       }
     </style>
     <div id="bakery" data-theme="A">

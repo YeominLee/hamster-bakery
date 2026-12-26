@@ -1,0 +1,57 @@
+/* Insets are zero when the browser has already removed its system bars.
+   Work with CSS pixels in the visible viewport, including installed PWAs. */
+:root{
+ --safe-t:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-right,0px);
+ --safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);
+ --frame:var(--visible-height,100vh);
+ --usable:calc(var(--frame) - var(--safe-t) - var(--safe-b));
+ --span:calc(100vw - var(--safe-l) - var(--safe-r));
+ scroll-padding-block:var(--safe-t) var(--safe-b)
+}
+@supports(height:100dvh){
+ :root{--frame:100dvh}
+}
+body #frontDoor{min-height:var(--frame);padding-inline:var(--safe-l) var(--safe-r)}
+body #gateForm{padding-bottom:calc(14px + var(--safe-b))}
+body #roomScene.photoView{
+ inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ width:min(var(--span),var(--usable));height:min(var(--span),var(--usable))
+}
+#storefront{padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)}
+/* The observer measures the complete bar, including the protected strip. */
+body #bottomBar{padding:0 var(--safe-r) var(--safe-b) var(--safe-l)}
+body #bottomBar #dock{padding-bottom:6px}
+body #lesson{width:min(calc(100% - 16px - 2 * max(var(--safe-l),var(--safe-r))),515px);max-height:calc(var(--frame) - var(--safe-t) - var(--bar,120px) - 14px);overflow:auto}
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]){padding-bottom:0}
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]) main{
+ min-height:var(--frame);
+ padding:max(5px,var(--safe-t)) max(10px,var(--safe-r)) calc(10px + var(--safe-b)) max(10px,var(--safe-l))
+}
+/* Keep the hint in flow so it can never float over the active button. */
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]) main .benchWay{position:static;flex:none}
+body .serviceFloor{
+ height:var(--frame);margin-block:0;
+ padding-inline:var(--safe-l) var(--safe-r);scroll-padding-block:var(--safe-t) var(--safe-b)
+}
+body .serviceFloor[data-mode=talk] .hallView{width:min(100%,510px,53dvh,max(166px,calc(var(--usable) - 390px)))}
+body #menuDrawer{
+ height:var(--frame);max-width:calc(100% - var(--safe-l));
+ padding-right:var(--safe-r);padding-bottom:calc(12px + var(--safe-b))
+}
+/* The safe rectangle can be asymmetric when a device is rotated. */
+body dialog[open]:not(#menuDrawer){
+ inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ max-width:calc(var(--span) - 16px);max-height:calc(var(--usable) - 16px);
+ overflow-y:auto;overscroll-behavior:contain
+}
+body #celebrate,body #tutorialModal,body #celebrate.breadReceipt{
+ padding:max(8px,var(--safe-t)) max(10px,var(--safe-r)) max(10px,var(--safe-b)) max(10px,var(--safe-l))
+}
+body #tutorialModal .tutorial-card,body #celebrate .celebrate-card{
+ max-height:calc(var(--usable) - 26px);overflow-y:auto;overscroll-behavior:contain
+}
+@media (max-height:480px){
+ body #bottomBar #dock{padding-block:2px}
+ body #bottomBar #dock button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px}
+ body #bottomBar #dock img{width:24px;height:24px;margin:0}
+}
