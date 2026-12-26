@@ -102,7 +102,7 @@ const bakeryArrival=(()=>{
  if(first){
   hero.onload=()=>artDone(true)
   hero.onerror=()=>artDone(false)
-  hero.src='assets/renewal/welcome-16.webp'
+  hero.src='assets/renewal/welcome-16.webp?v=44'
  }else artDone(true)
  function run(now){
   const age=Math.max(0,now-start)
