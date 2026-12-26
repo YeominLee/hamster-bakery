@@ -41,7 +41,8 @@ for (const f of [...shell,...Object.values(ready),'icon-512.png','attic.webp','a
 }
 assert(!shell.some(f=>/assets\/(v41|sound)\/|PretendardVariable|BakeryNames|attic\.webp/.test(f)))
 assert(!fs.readFileSync('index.html','utf8').includes('data:image/webp;base64'))
-for(let i=0;i<27;i++)for(const mood of ['hello','reply','joy','sad'])assert(files.has('assets/sound/characters/'+i+'-'+mood+'.mp3'))
+for(let i=27;i<31;i++)for(const state of ['hello','joy','sad'])assert(files.has('assets/guests/'+i+'-'+state+'.webp'))
+for(let i=0;i<31;i++)for(const mood of ['hello','reply','joy','sad'])assert(files.has('assets/sound/characters/'+i+'-'+mood+'.mp3'))
 const bytes = paths => paths.reduce((n,f)=>n+fs.statSync(f).size,0)
 // Read the index for the source estimate even on a checkout without the archive.
 const indexBytes = execFileSync('git',['ls-files','--format=%(objectsize)'],{encoding:'utf8'})

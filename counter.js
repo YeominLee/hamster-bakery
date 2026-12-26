@@ -6,22 +6,50 @@ const counter=(()=>{
  const fame=()=>tr('평판','Reputation','Репутация')
  const regular=()=>tr('단골','Regular','Завсегдатай')
  const castStart=11
+ // IDs 0–10 belong to the original guests; IDs 11–26 belong to bakers.
+ const neighborStart=27
+ const neighbors=[
+  {name:['봄이','Bomi','Боми'],food:5,
+   trait:['수줍은 꽃집 토끼','Shy rabbit florist','Застенчивая крольчиха'],
+   story:['꽃집을 열고 처음 묶은 꽃다발이에요. 누구한테 줄지 고민이에요.','My first bouquet at the flower shop! Who should I give it to?','Это мой первый букет в лавке! Кому бы его подарить?'],
+   thanks:['이 빵엔 노란 튤립이 어울려요!','Yellow tulips would suit this bread!','К этой выпечке подойдут жёлтые тюльпаны!']},
+  {name:['나비','Nabi','Наби'],food:4,
+   trait:['호기심 많은 고양이 화가','Curious kitten artist','Любопытная кошечка-художница'],
+   story:['오늘은 빵 냄새를 그리고 싶어요. 어떤 색으로 시작할까요?','I want to paint the smell of bread. What color should I start with?','Хочу нарисовать запах хлеба. С какого цвета начать?'],
+   thanks:['다음 그림의 주인공은 이 빵이에요!','This will be the star of my next painting!','Вот герой моей новой картины!']},
+  {name:['도토','Doto','Дото'],food:7,
+   trait:['씩씩한 다람쥐 우체부','Eager squirrel postman','Белка-почтальон'],
+   story:['이 편지에 주소 대신 ‘빵 냄새가 제일 좋은 집’이라고 적혀 있어요.','This letter is addressed to “the house that smells like fresh bread.”','Вместо адреса на конверте — «Дом, где вкуснее всего пахнет хлебом».'],
+   thanks:['배달 가방에서 온종일 좋은 냄새가 나겠어요!','My satchel will smell amazing all day!','Теперь сумка весь день будет пахнуть выпечкой!']},
+  {name:['몽글이','Mongle','Монгли'],food:6,
+   trait:['꿈꾸는 수달 선장','Dreamy otter captain','Мечтательный выдрёнок'],
+   story:['제 종이배가 오늘 처음 항해해요. 아직 이름을 못 지었어요.','My paper boat sails today! It still needs a name.','Сегодня мой бумажный кораблик впервые плывёт! Ему нужно имя.'],
+   thanks:['선장님 간식은 이걸로 결정!','The captain’s favorite snack!','Лучшее угощение для капитана!']}
+ ]
+ const total=neighborStart+neighbors.length
+ function neighbor(i){
+  const n=neighbors[i-neighborStart]
+  return n&&{id:i,name:tr(...n.name),trait:tr(...n.trait),food:name(RECIPES[n.food]),line:tr(...n.story),story:tr(...n.story),thanks:tr(...n.thanks)}
+ }
  let receipt=null
  function clean(m){
   const v=m?.counter
   const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
-  const guest=a=>valid(a?.friend,15)&&valid(a.by,26)?{friend:a.friend,by:a.by}:null
+  const guest=a=>valid(a?.friend,15)&&valid(a.by,total-1)?{friend:a.friend,by:a.by}:null
   return {
    week:bakeryDays.clean(v?.week,valid(v?.rep,100)?v.rep:30),
    rep:valid(v?.rep,100)?v.rep:30,
    coachDone:v?.coachDone===true,
-   people:Array.from({length:27},(_,i)=>{
+   nextNeighbor:valid(v?.nextNeighbor,neighbors.length-1)?v.nextNeighbor:0,
+   neighborBreak:valid(v?.neighborBreak,2)?v.neighborBreak:0,
+   people:Array.from({length:total},(_,i)=>{
     const row=v?.people?.[i],days=m?.studio?.guestDays?.[i]
     const past=Array.isArray(days)?Math.min(7,days.length):0
     return {declines:valid(row?.declines,3)?row.declines:0,chat:guestStories.clean(row?.chat,i),count:valid(row?.count,1000000)?row.count:past,heart:valid(row?.heart,100)?row.heart:past*5}
    }),
    pending:guest(v?.pending),waiting:Array.from({length:3},(_,k)=>{
     const a=v?.waiting?.[k]
+    if(valid(a?.id,99999999)&&valid(a.neighbor,total-1)&&a.neighbor>=neighborStart)return {id:a.id,neighbor:a.neighbor}
     return guest(a)&&valid(a.id,99999999)?{...guest(a),id:a.id}:null
    }),skip:valid(v?.skip,2)?v.skip:-1
   }
@@ -35,26 +63,29 @@ const counter=(()=>{
   return {id:castStart+a.friend,name:f.name,line:f.greeting}
  }
  // Identity belongs to the visitor, not the ticket number or its price tier.
- const key=o=>o.arrival?castStart+o.arrival.friend:o.card>=7?o.card:
-  o.regular>=0?o.regular:o.type===0&&o.id===1?3:o.type
+ const key=o=>o.neighbor??(o.arrival?castStart+o.arrival.friend:o.card>=7?o.card:
+  o.regular>=0?o.regular:o.type===0&&o.id===1?3:o.type)
  const blocked=i=>state().people[i]?.declines>=3
  function admit(o){
+  if(o.arrival?.neighbor!=null)o={...o,neighbor:o.arrival.neighbor,arrival:null}
   const id=key(o)
   if(!blocked(id))return o
   // Derive a stable replacement for queued duplicates and old saves. Never reroll
   // the order, its amount, clock, price tier, or the player's current dough.
-  const pool=[0,1,2,3,4,5,6,...Array.from({length:16},(_,i)=>castStart+i),7,8,9,10]
+  const pool=[0,1,2,3,4,5,6,...Array.from({length:16},(_,i)=>castStart+i),7,8,9,10,...neighbors.map((_,i)=>neighborStart+i)]
   const options=pool.filter(i=>!blocked(i))
   const regulars=options.filter(i=>i<7)
   const next=regulars.length?regulars[o.id%regulars.length]:options[0]
   if(next===undefined)return {...o,closed:true}
   return {...o,regular:next<7?next:-1,
    card:next>=7&&next<castStart?next:o.card>=7?-1:o.card,
-   arrival:next>=castStart?{friend:next-castStart,by:null}:null}
+   neighbor:next>=neighborStart?next:null,
+   arrival:next>=castStart&&next<neighborStart?{friend:next-castStart,by:null}:null}
  }
  const bond=o=>state().people[key(o)]
  const loyal=b=>b.count>=2&&b.heart>=10
  function displayName(i){
+  if(i>=neighborStart)return neighbor(i).name
   if(i>=castStart)return cozyCast.read(i-castStart,li()).name
   return storefront.visitor({card:i>=7?i:-1,id:0,type:i,regular:-1}).name
  }
@@ -63,6 +94,7 @@ const counter=(()=>{
   return loyal(b)&&(o.id*31+b.count*17)%100<Math.min(100,30+b.heart)
  }
  function portrait(o,happy=smiling(o)){
+  if(o.neighbor!=null)return 'assets/guests/'+o.neighbor+(happy?'-joy':'-hello')+'.webp'
   const id=storefront.visitor(o).id
   if(o.arrival)return window.v50Files['hamsters/'+o.arrival.friend+'/'+(happy?'celebrate':'idle')]
   return happy?'assets/guests/'+id+'.webp':window.v50Files['customers/'+id]
@@ -81,7 +113,21 @@ const counter=(()=>{
   const a=state()
   a.waiting[k]=null
   if(a.pending&&blocked(castStart+a.pending.friend))a.pending=null
-  if(!completed||!a.pending||s.tasting.cards[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
+  if(!completed||s.tasting.cards[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
+  if(!a.pending){
+   // Alternate with established customers. Never change price, quantity or recipe.
+   if(s.orders<2)return
+   if(a.neighborBreak){a.neighborBreak--;return}
+   for(let n=0;n<neighbors.length;n++){
+    const index=(a.nextNeighbor+n)%neighbors.length,id=neighborStart+index
+    if(blocked(id)||a.waiting.some(g=>g?.neighbor===id))continue
+    a.waiting[k]={id:s.orderIds[k],neighbor:id}
+    a.nextNeighbor=(index+1)%neighbors.length
+    a.neighborBreak=1
+    break
+   }
+   return
+  }
   const favorite=growth.favorite(a.pending.friend)
   if(favorite<s.ovenLevel&&favorite!==9)s.orderRecipe[k]=favorite
   a.waiting[k]={...a.pending,id:s.orderIds[k]}
@@ -91,7 +137,7 @@ const counter=(()=>{
   const a=state(),b=bond(o)
   if(a.pending||!loyal(b)||s.orders<2)return null
   if(Math.random()>=.2+b.heart/500+a.rep/1000)return null
-  const possible=a.people.slice(castStart).map((_,i)=>i)
+  const possible=a.people.slice(castStart,neighborStart).map((_,i)=>i)
    .filter(i=>!blocked(castStart+i)&&i!==s.skin&&i!==o.arrival?.friend&&!a.waiting.some(g=>g?.friend===i))
   const locked=possible.filter(i=>!s.unlockedSkins.includes(i))
   const pool=locked.length?locked:possible
@@ -162,6 +208,7 @@ const counter=(()=>{
   ['색을 모으는 화가','Color collector','Знаток красок','오늘 단풍 색을 섞다가 구운 파이랑 똑같은 색을 찾았어요.','Mixing autumn colors, I found the exact shade of pie crust.','Среди осенних красок нашёл точный цвет корочки пирога.']
  ]
  function profile(o){
+  if(o.neighbor!=null)return neighbor(o.neighbor)
   if(o.arrival){
    const f=cozyCast.read(o.arrival.friend,li())
    return {trait:f.personality,story:tr(...chat[o.arrival.friend]),food:f.food}
@@ -174,6 +221,7 @@ const counter=(()=>{
   return {trait:row[li()],story:row[3+li()],food:name(RECIPES[bakerPath.customer(i).bread[0]])}
  }
  function thanks(o){
+  if(o.neighbor!=null)return neighbor(o.neighbor).thanks
   if(o.arrival)return tr('내 취향을 기억해 줬구나. 고마워!','You remembered my tastes. Thanks!','Ты помнишь мои вкусы. Спасибо!')
   return o.card>=7?tastingMenu.thanks(o).slice(tastingMenu.visitor(o).name.length+3):lines[key(o)][6+li()]
  }
@@ -239,7 +287,7 @@ const counter=(()=>{
    return
   }
   const waiting=o.state==='WAITING',b=bond(o),v=storefront.visitor(o)
-  const sig=JSON.stringify([lang,day(),s.tools[2],growth.power(9),k,o.id,o.type,o.i,o.state,o.card,o.regular,o.arrival,o.qty,o.reward,
+  const sig=JSON.stringify([lang,day(),s.tools[2],growth.power(9),k,o.id,o.type,o.i,o.state,o.card,o.regular,o.arrival,o.neighbor,o.qty,o.reward,
    b,state().rep,greeting(o),bakerPath.dish(o),s.activeOrder,!!s.job,s.kitchenStage,!!s.fest.batch.parcel,s.stock[o.i]>=o.qty,compact?0:s.stock[o.i]])
   if(host.firstElementChild?.dataset.key===sig)return
   if(compact)return counterHall.strip(host,k,o,sig)
@@ -298,5 +346,5 @@ const counter=(()=>{
   if(waiting)card.append(refusal(k,o))
   host.replaceChildren(card)
  }
- return {key,blocked,admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
+ return {key,neighbor,neighborStart,total,blocked,admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
 })()

@@ -82,7 +82,7 @@ const bakeryAudio=(()=>{
    if(s.sound)for(const id of ['tap','dough','reward','sell','oven','letter'])clip(id)
   }catch{}
  }
- // Stable counter.key IDs: 7 shop guests, 4 seasonal visitors, 16 visiting bakers.
+ // Stable counter.key IDs: 7 shop guests, 4 seasonal visitors, 16 visiting bakers, then neighborhood friends.
  const moods=['hello','reply','joy','sad']
  const cue=(id,mood)=>'characters/'+id+'-'+mood
  const positive=['hello','reply','joy']
@@ -122,7 +122,7 @@ const bakeryAudio=(()=>{
   voice(id,'joy')
  }
  function voice(id,mood='hello'){
-  if(!Number.isInteger(id)||id<0||id>=27||!moods.includes(mood)||!s.sound||hidden())return
+  if(!Number.isInteger(id)||id<0||id>=counter.total||!moods.includes(mood)||!s.sound||hidden())return
   const key=cue(id,mood)
   hush()
   return play(key,1,voiceRevision)

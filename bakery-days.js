@@ -232,7 +232,8 @@ const counterHall=(()=>{
   warning.showModal()
  }
  function refuse(){
-  const farewell=ticket.arrival?counter.portrait(ticket,false):asset('sad-'+visitor.id)
+  const farewell=ticket.neighbor!=null?'assets/guests/'+ticket.neighbor+'-sad.webp':
+   ticket.arrival?counter.portrait(ticket,false):asset('sad-'+visitor.id)
   const preview=new Image();preview.src=farewell
   const rep=s.memories.counter.rep
   body(tr('이번 주문을 거절할까요?','Decline this order?','Отказать гостю?')+' · '+tr('평판 ','Reputation ','Репутация ')+rep+' → '+Math.max(0,rep-2))

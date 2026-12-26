@@ -22,6 +22,10 @@
 .bootRail{background:#f7e2bc;border:2px solid #874726;border-radius:20px;height:14px;padding:2px;box-shadow:0 3px #8549191a}
 .bootRail i{display:block;border-radius:12px;width:var(--baked);height:100%;background:repeating-linear-gradient(112deg,#df723e 0 9px,#ffad45 9px 16px)}
 body:has(#arrival[open],#devDiary[open],#bakeryLoad:not([hidden])){overflow:hidden}
+/* Give the welcome portrait priority over the sign-in scene behind it. */
+body:has(#bakeryLoad:not([hidden]),#arrival[open]) #frontDoor .coverArt{
+ background-image:linear-gradient(#844b3c,#e9ab83 70%,#b56445)
+}
 #arrival,#devDiary{
  --cover-limit:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
  width:min(94vw,428px);max-width:none;max-height:94vh;max-height:var(--cover-limit);

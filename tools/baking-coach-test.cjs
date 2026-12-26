@@ -145,16 +145,16 @@ async function run(engine){
     newOrder(k,Date.now(),true,true);ensureOrders()
     if(counter.key(order(k))===0||storefront.visitor(order(k)).id===0)throw Error('return visit')
    }
-   for(let id=1;id<27;id++){
+   for(let id=1;id<31;id++){
     a.people[id].declines=3
-    const o=counter.admit({id:500,regular:-1,card:id>=7&&id<11?id:-1,type:id<7?id:1,arrival:id>=11?{friend:id-11,by:1}:null})
-    if(id===26?!o.closed:counter.blocked(counter.key(o)))throw Error('blocked visitor '+id)
+    const o=counter.admit({id:500,regular:-1,card:id>=7&&id<11?id:-1,type:id<7?id:1,arrival:id>=27?{neighbor:id}:id>=11?{friend:id-11,by:1}:null})
+    if(id===30?!o.closed:counter.blocked(counter.key(o)))throw Error('blocked visitor '+id)
    }
    return [count,rep]
   })
   assert.deepEqual(outcome,[3,24])
   assert.deepEqual(errors,[])
-  console.log(engine.name(),'skip, reload, cancellation, second warning, third exclusion, 120 tickets and 27 identities OK')
+  console.log(engine.name(),'skip, reload, cancellation, second warning, third exclusion, 120 tickets and 31 identities OK')
  }finally{await browser.close()}
 }
 run(process.argv.includes('--webkit')?webkit:chromium).catch(e=>{console.error(e);process.exitCode=1})

@@ -74,16 +74,16 @@ async function test(engine,width,fallback=false){
  await p.waitForTimeout(1200)
  await p.evaluate(()=>{voiced.length=0})
  // Every character has separate greeting, answer, payment and refusal recordings.
- for(let i=0;i<110;i++){
-  await p.evaluate(i=>i<108?bakeryAudio.voice(i%27,['hello','reply','joy','sad'][Math.floor(i/27)]):bakeryAudio.play(['bell','paws'][i-108]),i)
+ for(let i=0;i<126;i++){
+  await p.evaluate(i=>i<124?bakeryAudio.voice(i%31,['hello','reply','joy','sad'][Math.floor(i/31)]):bakeryAudio.play(['bell','paws'][i-124]),i)
   await p.waitForFunction(i=>voiced.length>i,i)
   await p.waitForTimeout(68)
-  if(i<108)assert.equal(await p.evaluate(()=>voicesPlaying.size),1)
+  if(i<124)assert.equal(await p.evaluate(()=>voicesPlaying.size),1)
  }
- assert.equal(await p.evaluate(()=>new Set(voiced).size),110)
- assert.equal(await p.evaluate(()=>new Set(voiced.map(v=>v.split('@')[0])).size),110)
+ assert.equal(await p.evaluate(()=>new Set(voiced).size),126)
+ assert.equal(await p.evaluate(()=>new Set(voiced.map(v=>v.split('@')[0])).size),126)
  assert(await p.evaluate(()=>voiced.every(v=>v.endsWith('@1'))))
- console.log('27 guests x 4 separate recordings plus bell and footsteps, no pitch shifting or overlap')
+ console.log('31 guests x 4 separate recordings plus bell and footsteps, no pitch shifting or overlap')
  // A long press on the home portrait plays that baker's joy clip, once.
  const hero=p.locator('#storefront .character')
  const bounds=await hero.boundingBox()
@@ -92,14 +92,14 @@ async function test(engine,width,fallback=false){
  for(let i=0;i<16;i++){
   await p.evaluate(i=>{s.skin=i;render()},i)
   await p.mouse.down();await p.waitForTimeout(530);await p.mouse.up()
-  await p.waitForFunction(i=>voiced.length>110+i,i)
-  assert(await p.evaluate(i=>voiced.length===111+i&&voiced[110+i]===voiced[54+11+i]&&!s.job,i))
+  await p.waitForFunction(i=>voiced.length>126+i,i)
+  assert(await p.evaluate(i=>voiced.length===127+i&&voiced[126+i]===voiced[62+11+i]&&!s.job,i))
  }
  await p.evaluate(()=>{s.skin=0;s.unlockedSkins=savedSkins;save()})
  console.log('All 16 home portraits react to petting with their own happy sound')
  // Tap the actual storefront, including taps while the first batch is in the oven.
  await p.evaluate(()=>{
-  window.vocalIds=voiced.slice(0,108)
+  window.vocalIds=voiced.slice(0,124)
   window.beforeTaps=s
   s=JSON.parse(JSON.stringify(s))
   s.unlockedSkins=Array.from({length:16},(_,i)=>i)
@@ -118,7 +118,7 @@ async function test(engine,width,fallback=false){
    await tapHero()
    await p.waitForFunction(k=>tappedSounds().length===k+1,k)
   }
-  const moods=await p.evaluate(i=>tappedSounds().map(v=>[11+i,38+i,65+i].indexOf(vocalIds.indexOf(v))),i)
+  const moods=await p.evaluate(i=>tappedSounds().map(v=>[11+i,42+i,73+i].indexOf(vocalIds.indexOf(v))),i)
   assert.deepEqual(moods.slice(0,3).sort(),[0,1,2])
   assert.deepEqual(moods.slice(3).sort(),[0,1,2])
   assert.notEqual(moods[0],2,'no repeat after petting')

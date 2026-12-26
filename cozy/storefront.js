@@ -216,6 +216,7 @@ const storefront=(()=>{
  }
  // Both introductory orders use the regular rate. Give the second visitor a distinct portrait.
  function visitor(o){
+   if(o.neighbor!=null)return counter.neighbor(o.neighbor)
    if(o.arrival)return counter.visitor(o.arrival)
    if(o.card>=7)return tastingMenu.visitor(o)
    const id=counter.key(o)

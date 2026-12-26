@@ -124,5 +124,237 @@
     "reference": "assets/v50/customers/6.webp",
     "prompt": "Edit this one reference character into a heartfelt grateful returning customer who greets a familiar baker, single isolated transparent-background cutout 1024x1024. Keep exact identity, species, fur markings, outfit, proportions, colors, accessories, very high detail fluffy storybook fur. Warm soft bakery lighting. Joyful closed eyes in crescent shapes, rosy cheeks, a big open friendly smile. Exactly two front paws, no floating objects. Full body all ear tips and feet inside with small clear margin. No background, border, shadow, text, sticker, emoji or heart particles. The flower-crowned fennec fox bows delightedly, bringing the star wand close to her heart in both paws.",
     "sha256": "726cba30eb9ec911161ed0fa34de029669f182823fa431cf48a5f6911fccc141"
+  },
+  {
+    "id": 27,
+    "state": "hello",
+    "path": "assets/guests/27-hello.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 58480,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": [
+      "assets/v50/customers/0.webp",
+      "assets/v50/customers/1.webp",
+      "assets/v50/customers/4.webp"
+    ],
+    "prompt": "Use case: stylized-concept. A new original premium character illustration for the cozy Hamster Bakery mobile simulation game. The provided references show the exact desired style, material finish, proportions and lighting of other customers in this world. Create a DIFFERENT character as described. Single subject, one gorgeous full-length storybook animal character on genuine TRANSPARENT alpha. Square asset. Like a highly polished three dimensional, tactile collectible with exquisitely detailed realistic individual fluffy fur wisps, softly blushed round cheeks, adorable short limbs with tiny natural paws, natural fabric weave, embroidery and tailored clothing, glowing gentle warm key light upper left, delicate warm rim light, subtle self shading, no floor shadow. 2 head tall proportions. Crisp delicate silhouette and readable at small phone sizes. Character alone, centred, large, from ears through both feet completely inside the image and leave 4 percent transparent margin. Two forelimbs, two hind feet, each visible front paw four tiny digits in total or curled. No extraneous elements. No letters, no text, no insignia with words, no border, no lettering, no background scene, no platform, no drop shadow, no sticker, no extra floating accessories or sparkles. One shy little silver-gray and snow-white Dutch rabbit florist named Bomi. Round puffy white cheeks, pearl grey patches framing face, one long upright ear and the other bending down softly, inside ears peach pink. Tiny yellow daisy tucked at base of ear. Wide moist warm dark brown eyes and tender rosy shy smile toward us. Sage-green pinafore with fine embroidered daisies over an ivory puff sleeve blouse, pale butter yellow ribbon at neck. Two front paws tenderly hugging a little paper-wrapped bouquet of tiny ivory daisies and yellow tulips by the stems, bouquet below her face. Plush feet together, slight head tilt, shoulders tucked.",
+    "sha256": "d38555a330a63b950cc504ea74290f4864155d4280a28cdc84c66e38dce507b3"
+  },
+  {
+    "id": 28,
+    "state": "hello",
+    "path": "assets/guests/28-hello.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 76882,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": [
+      "assets/v50/customers/0.webp",
+      "assets/v50/customers/1.webp",
+      "assets/v50/customers/4.webp"
+    ],
+    "prompt": "Use case: stylized-concept. A new original premium character illustration for the cozy Hamster Bakery mobile simulation game. The provided references show the exact desired style, material finish, proportions and lighting of other customers in this world. Create a DIFFERENT character as described. Single subject, one gorgeous full-length storybook animal character on genuine TRANSPARENT alpha. Square asset. Like a highly polished three dimensional, tactile collectible with exquisitely detailed realistic individual fluffy fur wisps, softly blushed round cheeks, adorable short limbs with tiny natural paws, natural fabric weave, embroidery and tailored clothing, glowing gentle warm key light upper left, delicate warm rim light, subtle self shading, no floor shadow. 2 head tall proportions. Crisp delicate silhouette and readable at small phone sizes. Character alone, centred, large, from ears through both feet completely inside the image and leave 4 percent transparent margin. Two forelimbs, two hind feet, each visible front paw four tiny digits in total or curled. No extraneous elements. No letters, no text, no insignia with words, no border, no lettering, no background scene, no platform, no drop shadow, no sticker, no extra floating accessories or sparkles. One playful and affectionate little calico kitten painter named Nabi. Clear black and ginger patches over snowy white face and tail, a distinctive asymmetrical orange patch at one ear, pink kitten nose, gorgeous wide sparkling sea-green open eyes. A raspberry red artist beret tilted to one side, both small triangular kitten ears showing. Cornflower-blue indigo short denim overalls over a fine cream striped sweater. One tiny turquoise paint dot on cheek. Two front paws: hugging a closed caramel sketchbook, holding one wooden paintbrush with blue paint. Long calico tail curls around to one side. Bright cheeky cat smile, standing on two little white feet and looking straight at us.",
+    "sha256": "4b6c06b2ea2239efe208cf04c0e06268da0dd4069d94b66914415b51018d4666"
+  },
+  {
+    "id": 29,
+    "state": "hello",
+    "path": "assets/guests/29-hello.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 84776,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": [
+      "assets/v50/customers/0.webp",
+      "assets/v50/customers/1.webp",
+      "assets/v50/customers/4.webp"
+    ],
+    "prompt": "Use case: stylized-concept. A new original premium character illustration for the cozy Hamster Bakery mobile simulation game. The provided references show the exact desired style, material finish, proportions and lighting of other customers in this world. Create a DIFFERENT character as described. Single subject, one gorgeous full-length storybook animal character on genuine TRANSPARENT alpha. Square asset. Like a highly polished three dimensional, tactile collectible with exquisitely detailed realistic individual fluffy fur wisps, softly blushed round cheeks, adorable short limbs with tiny natural paws, natural fabric weave, embroidery and tailored clothing, glowing gentle warm key light upper left, delicate warm rim light, subtle self shading, no floor shadow. 2 head tall proportions. Crisp delicate silhouette and readable at small phone sizes. Character alone, centred, large, from ears through both feet completely inside the image and leave 4 percent transparent margin. Two forelimbs, two hind feet, each visible front paw four tiny digits in total or curled. No extraneous elements. No letters, no text, no insignia with words, no border, no lettering, no background scene, no platform, no drop shadow, no sticker, no extra floating accessories or sparkles. One small, eager, fluffy woodland striped squirrel postman named Doto. A huge softly curled sienna cinnamon bushy squirrel tail with cream edge fully visible behind him. Chestnut fur and dark striped forehead, white cheeks, two tiny front teeth in a small excited smile, hazel sparkly open eyes looking at us, tufted ears and pudgy cheeks. Forest-green vintage postal peaked cap with little brass acorn pin. Warm mustard wool short duffle coat, small russet mail satchel at the hip. Holding a single cream envelope with heart-shaped red wax seal in both front paws at chest, offered toward us. Bouncy tiptoe stance, two little hind feet.",
+    "sha256": "4f6e3744c8002cee7501ce74027a47d44442fd0d5fe404f710a4f2d62f4d2d6d"
+  },
+  {
+    "id": 30,
+    "state": "hello",
+    "path": "assets/guests/30-hello.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 70802,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": [
+      "assets/v50/customers/0.webp",
+      "assets/v50/customers/1.webp",
+      "assets/v50/customers/4.webp"
+    ],
+    "prompt": "Use case: stylized-concept. A new original premium character illustration for the cozy Hamster Bakery mobile simulation game. The provided references show the exact desired style, material finish, proportions and lighting of other customers in this world. Create a DIFFERENT character as described. Single subject, one gorgeous full-length storybook animal character on genuine TRANSPARENT alpha. Square asset. Like a highly polished three dimensional, tactile collectible with exquisitely detailed realistic individual fluffy fur wisps, softly blushed round cheeks, adorable short limbs with tiny natural paws, natural fabric weave, embroidery and tailored clothing, glowing gentle warm key light upper left, delicate warm rim light, subtle self shading, no floor shadow. 2 head tall proportions. Crisp delicate silhouette and readable at small phone sizes. Character alone, centred, large, from ears through both feet completely inside the image and leave 4 percent transparent margin. Two forelimbs, two hind feet, each visible front paw four tiny digits in total or curled. No extraneous elements. No letters, no text, no insignia with words, no border, no lettering, no background scene, no platform, no drop shadow, no sticker, no extra floating accessories or sparkles. One adorably round and pudgy baby river otter named Mongle, dark cocoa velvety plush fur, creamy rounded chin and muzzle, a shiny triangular dark nose, two tiny low round ears, whisker dots, a thick tapered otter tail curving out beside the body, gentle dewy round black OPEN eyes, a tiny delighted open smile. Wears an ivory and navy striped sailor pullover with a wide nautical collar, a soft sky-blue cotton sailor cap with a tiny gold anchor embroidery and a coral-red knotted neckerchief. He is proudly carrying a small folded sky-blue origami paper boat cradled between both paws at his chest. Stands upright facing the viewer, head tilted very slightly, feet close together. Irresistibly sweet expression.",
+    "sha256": "df6989eeb6e6771d673ef6134a3872b6afdddbb67f2ca7f39c3853e88efcdfb5"
+  },
+  {
+    "id": 27,
+    "state": "joy",
+    "path": "assets/guests/27-joy.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 55218,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/27-hello.webp",
+    "prompt": "Edit this same isolated bakery customer into another expressive state. Preserve identity EXACTLY, all distinctive face markings, full outfit, proportions, species, original accessories, light and the high-end warm, intricately detailed fur illustration style. One character, transparent background true alpha, square canvas. Entire character including both feet, ears, hat and tail must fit with a little transparent padding. No text, no background, no floor or shadow, no border, no icons, no floating objects. Anatomically natural two forepaws total and only two hind feet. The baker has just handed them their favorite pastry. They are absolutely overjoyed, both eyes CLOSED in happy little crescent shapes, cheeks flushed pink, glowing with gratitude, bright open laugh, radiantly adorable expression. Lift bouquet toward the viewer with joy, one ear bent as on model, a little head tilt.",
+    "sha256": "a798561d27a99a1e0be38c21cc8d6650dabd5a4163f32a068b460cfd8e52b20b"
+  },
+  {
+    "id": 28,
+    "state": "joy",
+    "path": "assets/guests/28-joy.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 74084,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/28-hello.webp",
+    "prompt": "Edit this same isolated bakery customer into another expressive state. Preserve identity EXACTLY, all distinctive face markings, full outfit, proportions, species, original accessories, light and the high-end warm, intricately detailed fur illustration style. One character, transparent background true alpha, square canvas. Entire character including both feet, ears, hat and tail must fit with a little transparent padding. No text, no background, no floor or shadow, no border, no icons, no floating objects. Anatomically natural two forepaws total and only two hind feet. The baker has just handed them their favorite pastry. They are absolutely overjoyed, both eyes CLOSED in happy little crescent shapes, cheeks flushed pink, glowing with gratitude, bright open laugh, radiantly adorable expression. Joyfully hug the sketchbook to chest with the white paws, one of which holds the brush; calico tail raised.",
+    "sha256": "d105729e5b74a84877c978c23d0aba4b4a673587920aec828e486a9d4ac92946"
+  },
+  {
+    "id": 29,
+    "state": "joy",
+    "path": "assets/guests/29-joy.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 76080,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/29-hello.webp",
+    "prompt": "Edit this same isolated bakery customer into another expressive state. Preserve identity EXACTLY, all distinctive face markings, full outfit, proportions, species, original accessories, light and the high-end warm, intricately detailed fur illustration style. One character, transparent background true alpha, square canvas. Entire character including both feet, ears, hat and tail must fit with a little transparent padding. No text, no background, no floor or shadow, no border, no icons, no floating objects. Anatomically natural two forepaws total and only two hind feet. The baker has just handed them their favorite pastry. They are absolutely overjoyed, both eyes CLOSED in happy little crescent shapes, cheeks flushed pink, glowing with gratitude, bright open laugh, radiantly adorable expression. The happy squirrel cradles the same little heart envelope at chest, springing up in delight.",
+    "sha256": "77a0efc2f6b5a90dce37cc34dd376b104172471e09d900ced991c1e6c9410ff0"
+  },
+  {
+    "id": 30,
+    "state": "joy",
+    "path": "assets/guests/30-joy.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 70122,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/30-hello.webp",
+    "prompt": "Edit this same isolated bakery customer into another expressive state. Preserve identity EXACTLY, all distinctive face markings, full outfit, proportions, species, original accessories, light and the high-end warm, intricately detailed fur illustration style. One character, transparent background true alpha, square canvas. Entire character including both feet, ears, hat and tail must fit with a little transparent padding. No text, no background, no floor or shadow, no border, no icons, no floating objects. Anatomically natural two forepaws total and only two hind feet. The baker has just handed them their favorite pastry. They are absolutely overjoyed, both eyes CLOSED in happy little crescent shapes, cheeks flushed pink, glowing with gratitude, bright open laugh, radiantly adorable expression. The otter hugs his little paper boat to his chest, eyes crinkled in a smile, nose tipped up toward us.",
+    "sha256": "df4cbc3c2639e83befe73ae02ba5ac1984e35358f1fbbfe5090477de130e4379"
+  },
+  {
+    "id": 27,
+    "state": "sad",
+    "path": "assets/guests/27-sad.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 52246,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/27-hello.webp",
+    "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same little bouquet still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
+    "sha256": "595c95195e02ecf6a6f41e41812f2432445c7a9ae79df067996ac8c1e3bd37bf"
+  },
+  {
+    "id": 28,
+    "state": "sad",
+    "path": "assets/guests/28-sad.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 76812,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/28-hello.webp",
+    "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same sketchbook and paintbrush still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
+    "sha256": "0b73d50bc83826623d8b413c38d96d5893dcf3e0b6aa7136e722a30c5c5ca9ec"
+  },
+  {
+    "id": 29,
+    "state": "sad",
+    "path": "assets/guests/29-sad.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 72854,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/29-hello.webp",
+    "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same sealed letter still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
+    "sha256": "08cbccfdb385499cf07bc450e8823b9336c9f47523866d215f9a484604da371b"
+  },
+  {
+    "id": 30,
+    "state": "sad",
+    "path": "assets/guests/30-sad.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 68480,
+    "source": [
+      1254,
+      1254
+    ],
+    "method": "image_gen",
+    "reference": "assets/guests/30-hello.webp",
+    "prompt": "Precise facial expression and pose edit for the same isolated animal customer of Hamster Bakery, genuine alpha background, square, no background, no ground, no shadow or lettering. Keep the same character and meticulously detailed fluffy fur, exact outfit, individual facial markings, colors, distinctive accessories, short limbs and proportions in this portrait. Retain the same framing with all ears, tail and both feet visible. This little guest's order has been politely declined and they are about to leave. They are looking down slightly with a heartbreakingly cute, vulnerable, very gently sad pout. Softened brows raised at their inner ends, glossy moist eyes looking down with an eyelid glint, tiny CLOSED mouth curved gently downward, shoulders drooped; ears slightly lowered. Subtle and sweet. No smile, no open mouth, no streams of tears, no floating symbols or additional accessories. The same paper boat still held close to chest in their two front paws, four soft rounded tiny digits per paw including thumb, mostly hidden curled around their keepsake. Exactly two feet, two paws, one character only.",
+    "sha256": "092a171ccd53d0ea073513dbdadfe2d7a20de93bcd22d090a74fd8cea35ea206"
   }
 ]

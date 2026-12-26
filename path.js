@@ -313,6 +313,15 @@ const bakerPath=(()=>{
    else copy.style.gridColumn='1 / -1'
    card.append(copy)
    return card
+  }),...Array.from({length:counter.total-counter.neighborStart},(_,i)=>{
+   const id=counter.neighborStart+i,n=counter.neighbor(id)
+   const card=node('article','guestCard'),copy=node('div','')
+   copy.append(node('strong','',n.name+' · '+n.trait),node('p','',n.story),
+    node('small','',tr('선호','Likes','Любит')+' · '+n.food))
+   const image=artImage('assets/guests/'+id+'-hello.webp')
+   image.loading='lazy'
+   card.append(image,copy)
+   return card
   }))
  }
  function guestKind(id){

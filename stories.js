@@ -672,10 +672,94 @@ const guestStories=(()=>{
   ['혹시 작은 초가 하나 있을까요? 오늘은 조금 특별한 날이거든요.','Do you have a little candle? It’s a special day.','У вас есть свечка? Сегодня особенный день.']
  ]
  const firstTori=27,side=34
+ // Keep Tori's seven chapters and the shared stories at their saved indices.
+ const neighborsAt=side+visits.length
+ const ownScene=id=>id>=counter.neighborStart?neighborsAt+id-counter.neighborStart:id
+ for(const dialog of [
+  scene(
+   `꽃을 고를 때 누가 떠올랐어요?|엄마요! 노란 튤립을 참 좋아하세요.
+   꽃집에 제일 먼저 온 분은요?|엄마요. 가게 문을 열기도 전에 와 계셨어요.
+   엄마께 선물해요.|리본에 엄마 이름을 꼭꼭 수놓을래요.|엄마가 그 리본을 매일 머리에 매세요!
+   봄이에게 주면 어때요?|제가 저한테요? 그럼 제 책상에 둘래요.|책상 위 튤립이 하나 더 피었어요!
+   어떤 실로 수놓을까요?|엄마 머리처럼 은빛이요.
+   꽃병은 있어요?|아기 때 쓰던 우유병이 딱 맞아요!`,
+   `Who came to mind as you picked them?|Mom! She loves yellow tulips.
+   Who came to the shop first?|Mom was there before I even opened!
+   Give them to your mom.|I’ll stitch her name on the ribbon.|Mom wears that ribbon in her hair every day!
+   How about a bouquet for Bomi?|For me? I’ll put it on my desk!|Another tulip opened on my desk!
+   What color thread?|Silver, like Mom’s fur.
+   Do you have a vase?|My little baby bottle fits just right!`,
+   `О ком вы думали, выбирая цветы?|О маме! Она любит жёлтые тюльпаны.
+   Кто первым зашёл в лавку?|Мама! Она пришла ещё до открытия.
+   Подарите букет маме.|Вышью её имя на ленте.|Мама каждый день вплетает ленту в косу!
+   А если подарить его Боми?|Себе? Поставлю на свой стол!|На столе распустился ещё один тюльпан!
+   Какого цвета будет нить?|Серебристая, как мамина шёрстка.
+   У вас есть ваза?|Моя детская бутылочка как раз подойдёт!`),
+  scene(
+   `눈을 감으면 뭐가 보여요?|오븐 불빛이랑 창가의 새벽빛요.
+   물감은 뭘 챙겨 왔어요?|꿀빛이랑 하늘빛 두 통이요!
+   꿀빛으로 시작해 봐요.|버터가 녹는 것처럼 번지게 할래요.|꿀빛 그림에 벌이 앉았지 뭐예요!
+   새벽 하늘빛은 어때요?|그 위에 김이 모락모락 피게 할래요.|김을 그리다 구름 빵집이 됐어요!
+   붓에 뭐가 묻었네요.|앗, 물감 대신 진짜 버터를 찍었어요!
+   김은 어떻게 그려요?|꼬리 끝으로 살살 문질러요.`,
+   `What do you see with your eyes shut?|The oven light and the sky at dawn.
+   Which paints did you bring?|Two jars, honey gold and sky blue!
+   Start with honey gold.|I’ll let it spread like melting butter.|A bee landed on my golden painting!
+   Try the blue of dawn.|I’ll paint little curls of steam on top.|The steam turned into a bakery in the clouds!
+   What’s on your brush?|Oops! I dipped it in real butter!
+   How do you paint steam?|I smudge it with the tip of my tail.`,
+   `Что вы видите с закрытыми глазами?|Свет печи и небо на рассвете.
+   Какие краски у вас с собой?|Две баночки! Золотая и голубая.
+   Начните с золотой.|Пусть растекается, как тёплое масло.|На мою золотую картину села пчёлка!
+   Попробуйте голубой рассвет.|А сверху нарисую завитки пара.|Из пара вышла пекарня в облаках!
+   Что это на кисти?|Ой! Я макнула её прямо в масло!
+   Как вы рисуете пар?|Растираю краску кончиком хвоста.`),
+  scene(
+   `보낸 분은 누구예요?|숲속 유치원 꼬마들이요. 봉투에 밀 이삭도 그렸어요.
+   봉투 뒷면도 볼까요?|숲속 유치원 도장이랑 밀 이삭 그림이 있어요.
+   우리 밀 이삭 간판과 똑같네요!|찾았다! 여기 편지 받으세요.|꼬마들이 편지 잘 받았냐고 묻더라고요!
+   유치원에 같이 물어봐요.|좋아요. 제 꼬리를 따라오세요!|꼬마들이 다음엔 지도도 그려 준대요.
+   수령 도장도 찍을까요?|여기 하트 옆에 꾹 찍어 주세요.
+   길이 먼가요?|도토리나무만 돌면 바로예요!`,
+   `Who sent it?|The forest preschool! The kids drew a wheat stalk.
+   Let’s check the back.|A forest preschool stamp and a drawing of wheat!
+   That matches our shop sign!|Found you! Here’s your letter.|The kids asked if you got their letter!
+   Let’s ask the kids together.|Great! Follow my tail!|They promised to draw a map next time.
+   Do you need a stamp?|Right beside the heart, please.
+   Is it far?|Just around the old oak!`,
+   `Кто отправитель?|Лесной детский сад! Дети нарисовали колосок.
+   Посмотрим сзади?|Печать лесного детского сада и рисунок колоска!
+   Как на нашей вывеске!|Нашёл! Вот ваше письмо.|Ребята спрашивали, дошло ли письмо!
+   Спросим у детей вместе?|Ура! Бегите за моим хвостом!|В следующий раз дети нарисуют карту.
+   Поставить печать?|Рядом с сердечком, пожалуйста.
+   Далеко идти?|Сразу за старым дубом!`),
+  scene(
+   `어디로 떠나요?|구름이 비치는 연못으로요. 버터 빵도 챙겼어요.
+   배에 뭘 실었어요?|버터 빵 한 조각이요! 구름 비친 연못에서 먹으려고요.
+   ‘버터호’로 해요!|노란 돛을 달아야겠어요.|버터호에 나비 선원이 탔어요!
+   ‘구름호’는 어때요?|물 위로 둥실 떠갈 것 같아요!|구름호가 하늘이랑 나란히 달렸어요.
+   선장님, 돛은 뭘로 만들죠?|은행잎 한 장이면 충분해요!
+   바람이 안 불면요?|제가 살짝 후 불어 줄 거예요.`,
+   `Where are you sailing?|To the pond that mirrors the clouds. I packed a butter roll!
+   What’s on board?|A butter roll for my picnic at the cloudy pond!
+   Call it Butter!|It needs a yellow sail.|A butterfly joined Butter’s crew!
+   How about Cloud?|It’ll float like a dream!|Cloud sailed right alongside the sky.
+   What will the sail be, Captain?|One golden ginkgo leaf!
+   What if there’s no wind?|I’ll give it a tiny puff.`,
+   `Куда плывём?|На пруд, где отражаются облака. Я взял сдобную булочку!
+   Что на борту?|Булочка с маслом для пикника у пруда с облаками!
+   Назовём его «Булочка»!|Нужен жёлтый парус.|На борт «Булочки» поднялась бабочка!
+   Как насчёт «Облачка»?|Будет легко скользить по воде!|«Облачко» плыло рядом с небом.
+   Из чего будет парус, капитан?|Из золотого листочка гинкго!
+   А если не будет ветра?|Я тихонько подую.`)
+ ]){
+  episodes.push(dialog.map(rows=>rows.slice(0,4)))
+  closing.push(dialog.map(rows=>rows.slice(4)))
+ }
  const validPick=n=>n===0||n===1
  function clean(raw,id){
   const choice=raw?.last,active=raw?.active
-  const validScene=i=>Number.isInteger(i)&&i>=0&&i<episodes.length&&(i===id||i>=side||id===0&&i>=firstTori)
+  const validScene=i=>Number.isInteger(i)&&i>=0&&i<episodes.length&&(i===ownScene(id)||i>=side&&i<neighborsAt||id===0&&i>=firstTori&&i<side)
   const chat={visits:Number.isInteger(raw?.visits)&&raw.visits>=0?Math.min(raw.visits,1000000):0}
   if(validScene(choice?.scene)&&validPick(choice.end))chat.last={scene:choice.scene,end:choice.end}
   if(validScene(active?.scene)&&Number.isInteger(active.ticket)&&active.ticket>=0&&active.ticket<1e8&&
@@ -688,8 +772,7 @@ const guestStories=(()=>{
   if(tori.invitation(o))return firstTori+s.memories.tori.rows.length
   // Let Tori have a life between letters without replacing a scheduled chapter.
   const n=m.visits
-  if(!n||m.last?.scene>=firstTori&&m.last.scene<side)return id
-  if(n%5===0)return id
+  if(!n||n%5===0||m.last?.scene>=firstTori&&m.last.scene<side)return ownScene(id)
   return side+(id+Math.floor(n/5)+n%5-1)%visits.length
  }
  function delivered(b,o){
@@ -702,6 +785,7 @@ const guestStories=(()=>{
   delete m.active
  }
  function opening(n,profile){
+  if(n>=neighborsAt)return profile.story
   if(n>=side)return tr(...visits[n-side])
   if(n>=firstTori)return tori.request(n-firstTori)
   return profile.story
