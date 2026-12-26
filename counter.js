@@ -88,6 +88,7 @@ const counter=(()=>{
   const taken=new Set()
   for(const k of tastingMenu.front()){
    if(k===slot)break
+   if(!s.orderQty[k]||s.orderRecipe[k]<0)continue // queue still being filled
    const earlier=seat(rawOrder(k),taken)
    if(!earlier.closed)taken.add(face(key(earlier)))
   }

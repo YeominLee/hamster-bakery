@@ -100,6 +100,8 @@ async function run(){
     s.tasting.cards[0]=7
     force(1,tastingMenu.visitor({card:7}).id)
     queue('seasonal alias')
+    s=fresh();s.orderIds[0]=8;newOrder(0)
+    check(acceptOrder(0,8)&&!order(0).closed,'other slots not initialized')
     seed=1327
     for(let id=0;id<counter.total;id++){
      start();force(0,id)

@@ -54,6 +54,14 @@ const wk=process.argv.includes('--webkit')
   await p.evaluate(()=>{
    const m=s.memories.counter.people[0].chat
    if(m.visits!==1||m.last.end!==0||m.active)throw Error('settlement')
+   // A calendar change alone does not end a shop day. Finish the two
+   // other visits without another paid delivery before checking her reply.
+   for(let j=0;j<2;j++){
+    const slot=tastingMenu.front()[0],o=order(slot)
+    if(counter.key(o)===0||!acceptOrder(slot,o.id,Date.now(),true))throw Error('guest repeated before the day ended')
+    ensureOrders(s.orderDue[slot]+1)
+   }
+   if(bakeryDays.week().day!==2||s.orders!==1)throw Error('reunion setup')
    const past=new Date();past.setDate(past.getDate()-3)
    const prev=day(past)
    s.memories.tori.rows[0].date=prev
