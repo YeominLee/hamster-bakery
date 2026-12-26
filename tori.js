@@ -102,6 +102,7 @@ const tori=(()=>{
  }
  function todayCount(){return data().date===today()?data().count:0}
  function familiar(){
+  if(shopRep.mission())return false
   const k=s.activeOrder
   if(k<0||!s.calm[k]||!validKitchenOrder(Date.now())||s.kitchenStage!==0||s.job||s.mix.some(Boolean)||!$('lesson').hidden)return false
   const o=order(k)

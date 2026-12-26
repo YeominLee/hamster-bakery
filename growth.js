@@ -99,7 +99,8 @@ const growth=(()=>{
   const croissants=batch?(batch.i===0?batch.qty:0):s.stock[0]
   const baker=batch?.baker??s.skin
   const amount=power(3,baker)?croissants*price(0)*[0,8,12,16][power(3,baker)]:base*[0,3,5,7][power(8,baker)]
-  return Math.min(LIMIT,base+Math.floor(amount/100))
+  const rate=batch?shopRep.autoRate(s.memories.counter):shopRep.sales()
+  return Math.min(LIMIT,Math.round((base+Math.floor(amount/100))*rate))
  }
  function ingredients(need){
   // Never remove an order's special flavour or the last required ingredient.

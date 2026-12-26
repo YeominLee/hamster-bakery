@@ -248,6 +248,7 @@ const bakebook=(()=>{
    mark.textContent=parts.join(' · ')
    body.append(mark)
   }
+  if(counter.note(o,true))body.append(node('strong','revivalResult',counter.note(o,true)))
   body.append(breakdown(payout))
   // Explain the actual multipliers separately from the per-gold ledger.
   if(payout.fever||payout.cake){

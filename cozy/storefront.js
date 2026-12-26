@@ -158,7 +158,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=92">
+    <link rel="stylesheet" href="./counter.css?v=93">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}
       .blink,.smile{display:none}
@@ -335,7 +335,7 @@ const storefront=(()=>{
         '<button type="button" class="spot spot-'+id+'" data-spot="'+id+'"><img loading="lazy" alt="" src="'+src+'"><span></span></button>').join('')}
       <button class="displayBake" hidden></button>
       <div class="canopy">${'<i></i>'.repeat(13)}</div><div class="motes">${'<i></i>'.repeat(9)}</div>
-      <button class="character"><span class="speech"></span><img class="hero" alt=""><img class="hero blink" alt=""><img class="hero smile" alt=""></button>
+      <button class="character"><span class="speech"></span><img class="hero" alt=""><img class="hero blink" alt=""><img class="hero smile" alt=""><img class="hero reputationPose" alt=""></button>
       <span class="payout" role="status" aria-live="polite"></span>
       <button class="name"><svg viewBox="0 0 24 24"><path d="M12 22 3.2 13.3C-4.1 6 5.6-2.4 12 5.4 18.4-2.4 28.1 6 20.8 13.3Z"/></svg><span></span></button>
      </section>
@@ -391,6 +391,7 @@ const storefront=(()=>{
     interior.src='assets/shop/tier-'+tier+'.webp'
    }
    memories.light(shop)
+   shopRep.light(shop)
    bakebook.showcase(root)
    const key=lang+':'+s.skin
    if(last!==key){
@@ -438,7 +439,8 @@ const storefront=(()=>{
    update(find('.target strong'),goal.progress)
    const goalHint=(goal.current?goal.current+' · ':'')+tr('다음 목표','Next goal','Дальше')+' · '+goal.title+' · '+goal.progress
    if(find('.target').ariaLabel!==goalHint)find('.target').ariaLabel=goalHint
-   update(find('.heading span'),(bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')
+   const run=shopRep.mission()
+   update(find('.heading span'),(run||bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')
    update(find('.heading small'),bakeryDays.progress())
    const goldButton=find('.gold'),balance=Math.floor(s.gold).toLocaleString('en-US')
    if(goldButton.lastElementChild.textContent!==balance){
@@ -453,7 +455,7 @@ const storefront=(()=>{
    if(happy&&!find('.smile').getAttribute('src'))find('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
    const first=bakeCoach.active()&&s.kitchenRecipe<0
    find('#bakery').classList.toggle('firstOrder',first)
-   update(find('.speech'),happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):first?tr('아래에서 손님을 맞아 봐요!','Greet our first guest below!','Встретим гостя внизу!'):s.skin===2?
+   update(find('.speech'),run?tr('우리 다시 구워 볼까?','Shall we try again?','Попробуем снова?'):shopRep.recovered()?tr('다시 웃을 수 있어요!','We did it!','У нас получилось!'):happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):first?tr('아래에서 손님을 맞아 봐요!','Greet our first guest below!','Встретим гостя внизу!'):s.skin===2?
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
    counter.draw(find('.tickets'),true)
    const start=find('.welcomeStrip')

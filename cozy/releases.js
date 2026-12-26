@@ -1,5 +1,17 @@
 const bakeryReleases=[
  {
+  "version":"6.1.3",
+  "build":56,
+  "title":["다시 찾은 빵 냄새","The scent of bread returns","Снова пахнет хлебом"],
+  "summary":["평판이 오를수록 빵집에 따뜻한 빛이 들어와요.","As your reputation grows, your bakery glows warmer.","Чем выше репутация, тем теплее свет в пекарне."],
+  "highlights":[["평판에 따라 방문과 팁이 달라져요.","Reputation affects visits and tips.","Репутация влияет на визиты и чаевые."],
+   ["위기에 빠진 빵집에 단골이 찾아와요.","A regular helps when times are hard.","Завсегдатай поможет в трудный час."],
+   ["협회 편지에서 회복 미션을 확인하세요.","Find recovery tasks in the letter.","В письме вас ждут три задания."]],
+  "notes":[["평판 20부터 VIP가 찾아와요. 60부터 VIP 팁이 15%, 80부터 30% 늘어나요.","VIPs visit from 20 reputation. Their tips rise by 15% at 60 and 30% at 80.","VIP приходят с 20 очков. Их чаевые растут на 15% с 60 и на 30% с 80."],
+   ["평판 10 미만이면 다음 영업일 손님은 두 명이고 판매 수익이 20% 줄어요.","Below 10, the next day brings two guests and sales pay 20% less.","При репутации ниже 10 на следующий день придут двое, а выручка снизится на 20%."],
+   ["평판 0이 되면 자동 수익이 절반으로 줄어요. 세 단계 미션으로 평판 10을 회복해요.","At zero, auto earnings are halved. Complete three tasks to return to 10.","При нуле автодоход падает вдвое. Три задания помогут вернуться к 10 очкам."]]
+ },
+ {
   "version":"6.1.2",
   "build":55,
   "title":["한 번 더, 맛있게","A second chance","Второй шанс"],

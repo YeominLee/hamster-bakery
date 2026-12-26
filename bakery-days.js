@@ -7,7 +7,7 @@ const bakeryDays=(()=>{
   ['월요일','Monday','Понедельник'],['화요일','Tuesday','Вторник'],['수요일','Wednesday','Среда'],
   ['목요일','Thursday','Четверг'],['금요일','Friday','Пятница'],['토요일','Saturday','Суббота'],['일요일','Sunday','Воскресенье']
  ]
- const quota=rep=>Math.min(7,3+Math.floor(Math.max(0,rep-20)/20))
+ const quota=shopRep.quota
  const blank=()=>Array.from({length:10},()=>[0,0])
  function clean(v,rep){
   const a=v?.report
@@ -15,7 +15,7 @@ const bakeryDays=(()=>{
    day:a.day,best:int(a.best,-1,9),rep:int(a.rep,0,100),visits:int(a.visits,0,49),
    points:int(a.points,0,147),paid:int(a.paid,0,3000),unread:!!a.unread
   }:null
-  const max=Number.isInteger(v?.max)?int(v.max,3,7):quota(rep)
+  const max=Number.isInteger(v?.max)?int(v.max,2,7):quota(rep)
   const rows=blank().map((_,i)=>{
    const n=int(v?.rows?.[i]?.[0],0,49)
    return [n,int(v?.rows?.[i]?.[1],0,3*n)]
@@ -182,6 +182,7 @@ const counterHall=(()=>{
   mount()
   slot=k;ticket=o;visitor=storefront.visitor(ticket)
   const stage=node('div','hallView')
+  shopRep.illuminate(stage)
   stage.append(img(asset('entry'),'shopInside'),img(asset('door'),'shopDoor'))
   face=img(mode==='failed'?counter.disappointed(ticket):counter.portrait(ticket),'walkIn')
   face.alt=visitor.name;face.onerror=()=>{face.onerror=null;face.src=counter.portrait(ticket,false)}
@@ -228,11 +229,12 @@ const counterHall=(()=>{
    })
   }else chat()
  }
- function chat(){
+ function chat(answered=false){
   if(!live())return enter()
   const o=order(slot),b=counter.bond(o),id=counter.key(o),f=counter.profile(o)
   b.chat??=guestStories.clean()
-  const view=guestStories.script(id,o,b,f)
+  const run=shopRep.mission()
+  const view=run?shopRep.conversation(run.step,answered):guestStories.script(id,o,b,f)
   const badge=scene.querySelector('.guestBadge span')
   const pending=Math.min(100-b.heart,view.step)
   badge.textContent='♥ '+b.heart+(pending?' +'+pending:'')
@@ -246,8 +248,8 @@ const counterHall=(()=>{
   log.tabIndex=0;log.setAttribute('role','log')
   const header=node('div','guestDetail')
   const fever=s.fest.fever>0||s.fest.chain>=2
-  const info=node('span','',f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food)
-  if(o.i===9||fever){
+  const info=node('span','',run?shopRep.task(run.step):f.trait+' · '+tr('좋아하는 빵 ','Likes ','Любит ')+f.food)
+  if(!run&&(o.i===9||fever)){
    const bonuses=[o.i===9&&tr('케이크 ×3','Cake ×3','Торт ×3'),fever&&tr('완벽 시 피버 ×3','Perfect → fever ×3','Идеал → жар ×3')]
    info.append(node('strong','serviceBonus',tr('수제 수당','Handmade','За ручную работу')+' · '+bonuses.filter(Boolean).join(' · ')))
   }
@@ -258,7 +260,8 @@ const counterHall=(()=>{
    })
    header.append(history)
   }
-  if(o.arrival&&!s.unlockedSkins.includes(o.arrival.friend))
+  if(run)header.append(button('readWarning',tr('협회 편지','Letter','Письмо'),documentPage))
+  if(!run&&o.arrival&&!s.unlockedSkins.includes(o.arrival.friend))
    header.append(button('showGoals',tr('해금 조건','Unlock','Открыть'),()=>{close();friendAlbum.inspect({id:o.arrival.friend})}))
   for(const line of view.history){
    const row=node('div','utterance '+line.role)
@@ -266,7 +269,7 @@ const counterHall=(()=>{
    if(line.choice)row.append(node('q','',line.choice))
    row.append(node('div','',line.text));log.append(row)
   }
-  if(o.state==='WAITING'&&!bakeCoach.active()&&$('lesson').hidden){
+  if(!run&&o.state==='WAITING'&&!bakeCoach.active()&&$('lesson').hidden){
    const seconds=Math.ceil(orderLimit(slot,o.id)/1000)
    const clock=button('timeChoice','',()=>{timed=!timed;sync()})
    function sync(){
@@ -287,13 +290,14 @@ const counterHall=(()=>{
   const answers=node('div','chatActions')
   view.options.forEach((text,i)=>answers.append(button('response',text,()=>{
    if(!live())return enter()
+   if(run)return chat(true)
    act(()=>guestStories.choose(slot,o,b,view,i))
    chat()
   })))
-  if(!view.options.length)answers.append(node('small','chatEnd',tr('빵을 건네면 대화 하트와 추억이 남아요.','Deliver the bread to keep your chat hearts and memory.','Вручите хлеб, чтобы сохранить сердечки и воспоминания.')))
+  if(!run&&!view.options.length)answers.append(node('small','chatEnd',tr('빵을 건네면 대화 하트와 추억이 남아요.','Deliver the bread to keep your chat hearts and memory.','Вручите хлеб, чтобы сохранить сердечки и воспоминания.')))
   const opts=node('div','hallChoices')
-  if(o.state==='WAITING')opts.append(button('turnAway',tr('거절하기','Decline','Отказать')+' −2',refuse))
-  if(s.activeOrder!==slot&&!tori.invitation(o)&&o.card<7&&s.stock[o.i]>=o.qty)
+  if(o.state==='WAITING'&&!run)opts.append(button('turnAway',tr('거절하기','Decline','Отказать')+' −'+shopRep.loss(),refuse))
+  if((!run||run.step===1)&&s.activeOrder!==slot&&!tori.invitation(o)&&o.card<7&&s.stock[o.i]>=o.qty)
    opts.append(button('serveStock',tr('재고 전달','From stock','Из запаса'),stock))
   const again=s.activeOrder===slot&&s.kitchenOrderId===o.id&&s.kitchenStage<5
   const go=button('buy startGuestBake',again?tr('이어서 굽기','Resume','Продолжить'):tr('빵 만들기','Start baking','Испечь'),bake)
@@ -330,7 +334,7 @@ const counterHall=(()=>{
   const farewell=counter.disappointed(ticket)
   const preview=new Image();preview.src=farewell
   const rep=s.memories.counter.rep
-  body(tr('이번 주문을 거절할까요?','Decline this order?','Отказать гостю?')+' · '+tr('평판 ','Reputation ','Репутация ')+rep+' → '+Math.max(0,rep-2))
+  body(tr('이번 주문을 거절할까요?','Decline this order?','Отказать гостю?')+' · '+tr('평판 ','Reputation ','Репутация ')+rep+' → '+(rep-shopRep.loss()))
   const person=counter.bond(ticket)
   if(person.declines===2)deck.prepend(node('strong','finalWarning',tr('마지막 기회예요. 거절하면 다시 오지 않아요.','Last chance. This guest won’t return if you decline.','Последний шанс. Если отказать, гость не вернётся.')))
   const row=node('div','hallChoices')
@@ -436,7 +440,7 @@ const counterHall=(()=>{
     scene.querySelector('.serviceTop strong').textContent=bakeryDays.label()
     scene.querySelector('.serviceTop small').textContent=bakeryDays.progress()
     scene.querySelector('.till').textContent=fmt(Math.floor(s.gold))+' G'
-    body(tr('고마워요! 또 올게요!','Thank you! See you soon!','Спасибо! До встречи!')+'  +'+fmt(paid)+' G')
+    body((counter.note(ticket,true)||tr('고마워요! 또 올게요!','Thank you! See you soon!','Спасибо! До встречи!'))+'  +'+fmt(paid)+' G')
     for(let i=0;i<6;i++){
      const coin=img(window.v50Files['icons/coin'],'tenderCoin')
      coin.style.setProperty('--j',i);hall.append(coin)
@@ -472,8 +476,10 @@ const counterHall=(()=>{
   const box=node('article','association')
   box.append(img(window.v50Files['icons/crown'],'seal'),
    node('b','issuer',tr('햄스터 베이킹 진흥협회','Hamster Baking Association','Ассоциация пекарей-хомячков')),
-   node('h2','',r?tr('주간 중간점검','Weekly review','Итоги недели'):tr('이번 주 영업일지','This week','На этой неделе')))
+   node('h2','',shopRep.mission()?tr('빵집에 보내는 편지','A letter for the bakery','Письмо пекарне'):r?tr('주간 중간점검','Weekly review','Итоги недели'):tr('이번 주 영업일지','This week','На этой неделе')))
+  box.append(shopRep.letter())
   if(r){
+   if(shopRep.mission())box.append(node('b','',tr('주간 중간점검','Weekly review','Итоги недели')))
    scene.querySelector('.serviceTop strong').textContent=bakeryDays.label(r.day)
    scene.querySelector('.serviceTop small').textContent=tr('제 ','Week ','Неделя ')+r.day/7+tr('주차','','')
    if(r.best>=0){
@@ -484,9 +490,10 @@ const counterHall=(()=>{
     node('strong','award','+'+fmt(r.paid)+' G'),
     node('small','',r.visits?tr('평판 × 2 + 실력 × 12 · 지급 완료','Reputation × 2 + craft × 12 · Paid','Репутация × 2 + мастерство × 12 · Выплачено'):tr('빵을 한 번 이상 건네면 보상을 받아요.','Serve at least one guest to earn a reward.','Для награды выполните хотя бы один заказ.')))
    if(r.unread)act(()=>{r.unread=false})
-  }else box.append(node('p','',tr('일요일 영업을 마치면 최고의 빵과 보상을 알려 드려요.','Finish Sunday to see your best bake and reward.','В воскресенье после закрытия назовём лучшее изделие и награду.')))
+  }else if(!shopRep.mission())box.append(node('p','',tr('일요일 영업을 마치면 최고의 빵과 보상을 알려 드려요.','Finish Sunday to see your best bake and reward.','В воскресенье после закрытия назовём лучшее изделие и награду.')))
   box.append(node('p','',bakeryDays.label()+' · '+bakeryDays.progress()),
-   button('buy returnCounter',counter.label(),()=>enter()),
+   shopRep.practice()?button('buy returnCounter',shopRep.practiceLabel(),()=>{close();shopRep.startPractice()}):
+    button('buy returnCounter',shopRep.mission()?tr('회복 미션 시작','Help the bakery','Помочь пекарне'):counter.label(),()=>enter()),
    button('quiet returnHome',tr('빵집으로','Bakery','В пекарню'),()=>returnFrom()))
   scene.append(box)
  }
@@ -502,7 +509,8 @@ const counterHall=(()=>{
   const pastry=food.querySelector('img')
   if(pastry?.getAttribute('src')===window.v50Files['breads/0'])previewArt.compact(pastry,'breads/0')
   const text=node('span','guestName')
-  text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):resume?tr('이어서 굽기','Resume baking','Продолжить'):counter.label()),
+  const run=shopRep.mission()
+  text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):resume?tr('이어서 굽기','Resume baking','Продолжить'):run?tr('회복 미션 ','Recovery ','Помощь ')+(run.step+1)+'/3':counter.label()),
    node('b','',resume&&s.activeOrder<0?name(RECIPES[s.kitchenRecipe]):storefront.visitor(o).name+' · '+bakerPath.dish(o)+' × '+o.qty+(o.i===9?' · ×3':'')))
   box.append(guest,text,food)
   host.replaceChildren(box)

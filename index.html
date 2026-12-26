@@ -71,9 +71,9 @@ body{background:radial-gradient(ellipse at 50% 0,#fff7e9 0%,#f4ddc4 55%,#ead1b5 
 /* Compact illustrated navigation; the bakery art is visible earlier on a phone. */
 main{max-width:610px}header{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:11px}header .header-actions{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:6px;width:100%;align-items:stretch}.header-actions .quiet{min-height:39px;font-size:13px;padding:6px 5px}.header-actions .language{max-width:none;width:100%}header h1{font-size:26px;margin:1px 0}.stats .stat{padding:9px 12px}.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}.tabs button{min-height:59px;padding:4px 2px;font-size:12px;line-height:1.15;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}.tabs button b{line-height:0}.nav-art{width:33px;height:33px;object-fit:cover;border-radius:9px;border:1px solid #d6aa73}.tabs button[aria-selected=true]{background:linear-gradient(#ffedc8,#e9be7b);border-color:#b58547;color:#58381f;box-shadow:0 3px 0 #b58a57}.tabs button[aria-selected=true] .nav-art{outline:1px solid #fff6d9}.scene{margin-top:10px}.stat small{font-size:12px}.stat strong{font-size:24px}.kicker{font-size:10px}main{padding-top:12px}.hero-title{font-weight:800}
 @media(max-width:350px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tabs button{font-size:10px;min-height:58px}.nav-art{width:28px;height:28px}.header-actions .quiet{font-size:11px}.header-actions{gap:4px}}@media(min-width:650px){header{grid-template-columns:1fr auto;align-items:center}header .header-actions{width:auto;grid-template-columns:110px 100px 74px}}
-</style><link rel="stylesheet" href="./friends.css?v=31" media="print" onload="this.media='all'"><link rel="stylesheet" href="./festival.css?v=78" media="print" onload="this.media='all'"><link rel="stylesheet" href="./home.css?v=106"><link rel="stylesheet" href="./journal.css?v=62" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy-ui.css?v=64"><link rel="preload" href="./assets/fonts/BakeryText.woff2?v=51" as="font" type="font/woff2" crossorigin>
+</style><link rel="stylesheet" href="./friends.css?v=31" media="print" onload="this.media='all'"><link rel="stylesheet" href="./festival.css?v=78" media="print" onload="this.media='all'"><link rel="stylesheet" href="./home.css?v=106"><link rel="stylesheet" href="./journal.css?v=62" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy-ui.css?v=64"><link rel="preload" href="./assets/fonts/BakeryText.woff2?v=56" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:BakeryText;src:url("./assets/fonts/BakeryText.woff2?v=51") format("woff2");font-weight:45 930;font-display:swap}
+@font-face{font-family:BakeryText;src:url("./assets/fonts/BakeryText.woff2?v=56") format("woff2");font-weight:45 930;font-display:swap}
 @font-face{font-family:BakeryNames;src:url("./assets/fonts/BakeryNames.woff2") format("woff2");font-weight:45 930;font-display:swap;unicode-range:U+0000-1FFF,U+3130-318F,U+AC00-D7A3}
 :root{--game-font:BakeryText,BakeryNames,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-family:var(--game-font)}
 button,input,select,option,textarea,dialog,svg text,summary,code,pre{font-family:var(--game-font)}
@@ -81,7 +81,7 @@ button,input,select{font-weight:600}
 h1,h2,h3,strong,b{font-weight:750}
 :lang(ko) :is(h1,h2,h3,button,p,small){word-break:keep-all;overflow-wrap:anywhere}
 #stats,.stats,.timer,.bioLevel,.friendCard,#orderList,.v4-day{font-variant-numeric:tabular-nums}
-</style><link rel="stylesheet" href="./renewal.css?v=78"><link rel="stylesheet" href="./workbench.css?v=100" media="print" onload="this.media='all'"><link rel="stylesheet" href="./studio.css?v=99"><link rel="stylesheet" href="./counter.css?v=92" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy/navigation.css?v=97" media="print" onload="this.media='all'">
+</style><link rel="stylesheet" href="./renewal.css?v=78"><link rel="stylesheet" href="./workbench.css?v=100" media="print" onload="this.media='all'"><link rel="stylesheet" href="./studio.css?v=99"><link rel="stylesheet" href="./counter.css?v=93" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy/navigation.css?v=97" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="./cozy/viewport.css?v=108">
 <link rel="stylesheet" href="./cozy/arrival.css?v=110">
 </head><body>
@@ -110,7 +110,7 @@ h1,h2,h3,strong,b{font-weight:750}
  <div class="diaryHead"><h2 id="diaryTitle"></h2><button type="button" id="diaryClose">×</button></div>
  <div id="diaryEntries"></div>
 </dialog>
-<script src="./cozy/releases.js?v=55"></script><script src="./cozy/arrival.js?v=111"></script>
+<script src="./cozy/releases.js?v=56"></script><script src="./cozy/arrival.js?v=111"></script>
 <dialog id="friendProfile" aria-labelledby="bakerName"></dialog>
 <dialog id="installOffer" aria-labelledby="offerTitle" aria-describedby="offerHint">
  <img src="icon-192.png" width="76" height="76" alt="">
@@ -165,7 +165,7 @@ h1,h2,h3,strong,b{font-weight:750}
 @keyframes dust{to{transform:translateY(-34px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bake[data-phase=baking]::after{display:none}#bake[data-phase=baking] #heroPortrait{transform:none}#heroPortrait{transition:none}}
 </style>
-<script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=94"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=64"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=89"></script><script src="./bakery-days.js?v=112"></script><script src="./counter.js?v=111"></script><script src="./cozy/storefront.js?v=114"></script><script src="./tori.js?v=102"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=106"></script><script src="./bakebook.js?v=101"></script><script src="./pastry.js?v=106"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=105"></script><script src="./memories.js?v=101"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=62"></script><script src="./festival.js?v=106"></script><script src="./sync.js?v=106"></script><script src="./cozy/navigation.js?v=108"></script><script src="./home.js?v=108"></script><script src="./guide.js?v=107"></script><script src="./cozy/tour.js?v=108"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=106"></script><script>
+<script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=94"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=65"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=89"></script><script src="./cozy/reputation.js?v=56"></script><script src="./bakery-days.js?v=113"></script><script src="./counter.js?v=112"></script><script src="./cozy/storefront.js?v=115"></script><script src="./tori.js?v=103"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=106"></script><script src="./bakebook.js?v=102"></script><script src="./pastry.js?v=107"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=105"></script><script src="./memories.js?v=101"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=62"></script><script src="./festival.js?v=107"></script><script src="./sync.js?v=106"></script><script src="./cozy/navigation.js?v=108"></script><script src="./home.js?v=108"></script><script src="./guide.js?v=107"></script><script src="./cozy/tour.js?v=108"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=107"></script><script>
 'use strict';
 const WORK_STAGES=6;
 const REAL_WORK=Array.from({length:WORK_STAGES},(_,i)=>window.v50Files['backgrounds/REAL_WORK'+i]);
@@ -207,7 +207,7 @@ function upgradePreview(oven){
  const time=ms(level)===ms(level+1)?'':name(RECIPES[s.selected])+' '+ms(level)+' → '+ms(level+1)+' s'
  return [unlock,time].filter(Boolean).join(' · ')||tr('오븐 수익','Oven income','Доход печи')
 }
-function orderLimit(slot,id,tools=s.tools,kind=s.orderKind[slot],bonus=growth.power(9)){return bakerPath.customer(kind).seconds*1000+slot*5000+tools[2]*1500+bonus*5000}
+function orderLimit(slot,id,tools=s.tools,kind=waitingKind(slot),bonus=growth.power(9)){return bakerPath.customer(kind).seconds*1000+slot*5000+tools[2]*1500+bonus*5000}
 function toolCost(i){return Math.round(TOOL_ROWS[i][3]*Math.pow(TOOL_ROWS[i][4],s.tools?.[i]||0))}
 function sameMix(arr,need){if(!Array.isArray(arr)||!Array.isArray(need)||arr.length!==need.length)return false;for(let i=0;i<need.length;i++)if((arr[i]||0)!==(need[i]||0))return false;return true}
 const RECIPES=[["🥐", "크루아상", "Croissant", "Круассан", 1, 2], ["🥖", "바게트", "Baguette", "Багет", 2, 4], ["🥨", "프레첼", "Pretzel", "Крендель", 3, 6], ["🍞", "우유 식빵", "Milk bread", "Молочный хлеб", 4, 9], ["🍩", "딸기 도넛", "Strawberry donut", "Клубничный пончик", 5, 12], ["🧁", "컵케이크", "Cupcake", "Капкейк", 6, 16], ["🥯", "베이글", "Bagel", "Бейгл", 7, 21], ["🍪", "버터 쿠키", "Butter cookie", "Масляное печенье", 8, 27], ["🥧", "사과 파이", "Apple pie", "Яблочный пирог", 9, 34], ["🍰", "딸기 케이크", "Strawberry cake", "Клубничный торт", 10, 42]];
@@ -286,7 +286,7 @@ const priceBuy=(i,q)=>Math.ceil(quote(i)*q*1.01),priceSell=(i,q)=>Math.floor(quo
 const projectCost=i=>Math.round(PROJECTS[i][5]*Math.pow(2.25,s.empire.projects[i]));
 const assetCost=(rows,k,i)=>Math.round(rows[i][5]*Math.pow(1.65,s.empire[k][i]));
 const renovationCost=()=>Math.round((1000+ROOM_COST[s.room-1]*.12)*(1+s.empire.renovations*.35));
-function financials(state=s){const e=state.empire;const boost=1+Math.min(20,e.renovations)*.01+Math.min(20,e.projects[0])*.025+Math.min(20,e.projects[1])*.025+Math.min(20,e.projects[2])*.02;const bakery=state.workers*(RECIPES[0][5]+2*(state.ovenLevel-RECIPES[0][4]))*Math.max(1,Math.pow(1.5,state.room-5))*boost;const payroll=state.room>=6?bakery*.15:0;let gross=bakery,expense=payroll,div=0;for(const [rows,k] of [[PROPERTY,'properties'],[BRANCHES,'branches'],[ACQS,'acqs']])rows.forEach((r,i)=>{gross+=e[k][i]*r[6];expense+=e[k][i]*r[7]*(1-Math.min(.35,e.projects[3]*.0175))});STOCKS.forEach((r,i)=>{div+=e.shares[i]*r[5]/30000});gross+=div;if(e.listed)gross+=Math.floor(bakery*.2);return {bakery,gross,expense,payroll,div,net:Math.max(0,gross-expense)}}
+function financials(state=s){const e=state.empire;const boost=1+Math.min(20,e.renovations)*.01+Math.min(20,e.projects[0])*.025+Math.min(20,e.projects[1])*.025+Math.min(20,e.projects[2])*.02;const bakery=state.workers*(RECIPES[0][5]+2*(state.ovenLevel-RECIPES[0][4]))*Math.max(1,Math.pow(1.5,state.room-5))*boost;const receipts=bakery*shopRep.autoRate(state.memories?.counter);const payroll=state.room>=6?receipts*.15:0;let gross=receipts,expense=payroll,div=0;for(const [rows,k] of [[PROPERTY,'properties'],[BRANCHES,'branches'],[ACQS,'acqs']])rows.forEach((r,i)=>{gross+=e[k][i]*r[6];expense+=e[k][i]*r[7]*(1-Math.min(.35,e.projects[3]*.0175))});STOCKS.forEach((r,i)=>{div+=e.shares[i]*r[5]/30000});gross+=div;if(e.listed)gross+=Math.floor(bakery*.2);return {bakery,gross,expense,payroll,div,net:Math.max(0,gross-expense)}}
 function projectEffect(i,n){return `${t(i===3?'effectCosts':'effectSales')} ${fmt(Math.round(n*(i===3?1.75:i===2?2:2.5)*100)/100)}%`}
 function previewDelta(k,i=0,q=1){const next={...s,empire:{...s.empire}};if(k==='workers'||k==='ovenLevel')next[k]+=q;else if(k==='renovations')next.empire.renovations+=q;else if(k==='listed')next.empire.listed=true;else {next.empire[k]=s.empire[k].slice();next.empire[k][i]+=q}return Math.max(0,financials(next).net-financials().net)}
 function durationLabel(seconds){if(!Number.isFinite(seconds)||seconds<0)return t('effectNone');let n=Math.ceil(seconds);const d=Math.floor(n/86400);n%=86400;const h=Math.floor(n/3600);n%=3600;const m=Math.floor(n/60),sec=n%60;return [d?`${fmt(d)}${t('effectDay')}`:'',h?`${h}${t('effectHour')}`:'',m?`${m}${t('effectMin')}`:'',!d&&!h&&(!m||sec)?`${sec}${t('effectSec')}`:''].filter(Boolean).join(' ')}
@@ -444,7 +444,7 @@ for(let k=0;k<3;k++){
  const id=b.orderIds[k]
  // Keep prices and deadlines for orders already waiting in older saves.
  const kind=a.orderKind?.[k]
- b.orderKind[k]=kind===bakerPath.guestKind(id)||(kind===2&&growth.vipSlot(id))||(kind===6&&a.journal?.invitedId===id&&id>=3)?kind:legacyGuestType(id)
+ b.orderKind[k]=kind===bakerPath.guestKind(id)||(kind===2&&(growth.vipSlot(id)||shopRep.bonusSlot(id)))||(kind===0&&([2,6].includes(bakerPath.guestKind(id))||growth.vipSlot(id)||a.journal?.invitedId===id))||(kind===6&&a.journal?.invitedId===id&&id>=3)?kind:legacyGuestType(id)
  const legacy=!a.orderState&&b.activeOrder===k&&b.kitchenOrderId===b.orderIds[k]
  if(a.calm?.[k]===true&&a.orderState?.[k]==='ACCEPTED'&&a.orderDue?.[k]===0){
   b.calm[k]=true;b.orderState[k]='ACCEPTED'
@@ -552,6 +552,10 @@ function finishWork(now=Date.now(),pick=-1,drop=null,parcel=null){
  bakebook.record()
  journal.complete(i,skilled)
  const paid=summary&&deliverOrder(slot,true,now,perfect,skilled,hot,payout)
+ if(slot<0&&!r&&!batch.quick&&shopRep.practice()){
+  if(shopRep.mission())shopRep.serve(-1,true,perfect,skilled)
+  else shopRep.change(3)
+ }
  if(paid){
   const line=keepsake.visit(summary,tastingMenu.thanks(summary)||memories.visit(summary,pick,now),now)
   summary.story=(storyOrder&&tori.settle(summary,pick,now))||line
@@ -645,15 +649,20 @@ function legacyGuestType(id){return id%5===2?1:id%5===4?2:0}
 function newOrder(slot,now=Date.now(),increment=false,invite=false){
  if(increment)s.orderIds[slot]=(s.orderIds[slot]+3)%100000000
  const id=s.orderIds[slot],base=growth.extraVIP(id)?2:bakerPath.guestKind(id)
- const kind=invite?journal.invite(id,base):base
- const {i,qty}=bakerPath.request(id,slot,kind)
- s.orderKind[slot]=kind;s.orderRecipe[slot]=i;s.orderQty[slot]=qty
+ const kind=shopRep.kind(id,base)
+ const routed=invite&&!shopRep.mission()?journal.invite(id,kind):kind
+ const {i,qty}=bakerPath.request(id,slot,routed)
+ s.orderKind[slot]=routed;s.orderRecipe[slot]=i;s.orderQty[slot]=qty
  if(increment)tastingMenu.refill(slot,now,invite)
  counter.arrive(slot,invite)
  s.calm[slot]=false;s.orderDue[slot]=s.acceptedAt[slot]=0;s.orderState[slot]='WAITING'
 }
 function acceptOrder(slot,id,now=Date.now(),timed=false){
- if(s.orderIds[slot]!==id||s.orderState[slot]!=='WAITING'||!s.orderQty[slot]||order(slot,now).closed)return false
+ if(s.orderIds[slot]!==id||s.orderState[slot]!=='WAITING'||!s.orderQty[slot])return false
+ const guest=order(slot,now)
+ if(guest.closed)return false
+ counter.reserve(slot,guest)
+ s.orderKind[slot]=waitingKind(slot)
  s.orderState[slot]='ACCEPTED'
  s.acceptedAt[slot]=now
  s.calm[slot]=!timed;s.orderDue[slot]=timed?now+orderLimit(slot,id):0
@@ -665,8 +674,12 @@ function closeOrder(slot,state,now){
  newOrder(slot,now,true,state==='COMPLETED')
 }
 function ensureOrders(now=Date.now()){for(let k=0;k<3;k++){if(s.orderRecipe[k]<0||!s.orderQty[k])newOrder(k,now);else if(s.orderState[k]==='ACCEPTED'&&!s.calm[k]&&s.orderDue[k]<=now){if(s.activeOrder===k&&s.kitchenOrderId===s.orderIds[k]){delete s.fest.batch.parcel;s.combo=0;s.activeOrder=-1;s.kitchenOrderId=-1;msg('orderLostStock')}closeOrder(k,'EXPIRED',now)}}tastingMenu.invite()}
-function orderBase(i,qty,type){return Math.round((qty*price(i)+18+qty*4)*bakerPath.customer(type).pay)}
-function rawOrder(slot,now=Date.now()){const id=s.orderIds[slot],i=s.orderRecipe[slot],qty=s.orderQty[slot],type=s.orderKind[slot],reward=orderBase(i,qty,type),remain=Math.max(0,s.orderDue[slot]-now);return {id,i,qty,reward,type,arrival:counter.arrival(slot,id),card:s.tasting.cards[slot],regular:s.tasting.regulars[slot],state:s.orderState[slot],guest:guests[id%guests.length],remain}}
+function waitingKind(slot){
+ const kind=s.orderKind[slot]
+ return s.orderState[slot]==='WAITING'&&shopRep.restricted(kind)?0:kind
+}
+function orderBase(i,qty,type){return Math.round((qty*price(i)+18+qty*4)*bakerPath.customer(type).pay*shopRep.sales())}
+function rawOrder(slot,now=Date.now()){const id=s.orderIds[slot],i=s.orderRecipe[slot],qty=s.orderQty[slot],type=waitingKind(slot),reward=orderBase(i,qty,type),remain=Math.max(0,s.orderDue[slot]-now);return {id,i,qty,reward,type,arrival:counter.arrival(slot,id),card:s.tasting.cards[slot],regular:s.tasting.regulars[slot],state:s.orderState[slot],guest:guests[id%guests.length],remain}}
 function order(slot,now=Date.now()){return counter.admit(rawOrder(slot,now),slot)}
 // Price craft work by order and tier. Bakery output can double the base, investments cannot inflate it.
 function craftPay(o,perfect=false,skilled=false,hot=false,payout){
@@ -674,8 +687,8 @@ function craftPay(o,perfect=false,skilled=false,hot=false,payout){
  const rate=skilled?({5:2.5,6:2,7:1.5,8:1.2}[s.room]||1):1
  // Soften very high introductory commission spikes without touching base pay.
  const foundation=s.room===1&&o.card>=0&&o.card<7&&o.reward>80?80+Math.round((o.reward-80)*.28):o.reward
- const floor=Math.max(foundation,Math.round((roomCost()||ROOM_COST[14])*rate/500))
- const base=Math.min(floor*2,Math.max(floor,Math.ceil(financials().bakery*15)))
+ const floor=Math.max(foundation,Math.round((roomCost()||ROOM_COST[14])*rate*shopRep.sales()/500))
+ const base=Math.min(floor*2,Math.max(floor,Math.ceil(financials().bakery*15*shopRep.sales())))
  const topping=perfect?Math.round(base*.5):0
  const regular=Math.round((base+topping)*(1+bakerPath.premium(o)/100))
  const skilledPay=skilled?Math.round(regular*(s.room>=2?1.55:s.orders>0?1.65:1.25)):regular

@@ -281,3 +281,40 @@ body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:no
 .serviceFloor .guestDetail .timeChoice{min-height:45px;flex:none;color:#764323;font-size:12px}
 .serviceFloor .guestDetail .timeChoice[aria-pressed=true]{color:white;background:#416f55;border-color:#366047}
 .serviceFloor .guestDetail .timeLeft{color:#96404a;white-space:nowrap}
+
+/* Reputation changes light only behind the baker and the guest. */
+.scene .reputationPose{display:none}
+.scene[data-reaction] .character .hero:not(.reputationPose){display:none}
+.scene[data-reaction] .character .reputationPose{display:block;visibility:visible}
+.scene .room,.scene .counter,.hallView .shopInside{
+ filter:brightness(var(--exposure,1)) saturate(.97)
+}
+.scene:before,.hallView:before{
+ content:"";pointer-events:none;position:absolute;inset:0;z-index:1;opacity:var(--warmth,0);
+ background:radial-gradient(ellipse at 20% 12%,#fff2b4 0%,#ffc46580 18%,transparent 50%),
+  radial-gradient(ellipse at 84% 8%,#fff0a8 0%,#ffb9446b 20%,transparent 48%),
+  linear-gradient(to bottom,#ffb34e29,#ffb13b1c)
+}
+.hallView:before{z-index:0}
+.hallView .shopInside{z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+ .scene .room,.scene .counter{transition:filter 1.35s}
+ .scene:before{transition:opacity 1.35s}
+}
+.reputationCard{
+ display:grid;gap:7px;width:100%;padding:13px 12px;border-radius:18px;
+ color:#66432e;border:1px solid #e7c699;background:linear-gradient(140deg,#fff6de,#ffead4)
+}
+.reputationCard strong,.revivalResult{color:#9b443c}
+.reputationCard h3{font-size:1.08rem;margin:4px auto}
+.reputationCard p,.reputationCard small{font-size:14px;line-height:1.45}
+.recoveryStep{text-align:left;font-size:14px;font-weight:650;padding:6px 10px;border-radius:10px}
+.recoveryStep[aria-current]{box-shadow:inset 0 0 0 1px #adc599;background:#f0f7e9;color:#355735}
+.serviceFloor .association{flex:none}
+.serviceFloor .guestDetail .readWarning{flex:none}
+@media(max-height:660px){
+ .serviceFloor .association{padding:12px;gap:7px}
+ .association .seal{height:34px}
+ .association .reputationCard{gap:4px;padding:9px}
+ .association .recoveryStep{padding:3px 7px}
+}

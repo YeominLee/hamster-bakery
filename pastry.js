@@ -51,7 +51,7 @@ const tastingMenu=(()=>{
    assign(k,completed?v.next++:prior)
    if(!completed&&prior===0&&!counter.unavailable(0))v.regulars[k]=0
   }
-  else if(completed&&![2,6].includes(s.orderKind[k])&&v.seasonDay!==day(date)&&!v.cards.some(n=>n>=7))seasonal(k,date)
+  else if(completed&&!shopRep.mission()&&![2,6].includes(s.orderKind[k])&&v.seasonDay!==day(date)&&!v.cards.some(n=>n>=7))seasonal(k,date)
  }
  function label(n){const item=specials[n];return item?.length>2?item[2+li()]:''}
  const taste=n=>specials[n]?.[1]??-1
@@ -71,6 +71,7 @@ const tastingMenu=(()=>{
  // Schedule return visits on ordinary tickets, never change a ticket's quantity,
  // timing, reward, recipe or accepted customer when the date changes.
  function invite(){
+  if(shopRep.mission())return
   const v=s.tasting, today=day()
   if(!counter.unavailable(0)&&(s.memories.tori.rows.length||home.active&&s.orders>0&&!v.cards.includes(0))&&tori.due()&&!v.regulars.includes(0)){
    // A VIP can be Tori too. Keep its quantity, premium, tip window and ID.

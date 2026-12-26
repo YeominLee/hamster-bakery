@@ -43,6 +43,7 @@ const counter=(()=>{
   return {
    week,
    rep:valid(v?.rep,100)?v.rep:30,
+   revival:shopRep.restore(valid(v?.rep,100)?v.rep:30,v?.revival),
    coachDone:v?.coachDone===true,
    lastGuest:valid(v?.lastGuest,total-1)?v.lastGuest:-1,
    nextNeighbor:valid(v?.nextNeighbor,neighbors.length-1)?v.nextNeighbor:0,
@@ -80,7 +81,7 @@ const counter=(()=>{
   const id=key(o),a=state()
   a.week.guests.push(id)
   // Very small rosters after permanent refusals must not strand a partial day.
-  const exhausted=a.people.every((_,i)=>unavailable(i))
+  const exhausted=a.people.every((_,i)=>unavailable(i)||shopRep.restricted(i))
   bakeryDays.visit(score===null?null:o,score??0,exhausted)
  }
  // Only earlier tickets reserve a face. Never call order() from this pass.
@@ -98,11 +99,13 @@ const counter=(()=>{
   if(o.arrival?.regular!=null)o={...o,familiar:o.arrival.regular,arrival:null}
   if(o.arrival?.neighbor!=null)o={...o,neighbor:o.arrival.neighbor,arrival:null}
   const id=key(o)
-  const eligible=!unavailable(id)
-  if(eligible&&!taken.has(face(id)))return o
+  const run=shopRep.mission()
+  const leading=run&&!taken.size&&o.state==='WAITING'
+  const eligible=!unavailable(id)&&(!shopRep.restricted(id)||o.state==='ACCEPTED')
+  if(!leading&&eligible&&!taken.has(face(id)))return o
   // Derive a stable replacement for queued duplicates and old saves. Never reroll
   // the order, its amount, clock, price tier, or the player's current dough.
-  const available=state().people.map((_,i)=>i).filter(i=>!unavailable(i))
+  const available=state().people.map((_,i)=>i).filter(i=>!unavailable(i)&&!shopRep.restricted(i))
   const distinct=available.filter(i=>!taken.has(face(i)))
   // With fewer faces than slots, queue a repeat rather than closing a ticket.
   if(!distinct.length&&eligible)return o
@@ -110,12 +113,19 @@ const counter=(()=>{
   const regulars=options.filter(i=>i<7)
   const neighborsHere=options.filter(i=>i>=neighborStart)
   const pool=regulars.length?regulars:neighborsHere.length?neighborsHere:options
-  const next=pool[o.id%pool.length]
+  const next=leading?shopRep.guest(options,options.includes(id)?id:pool[o.id%pool.length]):pool[o.id%pool.length]
   if(next===undefined)return {...o,closed:true}
   // The tasting card describes the bread even when a different guest takes it.
   return {...o,familiar:next,regular:next<7?next:-1,
    neighbor:next>=neighborStart?next:null,
    arrival:next>=castStart&&next<neighborStart?{friend:next-castStart,by:null}:null}
+ }
+ // Store a substituted recovery visitor in the existing per-ticket slot.
+ // Later medals and save restoration must not swap a guest during a bake.
+ function reserve(k,o){
+  if(!shopRep.mission()||o.familiar==null)return
+  const id=o.id,i=key(o)
+  state().waiting[k]=i<castStart?{id,regular:i}:i<neighborStart?{id,friend:i-castStart,by:null}:{id,neighbor:i}
  }
  const bond=o=>state().people[key(o)]
  const loyal=b=>b.count>=2&&b.heart>=10
@@ -145,11 +155,7 @@ const counter=(()=>{
   if(o.arrival)return guestPortrait(o,happy?'joy':'enter')
   return happy?'assets/guests/'+id+'.webp':window.v50Files['customers/'+id]
  }
- function change(amount){
-  const a=state(),prev=a.rep
-  a.rep=Math.max(0,Math.min(100,prev+amount))
-  return a.rep-prev
- }
+ const change=shopRep.change
  function medal(stars){
   const delta=change([0,1,3,5][stars])
   return stars?' · '+fame()+' +'+delta:''
@@ -158,7 +164,7 @@ const counter=(()=>{
  // can draw a walk-in or a returning guest. Assign once per new ticket.
  function walkIn(k,a){
   const busy=new Set([0,1,2].filter(j=>j!==k&&s.orderQty[j]).map(j=>key(order(j))))
-  const available=i=>!unavailable(i)&&!busy.has(i)&&i!==a.lastGuest&&i!==castStart+s.skin
+  const available=i=>!unavailable(i)&&!shopRep.restricted(i)&&!busy.has(i)&&i!==a.lastGuest&&i!==castStart+s.skin
   const locked=[]
   for(let f=0;f<neighborStart-castStart;f++){
    if(!s.unlockedSkins.includes(f)&&available(castStart+f))locked.push(f)
@@ -190,7 +196,7 @@ const counter=(()=>{
   const a=state()
   a.waiting[k]=null
   if(a.pending&&blocked(castStart+a.pending.friend))a.pending=null
-  if(!completed||s.tasting.cards[k]>=0||s.tasting.regulars[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
+  if(!completed||shopRep.mission()||s.tasting.cards[k]>=0||s.tasting.regulars[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
   if(a.pending&&unavailable(castStart+a.pending.friend))return
   if(!a.pending){
    // Alternate with established customers. Never change price, quantity or recipe.
@@ -230,7 +236,8 @@ const counter=(()=>{
   state().skip=-1
   b.count=Math.min(1000000,b.count+1)
   b.heart=Math.min(100,prior+talk+(handmade?skilled?12:perfect?9:6:3))
-  const delta=change(handmade?skilled?3:perfect?2:1:0)
+  const oldStep=shopRep.mission()?.step
+  const delta=shopRep.serve(key(o),handmade,perfect,skilled)
   finishVisit(o,handmade?skilled?3:perfect||s.fest.batch.grade===1?2:1:0)
   const guest=invite(o)
   const parts=[fame()+' '+state().rep+(delta?' (+'+delta+')':''),b.heart===prior?'♥ 100':'♥ +'+(b.heart-prior)]
@@ -238,13 +245,16 @@ const counter=(()=>{
   if(!was&&loyal(b))parts.push(tr('오늘부터 단골!','New regular!','Теперь завсегдатай!'))
   if(guest)parts.push(tr('다음엔 친구도 데려올게요!','I’ll bring a friend!','Приведу друга!')+' · '+displayName(castStart+guest.friend))
   else if(was&&b.heart>=20)parts.push(thanks(o))
-  receipt={owner:s,id:o.id,text:parts.join(' · ')}
+  const mission=oldStep==null?'':!shopRep.mission()?shopRep.success():delta?
+   tr('회복 미션 완료','Step complete','Шаг выполнен')+' · +'+delta:
+   tr('다시 도전해요','Try again','Попробуйте снова')+' · '+shopRep.task(oldStep)
+  receipt={owner:s,id:o.id,text:parts.join(' · '),mission}
  }
- function note(o){return receipt?.owner===s&&receipt.id===o.id?receipt.text:''}
+ function note(o,mission=false){return receipt?.owner===s&&receipt.id===o.id?(mission?receipt.mission:receipt.text):''}
  // A spoiled bake consumes a visit, never a refusal, delivery, or tip.
  function spoil(k,now){
   const o=order(k,now)
-  const delta=change(-2)
+  const delta=change(-shopRep.loss())
   finishVisit(o)
   state().skip=k
   closeOrder(k,'FAILED',now)
@@ -257,7 +267,7 @@ const counter=(()=>{
   const b=bond(o)
   b.declines=Math.min(3,(b.declines||0)+1)
   if(b.declines===3&&o.arrival&&state().pending?.friend===o.arrival.friend)state().pending=null
-  change(-2)
+  change(-shopRep.loss())
   finishVisit(o)
   state().skip=k
   closeOrder(k,'DECLINED',Date.now())
@@ -362,7 +372,7 @@ const counter=(()=>{
  }
  function talk(k,o){if(o.id===s.orderIds[k])counterHall.enter(k)}
  function refusal(k,o){
-  return button('turnAway',tr('오늘은 거절하기','Decline request','Отказать')+' · '+fame()+' −'+Math.min(2,state().rep),()=>{
+  return button('turnAway',tr('오늘은 거절하기','Decline request','Отказать')+' · '+fame()+' −'+shopRep.loss(),()=>{
    if(o.id===s.orderIds[k])counterHall.enter(k,'refuse')
   })
  }
@@ -388,13 +398,18 @@ const counter=(()=>{
   if(!s.orderQty[k]||!RECIPES[s.orderRecipe[k]])return
   const o=order(k)
   if(o.closed){
+   if(shopRep.practice()){
+    const text=shopRep.practiceLabel()
+    if(host.textContent!==text)host.replaceChildren(button('buy welcomeStrip',text,shopRep.startPractice))
+    return
+   }
    const message=tr('더 찾아올 손님이 없어요.','No more guests will visit.','Гости больше не придут.')
    if(host.textContent!==message)host.replaceChildren(node('p','',message))
    return
   }
   const waiting=o.state==='WAITING',b=bond(o),v=storefront.visitor(o)
   const sig=JSON.stringify([lang,day(),s.tools[2],growth.power(9),k,o.id,o.type,o.i,o.state,o.card,o.regular,o.arrival,o.neighbor,o.familiar,o.qty,o.reward,
-   b,state().rep,greeting(o),bakerPath.dish(o),s.activeOrder,!!s.job,s.kitchenStage,!!s.fest.batch.parcel,s.stock[o.i]>=o.qty,compact?0:s.stock[o.i]])
+   b,state().rep,state().revival?.step,greeting(o),bakerPath.dish(o),s.activeOrder,!!s.job,s.kitchenStage,!!s.fest.batch.parcel,s.stock[o.i]>=o.qty,compact?0:s.stock[o.i]])
   if(host.firstElementChild?.dataset.key===sig)return
   if(compact)return counterHall.strip(host,k,o,sig)
   const card=node('div','welcomeCard fullCounter')
@@ -445,12 +460,13 @@ const counter=(()=>{
      }
     })
     stock.disabled=s.stock[o.i]<o.qty||!!s.fest.batch.parcel
-    buttons.append(chat,pick,stock)
+    buttons.append(chat,pick)
+    if(!shopRep.mission()||shopRep.mission().step===1)buttons.append(stock)
    }
   }
   card.append(buttons)
-  if(waiting)card.append(refusal(k,o))
+  if(waiting&&!shopRep.mission())card.append(refusal(k,o))
   host.replaceChildren(card)
  }
- return {key,displayName,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,disappointed,spoil,note,medal,decline,goal,draw,label}
+ return {key,displayName,neighbor,neighborStart,total,blocked,unavailable,expired:o=>finishVisit(o),admit,reserve,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,disappointed,spoil,note,medal,decline,goal,draw,label}
 })()

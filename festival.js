@@ -409,7 +409,7 @@ const festival=(()=>{
   const pick=target()
   if(risk){
    const topping=bakebook.finishName(s.kitchenRecipe,pick)
-   const loss=Math.min(2,s.memories.counter.rep)
+   const loss=shopRep.loss()
    set('freshTiming',tr(topping+' 토핑으로 살려요','Save it with '+topping,'Спасите выпечку · '+topping)+'\n'+
     tr('다른 선택은 실패 · 0 G','Other choices fail · 0 G','Иначе провал · 0 G')+(loss?tr(' · 평판 −',' · Rep −',' · реп. −')+loss:''))
    return

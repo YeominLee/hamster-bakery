@@ -134,7 +134,7 @@ const bakerPath=(()=>{
   if(s.orderKind[slot]!==2||s.orderState[slot]!=='ACCEPTED'||!s.calm[slot]&&s.orderDue[slot]<=now)return 0
   return Math.max(0,Math.ceil((s.acceptedAt[slot]+45000-now)/1000))
  }
- const tipGold=o=>Math.round(o.reward*.5)
+ const tipGold=o=>Math.round(o.reward*.5*(100+shopRep.bonus(s.memories.counter.rep))/100)
  function vip(row,k,now){
   const sec=tip(k,now),el=row.querySelector('.vipTime')
   if(!el)return
