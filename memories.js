@@ -22,7 +22,12 @@ const memories=(()=>{
    return {title,remaining:n-s.orders,icon:n===7?'icons/coin':'furniture/'+gift,progress:s.orders+'/'+n}
   }
   const lv=growth.level(s.skin),max=growth.thresholds[lv]
-  if(max)return {title:growth.nickname(s.skin)+' Lv.'+(lv+1),icon:'hamsters/'+s.skin+'/idle',progress:(s.crew[s.skin]?.xp||0)+'/'+max+' XP'}
+  if(max){
+   const xp=s.crew[s.skin]?.xp||0
+   // The receipt describes a future goal. The home badge shows today's level.
+   return {title:growth.nickname(s.skin)+' Lv.'+(lv+1),current:growth.levelName(),nextLevel:lv+1,remainingXP:max-xp,
+    icon:'hamsters/'+s.skin+'/idle',progress:xp+'/'+max+' XP'}
+  }
   return {title:tr('햄찌 도감','Bakers','Пекари'),icon:'icons/crown',progress:s.unlockedSkins.length+'/'+FRIENDS.length}
  }
  const roomCost=()=>s.home.level===1&&s.orders>=7?400:s.home.level*800

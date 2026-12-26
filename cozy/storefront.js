@@ -381,7 +381,6 @@ const storefront=(()=>{
      find('.hero').src=regalia.src(s.skin)
      find('.avatar').innerHTML=picture('hamsters/'+s.skin+'/idle')
      find('.name span').textContent=f.name
-     find('.profile').ariaLabel=f.name
      find('.audioMenu').ariaLabel=tr('음악과 효과음','Music and sound','Музыка и звуки')
      find('.menu').ariaLabel=tr('빵집 메뉴','Bakery menu','Меню пекарни')
      find('.character').ariaLabel=f.name+' · '+stationTitle('pet')
@@ -414,11 +413,12 @@ const storefront=(()=>{
      }))
    }
    update(find('.profile b'),'Lv. '+growth.level(s.skin))
+   setAttr(find('.profile'),'aria-label',growth.levelName())
    const goal=memories.goal()
    previewArt.compact(find('.target img'),goal.icon)
-   update(find('.target b'),goal.title)
+   update(find('.target b'),goal.current||goal.title)
    update(find('.target strong'),goal.progress)
-   const goalHint=tr('다음 목표','Next goal','Дальше')+' · '+goal.title+' · '+goal.progress
+   const goalHint=(goal.current?goal.current+' · ':'')+tr('다음 목표','Next goal','Дальше')+' · '+goal.title+' · '+goal.progress
    if(find('.target').ariaLabel!==goalHint)find('.target').ariaLabel=goalHint
    update(find('.heading span'),(bakeryDays.week().report?.unread?tr('협회 편지','Weekly letter','Письмо'):bakeryDays.label())+' ›')
    update(find('.heading small'),bakeryDays.progress())

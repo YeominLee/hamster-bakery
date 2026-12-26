@@ -330,8 +330,12 @@ const counter=(()=>{
  function goal(){
   const g=memories.goal(),d=modal(),room=g.icon.startsWith('furniture/')||g.icon==='icons/coin'
   const tip=room?tr('앞으로 '+g.remaining+'건을 더 납품하면 내 방에서 받을 수 있어요.','Serve '+g.remaining+' more to unlock this in your room.','До награды в комнате осталось заказов: '+g.remaining+'.'):
-    g.icon==='icons/crown'?tr('해금 조건을 도감에서 확인해요.','See unlock goals in your collection.','Условия открытия есть в коллекции.'):tr('함께 빵을 만들어 경험치를 모아요.','Bake together to earn XP.','Пеките вместе, чтобы получить опыт.')
-  d.append(artImage(window.v50Files[g.icon]),node('h2','',g.title+' · '+g.progress),node('p','',tip),
+    g.icon==='icons/crown'?tr('해금 조건을 도감에서 확인해요.','See unlock goals in your collection.','Условия открытия есть в коллекции.'):tr(
+   'Lv.'+g.nextLevel+'까지 '+g.remainingXP+' XP 남았어요.',
+   g.remainingXP+' XP to reach Lv.'+g.nextLevel+'.',
+   'До Lv.'+g.nextLevel+' осталось '+g.remainingXP+' XP.'
+  )
+  d.append(artImage(window.v50Files[g.icon]),node('h2','',(g.current||g.title)+' · '+g.progress),node('p','',tip),
    button('buy',room?tr('내 방 보기','Visit room','В комнату'):tr('햄찌 보기','Meet bakers','К хомячкам'),()=>{d.close();home.navigate(room?'attic':'collect')}),
    button('quiet',closeText(),()=>d.close()))
   d.showModal()

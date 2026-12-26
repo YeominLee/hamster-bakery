@@ -1,13 +1,14 @@
 const bakeryReleases=[
  {
   "version":"6.1.1",
-  "build":53,
+  "build":54,
   "title":["손님과 함께하는 첫 수업","Your first baking lesson","Первый урок в пекарне"],
   "summary":["손님이 차례로 찾아와요. 첫 오븐은 초록에서 잠깐 기다려요.","Guests take turns. Your first oven pauses briefly in green.","Гости приходят по очереди. В первый раз печь ждёт на зелёном."],
   "highlights":[["가게 아래 화살표로 이동해요.","Tap the arrows below the shop.","Стрелки внизу меняют вкладку."],
    ["첫 수업에서는 오븐이 기다려요.","The first lesson gives you time to tap.","На первом уроке печь подождёт."],
    ["토리의 편지에 고른 맛이 남아요.","Tori remembers the topping.","Тори запомнит ваш выбор."]],
-  "notes":[["대기하는 손님이 겹치지 않도록 고쳤어요. 첫 수업은 초록에서 빵을 눌러요.","The queue now favors distinct guests. Tap the bread in green on your first bake.","Теперь в очереди разные гости. На первом уроке нажмите хлеб на зелёном."],
+  "notes":[["홈과 내 순위에는 현재 햄찌 레벨이 보여요. 빵집 확장 단계는 따로 표시해요.","Home and your rank show your current hamster level. Bakery tiers are listed separately.","На главной и в вашей строке рейтинга виден уровень хомячка. Этап пекарни указан отдельно."],
+   ["대기하는 손님이 겹치지 않도록 고쳤어요. 첫 수업은 초록에서 빵을 눌러요.","The queue now favors distinct guests. Tap the bread in green on your first bake.","Теперь в очереди разные гости. На первом уроке нажмите хлеб на зелёном."],
    ["반죽은 더 짧게, 보상과 다음 목표는 더 쉽게 확인해요.","Less kneading, clearer rewards and goals.","Меньше замеса, понятнее награды и цели."],
    ["화살표를 눌러 이동하고 토리의 새 답장도 읽어 보세요.","Tap the arrows to switch tabs and read Tori’s new replies.","Листайте вкладки стрелками и читайте новые ответы Тори."]]
  },

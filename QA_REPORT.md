@@ -554,3 +554,13 @@ node v50-test.cjs --webkit
 - 버전과 캐시 — `cozy/releases.js`, `sw.js`의 CACHE·SHELL 및 관련 스크립트 쿼리, `v50-test.cjs`의 캐시 기대값
 - 추가·수정 검사 — `artisan-test.cjs`, `finish-test.cjs`, `gesture-test.cjs`, `stories-test.cjs`, `tori-test.cjs`, `tools/baking-coach-test.cjs`, `tools/ingredient-hints-test.cjs`, `tools/one-visit-test.cjs`, `tools/service-polish-test.cjs`
 - 검증 기록 — `QA_REPORT.md`
+
+## 2026-12-26 · V6.1.1 미리보기 · 빌드 54 · 레벨 표시
+
+- 빌드 52 배포 사본의 러시아어 WebKit 390×844에서 로스티 144 XP, 빵집 확장 1단계, 랭킹 4위 146점을 재현했다. 상단 Lv.6은 현재 햄찌 레벨, 하단 Lv.7은 다음 목표, 랭킹 Lv.1은 공개 프로필에 저장된 빵집 단계였다.
+- 같은 입력으로 빌드 54의 홈 상단과 경험치 칸, 내 순위 행에서 현재 Lv.6을 확인했다. 경험치 칸을 누르면 7레벨까지 66 XP가 필요하다고 안내한다. 빵집 단계는 랭킹·검색·방문에서 따로 표시한다. 내 햄찌 정보는 로그인된 해당 계정의 기기 데이터로만 표시한다. 다른 계정의 햄찌 레벨은 추정하지 않는다. 확장 단계가 없는 옛 프로필에도 임의의 1단계를 표시하지 않는다.
+- 두 사본에서 생성한 공개 프로필 값이 일치했다. XP 기준, 순위와 점수 계산, 저장 형식, 지급 규칙, Firebase 쓰기 대상과 권한 규칙을 바꾸지 않았다.
+- `tools/level-display-test.cjs`를 Chromium과 WebKit에서 각각 러시아어 390px, 한국어 360px, 영어 320px로 실행했다. 144·209·210·550 XP, 햄찌 변경, 방문, 단계 누락, 새로고침을 모두 통과했다. 같은 검사를 비공개 HTTPS 주소에서 WebKit으로도 통과했다. 사용한 Firebase 대역은 브라우저에 격리했다.
+- `tools/cache-upgrade-test.cjs`에서 52 → 54 및 53 → 54에 대해 이전 캐시 제거, 727G·하트 72·거절 2회·재고·해금·시간제 주문·반죽·오프라인 리소스 28개 보존을 확인했다. 패키지 789개 파일 중 이미지 565개, 전체 79,481,254바이트다. 글꼴 부분집합 검사도 통과했다.
+- 아이폰·안드로이드 실기기 및 운영 Firebase 검사는 미실행이다. Tailscale 미리보기만 갱신했다. 정식 배포와 main 병합은 하지 않았다.
+- 이번 패치의 최종 회귀 실행 17건이 모두 통과했다. 엔진별 7건은 패키지 종합 검사, 랭킹 가입·로그인 2건, 손님, 환영 창, 홈, 레벨 표시다. 별도로 캐시 교체 2건과 비공개 주소 WebKit 1건을 실행했다.

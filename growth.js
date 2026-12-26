@@ -50,6 +50,7 @@ const growth=(()=>{
   for(let i=thresholds.length-1;i>0;i--)if(xp>=thresholds[i])return i+1
   return 1
  }
+ const levelName=(id=s.skin)=>nickname(id)+' Lv.'+level(id)
  const tier=(id,state=s)=>{const n=level(id,state);return n>=8?3:n>=5?2:n>=2?1:0}
  const active=(id,state=s)=>state.unlockedSkins.includes(id)?id:state.skin
  const worker=()=>s.kitchenRecipe<0?s.skin:active(s.fest.batch.baker)
@@ -137,6 +138,6 @@ const growth=(()=>{
   if(n>=10)return tr(food+' 같이 먹자!','Share a '+food+'?','Поделимся? '+food+'!')
   return tr('안녕, 나는 '+nickname(id)+'!','Hi, I’m '+nickname(id)+'!','Привет! Я '+nickname(id)+'!')
  }
- return {bakers,nickname,favorite,title,outfit,brooch,level,tier,worker,power,workPower,wearing,named,restore,recruit,
+ return {bakers,nickname,favorite,title,outfit,brooch,level,levelName,tier,worker,power,workPower,wearing,named,restore,recruit,
   award,sale,ingredients,vipSlot,extraVIP,cost,taps,appeal,message,thresholds}
 })()
