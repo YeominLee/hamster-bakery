@@ -1,14 +1,17 @@
 const bakeryReleases=[
  {
-  "version":"6.1","build":49,
-  "title":["함께 배우는 첫 빵","Your first bake together","Первая выпечка вместе"],
-  "summary":["첫 제빵부터 메뉴와 랭킹까지, 빨간 테두리를 따라 배우고 보상을 받아요.","Follow the red outline to bake, explore the menus and check your rank for rewards.","Красная рамка подскажет, как испечь хлеб, изучить меню и получить награды за рейтинг."],
+  "version":"6.1","build":50,
+  "title":["빵 한 봉지로 이어진 이웃들","Friends over fresh bread","Хлеб объединяет друзей"],
+  "summary":["토리의 언니 봄이가 찾아와요. 손님과 나눈 이야기는 다른 친구에게도 이어져요.","Meet Tori’s big sister Bomi. Your choices travel from one guest to another.","К вам заглянет Боми, старшая сестра Тори. Гости поделятся историями друг с другом."],
   "highlights":[
-   ["봄이·나비·도토·몽글이가 찾아와요.","Meet Bomi, Nabi, Doto and Mongle.","В гости идут Боми, Наби, Дото и Монгли."],
-   ["‘지금이야!’가 뜨면 빵을 눌러 보세요.","Tap the bread when you see “Now!”","Увидите «Сейчас!» — нажмите на хлеб."],
-   ["메뉴 탐방을 마치면 100 G를 더 받아요.","Finish the menu tour for an extra 100 G.","За знакомство с меню получите ещё 100 G."]
+   ["토리의 언니 봄이가 꽃다발을 들고 와요.","Tori’s big sister Bomi brings you flowers.","Боми, сестра Тори, придёт с букетом."],
+   ["대화를 나누면 손님과 더 가까워져요.","Chat to grow closer to guests.","Беседы сближают вас с гостями."],
+   ["새 영업일과 계절을 알려드려요.","Watch for new days and seasons.","Узнавайте о смене дней и сезонов."]
   ],
   "notes":[
+   ["토리의 선택을 봄이가 기억해요. 나비, 도토, 몽글이의 이야기도 이웃에게 이어져요.","Bomi remembers Tori’s breakfast. Nabi, Doto and Mongle share stories with their neighbors.","Боми помнит завтрак Тори. Истории Наби, Дото и Монгли продолжаются у их друзей."],
+   ["주문을 건넬 때 답변마다 하트 하나씩, 최대 세 개를 더 받아요. 친한 손님은 더 자주 찾아오고 아직 해금하지 않은 햄찌도 혼자 놀러 와요.","Get up to three extra hearts per delivery, one per reply. Friends visit more often and locked hamsters can drop by on their own.","При выдаче заказа каждый ответ приносит ещё одно сердце, до трёх. Друзья заходят чаще. Даже закрытые хомячки приходят сами."],
+   ["새 영업일과 실제 날짜, 계절이 바뀌면 짧게 알려드려요.","A short notice marks new shop days, calendar dates and seasons.","Короткое уведомление отметит новый день пекарни, смену даты или сезона."],
    ["필요한 소리를 미리 준비하고 오래된 소리는 메모리에서 비워요. 도토와 대화할 때 추가 글꼴을 받지 않도록 고쳤어요.","We prepare sounds as you play and free memory between visits. Chatting with Doto no longer needs an extra font.","Звуки загружаются по мере игры, а старые записи освобождают память. Для беседы с Дото больше не нужен дополнительный шрифт."],
    ["꽃집 토끼, 화가 고양이, 다람쥐 우체부, 수달 선장과 이야기해 보세요. 네 친구가 저마다 다른 목소리로 인사해요.","Chat with a rabbit florist, a kitten artist, a squirrel postman and an otter captain. Each has a voice of their own.","Крольчиха из цветочной лавки, кошечка-художница, белка-почтальон и выдрёнок-капитан говорят каждый своим голосом."],
    ["다시 오면 선택한 언어로 새 소식을 보여드려요. 언어는 시작 화면에서 바꿀 수 있어요.","When you return, see the latest news in your chosen language. You can change it on the start screen.","При следующем входе вы увидите новости на выбранном языке. Сменить язык можно на стартовом экране."],

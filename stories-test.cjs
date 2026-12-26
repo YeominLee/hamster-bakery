@@ -84,8 +84,8 @@ const wk=process.argv.includes('--webkit')
    const original=lang
    const check=(ok,ctx)=>{if(!ok)throw Error(ctx)}
    try{
-    for(lang of ['ko','en','ru'])for(let n=0;n<42;n++){
-     const id=n>=38?n-38+27:n>=27?0:n,slot=0,o={id:s.orderIds[slot],card:-1,regular:-1}
+    for(lang of ['ko','en','ru'])for(let n=0;n<46;n++){
+     const id=n>=38?(n-38)%4+27:n>=27?0:n,slot=0,o={id:s.orderIds[slot],card:-1,regular:-1}
      const endings=new Set(),memories=new Set(),transcripts=new Set()
      for(let bits=0;bits<8;bits++){
       const ctx=[lang,n,bits].join('/')
@@ -124,7 +124,7 @@ const wk=process.argv.includes('--webkit')
     return checked
    }finally{lang=original}
   })
-  assert.equal(paths,1008)
+  assert.equal(paths,1104)
   console.log(paths,'localized dialogue paths and distinct returns passed')
   for(const [width,height,l] of [[320,568,'ru'],[360,640,'en'],[390,844,'ko']]){
    await p.setViewportSize({width,height})

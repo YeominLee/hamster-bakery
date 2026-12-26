@@ -756,33 +756,155 @@ const guestStories=(()=>{
   episodes.push(dialog.map(rows=>rows.slice(0,4)))
   closing.push(dialog.map(rows=>rows.slice(4)))
  }
+ // A friend's choice changes the next speaker's opening. Freeze it at the
+ // first reply so a different ticket cannot rewrite a conversation in progress.
+ const linkAt=episodes.length
+ const links=[
+  {to:27,from:0,
+   start:[
+    ['토리 언니 봄이예요. “여기 네 아침이 있어.” 그 쪽지, 아직도 앞치마에 있어요. 이 꽃은 사장님 거예요.','I’m Bomi, Tori’s big sister. “Here’s your breakfast.” That note is still in my apron. These flowers are for you!','Я Боми, старшая сестра Тори. Записка «Вот твой завтрак» до сих пор в фартуке. Эти цветы вам!'],
+    ['토리 언니 봄이예요. 그날 토리가 빵을 들고 꾸벅꾸벅 졸던 얘기 들으셨어요? 감사의 꽃다발을 가져왔어요.','I’m Bomi, Tori’s big sister. Did she tell you how she nodded off holding her bread? I brought you flowers!','Я Боми, старшая сестра Тори. Она рассказала, как задремала с булочкой в лапках? Вот вам букет!'],
+    ['토리 언니 봄이예요. 동생이 사 온 빵 덕분에 힘든 밤을 견뎠어요. 이 꽃다발, 받아 주실래요?','I’m Bomi, Tori’s big sister. The bread she brought me got me through a long night. These flowers are for you.','Я Боми, старшая сестра Тори. Ваш хлеб помог мне пережить долгую ночь. Примете букет?']
+   ],dialog:scene(
+   `고마워요! 이 작은 꽃은요?|토리가 고른 데이지예요. 가운데가 달걀빵 같대요.
+   토리랑 같이 묶었어요?|네. 동생이 데이지를 한 송이씩 꽂았어요.
+   창가에 둘게요.|토리가 지나갈 때마다 보이겠네요!|토리가 창가 데이지에 손을 흔들었대요.
+   토리가 앉던 자리에 둘까요?|그럼 그 옆은 제 자리로 맡아 주세요.|나란히 앉았더니 토리가 또 빵 끝을 제게 줬어요.
+   물은 얼마나 줄까요?|줄기 끝만 살짝 잠기면 돼요.
+   두 분 자리를 비워 둘게요.|이번엔 제가 동생 아침을 살래요!`,
+   `Thank you! What’s this tiny flower?|A daisy Tori picked. She says the center looks like an egg bun.
+   Did you tie these together?|Yes! My sister tucked in each daisy herself.
+   I’ll put them in the window.|Tori will see them on her way past!|Tori waved to the daisies in your window.
+   How about Tori’s seat?|Then save me the seat beside it.|We sat together and Tori gave me the crust again.
+   How much water?|Just cover the tips of the stems.
+   I’ll save both seats.|Breakfast is on me this time!`,
+   `Спасибо! А что за крошечный цветок?|Маргаритка от Тори. Серединка похожа на булочку с яйцом!
+   Вы вместе собирали букет?|Да, Тори сама добавляла каждую маргаритку.
+   Поставлю на окно.|Тори увидит их по дороге!|Тори помахала маргариткам в окне.
+   Поставим там, где сидит Тори?|Тогда оставьте мне место рядом.|Мы сидели рядом, и Тори опять отдала мне корочку.
+   Сколько им нужно воды?|Только прикрыть кончики стеблей.
+   Оставлю вам два места.|В этот раз я угощаю сестрёнку!`)},
+  {to:28,from:29,
+   start:[
+    ['도토가 밀 이삭 간판으로 편지를 배달했대요. 우리 둘이 그 간판을 우표로 만들고 있어요!','Doto delivered a letter by recognizing your wheat sign. We’re turning it into a stamp!','Дото доставил письмо по вывеске с колоском. Теперь мы рисуем её на марке!'],
+    ['도토랑 유치원 지도를 그리다 우표도 만들기로 했어요. 빈 귀퉁이에 뭘 그릴까요?','Doto and I drew a preschool map. Now we’re making a stamp. What goes in the corner?','Мы с Дото рисовали карту для малышей. Теперь делаем марку. Что добавить в уголок?'],
+    ['도토가 배달할 편지에 제가 우표를 그려요. 작은 귀퉁이가 비었어요.','I draw stamps for Doto’s letters. There’s a tiny empty corner on this one.','Я рисую марки для писем Дото. Вот тут остался пустой уголок.']
+   ],dialog:scene(
+   `도토가 부탁했나요?|네, 아이들이 한눈에 알아볼 그림이래요.
+   얼마나 작은 우표예요?|도토 발톱만 해요. 한 가지만 더 그릴 수 있어요.
+   도토의 꼬리는 어때요?|휘리릭 한 번이면 되겠어요!|도토가 꼬리 우표를 가방에 붙였어요.
+   잼 묻은 발자국을 그려요.|제 앞발에 딸기잼을 묻혀 볼게요.|발자국 우표를 보고 아이들이 고양이 우체국을 그렸어요.
+   꼬리가 붓 같네요.|그래서 도토가 제 조수예요!
+   잼은 조금만 써요.|어쩌죠, 벌써 두 발이 다 분홍이에요.`,
+   `Did Doto ask for it?|Yes, something the children will recognize.
+   How tiny is the stamp?|As small as Doto’s claw. Just one detail will fit.
+   What about Doto’s tail?|One swoosh of my brush!|Doto stuck the tail stamp on his satchel.
+   A paw print in jam?|I’ll dip my paw in strawberry jam.|The kids saw the paw print and drew a kitten post office.
+   His tail looks like a brush.|That’s why he’s my assistant!
+   Just a dab of jam.|Oops. Both paws are pink already.`,
+   `Дото попросил?|Да, чтобы малыши сразу узнали рисунок.
+   А какого размера марка?|С коготок Дото. Поместится ещё одна деталь.
+   Как насчёт хвоста Дото?|Один взмах кисточкой!|Дото приклеил марку с хвостом на сумку.
+   А след лапки в варенье?|Макну лапку в клубничное варенье.|Увидев след, дети нарисовали кошачью почту.
+   Хвост похож на кисточку.|Поэтому Дото мой помощник!
+   Только капельку варенья.|Ой, обе лапки уже розовые.`)},
+  {to:29,from:1,
+   start:[
+    ['출근길 친구가 버터 골목을 알려 줬어요. 우편함 하나가 주인 없이 비어 있네요.','My commuter friend showed me Butter Lane. One mailbox has no owner.','Друг показал мне Масляный переулок по пути на работу. Там пустует почтовый ящик.'],
+    ['아침 기차 타는 친구랑 일곱 분 산책길을 걸었어요. 벤치 옆에 빈 우편함이 있어요!','My friend and I took the Seven-Minute Walk before the train. There’s an empty mailbox by the bench!','До поезда мы прошли с другом Семиминутную тропу. У скамьи пустой почтовый ящик!'],
+    ['아침마다 역까지 같이 걷는 친구가 빈 우편함을 찾았어요. 뭘 넣어 볼까요?','My walking buddy found an empty mailbox by the station. What should go inside?','Мы с другом по пути на станцию нашли пустой почтовый ящик. Что положим внутрь?']
+   ],dialog:scene(
+   `누구한테 편지를 쓸까요?|첫 기차를 놓친 누군가요. 친구도 가끔 놓치거든요.
+   친구가 또 기차를 놓쳤나요?|네. 다음 기차까지 혼자 기다렸대요.
+   ‘천천히 와도 돼’라고 써요.|도토리 모양으로 꼭 접을게요!|친구가 그 편지를 주머니에 넣고 느긋하게 걸었어요.
+   다음 기차까지 같이 기다려 줘요.|좋아요! 벤치에 제 가방부터 놓아둘래요.|둘이 수다 떨다 다음 기차도 놓칠 뻔했어요.
+   도토리가 잘 들어갈까요?|종이라 납작하답니다!
+   간식도 챙겨 드릴까요?|반으로 갈라 같이 먹을게요.`,
+   `Who should we write to?|Someone who missed the first train. My friend does that sometimes.
+   Did your friend miss the train again?|Yes. He waited for the next one all alone.
+   Write “Take your time.”|I’ll fold it into an acorn!|My friend put the note in his pocket and took a slow walk.
+   Wait for the next train with him.|I’ll save a spot on the bench with my bag!|We chatted so much we almost missed the next train too.
+   Will an acorn fit?|A paper one is flat!
+   Need a snack?|We’ll split it in half.`,
+   `Кому напишем?|Тому, кто опоздал на первый поезд. Мой друг иногда опаздывает.
+   Друг снова опоздал на поезд?|Да. Следующего он ждал совсем один.
+   Напишите «Не спеши».|Сложу письмо в форме жёлудя!|Друг положил записку в карман и пошёл не спеша.
+   Подождите с ним следующий поезд.|Займу место на скамейке сумкой!|Мы так заболтались, что чуть не пропустили и следующий поезд.
+   А жёлудь влезет?|Бумажный совсем плоский!
+   Дать вам что-то перекусить?|Разделим поровну.`)},
+  {to:30,from:28,
+   start:[
+    ['나비가 꿀빛 그림으로 제 배에 돛을 달아 줬어요. 벌 한 마리도 따라왔어요!','Nabi made me a sail from her golden painting. A bee followed us!','Наби сделала парус из золотой картины. За нами увязалась пчёлка!'],
+    ['나비가 구름 빵집 그림을 제 배의 돛으로 선물했어요. 진짜 구름까지 갈 수 있을까요?','Nabi gave me a sail painted with her cloud bakery. Could I sail up to a real cloud?','Наби подарила парус с облачной пекарней. Доплывём до облаков?'],
+    ['나비가 제 배에 그림을 그려 줬어요. 첫 승객으로 초대하고 싶어요.','Nabi painted my boat. I want her to be my first passenger.','Наби расписала мой кораблик. Хочу пригласить её первой в плавание.']
+   ],dialog:scene(
+   `나비도 같이 타나요?|타고 싶대요. 그런데 종이배가 너무 작아요.
+   나비에게 표를 보냈어요?|아직요. 배에 나비 발 하나만 들어가거든요.
+   연못가에서 같이 배를 띄워요.|나비가 밀고 제가 바람을 불게요!|나비랑 연못을 한 바퀴 돌며 배를 따라갔어요.
+   나비 닮은 종이 인형을 태워요.|분홍 코는 제가 그릴래요.|종이 나비 선장님이 무사히 돌아왔어요!
+   출발 신호는 누가 줘요?|나비가 야옹 하면 출발이에요!
+   수염도 잊지 마세요.|가는 붓을 빌려 와야겠어요!`,
+   `Will Nabi sail with you?|She’d love to, but the paper boat is tiny.
+   Did you send Nabi a ticket?|Not yet. Only one of her paws fits.
+   Launch it together from shore.|She can push and I’ll blow!|Nabi and I followed the boat all around the pond.
+   Make a little paper Nabi.|I’ll paint her pink nose.|Captain Paper Nabi came home safe!
+   Who gives the signal?|We set sail at the first meow!
+   Don’t forget her whiskers.|I’ll borrow a fine brush!`,
+   `Наби поплывёт с вами?|Она мечтает об этом, но кораблик крошечный.
+   Вы отправили Наби билет?|Ещё нет. В лодку влезает только одна её лапка.
+   Запустите его с берега вместе.|Она подтолкнёт, а я подую!|Мы с Наби обошли весь пруд вслед за корабликом.
+   Сделайте Наби из бумаги.|Нарисую ей розовый носик.|Капитан Наби из бумаги вернулась целой и невредимой!
+   Кто даст сигнал?|Отплываем по первому «мяу»!
+   Не забудьте про усы.|Одолжу тонкую кисточку!`)}
+ ]
+ for(const {dialog} of links){
+  episodes.push(dialog.map(rows=>rows.slice(0,4)))
+  closing.push(dialog.map(rows=>rows.slice(4)))
+ }
  const validPick=n=>n===0||n===1
  function clean(raw,id){
   const choice=raw?.last,active=raw?.active
-  const validScene=i=>Number.isInteger(i)&&i>=0&&i<episodes.length&&(i===ownScene(id)||i>=side&&i<neighborsAt||id===0&&i>=firstTori&&i<side)
+  const validScene=i=>Number.isInteger(i)&&i>=0&&i<episodes.length&&(
+   i===ownScene(id)||i>=side&&i<neighborsAt||id===0&&i>=firstTori&&i<side||i>=linkAt&&links[i-linkAt].to===id
+  )
   const chat={visits:Number.isInteger(raw?.visits)&&raw.visits>=0?Math.min(raw.visits,1000000):0}
   if(validScene(choice?.scene)&&validPick(choice.end))chat.last={scene:choice.scene,end:choice.end}
+  chat.talk=Number.isInteger(raw?.talk)?Math.max(0,Math.min(100,raw.talk)):Math.min(100,chat.visits*2)
+  chat.linked=raw?.linked===true||!!(chat.last?.scene>=linkAt)
+  const source=chat.last?.scene
+  if(validPick(raw?.token))chat.token=raw.token
+  else if(chat.last&&(id===0?source===firstTori:source===ownScene(id)))chat.token=chat.last.end
   if(validScene(active?.scene)&&Number.isInteger(active.ticket)&&active.ticket>=0&&active.ticket<1e8&&
     Array.isArray(active.picks)&&active.picks.length<=3&&active.picks.every(validPick)){
    chat.active={ticket:active.ticket,scene:active.scene,picks:active.picks.slice()}
+   if(active.scene>=linkAt)chat.active.variant=validPick(active.variant)?active.variant:2
   }
   return chat
  }
  function episode(id,o,m){
   if(tori.invitation(o))return firstTori+s.memories.tori.rows.length
+  const linked=links[id-counter.neighborStart]
+  if(linked&&linked.to===id&&!m.linked&&s.memories.counter.people[linked.from].count>0)
+   return linkAt+id-counter.neighborStart
   // Let Tori have a life between letters without replacing a scheduled chapter.
   const n=m.visits
-  if(!n||n%5===0||m.last?.scene>=firstTori&&m.last.scene<side)return ownScene(id)
+  if(!n||n%5===0||m.last?.scene>=firstTori&&m.last.scene<side||
+     m.last?.scene>=linkAt&&m.token==null)return ownScene(id)
   return side+(id+Math.floor(n/5)+n%5-1)%visits.length
  }
  function delivered(b,o){
   const m=b.chat,a=m?.active
-  if(!m)return
-  if(a?.ticket===o.id&&a.picks.length>=2){
+  if(!m)return 0
+  const bonus=a?.ticket===o.id?a.picks.length:0
+  m.talk=Math.min(100,(m.talk||0)+bonus)
+  if(bonus>=2){
+   if(a.scene>=linkAt)m.linked=true
+   if(a.scene>0&&a.scene<=firstTori||a.scene>=neighborsAt&&a.scene<linkAt)m.token=a.picks[1]
    m.last={scene:a.scene,end:a.picks[1]}
    m.visits=Math.min(m.visits+1,1000000)
   }
   delete m.active
+  return bonus
  }
  function opening(n,profile){
   if(n>=neighborsAt)return profile.story
@@ -803,7 +925,9 @@ const guestStories=(()=>{
    const letter=tori.reply(n-firstTori-1)
    if(letter)history.push({role:'letter',text:letter})
   }
-  history.push({role:'guest',text:opening(n,profile)})
+  const link=links[n-linkAt]
+  const variant=link?(active?.variant??s.memories.counter.people[link.from].chat?.token??2):undefined
+  history.push({role:'guest',text:link?tr(...link.start[variant]):opening(n,profile)})
   const endings=[
    closing[n][li()][picks[1]??0],
    [tr('다음에 뒷이야기도 들려주세요.','Tell me how it goes next time.','Расскажете потом, как всё прошло?'),
@@ -814,12 +938,13 @@ const guestStories=(()=>{
    const [mine,theirs]=pairs[i][p]
    history.push({role:'me',text:mine},{role:'guest',text:theirs})
   })
-  return {history,options:pairs[picks.length]?.map(p=>p[0])||[],scene:n,step:picks.length}
+  return {history,options:pairs[picks.length]?.map(p=>p[0])||[],scene:n,variant,step:picks.length}
  }
  function choose(k,o,b,view,pick){
   const m=b.chat,previous=m.active?.ticket===o.id?m.active.picks:[]
   if(!validPick(pick)||view.step!==previous.length||view.step>=3||s.orderIds[k]!==o.id)return false
   m.active={scene:view.scene,ticket:o.id,picks:[...previous,pick]}
+  if(view.scene>=linkAt)m.active.variant=view.variant
   return true
  }
  return {clean,script,choose,delivered}

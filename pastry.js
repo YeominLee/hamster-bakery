@@ -41,7 +41,7 @@ const tastingMenu=(()=>{
   seasonal(2,new Date())
  }
  function seasonal(k,date){
-  assign(k,7+Math.floor(((date.getMonth()+1)%12)/3))
+  assign(k,7+memories.season(date))
   s.tasting.seasonDay=day(date)
  }
  function refill(k,now,completed){

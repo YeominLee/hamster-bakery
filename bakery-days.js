@@ -20,7 +20,10 @@ const bakeryDays=(()=>{
    const n=int(v?.rows?.[i]?.[0],0,49)
    return [n,int(v?.rows?.[i]?.[1],0,3*n)]
   })
-  return {day:int(v?.day,1,10000000),visits:int(v?.visits,0,max-1),max,rows,report}
+  const current=int(v?.day,1,10000000)
+  const date=typeof v?.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)&&day(new Date(v.date+'T12:00:00'))===v.date?v.date:''
+  const seen=Number.isInteger(v?.seen)&&v.seen>0&&v.seen<=current?v.seen:current
+  return {day:current,seen,date,visits:int(v?.visits,0,max-1),max,rows,report}
  }
  function label(day=week().day){
   return tr('Day ','Day ','День ')+day+' · '+tr(...weekdays[(day-1)%7])
@@ -49,7 +52,53 @@ const bakeryDays=(()=>{
   }
   w.day++;w.visits=0;w.max=quota(state().rep)
  }
- return {clean,week,visit,label,progress}
+ const seasons=[
+  ['겨울','Winter','Зима'],['봄','Spring','Весна'],['여름','Summer','Лето'],['가을','Autumn','Осень']
+ ]
+ const seasonNews=[
+  ['겨울의 시작','Winter is here','Пришла зима'],['봄의 시작','Spring is here','Пришла весна'],
+  ['여름의 시작','Summer is here','Пришло лето'],['가을의 시작','Autumn is here','Пришла осень']
+ ]
+ let banner,owner,timer
+ function hideNotice(){
+  clearTimeout(timer)
+  banner?.remove()
+  banner=owner=null
+ }
+ // Service days advance by customer count. Props and seasonal orders still
+ // follow local months. Coalesce changes while a receipt or lesson is open.
+ function calendar(now=new Date()){
+  if(banner&&(owner!==s||!home.active))hideNotice()
+  if(!home.active||document.hidden)return
+  const w=week(),date=day(now)
+  if(!w.date)w.date=date
+  if(w.seen===w.day&&date===w.date)return
+  const floor=$('serviceFloor')
+  if(floor?!['arrive','talk'].includes(floor.dataset.mode):!document.body.classList.contains('shopFront'))return
+  if(!$('celebrate').hidden||document.querySelector('dialog[open]')||w.report?.unread)return
+  const season=memories.season(now)
+  const changed=season!==memories.season(new Date(w.date+'T12:00:00'))
+  const short=now.toLocaleDateString(['ko-KR','en-US','ru-RU'][li()],{month:'long',day:'numeric'})
+  hideNotice()
+  owner=s;banner=node('aside','bakeryCalendar')
+  banner.dataset.season=season
+  banner.setAttribute('role','status')
+  banner.setAttribute('aria-atomic','true')
+  // The fictional weekday can differ from the player's local weekday.
+  const shopDay=tr('영업 '+w.day+'일째','Shop day '+w.day,'День пекарни '+w.day)
+  const title=changed?tr(...seasonNews[season]):date!==w.date?tr('새로운 하루','A new day','Новый день'):label()
+  const detail=date!==w.date?short+' · '+shopDay:tr('영업 시작','Open for business','Пекарня открыта')+' · '+tr(...seasons[season])
+  const art=node('img','')
+  art.alt=''
+  previewArt.compact(art,memories.seasonProp(season))
+  const copy=node('div','')
+  copy.append(node('strong','',title),node('small','',detail))
+  banner.append(art,copy)
+  document.body.append(banner)
+  w.date=date;w.seen=w.day
+  timer=setTimeout(hideNotice,changed?3100:2450)
+ }
+ return {clean,week,visit,label,progress,calendar}
 })()
 
 // The counter is a page. Only the existing kitchen and delivery functions settle a sale.
@@ -169,6 +218,10 @@ const counterHall=(()=>{
   const o=order(slot),b=counter.bond(o),id=counter.key(o),f=counter.profile(o)
   b.chat??=guestStories.clean()
   const view=guestStories.script(id,o,b,f)
+  const badge=scene.querySelector('.guestBadge span')
+  const pending=Math.min(100-b.heart,view.step)
+  badge.textContent='♥ '+b.heart+(pending?' +'+pending:'')
+  badge.title=tr('빵을 건네면 대화 하트가 더해져요.','Chat hearts are added at delivery.','Сердечки за беседу начисляются при вручении.')
   scene.dataset.turn=view.step
   scene.dataset.mode='talk'
   if(view.step>=2)face.src=counter.portrait(o,true)
@@ -198,7 +251,7 @@ const counterHall=(()=>{
    act(()=>guestStories.choose(slot,o,b,view,i))
    chat()
   })))
-  if(!view.options.length)answers.append(node('small','chatEnd',tr('빵을 건네면 다음 만남에 이야기가 이어져요.','Serve this guest to continue next time.','Угостите гостя, чтобы продолжить в следующий раз.')))
+  if(!view.options.length)answers.append(node('small','chatEnd',tr('빵을 건네면 대화 하트와 추억이 남아요.','Deliver the bread to keep your chat hearts and memory.','Вручите хлеб, чтобы сохранить сердечки и воспоминания.')))
   const opts=node('div','hallChoices')
   if(o.state==='WAITING')opts.append(button('turnAway',tr('거절하기','Decline','Отказать')+' −2',refuse))
   if(s.activeOrder!==slot&&!tori.invitation(o)&&o.card<7&&s.stock[o.i]>=o.qty)
@@ -209,7 +262,9 @@ const counterHall=(()=>{
   go.classList.toggle('tourMark',bakeCoach.active())
   opts.append(go)
   deck.append(header,log,answers,opts)
-  requestAnimationFrame(()=>{if(log.isConnected)log.scrollTop=log.scrollHeight})
+  requestAnimationFrame(()=>{
+   if(log.isConnected)log.scrollTop=view.step?log.scrollHeight:log.lastElementChild.offsetTop-log.firstElementChild.offsetTop
+  })
  }
  function lastChance(){
   const warning=node('dialog','lastChance')

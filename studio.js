@@ -235,7 +235,7 @@ const keepsake=(()=>{
   if(j===4)return tr('같은 자리에 놓고 그려 봤어요. ','I sketched these side by side. ','Я нарисовал их вместе. ')+detail+' + '+name(RECIPES[s.memories.studio.first>=0?s.memories.studio.first:0])
   return tr(...follow[j-1])
  }
- const number=o=>o.card>=7?o.card:storefront.visitor(o).id
+ const number=o=>o.familiar??(o.card>=7?o.card:storefront.visitor(o).id)
  const who=i=>storefront.visitor({card:i>=7?i:-1,type:i,regular:-1,id:0}).name
  function visit(o,reply,now){
   const i=number(o),a=s.memories.studio.guestDays[i],today=day(new Date(now))

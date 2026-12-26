@@ -97,7 +97,7 @@ async function run(){
     assert.deepEqual(await p.evaluate(id=>{
      const m=normalize(JSON.parse(JSON.stringify(s))).memories.counter.people[id]
      return [m.heart,m.count,m.chat.last.scene,m.chat.last.end,m.chat.visits,s.orders,deliverOrder(0)]
-    },id),[3,1,38+id-27,0,1,9,false])
+    },id),[5,1,38+id-27,0,1,9,false]) // 3 from stock delivery and 2 from conversation
     await tap('.closeChat')
     await seed(id,locale)
     await tap('.turnAway');await tap('.confirmDecline')

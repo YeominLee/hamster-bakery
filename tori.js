@@ -12,13 +12,13 @@ const tori=(()=>{
  ['함께 먹는 아침','Breakfast together','Завтрак вместе']
  ]
  const wishes=[
- ['언니가 밤새 일하고 와요. 속이 편한 아침을 골라 줄래요?','My sister worked all night. What would make a gentle breakfast?','Сестра работала всю ночь. Что выбрать для лёгкого завтрака?'],
+ ['봄이 언니가 꽃집에서 밤새 일했어요. 속이 편한 아침을 골라 줄래요?','My sister Bomi worked all night at the flower shop. What would make a gentle breakfast?','Моя сестра Боми всю ночь работала в цветочной лавке. Что выбрать для лёгкого завтрака?'],
  ['오늘은 가방에 쏙 넣을 간식이 필요해요.','Something that fits in her bag today?','Сегодня нужно что-то для перекуса в дороге.'],
  ['빈 봉투에 꽃을 그렸대요. 어떤 향이 어울릴까요?','She drew a flower on the bag. What would it smell like?','На пакете она нарисовала цветок. Чем бы он пах?'],
  ['현관에 빈 봉투가 하나 더 있어요. 누가 두고 갔을까요?','Another empty bag by the door. Who left it?','У двери ещё один пакет. Кто его оставил?'],
  ['언니랑 새벽에 누가 오는지 기다려 보려고요.','We’re staying up to meet our mystery guest.','Будем ждать таинственного гостя до рассвета.'],
  ['언니가 내일은 쉰대요. 둘이 나눠 먹고 싶어요.','She’s off tomorrow. Could we share something?','Завтра у неё выходной. Что разделить на двоих?'],
- ['오늘은 언니가 저랑 같이 왔어요. 우리 첫 아침을 부탁해요.','She came with me today! Will you make us breakfast?','Сегодня мы вместе! Приготовишь нам завтрак?']
+ ['오늘은 봄이 언니랑 같이 왔어요. 우리 첫 아침을 부탁해요.','Bomi came with me today! Will you make us breakfast?','Сегодня мы с Боми пришли вместе! Приготовишь нам завтрак?']
  ]
  const answers=[
  [['언니가 반쪽을 남겨 뒀어요. “토리 일어나면 같이 먹자.”','She saved half. “Let’s wait until Tori wakes up.”','Она оставила половину. «Подождём, пока Тори проснётся».'],['언니가 봉투에 해를 그렸어요. 밤에도 아침을 만났대요.','She drew a sun on the bag. She found morning in the night.','Она нарисовала солнце. В темноте наступило утро.']],

@@ -252,3 +252,23 @@ body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:no
  .serviceDeck .guestDetail button{padding:3px 5px;font-size:12px}
 }
 .serviceFloor .enableGuestAudio{position:absolute;right:5px;top:4px;font-size:12px;max-width:26%;background:#fff7e5ef;color:#803a34;box-shadow:none;border:1px solid #dea869;padding:4px;border-radius:16px}
+
+/* Brief calendar slip over the header. Leaves the counter and swipe area live. */
+.bakeryCalendar{
+ --ink:#816044;--tint:#fff0d7;position:fixed;z-index:100012;
+ top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:11px;width:max-content;max-width:calc(100vw - 24px);
+ padding:7px 19px 7px 10px;pointer-events:none;user-select:none;
+ border:1px solid #edc998;border-radius:22px;background:linear-gradient(110deg,var(--tint),#fffbef 72%);
+ box-shadow:inset 0 0 0 2px #fff9,0 5px 18px #4a261c38;color:#62362b;
+ text-align:left;line-height:1.35;animation:calendarIn .35s ease-out
+}
+.bakeryCalendar[data-season="0"]{--tint:#d8ecf7;--ink:#426784}
+.bakeryCalendar[data-season="1"]{--tint:#ffe0e7;--ink:#a5415e}
+.bakeryCalendar[data-season="2"]{--tint:#e3f2ce;--ink:#426c4e}
+.bakeryCalendar img{width:43px;height:43px;object-fit:contain}
+.bakeryCalendar strong,.bakeryCalendar small{display:block}
+.bakeryCalendar strong{font-size:17px;font-weight:820}
+.bakeryCalendar small{font-size:13px;font-weight:610;color:var(--ink)}
+@keyframes calendarIn{from{opacity:0;transform:translate(-50%,-12px)}}
+@media(prefers-reduced-motion:reduce){.bakeryCalendar{animation:none}}

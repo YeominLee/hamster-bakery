@@ -319,6 +319,7 @@ const memories=(()=>{
   ['차갑게 식힌 차 어때?','Iced tea?','Чай со льдом?'],
   ['바삭한 낙엽 소리야!','Crunchy leaves!','Шуршат листья!']
  ]
+ const seasonProp=m=>['furniture/4','furniture/1','ingredients/4','ingredients/6'][m]
  function light(host,now=new Date()){
   const hour=now.getHours(),m=season(now)
   const tint=hour>=19||hour<6?'#33347152':hour<9||hour>=17?'#ffc16b36':'transparent'
@@ -328,7 +329,7 @@ const memories=(()=>{
   }
   const prop=host.querySelector('.seasonal')
   if(prop&&prop.dataset.month!==String(m)){
-   previewArt.compact(prop,['furniture/4','furniture/1','ingredients/4','ingredients/6'][m],'32vw')
+   previewArt.compact(prop,seasonProp(m),'32vw')
    prop.dataset.month=m
   }
  }
@@ -427,5 +428,5 @@ const memories=(()=>{
   history(pages)
  }
  function chapter(id,j){const part=tales.find(t=>t.id===id)?.chapters[j];return part?tr(...part):''}
- return {chapter,goal,gifts,roomCost,milestone,plate,recall,nextVisit,init,album,light,room,clean,note,pet,line,bind,mail,history,story,visit}
+ return {season,seasonProp,chapter,goal,gifts,roomCost,milestone,plate,recall,nextVisit,init,album,light,room,clean,note,pet,line,bind,mail,history,story,visit}
 })()

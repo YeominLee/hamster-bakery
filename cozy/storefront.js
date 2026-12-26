@@ -48,7 +48,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=89">
+    <link rel="stylesheet" href="./counter.css?v=90">
     <style>
       .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}
       .blink,.smile{display:none}
@@ -218,6 +218,7 @@ const storefront=(()=>{
  function visitor(o){
    if(o.neighbor!=null)return counter.neighbor(o.neighbor)
    if(o.arrival)return counter.visitor(o.arrival)
+   if(o.familiar>=7)return tastingMenu.visitor({card:o.familiar})
    if(o.card>=7)return tastingMenu.visitor(o)
    const id=counter.key(o)
    const c=bakerPath.customer(id)

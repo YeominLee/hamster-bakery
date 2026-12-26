@@ -296,17 +296,34 @@ const bakerPath=(()=>{
   {title:['축제 손님','Festival guest','Гость фестиваля'],line:['축제 퍼레이드가 곧 시작해요!','The parade starts soon!','Скоро начнётся парад!'],bread:[4,5],qty:6,seconds:75,pay:1.65}
  ]
  function customer(kind){return customers[kind]}
+ const ties={
+  0:['꽃집 토끼 봄이의 동생','Bomi’s little sister','Младшая сестра Боми'],
+  1:['도토와 함께 걷는 출근길','Walks to work with Doto','По пути на работу с Дото'],
+  2:['몽글이와 책을 바꿔 읽어요','Trades books with Mongle','Меняются книгами с Монгли'],
+  3:['몽글이와 물가에서 소풍','Picnics by the pond with Mongle','Пикники у пруда с Монгли'],
+  4:['나비가 그려 준 수첩 표지','Nabi painted the journal cover','Обложка блокнота от Наби'],
+  5:['곰돌이와 간식 모임','Snack club with Bruno','Клуб перекусов с Бруно'],
+  6:['도토와 행진 연습','Parade practice with Doto','Репетиция парада с Дото'],
+  27:['토리에게 꽃을 가르쳐 주는 언니','Teaches her little sister Tori about flowers','Учит младшую сестру Тори различать цветы'],
+  28:['도토의 우표와 몽글이의 돛을 그려요','Paints Doto’s stamps and Mongle’s sail','Рисует марки Дото и парус Монгли'],
+  29:['나비와 우표를 만들어요','Makes stamps with Nabi','Делает марки с Наби'],
+  30:['곰돌이와 연못에서 놀아요','Plays at the pond with Bruno','Играет у пруда с Бруно']
+ }
+ function guestBond(id){
+  return node('p','guestBond','♥ '+s.memories.counter.people[id].heart+' · '+tr(...ties[id]))
+ }
  function guestBook(){
   const book=$('guestAlbum')
-  const marker=JSON.stringify([s.memories.visits,s.memories.tori.rows,day()]);if(book.lang===lang&&book.dataset.marker===marker)return;book.dataset.marker=marker
+  const marker=JSON.stringify([s.memories.visits,s.memories.tori.rows,day(),s.memories.counter.people.map(p=>p.heart)]);if(book.lang===lang&&book.dataset.marker===marker)return;book.dataset.marker=marker
   book.lang=lang
   let tales=$('tales')
   if(!tales){tales=node('div','');tales.id='tales';book.before(tales)}
   tales.replaceChildren();memories.history(tales)
+  tales.append(node('p','',tr('빵을 건네면 대답 한 번에 ♥ 1씩, 최대 3을 더 받아요. 친해진 손님은 더 자주 찾아와요.','Earn 1 extra heart per reply, up to 3 on delivery. Close friends visit more often.','При выдаче заказа каждый ответ даёт ещё 1 сердце, до 3. Близкие друзья заходят чаще.')))
   book.replaceChildren(...customers.map((c,id)=>{
    const card=node('article','guestCard')
    const copy=node('div','')
-   copy.append(node('strong','',tr(...c.title)),node('p','',tr(...c.line)),
+   copy.append(node('strong','',id===0||id===3?counter.displayName(id):tr(...c.title)),guestBond(id),node('p','',tr(...c.line)),
     node('small','',tr('선호','Likes','Любит')+' · '+c.bread.map(i=>name(RECIPES[i])).join(' / ')))
    const src=window.v50Files['customers/'+id]
    if(src)card.append(artImage(src))
@@ -316,7 +333,7 @@ const bakerPath=(()=>{
   }),...Array.from({length:counter.total-counter.neighborStart},(_,i)=>{
    const id=counter.neighborStart+i,n=counter.neighbor(id)
    const card=node('article','guestCard'),copy=node('div','')
-   copy.append(node('strong','',n.name+' · '+n.trait),node('p','',n.story),
+   copy.append(node('strong','',n.name+' · '+n.trait),guestBond(id),node('p','',n.story),
     node('small','',tr('선호','Likes','Любит')+' · '+n.food))
    const image=artImage('assets/guests/'+id+'-hello.webp')
    image.loading='lazy'
