@@ -145,7 +145,7 @@ const bakeryArrival=(()=>{
  if(first){
   hero.onload=()=>artDone(true)
   hero.onerror=()=>artDone(false)
-  hero.src='assets/renewal/welcome-16.webp?v=44'
+  hero.src='assets/renewal/welcome-16.webp?v=46'
  }else artDone(true)
  function run(now){
   if(ready&&loaded)phase=1

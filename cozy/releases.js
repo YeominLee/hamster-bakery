@@ -1,11 +1,11 @@
 const bakeryReleases=[
  {
-  "version":"6.1","build":45,
+  "version":"6.1","build":46,
   "title":["함께 배우는 첫 빵","Your first bake together","Первая выпечка вместе"],
   "summary":["첫 제빵부터 메뉴와 랭킹까지, 빨간 테두리를 따라 배우고 보상을 받아요.","Follow the red outline to bake, explore the menus and check your rank for rewards.","Красная рамка подскажет, как испечь хлеб, изучить меню и получить награды за рейтинг."],
   "notes":[
    ["오븐이 데워지는 동안 보리가 빵을 꼭 안고 종종 걸어요.","While the oven warms up, Barley waddles along hugging a loaf.","Пока печь греется, Колосок семенит, прижимая к себе булочку."],
-   ["빵집 문을 열면 햄찌 16마리가 눈을 맞추며 반겨줘요.","All 16 hamsters look your way to welcome you into the bakery.","Все 16 хомячков смотрят на вас и радостно встречают у входа."],
+   ["모카는 졸린 하품으로, 버터는 윙크로! 햄찌 16마리가 저마다 다른 표정으로 반겨줘요.","Mocha yawns and Butter winks! Each of the 16 hamsters greets you in their own way.","Мокко сонно зевает, а Лютик подмигивает! Каждый из 16 хомячков встречает вас по-своему."],
    ["빵이나 초록 구간을 누를 때가 되면 ‘지금이야!’가 떠요. 재료를 잘못 넣으면 되돌릴 곳을 알려줘요.","Look for “Now!” to tap the bread or green bar. If you add the wrong ingredient, look for Undo.","Когда появится «Сейчас!», нажмите на хлеб или зелёную полоску. Ошиблись с ингредиентом? Подсказка покажет, как отменить шаг."],
    ["첫 주문을 마치면 메뉴 탐방을 선택할 수 있어요. 새 메뉴마다 10 G, 전부 둘러보면 100 G를 더 받아요.","After your first delivery, try the menu tour. Earn 10 G per new stop and 100 G for finishing.","После первого заказа можно изучить меню. За каждый новый раздел дают 10 G, за все вместе ещё 100 G."],
    ["‘내 첫 랭킹’에서 닉네임을 저장하고 등록을 확인하면 계정당 한 번 200 G를 받아요.","Save a nickname and verify your place in My first ranking for a one-time 200 G reward.","Сохраните имя и проверьте место в разделе «Мой первый рейтинг», чтобы один раз получить 200 G."],
