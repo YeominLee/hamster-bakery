@@ -129,6 +129,7 @@ const storefront=(()=>{
        .accept{height:5.35cqh;font-size:3.83cqw}.name,.speech{font-size:3.95cqw}
        nav button{font-size:3.28cqw}.purse{font-size:4.1cqw}.profile b{font-size:2.8cqw}
       }
+      #bakery.firstOrder .welcomeStrip{outline:2px solid #fff9df;outline-offset:-5px}
       /* The host already reserves the hardware insets. Never let the old
          artwork minimum push the nav off a short or resized phone. */
       :host #bakery[data-theme]{min-height:0;padding:0}
@@ -218,7 +219,7 @@ const storefront=(()=>{
  function visitor(o){
    if(o.arrival)return counter.visitor(o.arrival)
    if(o.card>=7)return tastingMenu.visitor(o)
-   const id=o.regular>=0?o.regular:o.type===0&&o.id===1?3:o.type
+   const id=counter.key(o)
    const c=bakerPath.customer(id)
    return {id,
     name:id===0?tr('토리','Tori','Тори'):id===3?tr('곰돌이','Bruno','Бруно'):tr(...c.title),
@@ -266,7 +267,9 @@ const storefront=(()=>{
    const resting=s.restUntil>Date.now()
    const happy=find('.character').classList.contains('nuzzle')
    if(happy&&!find('.smile').getAttribute('src'))find('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
-   update(find('.speech'),happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):s.skin===2?
+   const first=bakeCoach.active()&&s.kitchenRecipe<0
+   find('#bakery').classList.toggle('firstOrder',first)
+   update(find('.speech'),happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):first?tr('아래에서 손님을 맞아 봐요!','Greet our first guest below!','Встретим гостя внизу!'):s.skin===2?
     tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
    counter.draw(find('.tickets'),true)
  }

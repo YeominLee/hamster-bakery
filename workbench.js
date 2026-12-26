@@ -451,6 +451,7 @@ const workbench=(()=>{
   canvas=document.createElement('canvas');canvas.width=canvas.height=900
   canvas.id='pastryBoard';canvas.setAttribute('aria-hidden','true');art.append(canvas)
   ctx=canvas.getContext('2d');ctx.scale(2.5,2.5)
+  bakeCoach.connect(art)
   $('leaveBench').onclick=()=>home.navigate('bakery')
   art.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||![1,2].includes(s.kitchenStage))return
@@ -611,6 +612,7 @@ const workbench=(()=>{
   if(i===9&&st<5)set('benchGuest',cakeStudio.title())
   if(i===9&&st===0&&sameMix(s.mix,kitchenNeeds()))set('specialBakeButton',tr('반죽 섞기','Mix batter','Взбить тесто'))
   if(st===4&&!decorating&&$('lesson').hidden)set('kitchenStatus',tr('원하는 마무리를 누르거나 빵 위로 끌어와요.','Tap a finish or drag it onto the bread.','Выберите декор или перетащите его на выпечку.'))
+  bakeCoach.step(st)
   if(!canvas.hidden)wake()
  }
  return {draw,stamp,topping,armFinish,clock,placeByButton,hint}

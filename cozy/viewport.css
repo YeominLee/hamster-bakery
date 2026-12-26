@@ -55,3 +55,58 @@ body #tutorialModal .tutorial-card,body #celebrate .celebrate-card{
  body #bottomBar #dock button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px}
  body #bottomBar #dock img{width:24px;height:24px;margin:0}
 }
+
+/* Suppress double-tap zoom even inside independently scrolling sheets.
+   Preserve pinch zoom and vertical panning away from precision controls. */
+:where(html,body,body *){touch-action:manipulation}
+body #workshop.hasBatch :is(#workArt:not([data-stage="5"]),#timingZone,#workProgress.timedBake,
+ #ingredientButtons,#finishChoices,.workcontrols,button){
+ touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#workshop #breadSignal{
+ position:absolute;top:33%;left:50%;transform:translate(-50%,-50%);z-index:5;
+ max-width:95%;width:max-content;text-align:center;padding:6px 13px;border-radius:22px;
+ background:#fff9eefa;color:#72432b;border:2px solid #ffe0ae;box-shadow:0 3px 10px #62271040;
+ font-size:clamp(12px,3.6vw,15px);font-weight:750;line-height:1.2;pointer-events:none
+}
+#workshop #breadSignal[data-mode=now]{
+ top:45%;border-radius:18px;background:#286444f7;color:#fffde7;
+ font-size:clamp(18px,5vw,23px);padding:7px 14px;border-color:#f6ffd8;box-shadow:0 0 0 4px #92d78ba8,0 4px 15px #28140566
+}
+#breadSignal[data-mode=now]::after{content:attr(data-hint);display:block;font-size:12px;margin-top:3px}
+#workArt:has(#breadSignal:not([hidden])) #bakerCue:not(.success){visibility:hidden}
+#workArt:has(#bakerCue.success:not([hidden])) #breadSignal[data-mode=wait]{visibility:hidden}
+#workshop #timingMeter{cursor:pointer;height:14px}
+#workshop #timingNeedle{height:20px}
+#workshop #timingMeter::before{content:"";position:absolute;inset:-13px 0}
+#workshop #timingZone.onBeat #timingMeter,#workshop:has(#heatControl.idealHeat:not([hidden])) #workProgress.timedBake{
+ box-shadow:0 0 0 2px #fff9d9,0 0 0 4px #659d56
+}
+#workshop #workProgress.timedBake{height:24px;cursor:pointer;border-radius:12px}
+body.bakingPage #workshop.hasBatch #heatControl:not(.idealHeat):not(:disabled){background:#886147}
+#workshop.firstBake #ingredientButtons .wanted,#workshop.firstBake.mixReady #specialBakeButton:not([hidden]),
+#workshop.firstBake #workArt[data-stage="2"][tabindex="0"],.serviceDeck .firstBake{
+ outline:3px solid #ce4a58;outline-offset:-3px
+}
+#workshop.firstBake #benchPortrait{display:none}
+body #workshop #benchHead #skipBakeCoach{
+ grid-column:3;grid-row:1;min-height:44px;padding:3px;font-size:12px;border:1px solid #cfaa88;
+ background:#fff8ee;color:#804139;border-radius:14px;overflow-wrap:anywhere
+}
+@media (max-width:600px) and (orientation:portrait) and (min-height:740px){
+ body #workshop.firstBake.reachBoard:has(#workArt[tabindex="0"]) #benchPortrait{display:block}
+ body #workshop.firstBake.reachBoard:has(#workArt[tabindex="0"]) #benchHead #skipBakeCoach{
+  grid-column:1;grid-row:3;padding:0 13px
+ }
+}
+.lastChance{border:1px solid #e0af83;border-radius:25px;width:min(330px,92vw);text-align:center;color:#67362b;background:#fff8ed;padding:18px}
+.lastChance::backdrop{background:#432a2166}
+.lastChance h3{margin:3px 0 8px}
+.lastChance p{margin:0 0 14px;line-height:1.55;word-break:keep-all}
+.lastChance .farewellPortrait{width:100px;height:100px;object-fit:contain}
+.lastChance button{width:100%;min-height:46px}
+.finalWarning{color:#a32932;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ #breadSignal[data-mode=now]{animation:cuePop .16s ease-out}
+ @keyframes cuePop{from{transform:translate(-50%,-50%) scale(.9)}to{transform:translate(-50%,-50%) scale(1)}}
+}

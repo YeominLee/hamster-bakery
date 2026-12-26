@@ -132,3 +132,100 @@ const coach=(()=>{
  function run(){const fn=action;action=null;if(fn){fn();render()}}
  return {intro,stop,start,refresh,run,began,baked,decorated,delivery}
 })()
+
+// First order: teach on the real board. This is separate from the optional
+// five-lesson school and never awards gold, marks lessons or resets a recipe.
+const bakeCoach=(()=>{
+ const tr=(...a)=>a[li()]
+ const active=()=>!s.orders&&!s.empire.handmadeOrders&&!s.tutorialSeen&&
+  !s.memories.counter.coachDone&&$('lesson').hidden
+ let prompt,skip,press
+ const action=()=>tr('빵이나 초록 바를 톡!','Tap the bread or green bar!','Нажмите хлеб или зелёный участок!')
+ function step(st){
+  const help=active()&&s.kitchenRecipe>=0&&st<5
+  $('workshop').classList.toggle('firstBake',help)
+  skip.hidden=!help
+  $('workshop').classList.toggle('mixReady',help&&st===0&&sameMix(s.mix,kitchenNeeds()))
+  if(help){
+   set('skipBakeCoach',tr('안내 끄기','Skip','Пропуск'))
+   set('benchGuest',tr('첫 수업','First bake','Урок')+' '+(st+1)+'/5 · '+t('stage'+st))
+   if(st===0){
+    const need=kitchenNeeds(),i=need.findIndex((n,j)=>s.mix[j]<n)
+    if(i>=0&&!s.mix.some((n,j)=>n>need[j]))
+     set('kitchenStatus',tr('테두리가 있는 재료를 눌러요','Tap the outlined ingredients','Нажимайте продукты в рамке')+' · '+iname(i))
+   }
+   if(st===2&&s.kitchenHits>=shapeGoal())set('benchGuest',tr('첫 수업 3/5 · 발효와 예열','First bake 3/5 · Proof & preheat','Урок 3/5 · Расстойка и разогрев'))
+  }
+  if(st===1&&$('lesson').hidden){
+   const label=s.fest.batch.beats<2&&s.kitchenRecipe!==9?tr('좌우로 밀거나 초록에서 톡!','Swipe or tap in green!','Водите или жмите на зелёном!'):bakerPath.motion()
+   const status=$('kitchenStatus'),count=status.querySelector('.gestureCount')
+   if(count)status.replaceChildren(document.createTextNode(label+' '),count)
+  }
+ }
+ function paint(c){
+  if(!prompt)return
+  const mode=c&&!c.done?(c.ready?'now':active()?'wait':''):''
+  if(!mode){prompt.hidden=true;return}
+  if(prompt.dataset.mode!==mode)prompt.dataset.mode=mode
+  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
+  set('breadSignal',word)
+  const hint=mode==='now'?action():''
+  if(prompt.dataset.hint!==hint)prompt.dataset.hint=hint
+  prompt.hidden=false
+  if(c.ready)$('bakerCue').hidden=true
+ }
+ function begin(e){
+  if(!e.isPrimary||e.button!==0)return
+  const time=Date.now(),c=festival.cue(time)
+  if(!c||c.done)return
+  const target=e.currentTarget,board=target.id==='workArt'
+  if(!board&&target.id!==(c.st===3?'workProgress':'timingMeter'))return
+  const r=target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+  // The wood and the tan ends of the bar are not scoring surfaces.
+  if(board?Math.hypot(x-.5,y-.5)>.34:x<c.lo||x>c.hi)return
+  press={id:e.pointerId,batch:s.fest.batch,st:c.st,hits:s.kitchenHits,x:e.clientX,y:e.clientY,time,ready:c.ready}
+  target.setPointerCapture(e.pointerId)
+ }
+ function end(e){
+  const a=press
+  if(!a||a.id!==e.pointerId)return
+  press=null
+  if(a.batch!==s.fest.batch||a.st!==s.kitchenStage||a.hits!==s.kitchenHits||
+   Math.hypot(e.clientX-a.x,e.clientY-a.y)>14||Date.now()-a.time>550)return
+  if(!a.ready)return
+  act(()=>{
+   if(a.batch!==s.fest.batch||a.st!==s.kitchenStage||!festival.cue(a.time)?.ready)return
+   if(a.st===3)festival.controlHeat(a.time)
+   else kitchenAction(a.time)
+  })
+ }
+ function connect(art){
+  prompt=node('span','')
+  prompt.id='breadSignal';prompt.hidden=true;prompt.setAttribute('role','status')
+  art.append(prompt)
+  skip=node('button','quiet');skip.type='button';skip.id='skipBakeCoach';skip.hidden=true
+  skip.onclick=()=>{s.memories.counter.coachDone=true;save();render.prev='';render()}
+  $('benchHead').append(skip)
+  for(const target of [art,$('timingMeter'),$('workProgress')]){
+   target.addEventListener('pointerdown',begin)
+   target.addEventListener('pointermove',e=>{
+    if(e.pointerId===press?.id&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>14)press=null
+   })
+   target.addEventListener('pointerup',end)
+   for(const event of ['lostpointercapture','pointercancel'])target.addEventListener(event,e=>{
+    if(e.pointerId===press?.id)press=null
+   })
+  }
+  const board=$('workshop')
+  let contact
+  board.addEventListener('pointerdown',e=>{
+   if(e.isPrimary)contact={el:e.target.closest('button,#workArt,#timingMeter,#workProgress'),id:e.pointerId}
+   else if(contact?.el?.hasPointerCapture(contact.id))contact.el.releasePointerCapture(contact.id)
+  },true)
+  board.addEventListener('touchstart',e=>{if(e.touches.length>1)press=null},{passive:true})
+  board.addEventListener('gesturestart',e=>{
+   if(e.target.closest('#workArt,#timingZone,#workProgress,#ingredientButtons,#finishChoices,button'))e.preventDefault()
+  },{passive:false})
+ }
+ return {active,step,paint,connect}
+})()

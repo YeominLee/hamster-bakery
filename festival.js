@@ -155,11 +155,12 @@ const festival=(()=>{
   const period=1400-s.kitchenRecipe*30
   return {cycle:Math.floor(elapsed/period),ratio:(elapsed%period)/period}
  }
+ const beatZone=[.36,.70]
  function knead(now){
   const d=s.fest.batch
   if(!d.start)d.start=now
   const {cycle,ratio}=rhythm(now)
-  if(d.beats<2&&cycle!==d.cycle&&ratio>=.36&&ratio<=.70){
+  if(d.beats<2&&cycle!==d.cycle&&ratio>=beatZone[0]&&ratio<=beatZone[1]){
    d.cycle=cycle;d.beats++
    if(d.beats===2)sound('reward')
   }
@@ -219,21 +220,35 @@ const festival=(()=>{
     home.offerInstall()
    }
  }
- function timing(now){
+ // The overlay, touch targets and score use the same windows, including worker bonuses.
+ function cue(now){
+  const st=s.kitchenStage,d=s.fest.batch
+  if(s.kitchenRecipe<0||d.quick)return null
+  let progress,zone,done
+  if(st===1){
+   const {cycle,ratio}=rhythm(now)
+   progress=ratio;zone=beatZone;done=d.beats>=2
+   if(!done&&cycle===d.cycle)return {st,progress,lo:zone[0],hi:zone[1],ready:false,done}
+  }else if(st===2&&s.kitchenHits>=shapeGoal()){
+   progress=riseRatio(now);zone=riseZone()
+   done=!d.rise||progress>zone[1]
+  }else if(st===3&&s.job?.mode==='special'){
+   progress=(now-s.job.start)/(s.job.end-s.job.start);zone=heatZone(s.job)
+   done=!!s.fest.heat||progress>zone[1]
+  }else return null
+  const [lo,hi]=zone
+  return {st,progress,lo,hi,done,ready:!done&&progress>=lo&&progress<=hi}
+ }
+ function timing(c){
   const box=$('timingZone'),d=s.fest.batch
-  const beat=s.kitchenStage===1,proofing=s.kitchenStage===2&&s.kitchenHits>=shapeGoal()
-  box.hidden=(!beat&&!proofing)||!$('lesson').hidden||s.kitchenRecipe<0
+  box.hidden=!c||c.st===3||!$('lesson').hidden
   if(box.hidden)return
-  const {cycle,ratio}=rhythm(now)
-  const progress=beat?ratio:riseRatio(now)
-  const [lo,hi]=beat?[.36,.7]:riseZone()
+  const {progress,lo,hi,done,ready}=c,beat=c.st===1
   if(box.dataset.phase!==(beat?'beat':'rise')||box.dataset.lo!==String(lo)){
    box.dataset.lo=lo
    box.style.setProperty('--start',lo*100+'%')
    box.style.setProperty('--stop',hi*100+'%')
   }
-  const done=beat?d.beats===2:!d.rise||progress>hi
-  const ready=!done&&progress>=lo&&progress<=hi&&(!beat||cycle!==d.cycle)
   box.classList.toggle('onBeat',ready)
   box.dataset.phase=beat?'beat':'rise'
   $('timingMeter').hidden=beat&&done
@@ -247,7 +262,7 @@ const festival=(()=>{
   const phase=[8,9].includes(s.kitchenRecipe)?tr('예열','Preheat','Разогрев'):tr('발효','Proofing','Расстойка')
   const hint=done?tr('보너스 종료 · 그대로 구워요','Bonus over · bake anytime','Бонус окончен · можно печь'):
    ready?tr('지금 구우면 빵 +1개!','Bake now for +1 pastry!','В печь сейчас за +1 шт.!'):
-   tr('초록 구간에 굽기를 누르면 빵 +1개','Bake in green for +1 pastry','В печь на зелёном за +1 шт.')
+   tr('초록에서 빵이나 바를 톡! +1개','Tap bread or bar in green · +1','На зелёном нажмите хлеб или шкалу · +1')
   set('timingHint',phase+' · '+hint)
   return !done
  }
@@ -341,7 +356,8 @@ const festival=(()=>{
  }
  function timer(now){
   const stage=s.kitchenStage
-  const moving=timing(now)
+  const signal=cue(now),moving=timing(signal)
+  bakeCoach.paint(signal)
   const heat=$('heatControl'),meter=$('workProgress')
   if(!frame&&document.body.classList.contains('bakingPage')&&!document.hidden&&
     (stage===3||moving))frame=requestAnimationFrame(refreshCue)
@@ -356,7 +372,7 @@ const festival=(()=>{
    $('workBar').style.width=Math.max(0,Math.min(100,ratio*100))+'%'
    const temp=s.fest.batch.temp||degrees(j,ratio)
    const range=degrees(j,start)+'–'+degrees(j,end)+'°C'
-   heat.classList.toggle('idealHeat',!s.fest.heat&&ratio>=start&&ratio<=end)
+   heat.classList.toggle('idealHeat',!!signal?.ready)
    set('heatControl',temp+'°C · '+(s.fest.heat===2?tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1'):s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):tr('불 조절 ','Set heat ','Нагрев ')+range))
   }
   const box=$('freshTiming')
@@ -392,5 +408,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {batch,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
+ return {batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,toppingDeadline,tr}
 })()

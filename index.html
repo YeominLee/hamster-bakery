@@ -82,7 +82,7 @@ h1,h2,h3,strong,b{font-weight:750}
 :lang(ko) :is(h1,h2,h3,button,p,small){word-break:keep-all;overflow-wrap:anywhere}
 #stats,.stats,.timer,.bioLevel,.friendCard,#orderList,.v4-day{font-variant-numeric:tabular-nums}
 </style><link rel="stylesheet" href="./renewal.css?v=78"><link rel="stylesheet" href="./workbench.css?v=100" media="print" onload="this.media='all'"><link rel="stylesheet" href="./studio.css?v=98"><link rel="stylesheet" href="./counter.css?v=89" media="print" onload="this.media='all'"><link rel="stylesheet" href="./cozy/navigation.css?v=96" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="./cozy/viewport.css?v=103">
+<link rel="stylesheet" href="./cozy/viewport.css?v=104">
 </head><body>
 <dialog id="friendProfile" aria-labelledby="bakerName"></dialog>
 <dialog id="installOffer" aria-labelledby="offerTitle" aria-describedby="offerHint">
@@ -138,7 +138,7 @@ h1,h2,h3,strong,b{font-weight:750}
 @keyframes dust{to{transform:translateY(-34px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bake[data-phase=baking]::after{display:none}#bake[data-phase=baking] #heroPortrait{transform:none}#heroPortrait{transition:none}}
 </style>
-<script src="./bakery-audio.js?v=92"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=63"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=87"></script><script src="./bakery-days.js?v=96"></script><script src="./counter.js?v=89"></script><script src="./cozy/storefront.js?v=103"></script><script src="./tori.js?v=99"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=88"></script><script src="./bakebook.js?v=99"></script><script src="./pastry.js?v=86"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=100"></script><script src="./memories.js?v=96"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=62"></script><script src="./festival.js?v=98"></script><script src="./sync.js?v=26"></script><script src="./cozy/navigation.js?v=96"></script><script src="./home.js?v=95"></script><script src="./guide.js?v=83"></script><script src="./path.js?v=100"></script><script>
+<script src="./bakery-audio.js?v=92"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=63"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=87"></script><script src="./bakery-days.js?v=104"></script><script src="./counter.js?v=104"></script><script src="./cozy/storefront.js?v=104"></script><script src="./tori.js?v=99"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=88"></script><script src="./bakebook.js?v=99"></script><script src="./pastry.js?v=104"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=104"></script><script src="./memories.js?v=96"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=62"></script><script src="./festival.js?v=104"></script><script src="./sync.js?v=26"></script><script src="./cozy/navigation.js?v=96"></script><script src="./home.js?v=95"></script><script src="./guide.js?v=104"></script><script src="./path.js?v=104"></script><script>
 'use strict';
 const WORK_STAGES=6;
 const REAL_WORK=Array.from({length:WORK_STAGES},(_,i)=>window.v50Files['backgrounds/REAL_WORK'+i]);
@@ -598,7 +598,7 @@ function newOrder(slot,now=Date.now(),increment=false,invite=false){
  s.calm[slot]=false;s.orderDue[slot]=s.acceptedAt[slot]=0;s.orderState[slot]='WAITING'
 }
 function acceptOrder(slot,id,now=Date.now(),timed=false){
- if(s.orderIds[slot]!==id||s.orderState[slot]!=='WAITING'||!s.orderQty[slot])return false
+ if(s.orderIds[slot]!==id||s.orderState[slot]!=='WAITING'||!s.orderQty[slot]||order(slot,now).closed)return false
  s.orderState[slot]='ACCEPTED'
  s.acceptedAt[slot]=now
  s.calm[slot]=!timed;s.orderDue[slot]=timed?now+orderLimit(slot,id):0
@@ -610,7 +610,7 @@ function closeOrder(slot,state,now){
 }
 function ensureOrders(now=Date.now()){for(let k=0;k<3;k++){if(s.orderRecipe[k]<0||!s.orderQty[k])newOrder(k,now);else if(s.orderState[k]==='ACCEPTED'&&!s.calm[k]&&s.orderDue[k]<=now){if(s.activeOrder===k&&s.kitchenOrderId===s.orderIds[k]){delete s.fest.batch.parcel;s.combo=0;s.activeOrder=-1;s.kitchenOrderId=-1;msg('orderLostStock')}closeOrder(k,'EXPIRED',now)}}tastingMenu.invite()}
 function orderBase(i,qty,type){return Math.round((qty*price(i)+18+qty*4)*bakerPath.customer(type).pay)}
-function order(slot,now=Date.now()){const id=s.orderIds[slot],i=s.orderRecipe[slot],qty=s.orderQty[slot],type=s.orderKind[slot],reward=orderBase(i,qty,type),remain=Math.max(0,s.orderDue[slot]-now);return{id,i,qty,reward,type,arrival:counter.arrival(slot,id),card:s.tasting.cards[slot],regular:s.tasting.regulars[slot],state:s.orderState[slot],guest:guests[id%guests.length],remain}}
+function order(slot,now=Date.now()){const id=s.orderIds[slot],i=s.orderRecipe[slot],qty=s.orderQty[slot],type=s.orderKind[slot],reward=orderBase(i,qty,type),remain=Math.max(0,s.orderDue[slot]-now);return counter.admit({id,i,qty,reward,type,arrival:counter.arrival(slot,id),card:s.tasting.cards[slot],regular:s.tasting.regulars[slot],state:s.orderState[slot],guest:guests[id%guests.length],remain})}
 // Price craft work by order and tier. Bakery output can double the base, investments cannot inflate it.
 function craftPay(o,perfect=false,skilled=false,hot=false,payout){
  // Bridge the 3,000 → 200,000 expansion step through skilled work only.
@@ -801,11 +801,16 @@ $('kitchenRest').onclick=()=>act(()=>restHamster());$('freeBake').onclick=()=>ac
  const secret=s.fest.batch.secret
  if(initKitchen(i,validKitchenOrder()?k:-1)&&secret)festival.toggleSecret()
 }}});
+// Double-tap is never a zoom shortcut in the game. Preserve native pinch
+// zoom outside precision controls, scrolling and normal double activations.
+document.addEventListener('dblclick',e=>{
+ if(!e.target.closest?.('input,textarea,[contenteditable=true]'))e.preventDefault()
+})
 // Workshop rapid-tap controls: cancel zoom only on touch buttons, keep mouse and keyboard support.
 function workshopTouch(surface){let touch=null,last=-Infinity;surface.addEventListener('touchstart',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||e.touches.length!==1){touch=null;return}const p=e.changedTouches[0];if(!p)return;cancelBrowserGesture(e);touch={id:p.identifier,x:p.clientX,y:p.clientY,b};if(s.music||s.sound)activateAudio()},{capture:true,passive:false});surface.addEventListener('touchmove',e=>{if(!touch)return;cancelBrowserGesture(e);const p=findTouch(e.touches,touch.id);if(e.touches.length!==1||!p||Math.hypot(p.clientX-touch.x,p.clientY-touch.y)>14)touch=null},{capture:true,passive:false});surface.addEventListener('touchend',e=>{if(!touch)return;cancelBrowserGesture(e);const v=touch;touch=null;const p=findTouch(e.changedTouches,v.id);if(p&&e.touches.length===0&&!v.b.disabled&&Math.hypot(p.clientX-v.x,p.clientY-v.y)<=14){last=Date.now();v.b.onclick?.({detail:0})}},{capture:true,passive:false});surface.addEventListener('touchcancel',()=>{touch=null},{passive:true});surface.addEventListener('click',e=>{if(e.detail>0&&Date.now()-last<700){cancelBrowserGesture(e);e.stopImmediatePropagation()}},{capture:true});surface.addEventListener('dblclick',cancelBrowserGesture,{passive:false})}
 $('plainFinish').onclick=()=>act(()=>finishWork(Date.now(),'plain'))
 $('secretMix').onclick=()=>act(festival.toggleSecret)
-workshopTouch($('specialBakeButton'));$('heatControl').onclick=()=>act(()=>festival.controlHeat());workshopTouch($('heatControl'));workshopTouch($('ingredientButtons'));workshopTouch($('arenaAction'));workshopTouch($('arenaBody'));
+workshopTouch($('specialBakeButton'));$('heatControl').onclick=()=>{const now=Date.now();if(festival.cue(now)?.ready)act(()=>festival.controlHeat(now))};workshopTouch($('heatControl'));workshopTouch($('ingredientButtons'));workshopTouch($('arenaAction'));workshopTouch($('arenaBody'));
 $('arenaAction').onclick=()=>act(()=>contestAction());$('arenaQuit').onclick=()=>{if(confirm(t('contestQuit')))act(quitContest)};$('openGallery').onclick=()=>{tab='gallery';for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==tab;for(const x of document.querySelectorAll('[data-tab]'))x.setAttribute('aria-selected',String(x.dataset.tab===tab));render.prev='';render()};
 
 $('sell').onclick=()=>act(()=>{const qty=total();if(!qty)return;const earned=recordSale(qty,growth.sale());s.stock.fill(0);msg('sold',earned);sound('sell')});

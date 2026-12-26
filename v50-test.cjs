@@ -859,11 +859,11 @@ async function check(){
  pc.on('pageerror',e=>pcErrors.push(e.message))
  pc.on('console',m=>{if(m.type()==='error')pcErrors.push(m.text())})
  await pc.goto(base+'cache-fixture.html')
- await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25');await caches.open('hamster-bakery-shell-v6-cozy-24');await caches.open('hamster-bakery-shell-v6-cozy-25');await caches.open('hamster-bakery-shell-v6-cozy-26');await caches.open('hamster-bakery-shell-v6-cozy-27');await caches.open('hamster-bakery-shell-v6-cozy-28');await caches.open('hamster-bakery-shell-v6-cozy-29');await caches.open('hamster-bakery-shell-v6-cozy-30');await caches.open('hamster-bakery-shell-v6-cozy-31');await caches.open('hamster-bakery-shell-v6-cozy-32');await caches.open('hamster-bakery-shell-v6-cozy-33');await caches.open('hamster-bakery-shell-v6-cozy-34');await caches.open('hamster-bakery-shell-v6-cozy-35');await caches.open('hamster-bakery-shell-v6-cozy-36');await caches.open('hamster-bakery-shell-v6-cozy-37');await caches.open('hamster-bakery-shell-v6-cozy-38')})
+ await pc.evaluate(async()=>{await caches.open('hamster-bakery-shell-v5-release-25');await caches.open('hamster-bakery-shell-v6-cozy-24');await caches.open('hamster-bakery-shell-v6-cozy-25');await caches.open('hamster-bakery-shell-v6-cozy-26');await caches.open('hamster-bakery-shell-v6-cozy-27');await caches.open('hamster-bakery-shell-v6-cozy-28');await caches.open('hamster-bakery-shell-v6-cozy-29');await caches.open('hamster-bakery-shell-v6-cozy-30');await caches.open('hamster-bakery-shell-v6-cozy-31');await caches.open('hamster-bakery-shell-v6-cozy-32');await caches.open('hamster-bakery-shell-v6-cozy-33');await caches.open('hamster-bakery-shell-v6-cozy-34');await caches.open('hamster-bakery-shell-v6-cozy-35');await caches.open('hamster-bakery-shell-v6-cozy-36');await caches.open('hamster-bakery-shell-v6-cozy-37');await caches.open('hamster-bakery-shell-v6-cozy-38');await caches.open('hamster-bakery-shell-v6-cozy-39')})
  await pc.goto(base)
  if(await pc.isVisible('#installOffer'))await pc.click('#offerLater')
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-39'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-40'])
  assert(await pc.evaluate(async()=>{
   const path='assets/sound/characters/0-joy.mp3'
   const response=await fetch(path)
@@ -1319,7 +1319,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-39')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-40')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  const materials=JSON.parse(fs.readFileSync('assets/renewal/manifest.json','utf8')).assets.filter(a=>a.reference==='workbench')
  assert.equal(materials.length,10)

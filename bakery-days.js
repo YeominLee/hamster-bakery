@@ -125,6 +125,7 @@ const counterHall=(()=>{
   if(!s.orderQty[k])return
   if(mode==='arrive'&&bakeryDays.week().report?.unread)return documentPage()
   if(match()){k=s.activeOrder;mode='parcel'}
+  if(order(k).closed)return
   mount()
   slot=k;ticket=order(k);visitor=storefront.visitor(ticket)
   const stage=node('div','hallView')
@@ -205,15 +206,38 @@ const counterHall=(()=>{
   const again=s.activeOrder===slot&&s.kitchenOrderId===o.id&&s.kitchenStage<5
   const go=button('buy startGuestBake',again?tr('이어서 굽기','Resume','Продолжить'):tr('빵 만들기','Start baking','Испечь'),bake)
   if(o.i===9)go.append(node('small','',cakeStudio.rare()))
+  go.classList.toggle('firstBake',bakeCoach.active())
   opts.append(go)
   deck.append(header,log,answers,opts)
   requestAnimationFrame(()=>{if(log.isConnected)log.scrollTop=log.scrollHeight})
+ }
+ function lastChance(){
+  const warning=node('dialog','lastChance')
+  warning.setAttribute('role','alertdialog')
+  warning.setAttribute('aria-labelledby','lastChanceTitle')
+  warning.setAttribute('aria-describedby','lastChanceText')
+  const title=node('h3','',visitor.name+' · '+tr('두 번째 거절','Second decline','Второй отказ'))
+  title.id='lastChanceTitle'
+  const text=node('p','',tr('한 번 더 거절하면 이 손님은 다시 오지 않아요.','One more refusal and this guest won’t come back.','Ещё один отказ, и этот гость больше не вернётся.'))
+  text.id='lastChanceText'
+  const ok=node('button','buy',tr('알겠어요','Got it','Понятно'))
+  ok.type='button';ok.onclick=()=>warning.close()
+  warning.append(img(face.src,'farewellPortrait'),title,text,ok)
+  scene.append(warning)
+  warning.onclose=()=>{
+   const active=scene?.contains(warning)&&owner===s
+   warning.remove()
+   if(active){busy=false;next()}
+  }
+  warning.showModal()
  }
  function refuse(){
   const farewell=ticket.arrival?counter.portrait(ticket,false):asset('sad-'+visitor.id)
   const preview=new Image();preview.src=farewell
   const rep=s.memories.counter.rep
   body(tr('이번 주문을 거절할까요?','Decline this order?','Отказать гостю?')+' · '+tr('평판 ','Reputation ','Репутация ')+rep+' → '+Math.max(0,rep-2))
+  const person=counter.bond(ticket)
+  if(person.declines===2)deck.prepend(node('strong','finalWarning',tr('마지막 기회예요. 거절하면 다시 오지 않아요.','Last chance. This guest won’t return if you decline.','Последний шанс. Если отказать, гость не вернётся.')))
   const row=node('div','hallChoices')
   row.append(button('quiet',tr('다시 생각하기','Go back','Назад'),chat),button('buy confirmDecline',tr('거절하기','Decline','Отказать'),()=>{
    if(!live())return enter()
@@ -222,10 +246,11 @@ const counterHall=(()=>{
    if(!done)return enter()
    busy=true
    face.src=farewell
-   body(tr('힝… 알겠어요… 다음에 올게요…','Aww… okay… I’ll come back later…','Эх… ладно… Загляну в другой раз…'))
+   body(person.declines===3?tr('그동안 고마웠어요… 안녕히 계세요.','Thank you for everything… Goodbye.','Спасибо за всё… Прощайте.'):tr('힝… 알겠어요… 다음에 올게요…','Aww… okay… I’ll come back later…','Эх… ладно… Загляну в другой раз…'))
    scene.dataset.mode='leaving';speak('sad')
    later(1040,()=>snd('paws'));later(1920,()=>snd('bell'))
-   later(2450,()=>{busy=false;next()})
+   if(person.declines===2)lastChance()
+   else later(2450,()=>{busy=false;next()})
   }))
   deck.append(row)
  }

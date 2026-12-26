@@ -193,7 +193,7 @@ const bakerPath=(()=>{
    })
   }
   art.addEventListener('pointerdown',e=>{
-   if(!e.isPrimary||e.button!==0||![1,2].includes(s.kitchenStage)||s.job)return
+   if(!e.isPrimary||e.button!==0||![1,2].includes(s.kitchenStage)||s.job||s.kitchenStage===2&&s.kitchenHits>=shapeGoal())return
    const box=art.getBoundingClientRect(),cx=box.left+box.width/2,cy=box.top+box.height/2
    // Short, deliberate thumb strokes on a phone. Keep the direction-change
    // guard so one long drag still counts once, including when it leaves the board.
@@ -218,7 +218,10 @@ const bakerPath=(()=>{
    }
    a.angle=angle
   })
-  art.addEventListener('pointercancel',()=>start=null)
+  for(const type of ['pointercancel','lostpointercapture'])art.addEventListener(type,e=>{
+   if(start?.id===e.pointerId)start=null
+  })
+  art.addEventListener('touchstart',e=>{if(e.touches.length>1)start=null},{passive:true})
   art.addEventListener('pointerup',e=>{
    if(!start||start.id!==e.pointerId)return
    const a=start;start=null
@@ -227,7 +230,7 @@ const bakerPath=(()=>{
    if(rubbing()){
     if(!a.direction){
      rub(a,e)
-     if(!a.direction)workbench.hint(a.stage===1?'knead':'grid')
+     if(!a.direction&&a.stage!==1)workbench.hint('grid')
     }
     return
    }

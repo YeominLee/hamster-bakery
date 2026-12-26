@@ -14,10 +14,11 @@ const counter=(()=>{
   return {
    week:bakeryDays.clean(v?.week,valid(v?.rep,100)?v.rep:30),
    rep:valid(v?.rep,100)?v.rep:30,
+   coachDone:v?.coachDone===true,
    people:Array.from({length:27},(_,i)=>{
     const row=v?.people?.[i],days=m?.studio?.guestDays?.[i]
     const past=Array.isArray(days)?Math.min(7,days.length):0
-    return {chat:guestStories.clean(row?.chat,i),count:valid(row?.count,1000000)?row.count:past,heart:valid(row?.heart,100)?row.heart:past*5}
+    return {declines:valid(row?.declines,3)?row.declines:0,chat:guestStories.clean(row?.chat,i),count:valid(row?.count,1000000)?row.count:past,heart:valid(row?.heart,100)?row.heart:past*5}
    }),
    pending:guest(v?.pending),waiting:Array.from({length:3},(_,k)=>{
     const a=v?.waiting?.[k]
@@ -33,7 +34,24 @@ const counter=(()=>{
   const f=cozyCast.read(a.friend,li())
   return {id:castStart+a.friend,name:f.name,line:f.greeting}
  }
- const key=o=>o.card>=7?o.card:storefront.visitor(o).id
+ // Identity belongs to the visitor, not the ticket number or its price tier.
+ const key=o=>o.arrival?castStart+o.arrival.friend:o.card>=7?o.card:
+  o.regular>=0?o.regular:o.type===0&&o.id===1?3:o.type
+ const blocked=i=>state().people[i]?.declines>=3
+ function admit(o){
+  const id=key(o)
+  if(!blocked(id))return o
+  // Derive a stable replacement for queued duplicates and old saves. Never reroll
+  // the order, its amount, clock, price tier, or the player's current dough.
+  const pool=[0,1,2,3,4,5,6,...Array.from({length:16},(_,i)=>castStart+i),7,8,9,10]
+  const options=pool.filter(i=>!blocked(i))
+  const regulars=options.filter(i=>i<7)
+  const next=regulars.length?regulars[o.id%regulars.length]:options[0]
+  if(next===undefined)return {...o,closed:true}
+  return {...o,regular:next<7?next:-1,
+   card:next>=7&&next<castStart?next:o.card>=7?-1:o.card,
+   arrival:next>=castStart?{friend:next-castStart,by:null}:null}
+ }
  const bond=o=>state().people[key(o)]
  const loyal=b=>b.count>=2&&b.heart>=10
  function displayName(i){
@@ -62,6 +80,7 @@ const counter=(()=>{
  function arrive(k,completed){
   const a=state()
   a.waiting[k]=null
+  if(a.pending&&blocked(castStart+a.pending.friend))a.pending=null
   if(!completed||!a.pending||s.tasting.cards[k]>=0||[2,6].includes(s.orderKind[k])||s.orderRecipe[k]===9)return
   const favorite=growth.favorite(a.pending.friend)
   if(favorite<s.ovenLevel&&favorite!==9)s.orderRecipe[k]=favorite
@@ -73,7 +92,7 @@ const counter=(()=>{
   if(a.pending||!loyal(b)||s.orders<2)return null
   if(Math.random()>=.2+b.heart/500+a.rep/1000)return null
   const possible=a.people.slice(castStart).map((_,i)=>i)
-   .filter(i=>i!==s.skin&&i!==o.arrival?.friend&&!a.waiting.some(g=>g?.friend===i))
+   .filter(i=>!blocked(castStart+i)&&i!==s.skin&&i!==o.arrival?.friend&&!a.waiting.some(g=>g?.friend===i))
   const locked=possible.filter(i=>!s.unlockedSkins.includes(i))
   const pool=locked.length?locked:possible
   if(!pool.length)return null
@@ -97,6 +116,11 @@ const counter=(()=>{
  function note(o){return receipt?.owner===s&&receipt.id===o.id?receipt.text:''}
  function decline(k,id){
   if(s.orderIds[k]!==id||s.orderState[k]!=='WAITING'||k!==tastingMenu.front()[0])return false
+  const o=order(k)
+  if(o.closed)return false
+  const b=bond(o)
+  b.declines=Math.min(3,(b.declines||0)+1)
+  if(b.declines===3&&o.arrival&&state().pending?.friend===o.arrival.friend)state().pending=null
   change(-2)
   bakeryDays.visit(null)
   state().skip=k
@@ -156,6 +180,7 @@ const counter=(()=>{
  function greeting(o){
   if(bond(o).chat?.last&&!tori.invitation(o)&&!smiling(o))return tr('지난번 얘기, 기억나요?','Remember our last chat?','Помните наш разговор?')
   if(o.arrival&&smiling(o))return thanks(o)
+  if(o.arrival&&o.arrival.by==null)return visitor(o.arrival).line
   if(o.arrival)return tr('소개해 준 친구','Sent by','По совету')+' · '+displayName(o.arrival.by)
   return tori.invitation(o)||(smiling(o)?thanks(o):storefront.visitor(o).line)
  }
@@ -207,7 +232,13 @@ const counter=(()=>{
  function draw(host,compact=false){
   const k=tastingMenu.front()[0]
   if(!s.orderQty[k]||!RECIPES[s.orderRecipe[k]])return
-  const o=order(k),waiting=o.state==='WAITING',b=bond(o),v=storefront.visitor(o)
+  const o=order(k)
+  if(o.closed){
+   const message=tr('더 찾아올 손님이 없어요.','No more guests will visit.','Гости больше не придут.')
+   if(host.textContent!==message)host.replaceChildren(node('p','',message))
+   return
+  }
+  const waiting=o.state==='WAITING',b=bond(o),v=storefront.visitor(o)
   const sig=JSON.stringify([lang,day(),s.tools[2],growth.power(9),k,o.id,o.type,o.i,o.state,o.card,o.regular,o.arrival,o.qty,o.reward,
    b,state().rep,greeting(o),bakerPath.dish(o),s.activeOrder,!!s.job,s.kitchenStage,!!s.fest.batch.parcel,s.stock[o.i]>=o.qty,compact?0:s.stock[o.i]])
   if(host.firstElementChild?.dataset.key===sig)return
@@ -267,5 +298,5 @@ const counter=(()=>{
   if(waiting)card.append(refusal(k,o))
   host.replaceChildren(card)
  }
- return {key,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
+ return {key,blocked,admit,bond,profile,bake,clean,arrival,arrive,served,visitor,portrait,note,medal,decline,goal,draw,label}
 })()
