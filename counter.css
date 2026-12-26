@@ -286,20 +286,42 @@ body .serviceFloor .serviceTop{position:relative;top:auto;margin:0;background:no
 .scene .reputationPose{display:none}
 .scene[data-reaction] .character .hero:not(.reputationPose){display:none}
 .scene[data-reaction] .character .reputationPose{display:block;visibility:visible}
-.scene .room,.scene .counter,.hallView .shopInside{
- filter:brightness(var(--exposure,1)) saturate(.97)
+/* Keep the time-of-day tint behind the glass. The guest, awning, counter
+   and controls stay out of the night layer. */
+.scene,.hallView{--outside:var(--sky,transparent);--lamp-a:18% 13%;--lamp-b:82% 13%}
+.scene[data-night],.hallView[data-night]{--outside:rgba(25,38,95,.62)}
+.windowLight{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:var(--outside)}
+.scene .room,.scene .counter,.hallView .shopInside,.hallView .doorPanel{
+ filter:brightness(var(--exposure,1)) saturate(1.02)
 }
+.hallView .shopInside{z-index:-2}
+.hallView .shopDoor .doorPanel{display:block;width:100%;height:100%;object-fit:fill}
+.hallView:after,.hallView .shopDoor:after{
+ content:"";position:absolute;pointer-events:none;background:var(--outside)
+}
+.hallView:after{z-index:-1;left:33.8%;top:17.3%;width:32.7%;height:48.7%}
+.hallView .shopDoor:after{inset:16.5% 15% 41% 15%;border-radius:5%;opacity:.68}
 .scene:before,.hallView:before{
  content:"";pointer-events:none;position:absolute;inset:0;z-index:1;opacity:var(--warmth,0);
- background:radial-gradient(ellipse at 20% 12%,#fff2b4 0%,#ffc46580 18%,transparent 50%),
-  radial-gradient(ellipse at 84% 8%,#fff0a8 0%,#ffb9446b 20%,transparent 48%),
-  linear-gradient(to bottom,#ffb34e29,#ffb13b1c)
+ background:radial-gradient(ellipse 27% 35% at var(--lamp-a),#fffcd9 0%,#ffe08a94 21%,#ffbd542e 64%,transparent 100%),
+  radial-gradient(ellipse 27% 35% at var(--lamp-b),#fffcd9 0%,#ffe08a94 21%,#ffbd542e 64%,transparent 100%),
+  linear-gradient(to bottom,#ffba5435,#ffb13b10 75%,#fb9b202b)
 }
 .hallView:before{z-index:0}
-.hallView .shopInside{z-index:-1}
+.scene[data-chandelier]:after,.hallView[data-chandelier]:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(ellipse 1% 6% at var(--lamp-a),#fffef2,transparent),
+  radial-gradient(ellipse 8% .8% at var(--lamp-a),#fffef2,transparent),
+  radial-gradient(ellipse 1% 6% at var(--lamp-b),#fffef2,transparent),
+  radial-gradient(ellipse 8% .8% at var(--lamp-b),#fffef2,transparent),
+  radial-gradient(ellipse 24% 28% at var(--lamp-a),#fff6b28c,transparent),
+  radial-gradient(ellipse 24% 28% at var(--lamp-b),#fff6b28c,transparent)
+}
+.scene[data-chandelier]:after{z-index:1}
 @media(prefers-reduced-motion:no-preference){
  .scene .room,.scene .counter{transition:filter 1.35s}
  .scene:before{transition:opacity 1.35s}
+ .windowLight{transition:fill 2s}
 }
 .reputationCard{
  display:grid;gap:7px;width:100%;padding:13px 12px;border-radius:18px;

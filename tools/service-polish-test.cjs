@@ -59,9 +59,18 @@ async function test(){
   await snap('upgrade')
   await tap('.stationClose')
   const hit=async q=>{
-   await p.waitForSelector(q)
-   const a=await p.locator('#workArt').boundingBox()
-   await p.touchscreen.tap(a.x+a.width/2,a.y+a.height/2)
+   // Sample the visible cue and dough in the same animation frame. A second
+   // layout round trip on mobile WebKit can consume the entire green beat.
+   const point=await p.waitForFunction(selector=>{
+    const cue=document.querySelector(selector)
+    if(!cue||getComputedStyle(cue).visibility!=='visible')return false
+    const r=cue.getBoundingClientRect(),a=document.getElementById('workArt').getBoundingClientRect()
+    if(!r.width||!r.height||!a.width||!a.height)return false
+    return [a.x+a.width/2,a.y+a.height/2]
+   },q.replace(/:visible$/,''))
+   const [x,y]=await point.jsonValue()
+   await p.touchscreen.tap(x,y)
+   await point.dispose()
   }
   const days=[]
   for(const [n,i] of [0,7,9].entries()){

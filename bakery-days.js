@@ -183,7 +183,10 @@ const counterHall=(()=>{
   slot=k;ticket=o;visitor=storefront.visitor(ticket)
   const stage=node('div','hallView')
   shopRep.illuminate(stage)
-  stage.append(img(asset('entry'),'shopInside'),img(asset('door'),'shopDoor'))
+  memories.light(stage)
+  const door=node('div','shopDoor')
+  door.append(img(asset('door'),'doorPanel'))
+  stage.append(img(asset('entry'),'shopInside'),door)
   face=img(mode==='failed'?counter.disappointed(ticket):counter.portrait(ticket),'walkIn')
   face.alt=visitor.name;face.onerror=()=>{face.onerror=null;face.src=counter.portrait(ticket,false)}
   const profile=node('div','guestBadge')

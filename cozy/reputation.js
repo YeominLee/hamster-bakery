@@ -142,12 +142,40 @@ const shopRep=(()=>{
   ][step]
   return {step:0,history:[{role:'guest',text:prompt[answered?2:0]}],options:answered?[]:[prompt[1]]}
  }
- // Keep daylight and the seasonal art intact. Only the interior and light
- // layers change, never the controls, labels, or the original illustration.
+ // Shapes follow the openings in the 15 painted backdrops. The two points
+ // locate pendant lights or pools of light, in the same 250 x 310 art space.
+ const interiors=[
+  ['M101 55H156L162 126H99Z',42,51,190,71],
+  ['M64 31H83V142H64Z M88 35H162V138H88Z M170 34L189 27V143L170 137Z',125,34,214,66],
+  ['M69 128V51Q87 10 105 51V128Z M112 138V51Q129 8 148 51V138Z M154 130V51Q172 8 189 51V130Z',84,43,173,45],
+  ['M61 148V85Q78 56 103 56Q124 47 143 58Q165 49 185 84V148Z M72 51Q89 0 125 0Q175 0 189 60Q136 31 72 51Z',52,75,215,61],
+  ['M98 63V30Q129 -25 163 30V63Z M99 97H163V147H99Z M189 151V113Q203 87 217 113V151Z',84,47,214,46],
+  ['M96 58Q125 5 157 58Z M89 146V96Q98 75 108 96V146Z M110 146V83Q125 43 141 83V146Z M143 146V96Q153 75 162 96V146Z M26 0L58 34V42L26 20Z M192 34L224 0V20L192 42Z',83,70,167,70],
+  ['M82 129V67Q84 28 132 23Q182 27 185 67V129Z',63,34,208,34],
+  ['M73 144V78Q85 49 101 72V144Z M104 143V69Q125 48 146 69V143Z M149 143V72Q166 48 177 78V144Z',57,54,195,54],
+  ['M96 41Q125 -14 154 41Z M72 141V96Q79 58 126 54Q170 57 177 96V141Z',76,55,175,55],
+  ['M90 1H166L154 33H98Z M79 151V103Q83 70 124 66Q163 69 169 103V151Z',59,60,194,60],
+  ['M49 40Q82 -10 126 0Q169 0 203 40L190 57Q127 26 60 57Z M80 161V108Q84 76 125 70Q166 76 170 108V161Z',60,55,189,55],
+  ['M83 88V52Q92 27 105 52V88Z M111 88V58H137V88Z M143 88V52Q153 27 165 52V88Z M118 119Q125 104 132 119V142H118Z',109,39,142,39],
+  ['M64 134V70Q87 8 118 67V134Z M132 134V67Q164 9 188 70V134Z',37,58,213,45],
+  ['M61 35Q120 65 198 35L187 133Q128 151 71 133Z M80 0H179Q137 28 80 0Z',111,47,138,47],
+  ['M68 145V90Q69 38 125 30Q181 38 183 90V145Z',54,54,199,52]
+ ]
+ function interior(shop,tier){
+  const [opening,x,y,u,v]=interiors[tier-1]||interiors[0]
+  shop.querySelector('.windowLight path').setAttribute('d',opening)
+  shop.style.setProperty('--lamp-a',x/2.5+'% '+(y/3.1).toFixed(1)+'%')
+  shop.style.setProperty('--lamp-b',u/2.5+'% '+(v/3.1).toFixed(1)+'%')
+ }
  function illuminate(shop){
-  const a=state(),warmth=a.rep/100
-  shop.style.setProperty('--exposure',(.88+.20*warmth+(mission(a)?-.08:0)).toFixed(3))
-  shop.style.setProperty('--warmth',(.04+.55*warmth).toFixed(3))
+  const rep=state().rep
+  // Return to neutral at 10. Protect highlights by adding localized gold
+  // light instead of continuing to raise exposure on pale marble and bread.
+  const exposure=rep<10 ? .82+.018*rep : 1+Math.min(rep-10,70)*.0017
+  const warmth=(rep<10 ? .03 : rep<40 ? .15 : rep<60 ? .28 : rep<80 ? .42 : .56)+rep*.003
+  shop.style.setProperty('--exposure',exposure.toFixed(3))
+  shop.style.setProperty('--warmth',warmth.toFixed(3))
+  shop.toggleAttribute('data-chandelier',rep>=80)
  }
  function light(shop){
   const a=state(),run=mission(),mood=run?'sad':recovered()?'joy':''
@@ -169,5 +197,5 @@ const shopRep=(()=>{
    },5000)
   }
  }
- return {quota,restore,mission,change,loss,serve,practice,practiceLabel,startPractice,autoRate,sales,bonus,kind,bonusSlot,restricted,guest,title,effects,letter,conversation,task,success,recovered,light,illuminate}
+ return {quota,restore,mission,change,loss,serve,practice,practiceLabel,startPractice,autoRate,sales,bonus,kind,bonusSlot,restricted,guest,title,effects,letter,conversation,task,success,recovered,light,illuminate,interior}
 })()

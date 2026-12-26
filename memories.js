@@ -333,9 +333,11 @@ const memories=(()=>{
  const seasonProp=m=>['furniture/4','furniture/1','ingredients/4','ingredients/6'][m]
  function light(host,now=new Date()){
   const hour=now.getHours(),m=season(now)
-  const tint=hour>=19||hour<6?'#33347152':hour<9||hour>=17?'#ffc16b36':'transparent'
+  const night=hour>=19||hour<6
+  const tint=night?'#33347152':hour<9||hour>=17?'#ffc16b36':'transparent'
   if(host.dataset.tint!==tint){
    host.dataset.tint=tint
+   host.toggleAttribute('data-night',night)
    host.style.setProperty('--sky',tint)
   }
   const prop=host.querySelector('.seasonal')

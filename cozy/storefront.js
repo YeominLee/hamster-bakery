@@ -158,9 +158,8 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=93">
+    <link rel="stylesheet" href="./counter.css?v=94">
     <style>
-      .scene:after{content:'';position:absolute;inset:0;background:var(--sky);pointer-events:none;z-index:1;transition:background 2s}
       .blink,.smile{display:none}
       .blinking .blink,.nuzzle .smile{display:block}
       .blinking .hero:not(.blink),.nuzzle .hero:not(.smile){visibility:hidden}
@@ -328,7 +327,7 @@ const storefront=(()=>{
       <button class="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
      </header>
      <section class="scene" style="--room:none">
-      <div class="room"></div><div class="counter"></div>
+      <div class="room"><svg class="windowLight" aria-hidden="true" viewBox="0 0 250 310" preserveAspectRatio="none"><path/></svg></div><div class="counter"></div>
       <div class="props"><img class="seasonal" alt=""></div>
       ${Object.entries({calendar:'assets/shop/calendar.webp',trophy:window.v50Files['icons/trophy'],
         oven:window.v50Files['icons/oven-flame'],shelf:'assets/shop/showcase.webp'}).map(([id,src])=>
@@ -386,7 +385,9 @@ const storefront=(()=>{
      }
     }
     interior.onload=()=>{
-     if(shop.dataset.tier===tier)shop.style.setProperty('--room','url("'+interior.src+'")')
+     if(shop.dataset.tier!==tier)return
+     shopRep.interior(shop,Number(tier))
+     shop.style.setProperty('--room','url("'+interior.src+'")')
     }
     interior.src='assets/shop/tier-'+tier+'.webp'
    }
