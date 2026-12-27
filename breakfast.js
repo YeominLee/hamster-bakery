@@ -2,6 +2,7 @@
 'use strict';
 // Self-contained story reader. The game owns unlock and first-visit state.
 const copy={
+ "retry": ["그림 다시 받기","Reload picture","Загрузить снова"],
  "title": [
   "보리도 앉아야 아침이야",
   "Breakfast Starts When You Sit Down",
@@ -403,19 +404,6 @@ const copy={
   "Боми нарисовала всех троих на пакете. А сегодня от рисунка пахнет тёплым хлебом."
  ]
 };
-const src={
- "barley": "assets/v50/hamsters/0/idle.webp",
- "joy": "assets/v50/hamsters/0/celebrate.webp",
- "tori": "assets/v50/customers/0.webp",
- "happy": "assets/guests/0.webp",
- "bomi": "assets/guests/27-hello.webp",
- "flowers": "assets/guests/27-joy.webp",
- "door": "assets/shop/entry.webp",
- "room": "assets/shop/tier-1.webp",
- "bread": "assets/v50/breads/0.webp",
- "gift": "assets/shop/parcel.webp",
- "chair": "assets/shop/breakfast-chair.webp"
-};
 const css=`
 :host{display:block;width:100%;font:500 16px/1.6 var(--game-font,system-ui),sans-serif;color:#532e23;letter-spacing:0;text-align:left}
 *{box-sizing:border-box}h1,p,figure,blockquote{margin:0}button,select{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}button{border:0;position:relative}button:focus-visible,select:focus-visible{outline:3px solid #208267;outline-offset:2px}
@@ -425,17 +413,18 @@ main{display:flex;flex-direction:column;max-height:96vh;max-height:96dvh;max-wid
 .top b{font:800 11px/1.45 system-ui;letter-spacing:1.1px;text-wrap:balance}.top b:before{content:'♥';font-size:15px;color:#d4584b;margin-right:6px}
 select,.x{background:#fffaf1;border:1px solid #dfc79f;color:#74462b;font-size:13px;font-weight:750;border-radius:18px;padding:5px 8px;min-height:44px}
 .x{min-width:44px;font-size:22px;line-height:1}select{margin-left:auto;font-size:16px;max-width:38%}
-.top,.story{flex:none}figure{min-height:112px;height:clamp(150px,30svh,266px);position:relative;overflow:hidden;background:linear-gradient(#ffe6bd,#df9967)}
-figure img{position:absolute;bottom:5%;height:86%;object-fit:contain;max-width:72%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 5px #6d382b44)}
-figure .bg{filter:none;object-fit:cover;bottom:0;width:100%;height:100%;max-width:none;object-position:50% 58%}
-figure.painted{background:#75422d}
-figure.painted .bg{object-fit:contain;object-position:center;backdrop-filter:blur(12px)}
-figure.painted img:not(.bg){visibility:hidden}
-figure .l{left:23%;height:73%;bottom:9%}figure .r{left:77%;height:75%;bottom:9%}figure .m{height:82%;bottom:3%}
-figure .l2{left:32%;height:83%}figure .r2{left:68%;height:79%}
-figure .prop{left:74%;height:39%;bottom:4%}
-figure .chair{height:63%;bottom:4%}
-figure .joy{height:65%}
+.top,.story{flex:none}figure{min-height:112px;height:clamp(150px,30svh,266px);position:relative;overflow:hidden;isolation:isolate;background:#edcfaa}
+figure:before,.sheet:before{content:'';position:absolute;inset:0;background:var(--preview) center/cover no-repeat;filter:blur(9px);transform:scale(1.1)}
+.sheet{position:absolute;inset:0}
+.sheet:before{background-size:contain;filter:blur(3px);transform:none}
+figure .bg{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;visibility:hidden}
+figure.painted .bg{visibility:visible}
+figure.painted .sheet:before{display:none}
+figure .retry{z-index:1;position:absolute;bottom:6px;left:50%;transform:translateX(-50%);min-height:44px;padding:6px 16px;border-radius:16px;background:#fff9ed;color:#26634f;white-space:nowrap;font-weight:750}
+figure.note{background:repeating-linear-gradient(90deg,#be663415 0 12px,transparent 12px 24px),repeating-linear-gradient(#be663415 0 12px,transparent 12px 24px),#ffedce}
+figure.note:before{display:none}
+.note .sheet{left:4%;top:50%;width:40%;aspect-ratio:3/2;bottom:auto;transform:translateY(-50%) rotate(-7deg);border:4px solid #fffdfa;box-shadow:0 4px 8px #75350e42}
+.note .bg{object-fit:cover}
 .sign{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(-3deg);padding:4px 12px;border:2px solid #a76736;outline:1px solid #f9d08e;border-radius:7px;box-shadow:0 3px 6px #65260455,inset 0 0 0 1px #ffda92;background:linear-gradient(#35705c,#224e40);color:#fff8d9;font-size:clamp(12px,1.8svh,15px);font-weight:800;white-space:nowrap;line-height:1.25}
 .sign:before,.sign:after{content:'';position:absolute;width:2px;background:#dbaf67;bottom:90%;height:30px;left:13%}
 .sign:after{left:87%}
@@ -450,7 +439,6 @@ blockquote b{display:block;font-size:13px;margin:0 0 4px;color:#9d4835}
 aside{padding:16px 4px 3px;color:#655137;font-size:15px}
 footer{margin-top:19px;align-items:stretch;flex-direction:column}
 .keepsake{position:absolute;top:20%;right:5%;width:54%;height:62%;transform:rotate(4deg);padding:5px;background:repeating-linear-gradient(0deg,#fbda9d24 0 1px,transparent 1px 4px),#fff1ce;border:3px double #ba855a99;border-radius:5px;box-shadow:0 4px 9px #73330c65}
-figure .writer{left:20%;height:81%}
 .sketch{margin-top:6px;font-size:14px;line-height:1.35;color:#855138}
 .finish{background:transparent;color:#75452b;font-size:15px;font-weight:700;min-height:44px}
 .go,.choice{min-height:46px;border-radius:15px;font-size:16px;font-weight:750;line-height:1.42;padding:12px 14px}
@@ -471,13 +459,12 @@ button:active{filter:brightness(.92)}button:hover{outline:2px solid #ba784f;outl
 `;
 const langNames=['한국어','English','Русский'];
 const speakers=['','who','tor','bom','tor','bom','who','bom'];
-const stage=[['tori','bomi','barley'],['barley','gift'],['tori','gift'],['bomi','barley'],['happy','barley'],['barley','bread'],['happy','flowers','barley'],['flowers','barley']];
 function view(i,p){
- if(i===0)return ['title','tease',null,null,stage[0]];
- if(i===8)return ['h'+p[7],'f'+p[7],'tor','q'+p[7],p[7]==='a'?['happy','flowers','joy']:['flowers','happy','chair']];
- if(i===9)return ['back','p'+p[1],null,null,['happy']];
- if(p[i])return ['h'+i,'r'+i+p[i],null,null,i===5?['joy']:i===3?['flowers','barley']:i===4&&p[4]==='b'?stage[6]:['happy','barley']];
- return ['h'+i,i===6?'n6'+p[2]:'n'+i,speakers[i],'d'+i,stage[i]];
+ if(i===0)return ['title','tease'];
+ if(i===8)return ['h'+p[7],'f'+p[7],'tor','q'+p[7]];
+ if(i===9)return ['back','p'+p[1]];
+ if(p[i])return ['h'+i,'r'+i+p[i]];
+ return ['h'+i,i===6?'n6'+p[2]:'n'+i,speakers[i],'d'+i];
 }
 // Tori's little keepsake changes with two independent choices, without fetching four pictures.
 function keepsake(stacked,milk){
@@ -513,9 +500,46 @@ function keepsake(stacked,milk){
 }
 // Share the revised illustration URL between the reader, album and framed shop photo.
 const morningArt=key=>'assets/mornings/'+key+'.webp?v=2';
+// A tiny copy of the same scene is available before any image request completes.
+// Rebuild after changing an illustration with node tools/morning-previews.cjs.
+const previews={"breakfast":"UklGRuABAABXRUJQVlA4INQBAACQCQCdASowACAAPsFKnU0npCKiOqgA8BgJagCxH3bCy8p0sCUtpJxgrATKkouceuU1ZTd6acaznONe7QzIgNrXBk4uckcwgKwfYYib9WQUrj22XbAAAPjVX0w/oR8P3jZGWm0x1+9l72mrzIVYAMFJvoLFG9dBU/S4dBlFYX9AaHTYXrMcYucTTZw75vMcjfEmb2O7ce9zzr6QnGG8JQiT2nOhSg3pbLJtjvGwa0ND1eTFL4Asi8Xw0W//dzv1y2oxAFulfsbHzHGfh+cADseVjdFu84TIHnzx3R711TrIOGHw0rsOUyhtSZcR9nTWymc0/3tDKKP+JWxUqDsa6uBMxah+xSZNjo5uISpvuStiSYz42jNqJBpG8h7t4s4q3sWKHjkqee1sWnjRDrS5x3q6a+BtA6p8ltoqAnCua75ynsMPFMHOCLMESps9wpoImIv6a2cNjSeF6rQ0lMcDqQ8avYyQJoxDtE0Mh1qCGpH5OAHthMuoY4mzYL7ygtJiYf6FaMQ6OPq1LfiTB9Tcb8LE2LmIjnCFvHLz0TLgz6PIS9npiVabej3IkfQi3GCXQ5QS1khhf6wwLBdTbs2dX8m0uWgbFKXQAueOfnDLCW2IxFrqgAA=","chair":"UklGRuYBAABXRUJQVlA4INoBAABwCACdASowACAAPtFSok0oJKMiNUwBABoJagCpJ5j9BGk+e8gK8CcgnAriNWF3emFKUgwStG1IiNj+4MnbHSpICHIzZUfzqhu7mxfYAP7goTeYM3/YP9XaKBZcboThfw3p6t7RD4AaxTO2yJuhyeNqD1VRlNDAkGA5A145sS+aLifAZBOduyctVGjvm1PJJQy8metxeFRdNfJLE/0+X6T/fAAm4vOsusOYQfXY938CLmpub+L6cX5vhnzF7x/MBgp9rrtTJ04X6owpGrUy4wQibzMFAkv3Mp/BD7Z9FQFM7/nfoMvFke1vgQuic6S61yhvUjdhfxTAYqE1NgiMhB1whbbfT9elZ1g29BPmwX78YLx0JWo7e0Pyz7gmplNaAAegCsnPyolzZkjfMOnuC7hsoRyYOz0ilATr24QFtvq4SWMKVCTrd/L9YubsX4fHebW6ERbMh0fLD3FzPZQVcc58NvIOTXjFpXJ1IsATub0LxdvTY6lyp62wFMl+lBxMbbPGYtMlCslPXqpkD1blNvxAsyc7bbwdAO+HGQIUtvG/IIMw98hWIvbpyRlGPKsuk6AeB6rnYVh7mYfUviIeAozaF42admX43qPTdIxaR8leFusAAHgAGxtyAAA=","cheeks":"UklGRgACAABXRUJQVlA4IPQBAAAQCgCdASowACAAPsFOnU0npKKiOqgA8BgJaAC1G1j4jnVZoNjT+v6AUiuytNEVnt0v3Yf7heIiHK97aFjetlpZUHquXACozqMwd5SonJtgUfhT+rJ1fr9KIAD++AkHA8ouO3lOUPDdulPpksp2yH9v99AOAkPwSd/LWV0mSRIurEXViWhVERflt8Yxvq5FxOfb92SE++Y+hKUrd7E+UZ8cNkP8DPbXrtkaa854X9FLwJEopb90dihszn0Pou3MZRDlxfG3QS5bz39BgPz837k8Mj0s96qEhONUFAC9wdSAw0+3dTcbLRP8fgiw2DAQAC734WPJ1ErQ07MmfFALRRnawYoLY3iMS922IPUwc+vdqkxMPNK6dWTK/3PE6tZf8YWDRjhIGTPxRMZEjRlZ5a+Sf8+u8lxzaCY+lLcJMHbPynD2ugCNR02Vg5YYJQdrioO9LlOBWRmfQupiaWmcX+UA5SVQmeUyvQ8lVBty1ts9N7dkhTiTkTxaJ4IS4XhWO1PdlDCSrRikSxeAy7EBR2pqd/sukzoYztceKjA12PFobRvS3OJN46zVj/vhEx3GBRMW7waZGAzwBh3K6wXdu9FGPbUxeeHlw/xXMI7e7cdMAC5TPvrv+Ag9eUIQDHnmZ822a2z9uFk3JrOrk8kwV8Cg0GqoAA==","milk":"UklGRvoBAABXRUJQVlA4IO4BAABQCACdASowACAAAwBWJbACdOUFUVYVSAu4nEEypKBHArhRVJ3YsDibnfXBsEtYmbBIIakM+PnQ99gya8sjpB/2Kp8U8Tr+WOv7NMAA/vAEY1n8+eLLF/DVf5CPqs2qVB0MBtxML6gDJvgcLHZKZobMmJMzSm0NvT0eM3A1Stz+k4kTulwc4mv1Vhdcof04x0oQ4im1hThQqD4rVu0lPdWGqZDb3FTdfW2wmTPMTNS6dpCujpD40yU5l9YfIZHLO8dS4NeQZY8O8ujCc9OdtukASjkY0I+MV1F8IGUBbyVxYeeebunJ2zjyKptYT5x2mGzdUj+pxG1KSZOqajlz5zbKkbwqlFB6QMGybgtIiSs0uYL0j/lGTfslLbljuCdF69icoeIrPdRQpu7RkXzLTraZrRxdkk3DPjmyp9XRn5I2j4pYYku57v+BAfC8JpD+4IhP36e48Y6sHoNMqCe6AVAR1mjbxEOuEQZroqyNmNFG75Q0N+mRMkRghzdHpcjU/Rl0lmzO1B++HcIb9gRMAQlv8n33oNysIX0UI4m9XnfBR+spMElR+59T+duB2bvefx3c/Oxg8sEotyqzs+jYCZrhQDA52q/CaeDee3qRDRGQU3cfNT/6ktYNS9Yp7/kb85qm6m9n5ExfRBiywYAAAA==","neighbor":"UklGRhgCAABXRUJQVlA4IAwCAADwBwCdASowACAAAwBWJbACdMzLv+EB9U95Pip+DtA2QVoMsDgmfCKvpPBnU22W3ksNpvabzvqA67wRNiyOFO2bqRzkroQwnAAA4ni8xyi5QfBmXtnlBXw/A2fvDIvexiU1Z0gCOl6+ZMad19K4N0snr1RFJ052wYMbwmPD7BaOtoDld3ebrhD2lSwrxH4dS2dDlGImv++9TdnjXjv3iPkB5qjw4Ty2+rX8AX4NG1jfJTuB2uDCRngUDdNRUJ/FsJZmaA9c19CuwtT2L/EiUcy2bLzGQsYMdh+pwj+GMHFDOGNZQy+KSEtiJ8F9galpZWRAgRETBWpwebUYoZ9SbJAChX5OjyhGxcQ8YUP/L6olXFpx5p5XN58Vfhuree/XTFhkwCTTLlteod0CaH9+sx/a03rl0kRB+bVfGyKNDH5GSYQagWhtsh1AeNTNMzL+rFVHNku8zCPXy3LeqaRinFM4ZHP2tdNNLuxfmJdFb/D/NjW6+KYsj1qRC+V6dGreVU2YTynVft/J7RNSzOlTOvzTMMhW7tDWvLoHQQLdrQ1jYToEpdr0SrkpjAqDGcHkuJkS/DKeyyFUNNXNw1rdQOHw5kGk/dQiYAGidjTiC37++53K3PT9eRl9YMii9fPbiJKC5xp6BAJUqECOKnd/cCYMoORahhp3+A3eya3OsXs7j1O5JgYuqWXQVgAAAA==","paws":"UklGRu4BAABXRUJQVlA4IOIBAAAQCACdASowACAAAwBWJbACdMsW4GQ7bVTjBWAmUtQI5Lcmqve8B3WsxSB6JL3X+uH1i9gvheA0m7he0VtaG+pBeZ18E9L3IXoAAP62WGZCSa7yYSverptb4E+C6Ait4HLEnjgOM/XGrXVuroak4f0H9+WA3OT4gk2kHg00gHTv3A6o+Q6mqn1lGte4X1XDw0V8iy+lv7IgGhH1NBtSxc1tPQ2MfLu8hGtDN1KZepow11btnBsoKLHeDdAKRm8bBDvN4rUga3ULeBc5qVaLlMFd3DDbBDP8WkezRpXmPooaVhqn7qftPuqU4Dvt0jgImRAwSl6wUFsmpocjSVALCLgTWHGwnwg3SbF2DUaLtRNnTev3bAEwPZsS7YVtGgFeuVGIbn69nfHcKJMZv/KDLd30IhidTCsXOjJ/l3j5sZ7q/MISeEwX6STLIiamQ8Q4u8rTrC5QxgC9uP279UxrAll9GEcJwjhNC3jLTSyUJu2Ed08b565TmO8IzJVcTtP51kOdJOfzxikpDvcOlwvBkVBm8Oz3EE+nEK1KZmGc18VtHn7ANLRi6uELHcZpTSjmhlO2wX1wfaMZi0Sf553NGkP/Q7fAPuEuiazNWI0TWBCJI+OsyrfwjwOZJg6TwcLTHUMAAA==","surprise":"UklGRsoBAABXRUJQVlA4IL4BAABwCACdASowACAAPslWoU0npSMiOrzIAPAZCWQApxuoLukxHMgqjR0ERXW2/kDKcKY4B3Tzw4EO7VxOsKKXhtIm2tTS4vDgoNl5jJ+gAP4J05ItYS/0Owle/Tc4Q2QT07BDnlFEBrRBgvDWyV9lRV0rhqgEk1X0DxpydFHpTRdfhNE8Nt3IT/ZL6V6SNHFtnQEuHJWDB5ulre/8FL3oQv3kgq8f1d5g7qhS1yZG0dqfnhN6/zvhuomLNynlNAZxQ/9BjkhNzfgUddSR+XKVA5GWz+iiHCl6ycESlJc24J+gHShfVncoeXVOP8m0u3nRAa06lsgDTtaF8cUvDUNqYCr5kV1m9yZyV1vw1rnuZ1Hni5p00Q6x7Qxpvfs/qq0WIfADeodwme1sROgo62fp+opiIDQoQ6IQphGnt+bwQ1oPDtNwaLg/93dIlSPYPV9NlM850HbbIKpB8LfCSu+ro2j54NKeLqYF+KZGBzp1bbtDDUx5dAyAxXNWK9OBYZO8ao9fJ+pja7qQBIsBrF4AVTHUwI0Lg4u5HP15/LDYuuO9Ry7c+UVVryhXG23l16cXRhVXDZmVLQ8RuHpWMZYAAA==","together":"UklGRgoCAABXRUJQVlA4IP4BAADwBwCdASowACAAAwBWJaAC7M4015nAcYKwFyGgBnAbIK1GWnpJmdSlZVC3/0qpWJrVrf8j9xO7teLe8Epvbn/fv1jy4K7D2yAA/c6Vcfwx5zuwI3U4w7JrnXcAPKmYrKwS2J95h3QV5Q1VQIkPxUVJ4P4nBkts2s5dk6zoZfEmrtM38tltR0Fq/16kbpQDPn4OweWzDVLE25x6r8j4JZN4mlS4q5DpQdpi3+QOS7RhgPbT5DlSWi24ByXtJHpk3IgM2jeeSpWlTshM07VT1I458sffGSa9v9z20gnPXgAmY3sH0P+E4BkIyn98nZhbmomh7p20EuH05GPmbWidHjkk5oj1iSZ38+mA+yEFfP/xHkWdesqHTCutS2bj7ymeoD/RfbmHgRX/emDl3Yki3nV5cDgeHUmHp2x4DXk2xxWbPTCNkFG/qVeOIweBUiHp37FN+pQLIg5ynDDJaDQdzcaujas/I0s2+JgkCRf/hMuwbRQRdUWYy6HQ54ZAGlRXTvhyrCF1sa1zz67cRfgJR6K6cx9B2XB+1CbOSirRJ27vV8j+Fd2DASG0FZeOvNW9VzFFcqSuDKUE2iehq332C7xg7dHUBSAIUu0C4xsfbpGYwdJoux2NDNivgH7DV1PTH5orH4aTJ3LVEi3TnL6yklLLiHdWJPKo1C29/BN+AAA="};
+const preview=key=>'data:image/webp;base64,'+previews[key];
+function scene(page,picks){
+ if(page<=2)return 'surprise';
+ if(page===3||page===4&&!picks[4])return 'chair';
+ if(page===4&&picks[4]==='b')return 'paws';
+ if(page===5&&picks[5])return picks[5]==='a'?'cheeks':'milk';
+ if(page<=7)return 'breakfast';
+ return picks[7]==='a'?'together':'neighbor';
+}
+function upcoming(page,picks){
+ if(page===1||page===2)return ['chair'];
+ if(page===3||page===4&&picks[4])return ['breakfast'];
+ if(page===4)return ['paws'];
+ if(page===5&&!picks[5])return ['cheeks','milk'];
+ if(page===6||page===7)return ['together','neighbor'];
+ return [];
+}
+function canWarm(){
+ const net=navigator.connection;
+ return !document.hidden&&navigator.onLine!==false&&!net?.saveData&&!['slow-2g','2g'].includes(net?.effectiveType);
+}
+// Only a reader or a visible unlocked invitation can initiate story downloads.
+let cover,coverRetryAt=0;
+function warmCover(){
+ if(cover||!canWarm()||Date.now()<coverRetryAt)return;
+ const img=cover=new Image();
+ img.fetchPriority='low';
+ // The shop checks for an invitation on every tick. Don't retry on every tick.
+ img.onerror=()=>{
+  if(cover===img){cover=null;coverRetryAt=Date.now()+30000}
+ };
+ img.src=morningArt('surprise');
+}
 function memory(lang,key,picks){
  const line=k=>copy[k][lang];
- return {url:morningArt(key==='a'?'together':'neighbor'),title:line('h'+key),
+ const image=key==='a'?'together':'neighbor';
+ return {url:morningArt(image),preview:preview(image),title:line('h'+key),
   words:line('q'+key),note:line('sketch4'+picks[4])+' '+line('sketch5'+picks[5])+' '+line('p'+picks[1])}
 }
 function mount(host,initial,onClose,previous,shopDay,onFinish){
@@ -529,8 +553,74 @@ function mount(host,initial,onClose,previous,shopDay,onFinish){
   return n;
  }
  const cssEl=el('style','',css);
+ // Keep only the visible page and its immediate successors decoded.
+ const pictures=new Map();
+ const art=el('figure');
+ let current;
+ if(cover){
+  if(!cover.complete||cover.naturalWidth)pictures.set('surprise',cover);
+  cover=null;
+ }
+ function picture(key,priority){
+  let img=pictures.get(key);
+  if(!img){
+   img=el('img','bg');img.alt='';img.decoding='async';img.fetchPriority=priority;
+   pictures.set(key,img);
+   img.onerror=()=>{if(pictures.get(key)===img)pictures.delete(key)};
+   img.src=morningArt(key);
+  }
+  return img;
+ }
+ function prepare(){
+  if(!art.isConnected||!host.parentElement.open||!canWarm())return;
+  for(const key of upcoming(page,picks)){
+   if(!pictures.has(key))picture(key,'low').decode().catch(()=>{});
+  }
+ }
+ function paint(){
+  const key=scene(page,picks);
+  const img=picture(key,'high');
+  const next=upcoming(page,picks);
+  // Breakfast also returns on page six after the milk or cheeks close-up.
+  for(const k of pictures.keys()){
+   if(k!==key&&!next.includes(k)&&!(k==='breakfast'&&page>=3&&page<=5))pictures.delete(k);
+  }
+  img.className='bg';img.alt='';img.fetchPriority='high';
+  art.classList.toggle('note',page===9);
+  art.querySelectorAll('.keepsake,.sign').forEach(n=>n.remove());
+  if(img!==current){
+   current=img;
+   art.classList.remove('painted');
+   art.setAttribute('aria-busy','true');
+   art.style.setProperty('--preview','url("'+preview(key)+'")');
+   const sheet=el('div','sheet');
+   sheet.append(img);
+   art.replaceChildren(sheet);
+   const ready=()=>{
+    if(current!==img)return;
+    art.classList.add('painted');
+    art.removeAttribute('aria-busy');
+    queueMicrotask(prepare);
+   };
+   img.onload=ready;
+   img.onerror=()=>{
+    if(pictures.get(key)===img)pictures.delete(key);
+    if(current!==img)return;
+    art.removeAttribute('aria-busy');
+    const retry=el('button','retry',txt('retry'));
+    retry.type='button';retry.onclick=()=>{if(current===img)paint()};
+    art.append(retry);
+   };
+   if(img.complete&&img.naturalWidth)ready();
+  }else if(img.naturalWidth)queueMicrotask(prepare);
+  if(page===9)art.append(keepsake(picks[4]==='b',picks[5]==='b'));
+  if(page===8&&picks[7]==='a'){
+   const sign=el('span','sign',txt('ha'));
+   sign.setAttribute('aria-hidden','true');art.append(sign);
+  }
+ }
  function draw(focus=true){
-  const [title,narr,who,line,cast]=view(page,picks);
+  const [title,narr,who,line]=view(page,picks);
   const card=el('main');card.lang=['ko','en','ru'][lang];card.setAttribute('aria-label',txt('title'));
   host.parentElement.lang=card.lang;
   host.parentElement.setAttribute('aria-label',txt('title'));
@@ -540,33 +630,7 @@ function mount(host,initial,onClose,previous,shopDay,onFinish){
   select.onchange=()=>{lang=Number(select.value);draw(false);root.querySelector('select').focus({preventScroll:true})};
   nav.append(el('b','','HAMSTER BAKERY'),select);
   const close=el('button','x','×');close.type='button';close.setAttribute('aria-label',txt('close'));close.onclick=onClose;nav.append(close);
-  const art=el('figure');
-  function pic(key,cls){
-   const img=el('img',cls);img.alt='';
-   if(key==='chair'||key==='joy')img.classList.add(key);
-   img.onerror=()=>img.remove();img.src=src[key];art.append(img);
-  }
-  pic(page===1?'door':'room','bg');
-  cast.forEach((key,n)=>pic(key,cast.length===3?['l','r','m'][n]:cast.length===1?(page===9?'writer':'solo'):cast[1]==='bread'||cast[1]==='gift'?['l2','prop'][n]:['l2','r2'][n]));
-  // Keep the original composition as an offline fallback for each unseen page.
-  const frame=['surprise','surprise',null,'chair',picks[4]==='b'?'paws':null,
-   picks[5]?(picks[5]==='a'?'cheeks':'milk'):'breakfast','breakfast','breakfast',
-   picks[7]==='a'?'together':'neighbor'][page];
-  if(frame){
-   const bg=art.querySelector('.bg'),url=morningArt(frame);
-   const fallback=bg.src;
-   bg.onerror=()=>{bg.onerror=bg.onload=null;bg.src=fallback};
-   bg.onload=()=>{
-    art.style.backgroundImage='url("'+url+'")';art.style.backgroundSize='cover';art.style.backgroundPosition='center';
-    art.classList.add('painted');
-   };
-   bg.src=url;
-  }
-  if(page===9)art.append(keepsake(picks[4]==='b',picks[5]==='b'));
-  if(page===8&&picks[7]==='a'){
-   const sign=el('span','sign',txt('ha'));
-   sign.setAttribute('aria-hidden','true');art.append(sign);
-  }
+  paint();
   const text=el('section','story'),top=el('header');
   top.append(el('span','',page===8?txt('end'):txt('eyebrow')),el('small','',page===0?(shopDay?['영업 '+shopDay+'일째','Shop day '+shopDay,'День '+shopDay][lang]:'♥'):page<8?page+' / 7':'♥ ♥ ♥'));
   const h=el('h1','',txt(title));h.tabIndex=-1;
@@ -602,6 +666,8 @@ function addToAlbum(parent,lang,previous=null,read){
  open.textContent=copy.book[lang]+' · '+copy.title[lang];
  open.onclick=()=>read?read(open):show(lang,previous,open);
  parent.append(open)
+ open.addEventListener('pointerdown',warmCover);
+ open.addEventListener('focus',warmCover);
  return open
 }
 function show(lang,previous,open,shopDay,onFinish){
@@ -616,5 +682,5 @@ function show(lang,previous,open,shopDay,onFinish){
   host.shadowRoot.querySelector('h1').focus({preventScroll:true});
   return dialog
 }
-scope.BakeryBreakfast={addToAlbum,show,memory};
+scope.BakeryBreakfast={addToAlbum,show,memory,warmCover};
 })(window);

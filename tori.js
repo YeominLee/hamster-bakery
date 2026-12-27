@@ -240,6 +240,7 @@ const tori=(()=>{
  }
  function morning(resume){
   const w=bakeryDays.week()
+  if(w.day>=7&&!data().breakfastSeen&&home.active)window.BakeryBreakfast?.warmCover()
   if(w.day<7||data().breakfastSeen||w.report?.unread||!home.active||document.hidden||document.querySelector('main').hidden||
     !document.body.classList.contains('shopFront')||$('serviceFloor')||
     !$('bakeryLoad').hidden||!$('celebrate').hidden||!$('lesson').hidden||!$('tutorialModal').hidden||
@@ -249,7 +250,8 @@ const tori=(()=>{
  }
  function printImage(info){
   const img=node('img','')
-  img.onerror=()=>{img.onerror=null;img.src='assets/v50/hamsters/0/celebrate.webp';img.style.objectFit='contain'}
+  img.style.background='url("'+info.preview+'") center/cover'
+  img.onerror=()=>{img.onerror=null;img.src=info.preview}
   img.alt=info.title;img.loading='lazy';img.src=info.url
   return img
  }
@@ -303,6 +305,7 @@ const tori=(()=>{
     if(button.isConnected&&d===data())readBreakfast(button)
    })
    availability(entry,timedOrder())
+   if(el.id==='pages'&&tab==='collect'&&entry&&!entry.disabled&&!reading)BakeryBreakfast.warmCover()
    prints(el,d)
   }
   else el.append(node('p','sub breakfastHint',tr(

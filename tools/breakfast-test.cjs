@@ -32,7 +32,8 @@ function readEveryPath(dialog,expected){
   click('start')
   for(const [i,scene] of [1,2,3,4,5,7].entries()){
    click(pick(i)+scene)
-   if(scene===4&&pick(i)==='b'&&root.querySelectorAll('figure img').length!==4)throw Error('Missing friend')
+   if(scene===4&&pick(i)==='b'&&!find('figure img.bg[src$="/paws.webp?v=2"]'))throw Error('Missing three-paw scene')
+   if(scene===5&&!find('figure img.bg[src$="/'+(pick(i)==='b'?'milk':'cheeks')+'.webp?v=2"]'))throw Error('Wrong bite')
    if(scene!==7)click('next')
    if(scene===5){
     remember('payment',pick(1),find('p').innerText)
@@ -41,7 +42,7 @@ function readEveryPath(dialog,expected){
    }
   }
   const title=find('h1').innerText,first=pick(5)==='a'
-  if(title!==expected[first?0:1]||!find(first?'.sign':'.chair'))throw Error('Wrong ending')
+  if(title!==expected[first?0:1]||!find(first?'.sign':'figure img.bg[src$="/neighbor.webp?v=2"]'))throw Error('Wrong ending')
   remember('ending',pick(5),title)
   click('extra')
   remember('letter',pick(0),find('p').innerText)
@@ -74,19 +75,20 @@ async function check(browser,locale,lang,width,height,shopDay=0){
   s.memories.tori.rows=Array.from({length:count},(_,i)=>({date:'2025-01-0'+(i+1),i:[0,7,9,3,4,8,5][i],top:0}))
   save()
  },n)
- const layout=async(expected=3)=>{
+ const layout=async(expected)=>{
+  await p.waitForSelector(book+' figure.painted img.bg')
   const result=await p.locator(book).evaluate(async dialog=>{
    const main=dialog.firstElementChild.shadowRoot.querySelector('main')
    const images=[...main.querySelectorAll('img')]
    await Promise.all(images.map(i=>i.decode()))
    await document.fonts.ready
    if(main.querySelector('footer').getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-5)throw Error('story controls below fold: '+main.lang+' '+main.querySelector('h1').textContent)
-   return [main.lang,images.length,main.scrollWidth<=main.clientWidth+1,dialog.scrollWidth<=dialog.clientWidth+1,
+   return [main.lang,images.length,images[0].getAttribute('src'),images[0].naturalWidth,images[0].naturalHeight,getComputedStyle(images[0]).visibility,main.scrollWidth<=main.clientWidth+1,dialog.scrollWidth<=dialog.clientWidth+1,
     dialog.getBoundingClientRect().bottom<=innerHeight+1,
     [...main.querySelectorAll('button,select')].every(b=>b.getBoundingClientRect().height>=44),
     !/undefined|null/.test(main.innerText)]
   })
-  assert.deepEqual(result,[locale.slice(0,2),expected,true,true,true,true,true])
+  assert.deepEqual(result,[locale.slice(0,2),1,'assets/mornings/'+expected+'.webp?v=2',1152,768,'visible',true,true,true,true,true])
  }
  try{
   await p.clock.setFixedTime(new Date('2026-12-27T01:00:00Z'))
@@ -121,7 +123,7 @@ async function check(browser,locale,lang,width,height,shopDay=0){
     assert.equal(await p.locator(book).count(),0)
     await tap('.nextCustomer')
    }
-   await p.waitForSelector(book+'[open]');await layout(4)
+   await p.waitForSelector(book+'[open]');await layout('surprise')
    assert.equal(await p.locator('dialog[open]').count(),1)
    assert.equal(await p.locator('.bakeryCalendar').count(),0)
    assert.match(await inner('small'),new RegExp(String(shopDay===6?7:shopDay)))
@@ -197,7 +199,7 @@ async function check(browser,locale,lang,width,height,shopDay=0){
    await tap(album+' summary')
    assert.equal(await p.locator(album+' p').count(),7)
    await tap(read)
-   await layout(4)
+   await layout('surprise')
    assert.equal(await inner('h1'),titles[lang])
    const intro=await inner('aside')
    intros.add(intro)
@@ -214,16 +216,17 @@ async function check(browser,locale,lang,width,height,shopDay=0){
    await press('start')
    for(let i=1;i<=7;i++){
     assert.equal(await inner('small'),i+' / 7')
-    await layout(i===6?4:3)
+    await layout([null,'surprise','surprise','chair','chair','breakfast','breakfast','breakfast'][i])
     if(i===1&&!idx)await shot('choice')
     if(i===6&&!idx)await shot('six')
     if(i!==6)await press(side+i)
-    if(i<7){await layout(i===5?2:i===6||i===4&&idx?4:3);await press('next')}
+    if(i<7){await layout([null,'surprise','surprise','chair',idx?'paws':'breakfast',idx?'milk':'cheeks','breakfast'][i]);await press('next')}
    }
-   await layout(4);assert.equal(await inner('h1'),endings[idx][lang])
-   assert.equal(await p.locator(book+(idx?' img.chair':' .sign')).count(),1)
+   const ending=idx?'neighbor':'together'
+   await layout(ending);assert.equal(await inner('h1'),endings[idx][lang])
+   assert.equal(await p.locator(book+(idx?' img.bg[src$="/neighbor.webp?v=2"]':' .sign')).count(),1)
    await shot('end-'+side)
-   await press('extra');await layout(2);notes.add(await inner('p'))
+   await press('extra');await layout(ending);notes.add(await inner('p'))
    drawings.add(await p.locator(book+' svg.keepsake').innerHTML());await shot('note-'+side)
    await press('again');await press('start')
    assert.equal(await p.locator(book+' .choice').count(),2)
