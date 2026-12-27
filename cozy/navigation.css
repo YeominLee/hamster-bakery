@@ -223,3 +223,22 @@ body.servingGuest #lesson{visibility:hidden}
 #menuDrawer:not(:has(.tourHeader)):has(:is(summary,.menuItem,.dismissMenu,.drawerSettings):focus-visible) .menuKeys{
  display:block;font-size:12px;letter-spacing:0;line-height:1.15;font-weight:600;color:#834538
 }
+
+/* Contest requirements share the bakery station sheet. */
+#competitionList button.cupLock{width:100%;min-height:46px;background:linear-gradient(#fff4ec,#ffe4df);
+ color:#93384e;border:1px solid #dd988f;box-shadow:0 2px 0 #e6b6a8;font-weight:750}
+body:has(dialog.cupHelp[open]){overflow:hidden}
+.cupHelp .stationHead h2{font-size:clamp(17px,5vw,21px);line-height:1.25;word-break:keep-all}
+.cupIntro{margin:12px 0;text-align:center;font-weight:750;color:#95384b;font-size:17px}
+.cupCondition{display:flex;align-items:center;justify-content:space-between;gap:8px;
+ margin:8px 0;padding:10px;background:#fff3e7;border:1px solid #efd0b1;border-radius:16px;
+ font-size:15px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.cupCondition strong,.cupCondition span,.cupCondition small{display:block}
+.cupCondition span{font-variant-numeric:tabular-nums;font-weight:700}
+.cupCondition small{margin-top:2px;color:#91394a;font-size:13px}
+.cupCondition.ready{background:#f1f5e8;border-color:#d6e2c9;color:#426448}
+.cupMet{flex:none;margin-inline-end:6px;font-size:14px}
+.cupHelp .cupGo{flex:0 0 42%;max-width:130px;background:linear-gradient(#518061,#39654e);
+ color:white;box-shadow:0 2px 0 #2e553f;border:1px solid #39654e;font-size:14px}
+.cupHelp .cupBack{margin-top:5px}
+.cupTarget{outline:3px solid #ce485c;outline-offset:2px}

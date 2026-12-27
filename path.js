@@ -142,17 +142,139 @@ const bakerPath=(()=>{
   if(el.textContent!==text)el.textContent=text
   el.hidden=!sec
  }
+ // The popup reads the same thresholds as enterCompetition. Only an explicit
+ // tap on an available entry button may debit the fee.
+ function cupTarget(id){
+  const el=$(id)
+  if(!el)return
+  document.querySelectorAll('.cupTarget').forEach(n=>n.classList.remove('cupTarget'))
+  const target=el.disabled?el.closest('.line,.signature-card')||el:el
+  if(target.tagName!=='BUTTON')target.tabIndex=-1
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'center',behavior:'instant'})
+  target.classList.add('cupTarget')
+  setTimeout(()=>target.classList.remove('cupTarget'),2700)
+ }
+ function cupStep(key){
+  if(key==='fee')return 'earn'
+  if(key==='oven')return 'oven'
+  if(key==='room'||signatureReady())return 'expand'
+  if(s.fest.batch.parcel||s.kitchenRecipe>=0&&s.kitchenStage<5)return 'resume'
+  const r=signatureRow()
+  if(r&&s.ovenLevel<RECIPES[r[4]][4])return 'oven'
+  return s.job?'job':'seal'
+ }
+ function prepareCup(step){
+  if(step==='earn'||step==='resume')return home.navigate('orders')
+  if(step==='job'){home.navigate('bakery');return storefront.openStation('oven')}
+  home.navigate('bakery',step==='oven'?1:3)
+  cupTarget({oven:'upgrade',seal:'signatureStart',expand:'expand'}[step])
+ }
+ function cupHelp(i){
+  if(document.querySelector('dialog[open]')||!$('celebrate').hidden)return
+  const owner=s,dialog=node('dialog','shopSheet cupHelp'),wrap=node('div','shopCard')
+  const head=node('div','stationHead'),title=node('h2','',name(COMPETITIONS[i]))
+  title.id='cupTitle'
+  const close=node('button','stationClose','×')
+  close.setAttribute('aria-label',tr('닫기','Close','Закрыть'))
+  close.onclick=()=>dialog.close()
+  head.append(artImage(window.v50Files['competitions/'+i]),title,close)
+  const intro=node('p','cupIntro',tr('아직 참가할 수 없어요','Not ready to enter yet','Пока нельзя участвовать'))
+  intro.id='cupIntro'
+  wrap.append(head,intro)
+  const actions={
+   earn:tr('골드 벌기','Earn gold','Заработать'),
+   oven:tr('오븐 강화','Upgrade oven','Улучшить печь'),
+   expand:tr('빵집 확장','Expand shop','Расширить'),
+   resume:tr('이어서 만들기','Resume bake','Продолжить'),
+   job:tr('오븐 확인','Check oven','К печи'),
+   seal:tr('인증 받기','Bake signature','За печатью')
+  }
+  const names={
+   room:tr('빵집 확장 단계','Shop level','Уровень пекарни'),
+   seals:t('sigCount'),oven:tr('오븐 레벨','Oven level','Уровень печи'),fee:t('competitionEntry')
+  }
+  for(const [key,have,need] of contestRequirements(i)){
+   const ready=have>=need
+   const row=node('div','cupCondition'+(ready?' ready':''))
+   row.dataset.need=key
+   const info=node('div','')
+   const value=key==='fee'?fmt(have)+' / '+fmt(need)+' G':have+' / '+need
+   info.append(node('strong','',names[key]),node('span','',value))
+   row.append(info)
+   if(ready){
+    row.append(node('b','cupMet','✓ '+tr('충족','Met','Готово')))
+   }else if(!s.empire.contest){
+    if(key==='fee')info.append(node('small','',short(need)))
+    if(key==='seals'){
+     const r=signatureRow()
+     if(signatureReady())info.append(node('small','',tr('확장 후 다음 빵을 만들어요','Expand for the next recipe','Расширьтесь для нового рецепта')))
+     else if(r)info.append(node('small','',name(r)+' · '+t('needOven')+' '+RECIPES[r[4]][4]))
+    }
+    if(key==='room'&&!signatureReady()&&signatureRow())info.append(node('small','',tr('먼저 특별한 빵을 완성해요','Bake the signature first','Сначала фирменный хлеб')))
+    if(key==='room'&&signatureReady())info.append(node('small','',tr('다음 확장 ','Next level ','Расширение ')+fmt(roomCost())+' G'))
+    if(key==='oven')info.append(node('small','',tr('다음 강화 ','Next level ','Улучшение ')+fmt(ovenCost())+' G'))
+    const step=cupStep(key)
+    const go=node('button','cupGo',actions[step]+' ›')
+    go.setAttribute('aria-label',names[key]+' · '+actions[step])
+    go.onclick=()=>{
+     if(!dialog.open||s!==owner)return
+     dialog.close()
+     prepareCup(step)
+    }
+    row.append(go)
+   }
+   wrap.append(row)
+  }
+  const back=node('button','cupBack',tr('대회 목록으로','Back to contests','К списку конкурсов'))
+  back.onclick=close.onclick
+  if(s.empire.contest){
+   intro.textContent=tr('진행 중인 대회를 먼저 마쳐요','Finish the current contest first','Сначала завершите текущий конкурс')
+   back.textContent=tr('진행 중인 대회로','Return to contest','Вернуться к конкурсу')
+   back.onclick=()=>{dialog.close();if(s.empire.contest)cupTarget('contestArena')}
+  }
+  wrap.append(back)
+  dialog.append(wrap)
+  dialog.setAttribute('aria-labelledby',title.id)
+  dialog.setAttribute('aria-describedby',intro.id)
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+  dialog.onclose=()=>dialog.remove()
+  document.body.append(dialog)
+  dialog.showModal()
+  dialog.scrollTop=0
+ }
  function guideCup(card,i){
-  if(i!==0||contestEligible(i))return
-  const btn=node('button','quiet wide')
+  const price=COMPETITIONS[i][5],locked=!contestEligible(i),shortFee=s.gold<price
+  const busy=!!s.empire.contest,explain=locked||shortFee
+  const label=locked?t('competitionLocked'):shortFee?tr('참가비 부족','Need more gold','Не хватает золота'):busy?t('contestBusy'):t('contestStart')
+  const btn=node('button','buy',label)
+  if(explain){
+   btn.classList.add('cupLock')
+   btn.setAttribute('aria-haspopup','dialog')
+   btn.textContent+=tr(' · 조건 보기 ›',' · Requirements ›',' · Условия ›')
+   btn.onclick=()=>cupHelp(i)
+  }else{
+   btn.disabled=busy
+   btn.onclick=()=>{
+    let ok=false
+    act(()=>{ok=enterCompetition(i)})
+    if(ok)$('contestArena').scrollIntoView?.({block:'start',behavior:'auto'})
+   }
+  }
+  if(i===0&&!locked){
+   if(!shortFee)btn.textContent+=' · '+formatGold(price)
+   card.prepend(btn)
+  }else card.append(btn)
+  if(i!==0||!locked)return
+  const shortcut=node('button','quiet wide')
   const needsSeal=!signatureReady()&&s.room===1
-  btn.textContent=needsSeal?tr('특별한 빵 만들기','Bake a signature bread','Испечь фирменный хлеб'):tr('빵집 확장하기','Expand bakery','Расширить пекарню')
-  btn.onclick=()=>{
+  shortcut.textContent=needsSeal?tr('특별한 빵 만들기','Bake a signature bread','Испечь фирменный хлеб'):tr('빵집 확장하기','Expand bakery','Расширить пекарню')
+  shortcut.onclick=()=>{
    if(s.job||s.kitchenStage===4||s.kitchenRecipe>=0&&s.kitchenStage<5)home.navigate('orders',1)
    else if(needsSeal&&!$('signatureStart').disabled)$('signatureStart').click()
    else home.navigate('bakery',3)
   }
-  btn.id='cupRoute';card.prepend(btn)
+  shortcut.id='cupRoute';card.prepend(shortcut)
  }
  const techniques=['roll','cut','twist','fold','circle','hold','circle','dot','grid','dot']
  function motion(){
