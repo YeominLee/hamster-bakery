@@ -1105,41 +1105,47 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
  function clean(raw,id){
   const choice=raw?.last,active=raw?.active
   const validScene=i=>Number.isInteger(i)&&i>=0&&i<episodes.length&&(
-   i===ownScene(id)||i>=side&&i<neighborsAt||id===0&&i>=firstTori&&i<side||i>=linkAt&&links[i-linkAt].to===id
+   i===ownScene(id)||i>=side&&i<neighborsAt||id===0&&i>=firstTori&&i<side||linkScene(i)&&links[i-linkAt].to===id||isReturn(i)&&(i-personal)%errands.length===id
   )
   const chat={visits:Number.isInteger(raw?.visits)&&raw.visits>=0?Math.min(raw.visits,1000000):0}
   if(validScene(choice?.scene)&&validPick(choice.end))chat.last={scene:choice.scene,end:choice.end}
   chat.talk=Number.isInteger(raw?.talk)?Math.max(0,Math.min(100,raw.talk)):Math.min(100,chat.visits*2)
-  chat.linked=raw?.linked===true||!!(chat.last?.scene>=linkAt)
+  chat.linked=raw?.linked===true||linkScene(chat.last?.scene)
   const source=chat.last?.scene
   if(validPick(raw?.token))chat.token=raw.token
   else if(chat.last&&(id===0?source===firstTori:source===ownScene(id)))chat.token=chat.last.end
   if(validScene(active?.scene)&&Number.isInteger(active.ticket)&&active.ticket>=0&&active.ticket<1e8&&
     Array.isArray(active.picks)&&active.picks.length<=3&&active.picks.every(validPick)){
    chat.active={ticket:active.ticket,scene:active.scene,picks:active.picks.slice()}
-   if(active.scene>=linkAt)chat.active.variant=validPick(active.variant)?active.variant:2
+   if(isReturn(active.scene)&&active.recipeChoice===true&&active.picks.length>=2)chat.active.recipeChoice=true
+   if(linkScene(active.scene))chat.active.variant=validPick(active.variant)?active.variant:2
   }
   if(Array.isArray(raw?.pages))chat.pages=raw.pages.slice(-8).map(p=>cleanPage(p,validScene)).filter(Boolean)
   return chat
  }
  function episode(id,o,m){
   if(tori.invitation(o))return firstTori+s.memories.tori.rows.length
-  const linked=links[id-counter.neighborStart]
-  if(linked&&linked.to===id&&!m.linked&&s.memories.counter.people[linked.from].count>0)
+  const linked=links[id-counter.neighborStart],pages=m.pages||[],prev=pages.at(-1)
+  if(linked&&linked.to===id&&!m.linked&&!pages.some(p=>linkScene(p.scene))&&s.memories.counter.people[linked.from].count>0)
    return linkAt+id-counter.neighborStart
-  // Let Tori have a life between letters without replacing a scheduled chapter.
-  const n=m.visits||m.pages?.length||0
-  if(!n||n%5===0||m.last?.scene>=firstTori&&m.last.scene<side||
-     m.last?.scene>=linkAt&&m.token==null)return ownScene(id)
-  return side+(id+Math.floor(n/5)+n%5-1)%visits.length
+  if(!prev&&!m.visits||linkScene(prev?.scene)||!prev&&linkScene(m.last?.scene))return ownScene(id)
+  // A single answer or a silent sale also advances the conversation.
+  const recent=pages.slice(-4).map(p=>p.scene)
+  const personalScene=personal+id
+  if(!recent.includes(personalScene))return personalScene
+  if(!recent.includes(personalScene+errands.length))return personalScene+errands.length
+  const all=s.memories.counter.people.flatMap(p=>p.chat?.pages||[]).sort((a,b)=>b.ticket-a.ticket).slice(0,4)
+  const choices=visits.map((_,i)=>side+(id+i+(m.visits||0))%visits.length).filter(x=>!recent.includes(x))
+  return choices.find(x=>!all.some(p=>p.scene===x))??choices[0]??personalScene
  }
  function delivered(b,o){
   const m=b.chat,a=m?.active
   if(!m)return 0
   const bonus=a?.ticket===o.id?a.picks.length:0
   m.talk=Math.min(100,(m.talk||0)+bonus)
+  if(linkScene(a?.scene)&&a.ticket===o.id)m.linked=true
   if(bonus>=2){
-   if(a.scene>=linkAt)m.linked=true
+   if(linkScene(a.scene))m.linked=true
    if(a.scene>0&&a.scene<=firstTori||a.scene>=neighborsAt&&a.scene<linkAt)m.token=a.picks[1]
    m.last={scene:a.scene,end:a.picks[1]}
    m.visits=Math.min(m.visits+1,1000000)
@@ -1148,6 +1154,7 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
   return bonus
  }
  function opening(n,profile){
+  if(isReturn(n))return errands[(n-personal)%errands.length][2+li()+(n>=personal+errands.length?3:0)]
   if(n>=neighborsAt)return profile.story
   if(n>=side)return tr(...visits[n-side])
   if(n>=firstTori)return tori.request(n-firstTori)
@@ -1164,7 +1171,7 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
    history.push({role:'memory',text:thoughts[li()][recent.scene],choice:old[0]})
   }else if(m.last&&(!recent||recent.picks.length>=2)){
    const old=episodes[m.last.scene][li()][2+m.last.end]
-   history.push({role:'memory',text:old[2],choice:old[0]})
+   history.push({role:'memory',text:old[2],choice:recent?.recipeChoice&&recent.scene===m.last.scene?offer(recent.i):old[0]})
   }
   if(n>firstTori&&n<side){
    const letter=tori.reply(n-firstTori-1)
@@ -1172,23 +1179,41 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
   }
   const link=links[n-linkAt]
   const variant=link?(active?.variant??s.memories.counter.people[link.from].chat?.token??2):undefined
-  history.push({role:'guest',text:link?tr(...link.start[variant]):opening(n,profile)})
+  let intro=link?tr(...link.start[variant]):opening(n,profile)
+  if(profile.trait&&n>=side&&n<neighborsAt)intro=profile.trait+' · '+intro
+  if(o.i!=null&&!tori.invitation(o)&&!picks.length&&!isReturn(n)){
+   const dish=bakerPath.dish(o)
+   if(id===19&&o.i!==8&&n===id)intro+=' '+tr('파이는 집에서 굽고, 기다리면서 먹을 '+dish+'도 사 갈래.','We’ll bake the pie at home. I’ll take '+dish+' for the wait.','Пирог испечём дома, а пока возьму '+dish+'.')
+   else if(n===id&&id>=11&&id<27&&o.i!==pair(id)[0])intro+=' '+tr('오늘 주문은 '+dish+'!','Today I’ll have '+dish+'!','Сегодня беру '+dish+'!')
+  }
+  history.push({role:'guest',text:intro})
   const endings=[
    closing[n][li()][picks[1]??0],
    comeBack(n)
   ]
   const pairs=[rows.slice(0,2),rows.slice(2,4),endings]
+  const menu=isReturn(n)&&menuFor(o)
+  if(menu||isReturn(n)&&active?.recipeChoice){
+   pairs[1]=rows.slice(2,4).map((r,j)=>[offer(menu?menu[j]:o.i),r[1]])
+  }
   picks.forEach((p,i)=>{
    const [mine,theirs]=pairs[i][p]
    history.push({role:'me',text:mine},{role:'guest',text:theirs})
   })
-  return {history,options:pairs[picks.length]?.map(p=>p[0])||[],scene:n,variant,step:picks.length}
+  return {history,options:pairs[picks.length]?.map(p=>p[0])||[],scene:n,variant,step:picks.length,menu}
  }
  function choose(k,o,b,view,pick){
   const m=b.chat,previous=m.active?.ticket===o.id?m.active.picks:[]
   if(!validPick(pick)||view.step!==previous.length||view.step>=3||s.orderIds[k]!==o.id)return false
-  m.active={scene:view.scene,ticket:o.id,picks:[...previous,pick]}
-  if(view.scene>=linkAt)m.active.variant=view.variant
+  const menu=menuFor(o)
+  const recipeChoice=previous.length===1&&isReturn(view.scene)&&menu&&view.menu===menu
+  const keep=previous.length>1&&m.active?.recipeChoice
+  if(recipeChoice){
+   s.orderRecipe[k]=menu[pick]
+   if(menu[pick]>=s.ovenLevel)s.orderQty[k]=Math.min(3,s.orderQty[k])
+  }
+  m.active={scene:view.scene,ticket:o.id,picks:[...previous,pick],...((keep||recipeChoice)&&{recipeChoice:true})}
+  if(linkScene(view.scene))m.active.variant=view.variant
   return true
  }
  // A second closing for every episode. The baker can ask about a
@@ -1341,7 +1366,7 @@ Tell me about your day with Nabi?|I’ll bring the logbook Nabi drew!`,
      !Array.isArray(p.picks)||p.picks.length>3||!p.picks.every(validPick)||
      typeof p.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(p.date)||day(new Date(p.date+'T12:00:00'))!==p.date||
      !Number.isInteger(p.i)||!RECIPES[p.i])return null
-  return {date:p.date,ticket:p.ticket,scene:p.scene,stamp:p.stamp===true,picks:p.picks.slice(),i:p.i,card:Number.isInteger(p.card)&&p.card>=0&&p.card<=10?p.card:-1,top:[0,1,2].includes(p.top)?p.top:-1}
+  return {date:p.date,ticket:p.ticket,scene:p.scene,...(p.recipeChoice===true&&isReturn(p.scene)&&{recipeChoice:true}),stamp:p.stamp===true,picks:p.picks.slice(),i:p.i,card:Number.isInteger(p.card)&&p.card>=0&&p.card<=10?p.card:-1,top:[0,1,2].includes(p.top)?p.top:-1}
  }
  function remember(b,o,handmade,now){
   const m=b.chat
@@ -1349,6 +1374,7 @@ Tell me about your day with Nabi?|I’ll bring the logbook Nabi drew!`,
   const id=counter.key(o),active=m.active?.ticket===o.id?m.active:null
   const scene=active?.scene??episode(id,o,m),date=day(new Date(now))
   const page={ticket:o.id,date,scene,picks:active?.picks.slice()||[],i:o.i,card:o.card??-1,top:handmade?s.fest.batch.topping:-1}
+  if(active?.recipeChoice)page.recipeChoice=true
   const pages=m.pages??=[]
   if(pages.at(-1)?.ticket===o.id)return
   // Keep the seven dated postcards. The rest of the eight-entry budget
@@ -1370,6 +1396,11 @@ Tell me about your day with Nabi?|I’ll bring the logbook Nabi drew!`,
    tr('이 향을 이웃에게도 전하고 싶어요.','Let me take that aroma around the neighborhood.','Хочу поделиться этим ароматом с соседями.')
   const m=counter.bond(o).chat||{visits:0},id=counter.key(o)
   const n=m.active?.ticket===o.id?m.active.scene:episode(id,o,m)
+  if(isReturn(n)&&m.active?.ticket===o.id&&m.active.picks[0]===0){
+   const mark=paper[id][li()]
+   return packed?tr(mark+' 그림은 오려서 간직할래요.','I’ll keep the drawing of '+mark+'.','Сохраню рисунок на память!'):
+    tr('그림이 보이게 접어 주세요!','Fold it so the drawing shows!','Пусть рисунок будет виден!')
+  }
   const extra=extras[n-side]
   return extra?tr(...extra[packed?1:0]):parcels[li()][id][packed?1:0]
  }
@@ -1515,6 +1546,149 @@ I’ll find a way to fit Nabi on board.`,
 Подожду здесь до следующего поезда.
 Придумаю, как взять Наби на борт.`
  ].map(text=>text.split('\n'))
+ // Stable identities 0–30. Each return has an errand, a consequence and a later visit.
+ const errands=[
+ [0,7,'언니가 오늘은 제 앞치마에 쪽지를 넣어 뒀어요.','Bomi slipped a note into my apron this time.','Боми сама положила мне записку в фартук.','꽃집에 제 몫의 작은 의자가 생겼어요.','There’s a tiny chair for me in the flower shop now.','Теперь в цветочной лавке есть мой маленький стул.'],
+ [6,1,'도토랑 역까지 일곱 분을 재 봤어요. 빵집에서만 시계가 멈추더라고요.','Doto and I timed our walk. The clock stops at your bakery!','Мы с Дото засекли время. У пекарни часы останавливаются!','오늘은 한 대 늦은 기차를 타기로 했어요.','Today I’m taking the later train.','Сегодня поеду на следующей электричке.'],
+ [5,0,'리본 책갈피 사이에 누가 조그만 시를 적어 뒀어요.','Someone tucked a tiny poem under my ribbon bookmark.','Под закладкой из ленты нашлось крошечное стихотворение.','시를 쓴 친구와 마지막 장을 소리 내어 읽었어요.','The poet and I read the last page aloud together.','Мы с автором стихов прочли последнюю страницу вслух.'],
+ [3,7,'돗자리 끝에 오리 발자국이 두 배로 늘었어요!','Twice as many duck prints on the picnic rug today!','На пледе сегодня вдвое больше утиных следов!','새끼 오리들이 제 바구니 뒤를 졸졸 따라왔어요.','The ducklings followed my basket all the way here.','Утята всю дорогу шли за моей корзинкой.'],
+ [1,8,'수첩에 맛 대신 같이 먹은 사람 이름을 적어 봤어요.','I wrote the names of my tablemates instead of tasting notes.','В блокноте теперь имена друзей за столом вместо оценок.','첫 시식회 초대장은 사장님 거예요.','The first invitation to the tasting is yours.','Первое приглашение на дегустацию — вам.'],
+ [2,4,'막내가 마지막 한 조각에 줄을 그어 정확히 나눴어요.','Our youngest drew a line to divide the last piece fairly.','Малыш разметил последний кусочек точно пополам.','오늘은 막내가 모임의 간식 대장이에요.','The little one is our snack captain today.','Сегодня малыш отвечает за угощение.'],
+ [2,0,'큰북이 빵집 앞에서 딱 맞춰 멈췄어요. 이번엔 앙코르래요!','The bass drum stopped right outside. They want an encore!','Большой барабан замер у двери. Нас зовут на бис!','단원들이 빵 봉지 바스락 소리로 새 행진곡을 만들었어요.','We made a march out of rustling bread bags.','Из шороха пакетов у нас получился марш.'],
+ [3,1,'눈 위의 두 줄 발자국 끝에 도토의 보온병이 있었어요.','Our snowy tracks led straight to Doto’s flask.','Следы на снегу привели прямо к термосу Дото.','오늘은 제가 따뜻한 차를 배달할 차례예요.','My turn to deliver hot tea.','Теперь моя очередь разносить горячий чай.'],
+ [5,7,'창가의 튤립이 빵집 쪽으로 고개를 돌렸어요.','My tulip turned to face the bakery.','Мой тюльпан повернулся к пекарне.','봄이에게 첫 꽃잎을 말려 보냈어요.','I pressed the first petal for Bomi.','Первый лепесток я засушила для Боми.'],
+ [6,0,'조개를 귀에 대니 갈매기 소리도 들렸어요.','There was a gull calling inside the shell.','В ракушке слышно даже крик чайки.','밀물 전에 갈매기 바위에서 만날 거예요.','We’re meeting on Gull Rock before high tide.','До прилива встретимся у скалы Чаек.'],
+ [8,4,'나비가 제 그림에서 진짜 낙엽을 찾아냈어요.','Nabi spotted a real leaf in my painting.','Наби нашла настоящий листок на моей картине.','그 낙엽으로 가을 전시회 초대장을 꾸몄어요.','That leaf adorns the invitation to my autumn show.','Этот лист украсил приглашение на осеннюю выставку.'],
+ [0,3,'첫 손님이 내가 흥얼거린 노래를 따라 불렀어!','My first guest hummed my tune back to me!','Первый гость подхватил мою песенку!','이젠 종소리가 나면 둘이 같이 노래해.','Now we sing together when the bell rings.','Теперь по звонку мы поём вдвоём.'],
+ [3,7,'창가에 자명종 대신 향기로운 차를 놨어.','I put fragrant tea by the window instead of an alarm.','На окне вместо будильника теперь душистый чай.','오늘은 해가 뜨기 전에 눈이 번쩍 뜨였어.','I woke up before sunrise today!','Сегодня удалось проснуться до рассвета!'],
+ [5,4,'그 딸기 여섯 알을 꽃처럼 놓았더니 벌이 왔어.','I made a flower with six berries. A bee came!','На цветок из шести ягод прилетела пчела!','딸기 꽃잎 하나는 네 몫으로 뒀어.','I saved a strawberry petal for you.','Один клубничный лепесток оставлен тебе.'],
+ [0,8,'결을 세는 동안 부스러기 탑이 생겼어.','Counting layers left me a tower of crumbs.','Пока шёл подсчёт слоёв, выросла башня крошек.','오늘은 몇 겹인지보다 첫 소리를 들어 볼래.','Today I’ll listen for the first crunch.','Сегодня послушаю первый хруст.'],
+ [4,7,'동그란 도넛 반죽을 세 개 쌓으니 눈사람이 됐어.','Three doughnut holes made a snowman.','Три шарика теста стали снеговиком.','눈사람한테 초코 단추를 달아 줬어.','My snowman has chocolate buttons now.','Теперь у снеговика шоколадные пуговки.'],
+ [1,0,'화덕 옆에 작은 모래시계를 놓아 봤어.','I tried a little hourglass next to my oven.','У печи появились песочные часы.','마지막 모래 한 알이 떨어질 때 딱 노릇해졌어.','The crust turned gold with the last grain of sand.','Последняя песчинка упала ровно в момент румяной корочки.'],
+ [2,1,'매듭 위 소금이 별자리처럼 이어져 보여.','The salt on each knot looks like a constellation.','Соль на узелке похожа на созвездие.','매듭 별자리를 종이에 옮겨 왔어.','I brought a map of my pretzel stars.','Вот карта звёзд с кренделька.'],
+ [5,4,'컵케이크에 웃는 입을 그리니까 눈이 더 귀여워졌어!','My cupcake’s eyes got cuter when I added a smile!','С улыбкой глазки кекса стали ещё милее!','오늘은 동생이 그 얼굴을 따라 하더라.','My little sister copied that face today.','Сестрёнка сегодня повторила эту рожицу.'],
+ [8,3,'할머니랑 사과나무 밑에서 먹었어. 오늘은 할머니가 살 차례래.','We ate under the apple tree. Grandma insists it’s her treat today.','Мы ели под яблоней. Сегодня угощает бабушка.','할머니가 접시 하나 더 사셨어. 내 이름이 적혀 있어!','Grandma bought a second plate. It has my name on it!','Бабушка купила вторую тарелку. На ней моё имя!'],
+ [6,2,'언덕을 넘으니 다람쥐가 내 도시락 자리를 지키고 있었어.','A squirrel was guarding my lunch spot on the hill.','За холмом белка стерегла моё место для привала.','산책 지도에 이 빵집도 그려 넣었어.','I drew your shop on my trail map.','Теперь на карте троп есть твоя пекарня.'],
+ [5,8,'딸기꽃이 진 자리에 초록 열매가 맺혔어.','A green berry grew where the blossom was.','На месте цветка появилась зелёная ягодка.','첫 열매가 내 코처럼 빨개졌어!','My first berry is as red as my nose!','Первая ягода уже красная, как мой нос!'],
+ [3,1,'구름 식빵을 반으로 자르니 작은 하트 구멍이 있었어.','There was a heart-shaped hole in my fluffy loaf.','В воздушном хлебе нашлась дырочка в форме сердца.','다음 판에선 하트 두 개가 나왔어.','The next loaf had two hearts.','В следующей буханке было два сердца.'],
+ [7,5,'길 잃은 별에게 설탕으로 지도를 그려 줬어.','I drew a sugar map for the lost star.','Для заблудившейся звезды готова карта из сахара.','별이 집에 도착했나 봐. 밤하늘이 반짝여.','The star made it home. Look how the sky sparkles.','Звезда вернулась домой. Смотри, как сияет небо.'],
+ [7,2,'빈 상자에 친구들이 쪽지를 가득 넣어 줬어.','My friends filled the empty box with notes.','Друзья наполнили пустую коробку записками.','그 쪽지를 엮으니 작은 책 한 권이 됐어.','I bound those notes into a tiny book.','Из записок получилась целая книжечка.'],
+ [7,0,'회의가 일찍 끝나니 대신들도 간식 시간을 기다리더군.','The ministers await snack time now that meetings end early.','Теперь министры ждут полдника вместо долгих заседаний.','오늘은 왕관 대신 냅킨을 나눠 주러 왔소.','Today I distribute napkins, not crowns.','Сегодня раздаю салфетки вместо корон.'],
+ [6,0,'찻잔을 하나 더 꺼냈더니 손님이 찾아왔어요.','I set out another teacup and a guest arrived.','Стоило достать вторую чашку, и пришёл гость.','그 손님이 차를 직접 골라 오셨어요.','My guest chose the tea this time.','Сегодня гость сам выбрал чай.'],
+ [5,3,'토리가 창가 데이지를 보고 귀를 쫑긋했어요.','Tori’s ears perked up at the daisies in the window.','У Тори поднялись ушки при виде ромашек на окне.','토리가 데이지 그림을 제 도시락에 붙여 줬어요.','Tori put a drawing of daisies on my lunch box.','Тори приклеила рисунок ромашек к моей коробке для завтрака.'],
+ [0,4,'빵 냄새를 그린 그림에 첫 손자국이 찍혔어요.','Someone left a paw print on my painting of the smell of bread.','На картине с ароматом хлеба появился след лапки.','손자국 주인을 찾았어요. 제 조카였어요!','I found the artist behind that paw print. My niece!','Автор отпечатка нашёлся. Моя племянница!'],
+ [1,6,'주소 없는 편지에 드디어 답장이 왔어요.','My letter without an address finally got a reply.','На письмо без адреса наконец пришёл ответ.','답장 봉투에 크루아상 우표를 붙였어요.','I put a croissant stamp on the reply.','На ответе теперь марка с круассаном.'],
+ [4,2,'종이배의 첫 승객은 무당벌레였어요.','My paper boat’s first passenger was a ladybird.','Первым пассажиром кораблика была божья коровка.','무당벌레가 오늘은 친구까지 데려왔어요.','The ladybird brought a friend along today.','Сегодня божья коровка привела подругу.']
+ ]
+ // Each return has a little detail the baker can put on the bag.
+ const paper=[
+ ['앞치마','an apron','фартук','꽃집에 가서 언니에게 보여 줄게요.','I’ll show my sister at the flower shop.','Покажу сестре в цветочной лавке.'],
+ ['기차표','a train ticket','билет','이 표로는 천천히 가는 열차를 탈래요.','This ticket is for the slow train.','По этому билету поеду на тихом поезде.'],
+ ['펼친 책','an open book','книгу','이건 시가 있는 페이지에 끼워 둘게요.','I’ll tuck it in at the poem.','Вложу в книгу на странице со стихами.'],
+ ['오리 발자국','duck tracks','утиные следы','발자국은 꼭 제 바구니까지 이어 주세요!','Make the tracks lead to my basket!','Пусть следы ведут к моей корзинке!'],
+ ['작은 수첩','a notebook','блокнот','수첩 첫 줄에 사장님 이름부터 쓸게요.','Your name goes at the top of my list.','Первым впишу ваше имя.'],
+ ['똑같은 두 조각','two equal slices','два равных кусочка','막내가 자를 들고 검사하러 올 거예요.','The little one will check with a ruler.','Малыш придёт проверять с линейкой.'],
+ ['큰북','a big drum','барабан','봉투 소리도 박자가 딱 맞아요!','Even this rustle is in time!','Даже пакет шуршит в такт!'],
+ ['보온병','a flask','термос','도토가 보면 금방 알아볼 거예요.','Doto will know whose it is.','Дото сразу узнает свой термос.'],
+ ['튤립','a tulip','тюльпан','봄이에게 꽃잎 대신 그림을 보낼게요.','I’ll send Bomi a flower that won’t wilt.','Отправлю Боми цветок, который не завянет.'],
+ ['조개','a seashell','ракушку','바닷바람에 날아가지 않게 꼭 쥘게요.','I’ll hold on tight in the sea breeze.','У моря буду крепко держать пакет.'],
+ ['단풍잎','a maple leaf','кленовый лист','전시회에 이 그림도 걸어도 될까요?','May I hang this at the show too?','Покажем и этот рисунок на выставке?'],
+ ['음표','a music note','нотку','이 음으로 노래를 시작해야겠다!','That’s the first note of my song!','С этой ноты начну песенку!'],
+ ['해돋이','a sunrise','рассвет','내일은 이 그림보다 일찍 일어날래.','Tomorrow I’ll beat the sun.','Завтра встану раньше солнца.'],
+ ['딸기꽃','a berry blossom','цветок клубники','이 꽃엔 벌 대신 내가 먼저 왔네.','I beat the bees to this flower.','К этому цветку я успеваю раньше пчёл.'],
+ ['겹겹이 쌓인 빵','flaky layers','слойки','종이에서도 바삭한 소리가 나!','Even the paper crackles!','Даже бумага хрустит!'],
+ ['눈사람','a snowman','снеговика','우리 눈사람이랑 똑같이 생겼어!','That looks just like our snowman!','Совсем как наш снеговик!'],
+ ['모래시계','an hourglass','песочные часы','모래가 다 떨어질 때까지만 식힐게.','I’ll let it cool till the sand runs out.','Пусть остывает, пока сыплется песок.'],
+ ['별자리','a constellation','созвездие','제일 밝은 별은 소금 한 알 크기야.','The brightest star is a grain of salt.','Самая яркая звезда — крупинка соли.'],
+ ['웃는 얼굴','a smile','улыбку','동생이 이 표정도 따라 할 거야.','My little sister will copy that face.','Сестрёнка повторит эту улыбку.'],
+ ['사과나무','an apple tree','яблоню','할머니가 보면 우리 나무인 줄 아실 거야.','Grandma will recognize our tree.','Бабушка сразу узнает нашу яблоню.'],
+ ['다람쥐','a squirrel','белку','언덕 위 친구한테 초상화를 전해 줄게.','I’ll take this portrait to my friend on the hill.','Отнесу портрет другу на холме.'],
+ ['빨간 딸기','a red berry','клубничку','내 코랑 나란히 놓고 비교해 봐야지.','I’ll hold it next to my nose to compare.','Сравню её со своим носом.'],
+ ['하트 구름','a heart cloud','облако-сердечко','빵 속 작은 하트랑 꼭 닮았네.','Just like the heart inside my loaf.','Как сердечко внутри хлеба.'],
+ ['별 지도','a star map','карту звёзд','별이 또 길을 잃으면 이걸 펼쳐 줄게.','I’ll unfold this if a star gets lost.','Если звезда заблудится, разверну карту.'],
+ ['편지 봉투','an envelope','конверт','책 마지막 장에 붙여 둘게.','I’ll paste it on the last page.','Вклею на последней странице.'],
+ ['왕관','a crown','корону','오늘은 이 봉투에 왕관을 양보하겠소.','Today the bag shall wear my crown.','Пусть сегодня корону носит пакет.'],
+ ['찻잔','a teacup','чашку','찻물이 우러나는 동안 그림을 감상할게요.','I’ll admire it while the tea steeps.','Полюбуюсь, пока заваривается чай.'],
+ ['데이지','a daisy','ромашку','토리 도시락에 살짝 넣어 둬야겠어요.','I’ll slip this into Tori’s lunch.','Тихонько положу Тори в коробочку с обедом.'],
+ ['작은 손자국','a paw print','след лапки','조카의 첫 전시회에 초대할게요.','You’re invited to my niece’s first show.','Приглашаю на первую выставку племянницы.'],
+ ['우표','a stamp','марку','이건 답장에 꼭 붙이고 싶어요.','I want this on my next reply.','Приклею на следующий ответ.'],
+ ['종이배','a paper boat','кораблик','무당벌레한테도 창가 자리를 내줄래요.','The ladybird gets a window seat too.','Божьей коровке тоже достанется место у окна.']
+ ]
+ // One tiny ink stamp per guest, printed only if the player offered that drawing.
+ const marks=[
+  'M9 6Q12 -1 15 6V9L19 19Q12 22 5 19L9 9ZM10 13H14Q14 18 10 16Z',
+  'M3 6H21V9Q17 12 21 15V18H3V15Q7 12 3 9ZM15 7V9M15 11V13M15 15V17M8 12H12',
+  'M12 7Q8 4 3 6V18Q8 16 12 19Q16 16 21 18V6Q16 4 12 7V19M6 10L9 11M15 11L18 10',
+  'M4 12L2 6L6 8L8 4L10 9L13 8L9 14ZM14 20L13 15L16 16L18 12L20 16H22L19 21Z',
+  'M6 4H19V20H6ZM4 8H8M4 12H8M4 16H8M11 9H16M11 13H15',
+  'M3 17Q2 6 10 7V18ZM14 7Q22 6 21 17L14 18ZM6 14L8 13M16 13L18 14',
+  'M4 10Q12 6 20 10V18Q12 22 4 18ZM4 11L8 18L12 12L16 18L20 11M5 3L11 8M19 3L14 8',
+  'M9 6V3H15V6M7 9Q7 5 12 6Q17 5 17 9V20H7ZM8 11H16M8 16H16',
+  'M6 4L10 7L12 3L15 7L18 4Q19 14 12 13Q5 13 6 4ZM12 13V21Q7 20 5 16Q10 16 12 21Q14 16 19 15',
+  'M10 19Q-2 11 6 7Q7 3 12 5Q17 3 18 7Q26 11 14 19ZM7 9L11 17M12 8V17M17 9L13 17',
+  'M12 21V10M11 18L3 13L6 12L4 7L10 10L12 3L15 10L20 7L18 12L21 13L13 18',
+  'M9 16V6L19 4V14M9 16A3 2.5 0 1 1 3 16A3 2.5 0 1 1 9 16M19 14A3 2.5 0 1 1 13 14A3 2.5 0 1 1 19 14',
+  'M3 16H21M6 16A6 6 0 0 1 18 16M12 4V7M4 7L6 9M20 7L18 9M8 20H16',
+  'M12 8C6 -2 1 9 8 11C-2 12 5 21 10 15C9 24 18 22 15 15C23 21 23 9 16 11C23 4 13 1 12 8ZM11 11L13 12',
+  'M3 10L13 4L21 9L11 15ZM4 14L11 18L20 13M4 17L11 21L20 16',
+  'M7 10A5 5 0 1 1 17 10Q24 21 12 21Q0 21 7 10ZM7 10H17M10 6H10.2M14 6H14.2M12 14V15',
+  'M5 3H19M5 21H19M7 4C7 13 17 11 17 20H7C7 11 17 13 17 4ZM10 7H14M11 17H13',
+  'M4 16L8 6L15 13L20 5M3 16H5M7 6H9M14 13H16M19 5H21M15 18V22M13 20H17',
+  'M3 12A9 9 0 1 1 21 12A9 9 0 1 1 3 12M8 10H8.1M16 10H16.1M8 14Q12 19 16 14',
+  'M10 20L11 14Q0 17 5 8Q7 1 12 5Q19 1 19 9Q24 16 13 14L15 20ZM8 10H9M13 8H14M16 12H17M6 21H18',
+  'M13 15C-2 16 2 -1 9 5C12 9 5 8 9 11Q9 6 15 8L18 5L19 9L22 12L17 13Q18 22 6 20Q4 14 11 14M16 10H16.2',
+  'M11 7L8 3L12 5L16 3L14 7C27 6 15 21 12 21C8 21 -3 6 11 7ZM8 11V12M15 11V12M12 15V16',
+  'M6 17Q0 14 5 10Q6 5 11 6Q19 2 19 10Q24 14 18 17ZM12 15C4 10 12 8 12 11C13 8 19 10 12 15Z',
+  'M11 3L14 9L21 10L16 14L17 21L11 17L5 21L7 14L2 10L9 9ZM14 5L18 3',
+  'M3 6H21V19H3ZM3 7L12 14L21 7M4 18L9 12M20 18L15 12',
+  'M4 6L9 11L12 4L16 11L21 6L18 18H7ZM7 15H18M12 11V12',
+  'M4 10H17Q17 20 10 18Q4 18 4 10ZM17 10Q24 10 18 15H16M4 21H19M8 7Q6 5 9 3M13 7Q11 5 14 3',
+  'M12 9C6 -1 19 -1 13 9C24 1 24 13 15 12C26 16 16 23 13 15C17 24 6 23 10 15C1 23 0 12 9 12C-1 11 6 2 12 9ZM11 12H13',
+  'M6 17Q12 6 18 17Q19 22 12 19Q5 22 6 17ZM4 9L5 11M9 5V8M15 5V8M20 9L19 11',
+  'M5 4H19V20H5ZM9 9L10 8M9 14L12 11L16 15H9ZM3 7H5M19 7H21M3 13H5M19 13H21M3 18H5M19 18H21',
+  'M2 13L12 16L22 13L17 20H7ZM6 14L12 5L18 14M12 5V16'
+ ]
+ function stamp(id,page){
+  if(!isReturn(page?.scene)||page.picks[0]!==0)return null
+  const ns='http://www.w3.org/2000/svg',seal=document.createElementNS(ns,'svg'),ink=document.createElementNS(ns,'path')
+  seal.setAttribute('class','paperSeal');seal.setAttribute('viewBox','0 0 24 24')
+  seal.setAttribute('role','img');seal.setAttribute('aria-label',paper[id][li()])
+  ink.setAttribute('d',marks[id]);seal.append(ink)
+  return seal
+ }
+ const personal=episodes.length
+ const pair=id=>errands[id].slice(0,2)
+ const isReturn=n=>n>=personal
+ const linkScene=n=>n>=linkAt&&n<personal
+ // Each scene is saved by its stable index. Older side stories retain all their answers.
+ for(let chapter=0;chapter<2;chapter++)for(const [id,row] of errands.entries()){
+  const turns=[[],[],[]],ends=[[],[],[]]
+  for(let l=0;l<3;l++){
+   const t=(...a)=>a[l],first=chapter===0
+   const ask=first?t('어떤 빵이 어울릴까요?','What would you pick?','Что посоветуете?'):t('오늘은 어떤 맛이 좋을까요?','What would you bake today?','Что испечём сегодня?')
+   const motif=paper[id],a=t('봉투에 '+motif[0]+' 그려 드릴까요?','Draw '+motif[1]+' on the bag?','Нарисовать '+motif[2]+' на пакете?')
+   const b=first?t('한입씩 나눠 먹는 건 어때요?','Something to share?','Разделите с друзьями?'):t('오늘은 선물로 싸 드릴까요?','Shall I gift wrap it?','Завернуть в подарок?')
+   turns[l]=[
+    [a,motif[3+l]+' '+ask],
+    [b,(first?t('좋아요, 가장 좋은 조각은 남겨 둘게요.','I’ll save the nicest piece.','Оставлю лучший кусочек.'):t('네! 제가 먼저 맛볼 몫도요.','Yes, with one for me to taste!','Да! И мне на пробу.'))+' '+ask],
+    [t('오늘의 추천으로 할까요?','Today’s special?','Сегодняшнее меню?'),t('향이 참 좋네요. 그걸로 주세요.','It smells wonderful. I’ll take it.','Какой аромат! Беру.'),t('봉투에 남은 향 덕에 돌아오는 길에도 웃었어요.','I smiled all the way back at the scent in the bag.','По дороге назад я всё улыбался от запаха из пакета.')],
+    [t('다른 맛도 궁금하세요?','Try another flavor?','Попробуем новый вкус?'),t('네, 처음 먹는 순간이 제일 좋아요.','Yes! The first bite is my favorite.','Да! Люблю первый кусочек.'),t('눈을 감고 첫입을 먹었더니 그 순간이 생각났어요.','I closed my eyes and that moment came back.','С первым кусочком ко мне вернулось то самое мгновение.')]
+   ]
+   ends[l]=[[t('봉투에 오늘 날짜도 쓸까요?','Shall I date the bag?','Написать дату?'),t('네, 오늘을 기억하고 싶어요.','Yes, I want to remember today.','Да, на память.')],[t('첫입은 천천히 드세요.','Take your time with that first bite.','Первый кусочек — не спеша.'),t('그럼 향부터 맡아 볼게요.','I’ll start with the aroma.','Начну с аромата.')]]
+   followUps[l].push([t('다음에 맛을 들려주세요.','Tell me how it tastes next time.','Потом расскажете, как на вкус?'),t('한 글자로 표현해 볼게요!','I’ll find just the right word!','Найду самое точное слово!')])
+   thoughts[l].push(t('오늘 이야기를 들어 줘서 고마워요.','Thanks for listening today.','Спасибо за разговор.'))
+   promises[l].push([t('이 향을 오래 간직할래요.','I’ll treasure this aroma.','Запомню этот аромат.'),t('첫입은 눈을 감고 먹어 볼래요.','I’ll close my eyes for the first bite.','Закрою глаза, когда попробую.')])
+  }
+  episodes.push(turns);closing.push(ends)
+ }
+ function menuFor(o){
+  const k=s.orderIds.indexOf(o.id),m=s.tasting?.menu?.[k]
+  return o.state==='WAITING'&&m?.id===o.id&&m.pair&&!shopRep.mission()&&!tori.invitation(o)?m.pair:null
+ }
+ function offer(i){
+  const dish=name(RECIPES[i])
+  return tr(dish+' 추천할게요','Try the '+dish,'Попробуйте «'+dish+'»')
+ }
  function words(p,id){
   if(p.picks.length>=2)return promises[li()][p.scene][p.picks[1]]
   if(p.picks.length)return thoughts[li()][p.scene]
@@ -1528,15 +1702,15 @@ I’ll find a way to fit Nabi on board.`,
   const toriPage=p.scene>=firstTori&&p.scene<side
   const [heading,,next]=(fallback||'').split('\n')
   const days=s.memories.studio.guestDays[id]?.length
-  const title=toriPage&&heading?.includes('/7')?heading:guest+(days?' · '+days+'/7':'')
-  const message=words(p,id)
+  const title=toriPage&&heading?.includes('/7')?heading:guest+(days?' · '+tr('방문일 ','Visit days ','Дни визитов ')+days+'/7':'')
+  const message=(p.recipeChoice?tr('추천해 준 ','You picked ','Ваш выбор — ')+name(RECIPES[p.i])+'! ':'')+words(p,id)
   return [title,message,toriPage&&next].filter(Boolean).join('\n')
  }
  function caption(id,date){
   const pages=s.memories.counter.people[id]?.chat?.pages
   const p=pages?.find(r=>r.stamp&&r.date===date)||pages?.find(r=>r.date===date)
   if(!p)return ''
-  const choice=p.picks.length?episodes[p.scene][li()][p.picks.length>1?2+p.picks[1]:p.picks[0]][0]:''
+  const choice=p.recipeChoice?offer(p.i):p.picks.length?episodes[p.scene][li()][p.picks.length>1?2+p.picks[1]:p.picks[0]][0]:''
   return [choice&&'“'+choice+'”',words(p,id)].filter(Boolean).join(' ')
  }
  function album(el){
@@ -1550,11 +1724,13 @@ I’ll find a way to fit Nabi on board.`,
    for(const {id,p} of pages){
     const card=node('details','')
     card.append(node('summary','',counter.displayName(id)+' · '+p.date+' · '+(tastingMenu.label(p.card)||name(RECIPES[p.i]))))
+    const drawing=stamp(id,p)
+    if(drawing)card.append(drawing)
     if(p.top>=0)card.append(node('small','',bakebook.finishName(p.i,p.top)))
     const rows=episodes[p.scene][li()]
     for(let i=0;i<p.picks.length;i++){
      const pick=p.picks[i],pair=i===2?(pick?comeBack(p.scene):closing[p.scene][li()][p.picks[1]]):rows[2*i+pick]
-     card.append(node('small','',pair[0]),node('p','',pair[1]))
+     card.append(node('small','',i===1&&p.recipeChoice?offer(p.i):pair[0]),node('p','',pair[1]))
     }
     card.append(node('strong','',words(p,id)))
     box.append(card)
@@ -1563,5 +1739,5 @@ I’ll find a way to fit Nabi on board.`,
   box.addEventListener('toggle',draw)
   el.append(box)
  }
- return {clean,script,choose,delivered,remember,receipt,parcel,caption,album}
+ return {pair,stamp,clean,script,choose,delivered,remember,receipt,parcel,caption,album}
 })()

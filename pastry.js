@@ -16,10 +16,19 @@ const tastingMenu=(()=>{
   [4,'바다 여행자','Beachcomber','Морской гость','바닷가에서 먹을 거예요.','A treat for the beach!','Возьму на пляж!'],
   [5,'숲속 화가','Forest artist','Художник','단풍을 그리며 먹을래요.','For painting the leaves.','Перекушу на пленэре.']
  ]
- const fresh=()=>({next:0,cards:[-1,-1,-1],seasonDay:'',regulars:[-1,-1,-1],batch:-1})
+ const fresh=()=>({menu:[null,null,null],served:[],serviceDay:0,next:0,cards:[-1,-1,-1],seasonDay:'',regulars:[-1,-1,-1],batch:-1})
  function restore(a){
   const data=fresh(),v=a.tasting
   if(!v){data.next=-1;return data}
+  data.serviceDay=int(v.serviceDay,0,10000000)
+  if(Array.isArray(v.served))data.served=v.served.filter(i=>Number.isInteger(i)&&i>=0&&i<10).slice(-7)
+  data.menu=data.menu.map((_,k)=>{
+   const m=v.menu?.[k]
+   if(!m||m.id!==a.orderIds?.[k]||!Number.isInteger(m.id))return null
+   if(m.pending===true)return {id:m.id,pending:true}
+   if(!Array.isArray(m.pair)||m.pair.length!==2||!m.pair.every(i=>Number.isInteger(i)&&i>=0&&i<9)||!m.pair.includes(a.orderRecipe?.[k]))return null
+   return {id:m.id,pair:m.pair.slice()}
+  })
   const valid=(n,i)=>Number.isInteger(n)&&specials[n]&&specials[n][0]===i?n:-1
   data.cards=data.cards.map((_,k)=>valid(v.cards?.[k],a.orderRecipe?.[k]))
   data.batch=valid(v.batch,a.kitchenRecipe)
@@ -51,12 +60,48 @@ const tastingMenu=(()=>{
  function refill(k,now,completed){
   const v=s.tasting,prior=v.cards[k],date=new Date(now)
   if(v.source&&!s.orderIds.includes(v.source.id))delete v.source
+  v.menu[k]=null
   v.cards[k]=v.regulars[k]=-1
   if(prior>=0&&prior<7&&v.next<7){
    assign(k,completed?v.next++:prior)
    if(!completed&&prior===0&&!counter.unavailable(0))v.regulars[k]=0
   }
   else if(completed&&!shopRep.mission()&&![2,6].includes(s.orderKind[k])&&v.seasonDay!==day(date)&&!v.cards.some(n=>n>=7))seasonal(k,date)
+ }
+ // Only new ordinary tickets enter the rotating menu. Freeze the selection
+ // once that ticket reaches the front, including across a reload or refusal.
+ function queue(k){
+  const v=s.tasting
+  if((v.next===7||v.next===-1||v.next===0&&s.orders>0&&!v.cards.some(n=>n>=0&&n<7))&&v.cards[k]<0&&s.orderRecipe[k]!==9&&!shopRep.mission())
+   v.menu[k]={id:s.orderIds[k],pending:true}
+ }
+ function sold(i){
+  const v=s.tasting,d=bakeryDays.week().day
+  if(v.serviceDay!==d){v.served=[];v.serviceDay=d}
+  v.served.push(i)
+ }
+ function prepare(){
+  const k=front()[0],v=s.tasting,m=v.menu[k]
+  if(!m?.pending||m.id!==s.orderIds[k]||s.orderState[k]!=='WAITING'||shopRep.mission())return
+  const o=order(k)
+  if(o.closed||o.card>=0||o.i===9||o.regular>=0||tori.invitation(o))return
+  const id=counter.key(o),past=v.serviceDay===bakeryDays.week().day?v.served:[]
+  const avoid=counter.bond(o).chat?.pages?.at(-1)?.i
+  const prefer=guestStories.pair(id)
+  const options=Array.from({length:9},(_,j)=>(m.id+j)%9)
+   .filter(i=>past.filter(x=>x===i).length<2)
+  function score(i){
+   return (past.includes(i)?8:0)+(i===avoid?4:0)+(i>=s.ovenLevel?2:0)+(i===o.i?-1:0)
+  }
+  options.sort((a,b)=>score(a)-score(b))
+  // A guest's named pastry is a one-order tasting, never a permanent unlock.
+  const first=!counter.bond(o).count&&id>=11&&id<27
+  const match=first&&options.includes(prefer[0])?prefer[0]:options[0]
+  const alt=prefer.find(i=>i!==match&&options.includes(i))??options.find(i=>i!==match)
+  m.pair=[match,alt];delete m.pending
+  s.orderRecipe[k]=match
+  if(first&&id===19&&match===8)s.orderQty[k]=2
+  else if(match>=s.ovenLevel)s.orderQty[k]=Math.min(3,s.orderQty[k])
  }
  function label(n){const item=specials[n];return item?.length>2?item[2+li()]:''}
  const taste=n=>specials[n]?.[1]??-1
@@ -107,5 +152,5 @@ const tastingMenu=(()=>{
   }
   return [0,1,2].sort((a,b)=>rank(a)-rank(b)||s.orderDue[a]-s.orderDue[b]||s.orderIds[a]-s.orderIds[b])
  }
- return {fresh,restore,welcome,refill,thanks,visitor,invite,front,label,taste}
+ return {fresh,restore,queue,sold,prepare,welcome,refill,thanks,visitor,invite,front,label,taste}
 })()

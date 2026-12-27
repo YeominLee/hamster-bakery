@@ -82,7 +82,7 @@ const bakebook=(()=>{
     for(const [label,value] of miss.parts)parts.append(node('span','',label+' '+fmt(value)+'\u00a0G'))
     hints.prepend(parts)
    }
-   if(batch&&matchMedia('(max-height:740px)').matches){
+   if(batch){
     const more=node('details','skillHelp')
     more.append(node('summary','',heading),hints)
     section.append(more)
@@ -175,11 +175,12 @@ const bakebook=(()=>{
  function plate(st){
   const art=$('workArt'),prior=art.querySelector('.keptPastry')
   const pin=$('workshop').querySelector('.pinBake')
-  if(st!==5||!$('lesson').hidden)pin?.remove()
+  const packing=validKitchenOrder()
+  if(st!==5||packing||!$('lesson').hidden)pin?.remove()
   if(st<4||cakeStudio.pending()||donutGlaze.pending()){prior?.remove();return}
   const r=current(),product=activeSignature()?$('finishedPic').getAttribute('href'):''
   const key=JSON.stringify([r,product])
-  if(st===5&&!product&&$('lesson').hidden){
+  if(st===5&&!packing&&!product&&$('lesson').hidden){
    const saved=s.memories.book[slot(r)]
    if(saved&&(!pin||pin.dataset.key!==key)){
     pin?.remove()
@@ -342,9 +343,8 @@ const bakebook=(()=>{
   const batch=s.fest.batch
   const report=result(r,batch,missedBonus(o.missedStarter,payout))
   body.append(report)
-  // On short screens share the quality report's expandable section with the ledger.
-  const compact=matchMedia('(max-height:740px)').matches
-  const breakdownHost=compact?report:body
+  // Keep amounts visible and share one expandable area for tips and rewards.
+  const breakdownHost=report
   if(counter.note(o,true))breakdownHost.append(node('strong','revivalResult',counter.note(o,true)))
   const ledger=breakdown(payout,o.tasting)
   breakdownHost.append(ledger)
@@ -385,7 +385,7 @@ const bakebook=(()=>{
   const card=modal.querySelector('.celebrate-card')
   // On short screens separate the missing gold from the longer technique tips.
   const help=body.querySelector('.skillHelp')
-  if(help&&compact){
+  if(help){
    const summary=note.querySelector('summary')
    const parts=help.querySelector('.missedParts')
    summary.textContent=tr('제빵 팁과 보상 보기','Baking tips & rewards','Советы и награды')

@@ -39,7 +39,13 @@ const tori=(()=>{
    if(rows.length===7||!/^\d{4}-\d\d-\d\d$/.test(r?.date)||!Number.isInteger(r.i)||!RECIPES[r.i]||rows.at(-1)?.date>=r.date)break
    rows.push({date:r.date,i:r.i,top:[0,1,2].includes(r.top)?r.top:-1})
   }
-  return {rows,breakfastSeen:v.breakfastSeen===true,date:typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',count:int(v.count,0,3),
+  const endings={}
+  for(const key of ['a','b']){
+   const p=v.endings?.[key]
+   if(p?.[7]===key&&[1,2,3,4,5].every(i=>['a','b'].includes(p[i])))endings[key]={1:p[1],2:p[2],3:p[3],4:p[4],5:p[5],7:key}
+  }
+  const pinned=['a','b'].includes(v.pinned)&&endings[v.pinned]?v.pinned:Object.keys(endings)[0]||''
+  return {rows,endings,pinned,breakfastSeen:v.breakfastSeen===true,date:typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',count:int(v.count,0,3),
    gift:[0,1].includes(v.gift)?v.gift:-1,show:v.show!==false}
  }
  const data=()=>s.memories.tori
@@ -202,7 +208,12 @@ const tori=(()=>{
  function readBreakfast(button,resume){
   if(!home.active||!unlocked()||timedOrder())return false
   const player=s,d=data()
-  const dialog=window.BakeryBreakfast?.show(li(),d.rows[6]?branch(d.rows[6]):null,button,bakeryDays.week().day)
+  const dialog=window.BakeryBreakfast?.show(li(),d.rows[6]?branch(d.rows[6]):null,button,bakeryDays.week().day,picks=>{
+    if(player!==s||d!==data()||!home.active)return
+    d.endings[picks[7]]=picks
+    d.pinned=picks[7]
+    save()
+   })
   if(!dialog)return false
   if(!button)bakeryDays.storyDay()
   reading={player,dialog}
@@ -211,6 +222,7 @@ const tori=(()=>{
    reading=null
    if(player===s&&home.active&&document.body.classList.contains('shopFront')&&
     !$('serviceFloor')&&!document.querySelector('dialog[open]'))resume?.()
+   if(player===s&&d===data()&&home.active&&d.pinned){if(tab==='collect')memories.album();render()}
   },{once:true})
   if(!d.breakfastSeen){d.breakfastSeen=true;save()}
   return true
@@ -235,10 +247,55 @@ const tori=(()=>{
     s.orderState.includes('ACCEPTED'))return false
   return readBreakfast(null,resume)
  }
+ function printImage(info){
+  const img=node('img','')
+  img.onerror=()=>{img.onerror=null;img.src='assets/v50/hamsters/0/celebrate.webp';img.style.objectFit='contain'}
+  img.alt=info.title;img.loading='lazy';img.src=info.url
+  return img
+ }
+ function display(button){
+  const d=data(),key=d.pinned
+  button.hidden=!key
+  const stamp=key?key+':'+li():''
+  if(button.dataset.memory===stamp)return
+  button.dataset.memory=stamp
+  button.replaceChildren()
+  if(!key)return
+  const info=BakeryBreakfast.memory(li(),key,d.endings[key])
+  button.append(printImage(info))
+  button.setAttribute('aria-label',info.title+' · '+tr('앨범','Album','Альбом'))
+  button.onclick=()=>{
+   home.navigate('collect',6)
+   requestAnimationFrame(()=>$('pages')?.querySelector('.morningPrint')?.scrollIntoView({block:'center'}))
+  }
+ }
+ function remembered(){
+  if(s.skin!==0||!data().pinned||bakeryDays.week().visits!==0)return ''
+  return data().pinned==='a'?tr('볼이 홀쭉해지면 열자!','We open when my cheeks are empty!','Откроем, когда щёчки опустеют!'):
+   tr('오늘도 의자 하나 더 꺼낼까?','Another chair today?','Добавим ещё один стул?')
+ }
+ function prints(el,d){
+  if(el.id!=='pages')return
+  for(const key of Object.keys(d.endings)){
+   const info=BakeryBreakfast.memory(li(),key,d.endings[key])
+   const card=node('section','morningPrint'),img=printImage(info)
+   const pin=node('button','quiet',key===d.pinned?tr('빵집에 걸어 두었어요','Hanging in the bakery','Висит в пекарне'):tr('빵집에 걸기','Hang in bakery','Повесить в пекарне'))
+   pin.disabled=key===d.pinned
+   pin.onclick=()=>{if(d===data()){d.pinned=key;save();memories.album();render()}}
+   card.append(img,node('b','',info.title),node('p','',info.words),node('small','',info.note),pin)
+   el.append(card)
+  }
+  const preview=node('details','postBook morningNext')
+  preview.append(node('summary','',tr('다음 이야기 예고 · 준비 중','Coming stories · In development','Будущие истории · В разработке')))
+  for(const [day,...title] of [[14,'봄이의 빵집 지도','Bomi’s bakery map','Карта пекарен Боми'],[21,'달빛 아래 소풍','Moonlight picnic','Пикник под луной'],[30,'빵집의 첫 생일','The bakery’s first birthday','Первый день рождения пекарни']]){
+   preview.append(node('p','',tr('영업 '+day+'일째','Shop day '+day,'День работы '+day)+' · '+tr(...title)))
+  }
+  el.append(preview)
+ }
  function archive(el){
   const d=data(),n=d.rows.length
   const box=node('details','postBook toriLog')
-  box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7'))
+  box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7 · '+tr('실제 날짜','Calendar days','Дни календаря')))
   const day=bakeryDays.week().day
   // Keep the original album entitlement for players with all seven letters.
   if(unlocked()){
@@ -246,6 +303,7 @@ const tori=(()=>{
     if(button.isConnected&&d===data())readBreakfast(button)
    })
    availability(entry,timedOrder())
+   prints(el,d)
   }
   else el.append(node('p','sub breakfastHint',tr(
    '영업 7일째에 보리의 이야기가 열려요. 지금은 '+day+'일째예요.',
@@ -290,5 +348,5 @@ const tori=(()=>{
    })
   }
  }
- return {clean,active,chapter,due,invitation,request:i=>tr(...wishes[i]),reply,settle,delivery,todayCount,panel,archive,morning,syncReader,reward,room}
+ return {clean,active,chapter,due,invitation,request:i=>tr(...wishes[i]),reply,settle,delivery,todayCount,panel,archive,display,remembered,morning,syncReader,reward,room}
 })()

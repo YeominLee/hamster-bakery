@@ -1,6 +1,6 @@
 // V6 Cozy Edition shell and local artwork: no Firebase, authentication, ad or user data caching.
-const CACHE='hamster-bakery-shell-v6-cozy-65';
-const SHELL=['index.html','cozy/releases.js?v=65','cozy/arrival.js?v=111','cozy/arrival.css?v=110','cozy/reputation.js?v=59','bakery-days.js?v=118','stories.js?v=90','counter.js?v=113','counter.css?v=96','bakery-audio.js?v=94','breakfast.js?v=3','tori.js?v=107','studio.css?v=101','cake.js?v=85','studio.js?v=108','bakebook.js?v=104','pastry.js?v=108','glaze.js?v=88','workbench.js?v=106','workbench.css?v=101','memories.js?v=104','renewal.css?v=78','cozy-ui.css?v=64','cozy-ui.js?v=96','cozy/storefront.js?v=119','cozy/bakery.css?v=101','cozy/orders.css?v=101','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2?v=65','sync.js?v=106','home.css?v=107','cozy/navigation.js?v=110','cozy/navigation.css?v=101','cozy/viewport.css?v=110','home.js?v=111','guide.js?v=108','cozy/tour.js?v=110','cozy/rank-tour.js?v=106','path.js?v=111','cozy/rewarded.js?v=2','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=101','growth.js?v=65','regalia.js?v=31','friends.js?v=94','journal.js?v=63','journal.css?v=62','festival.js?v=109','festival.css?v=79','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
+const CACHE='hamster-bakery-shell-v6-cozy-66';
+const SHELL=['index.html','cozy/releases.js?v=66','cozy/arrival.js?v=111','cozy/arrival.css?v=110','cozy/reputation.js?v=59','bakery-days.js?v=119','stories.js?v=91','counter.js?v=113','counter.css?v=97','bakery-audio.js?v=94','breakfast.js?v=4','tori.js?v=108','studio.css?v=102','cake.js?v=85','studio.js?v=108','bakebook.js?v=105','pastry.js?v=109','glaze.js?v=88','workbench.js?v=107','workbench.css?v=102','memories.js?v=104','renewal.css?v=78','cozy-ui.css?v=64','cozy-ui.js?v=96','cozy/storefront.js?v=120','cozy/bakery.css?v=101','cozy/orders.css?v=101','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2?v=65','sync.js?v=106','home.css?v=107','cozy/navigation.js?v=110','cozy/navigation.css?v=101','cozy/viewport.css?v=110','home.js?v=111','guide.js?v=108','cozy/tour.js?v=110','cozy/rank-tour.js?v=106','path.js?v=111','cozy/rewarded.js?v=2','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=101','growth.js?v=65','regalia.js?v=31','friends.js?v=94','journal.js?v=63','journal.css?v=62','festival.js?v=109','festival.css?v=79','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE)
  // On the first visit, reuse the browser's fresh directory response. During
@@ -15,7 +15,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of awai
 const staticFiles=new Set(SHELL.slice(1))
 const scopePath=new URL(self.registration.scope).pathname
 const optional=new Set(['attic.webp','icon-512.png','assets/fonts/BakeryNames.woff2'])
-const art=['assets/v50/','assets/renewal/','assets/finish/','assets/cake/','assets/guests/','assets/glaze/','assets/shop/']
+const art=['assets/v50/','assets/renewal/','assets/finish/','assets/cake/','assets/guests/','assets/glaze/','assets/shop/','assets/mornings/']
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url)
  if(r.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(scopePath))return

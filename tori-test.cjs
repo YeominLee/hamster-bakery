@@ -112,6 +112,8 @@ const wk=process.argv.includes('--webkit'),tag=wk?'webkit':'chrome'
    },j),'branch day '+j)
    await tap('.receiptNext')
   }
+  // The independent shop-day story may open while serving neighbors.
+  await p.addLocatorHandler(p.locator('.breakfastStory[open]'),()=>tap('.breakfastStory .finish'))
   await tap('#storefront nav button:nth-child(4)')
   await tap('.toriLog summary')
   assert.equal(await p.locator('.toriLog p').count(),7)

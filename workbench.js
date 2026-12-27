@@ -613,6 +613,14 @@ const workbench=(()=>{
   const o=s.activeOrder>=0?order(s.activeOrder):null,v=o&&storefront.visitor(o)
   set('leaveBench',tr('‹ 빵집','‹ Home','‹ Домой'))
   set('benchRecipe',st===5?$('plateLabel').querySelector('span').textContent:o?bakerPath.dish(o)+' × '+o.qty:$('activeOrderTitle').textContent)
+  // Stock has already been credited when the tray reaches the plate.
+  const remaining=o&&validKitchenOrder()?Math.max(0,o.qty-s.stock[o.i]):0
+  const bulk=remaining>0&&(st===5||st===0&&s.stock[o.i]>0)
+  if(bulk)set('benchRecipe',bakerPath.dish(o)+' · '+(o.qty-remaining)+' / '+o.qty)
+  $('workshop').classList.toggle('partialOrder',bulk&&st===5)
+  if(bulk&&st===5){
+   set('repeatBake',tr('남은 '+remaining+'개 이어 굽기','Keep baking · '+remaining+' left','Допечь ещё '+remaining+' шт.'))
+  }
   const daily=keepsake.challenge()
   const focus=[2,2,3,4][daily[0]]
   set('benchGuest',s.fest.batch.quick&&st===2?tr('모양을 잡으면 바로 구워요','Shape once to start baking','Один жест — и в печь'):
@@ -626,6 +634,7 @@ const workbench=(()=>{
   if(i===9&&st<5)set('benchGuest',cakeStudio.title())
   if(i===9&&st===0&&sameMix(s.mix,kitchenNeeds()))set('specialBakeButton',tr('반죽 섞기','Mix batter','Взбить тесто'))
   if(st===4&&!decorating&&$('lesson').hidden)set('kitchenStatus',tr('원하는 마무리를 누르거나 빵 위로 끌어와요.','Tap a finish or drag it onto the bread.','Выберите декор или перетащите его на выпечку.'))
+  if(bulk)set('benchGuest',v.name+' · '+tr('재고에 보관 중','Saved in stock','В запасе')+' · '+tr(remaining+'개 더 필요',remaining+' more needed','Ещё '+remaining+' шт.'))
   bakeCoach.step(st)
   if(!canvas.hidden)wake()
  }

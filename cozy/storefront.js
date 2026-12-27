@@ -158,7 +158,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=96">
+    <link rel="stylesheet" href="./counter.css?v=97">
     <style>
       .blink,.smile{display:none}
       .blinking .blink,.nuzzle .smile{display:block}
@@ -284,6 +284,10 @@ const storefront=(()=>{
       }
       /* Keep the face and speech clear. The lower pair sit on the counter. */
       #bakery .scene{container-type:size}
+      #bakery .shopMemory{position:absolute;z-index:4;top:46%;left:2.5%;transform:translateY(-50%) rotate(-5deg);padding:3px 3px 7px;width:clamp(56px,min(23cqw,26cqh),118px);min-height:44px;border:2px solid #ad6c3a;border-radius:4px;background:#fff5df;box-shadow:0 3px 6px #542b2199;cursor:pointer}
+      .shopMemory img{display:block;width:100%;aspect-ratio:3/2}
+      .shopMemory:before{content:'';position:absolute;height:9px;width:36%;top:-6px;left:32%;background:#f3c67fe6;transform:rotate(4deg)}
+      .shopMemory[hidden]{display:none}
       #bakery .spot{position:absolute;display:flex;justify-content:center;align-items:flex-end;
        z-index:4;width:max-content;min-width:max(44px,var(--spot-size));min-height:44px;border-radius:14px;touch-action:pan-y pinch-zoom;
        padding:0;background:none;border:0;box-shadow:none;overflow:visible}
@@ -347,6 +351,7 @@ const storefront=(()=>{
       ${Object.entries({calendar:'assets/shop/calendar.webp',trophy:window.v50Files['icons/trophy'],
         oven:window.v50Files['icons/oven-flame'],shelf:'assets/shop/showcase.webp'}).map(([id,src])=>
         '<button type="button" class="spot spot-'+id+'" data-spot="'+id+'"><img loading="lazy" alt="" src="'+src+'"><span></span></button>').join('')}
+      <button class="shopMemory" hidden></button>
       <button class="displayBake" hidden></button>
       <div class="canopy">${'<i></i>'.repeat(13)}</div><div class="motes">${'<i></i>'.repeat(9)}</div>
       <button class="character"><span class="speech"></span><img class="hero" alt=""><img class="hero blink" alt=""><img class="hero smile" alt=""><img class="hero reputationPose" alt=""></button>
@@ -409,6 +414,7 @@ const storefront=(()=>{
    memories.light(shop)
    shopRep.light(shop)
    bakebook.showcase(root)
+   tori.display(find('.shopMemory'))
    const key=lang+':'+s.skin
    if(last!==key){
      last=key
@@ -472,8 +478,8 @@ const storefront=(()=>{
    if(happy&&!find('.smile').getAttribute('src'))find('.smile').src=window.v50Files['hamsters/'+s.skin+'/celebrate']
    const first=bakeCoach.active()&&s.kitchenRecipe<0
    find('#bakery').classList.toggle('firstOrder',first)
-   update(find('.speech'),run?tr('우리 다시 구워 볼까?','Shall we try again?','Попробуем снова?'):shopRep.recovered()?tr('다시 웃을 수 있어요!','We did it!','У нас получилось!'):happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):first?tr('아래에서 손님을 맞아 봐요!','Greet our first guest below!','Встретим гостя внизу!'):s.skin===2?
-    tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent))
+   update(find('.speech'),run?tr('우리 다시 구워 볼까?','Shall we try again?','Попробуем снова?'):shopRep.recovered()?tr('다시 웃을 수 있어요!','We did it!','У нас получилось!'):happy?keepsake.talk(Number(find('.character').dataset.petSpot)):resting?t('resting'):s.job?t('baking'):first?tr('아래에서 손님을 맞아 봐요!','Greet our first guest below!','Встретим гостя внизу!'):tori.remembered()||(s.skin===2?
+    tr('딸기 중에 제일 예쁜 건 네 거야.','The prettiest berry is yours.','Самая красивая ягодка твоя.'):memories.line($('cozyLine').textContent)))
    counter.draw(find('.tickets'),true)
    const start=find('.welcomeStrip')
    if(start)start.part.toggle('tourMark',bakeCoach.active())

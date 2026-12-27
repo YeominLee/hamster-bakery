@@ -336,3 +336,6 @@ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch.directFinish #workArt[da
  }
  #workshop.reachBoard:has(#workArt[tabindex="0"]) #benchRecipe{font-size:clamp(17px,5.3vw,23px)}
 }
+
+#workshop.partialOrder #repeatBake{background:var(--leaf,#396549);color:white;border-color:#385c46;min-height:52px;font-weight:800;line-height:1.25;box-shadow:0 3px #264d37}
+#workshop.partialOrder #benchGuest{color:#336046;overflow-wrap:anywhere;white-space:normal}

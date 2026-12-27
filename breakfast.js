@@ -428,6 +428,9 @@ select,.x{background:#fffaf1;border:1px solid #dfc79f;color:#74462b;font-size:13
 .top,.story{flex:none}figure{min-height:112px;height:clamp(150px,30svh,266px);position:relative;overflow:hidden;background:linear-gradient(#ffe6bd,#df9967)}
 figure img{position:absolute;bottom:5%;height:86%;object-fit:contain;max-width:72%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 5px #6d382b44)}
 figure .bg{filter:none;object-fit:cover;bottom:0;width:100%;height:100%;max-width:none;object-position:50% 58%}
+figure.painted{background:#75422d}
+figure.painted .bg{object-fit:contain;object-position:center;backdrop-filter:blur(12px)}
+figure.painted img:not(.bg){visibility:hidden}
 figure .l{left:23%;height:73%;bottom:9%}figure .r{left:77%;height:75%;bottom:9%}figure .m{height:82%;bottom:3%}
 figure .l2{left:32%;height:83%}figure .r2{left:68%;height:79%}
 figure .prop{left:74%;height:39%;bottom:4%}
@@ -508,7 +511,12 @@ function keepsake(stacked,milk){
   '</g></g>'
  return card
 }
-function mount(host,initial,onClose,previous,shopDay){
+function memory(lang,key,picks){
+ const line=k=>copy[k][lang];
+ return {url:'assets/mornings/'+(key==='a'?'together':'neighbor')+'.webp',title:line('h'+key),
+  words:line('q'+key),note:line('sketch4'+picks[4])+' '+line('sketch5'+picks[5])+' '+line('p'+picks[1])}
+}
+function mount(host,initial,onClose,previous,shopDay,onFinish){
  const root=host.shadowRoot||host.attachShadow({mode:'open'});
  let page=0,picks={},lang=[0,1,2].includes(initial)?initial:0;
  const txt=k=>copy[k][lang];
@@ -538,6 +546,20 @@ function mount(host,initial,onClose,previous,shopDay){
   }
   pic(page===1?'door':'room','bg');
   cast.forEach((key,n)=>pic(key,cast.length===3?['l','r','m'][n]:cast.length===1?(page===9?'writer':'solo'):cast[1]==='bread'||cast[1]==='gift'?['l2','prop'][n]:['l2','r2'][n]));
+  // Keep the original composition as an offline fallback for each unseen page.
+  const frame=['surprise','surprise',null,'chair',picks[4]==='b'?'paws':null,
+   picks[5]?(picks[5]==='a'?'cheeks':'milk'):'breakfast','breakfast','breakfast',
+   picks[7]==='a'?'together':'neighbor'][page];
+  if(frame){
+   const bg=art.querySelector('.bg'),url='assets/mornings/'+frame+'.webp';
+   const fallback=bg.src;
+   bg.onerror=()=>{bg.onerror=bg.onload=null;bg.src=fallback};
+   bg.onload=()=>{
+    art.style.backgroundImage='url("'+url+'")';art.style.backgroundSize='cover';art.style.backgroundPosition='center';
+    art.classList.add('painted');
+   };
+   bg.src=url;
+  }
   if(page===9)art.append(keepsake(picks[4]==='b',picks[5]==='b'));
   if(page===8&&picks[7]==='a'){
    const sign=el('span','sign',txt('ha'));
@@ -561,7 +583,7 @@ function mount(host,initial,onClose,previous,shopDay){
   }
   if(page===9)act('again',()=>{page=0;picks={}});
   else if([1,2,3,4,5,7].includes(page)&&!picks[page]){
-   for(const key of ['a','b'])act(key+page,()=>{picks[page]=key;if(page===7)page=8},'choice');
+   for(const key of ['a','b'])act(key+page,()=>{picks[page]=key;if(page===7){page=8;onFinish?.({...picks})}},'choice');
   }else act(page===0?'start':page===8?'extra':'next',()=>page++);
   if(page===0&&shopDay||page===9){
    const finish=el('button','finish',txt(page===0?'later':'done'));
@@ -580,7 +602,7 @@ function addToAlbum(parent,lang,previous=null,read){
  parent.append(open)
  return open
 }
-function show(lang,previous,open,shopDay){
+function show(lang,previous,open,shopDay,onFinish){
   if(document.querySelector('dialog[open]'))return null;
   const dialog=document.createElement('dialog'),host=document.createElement('div');
   dialog.className='breakfastStory';
@@ -588,9 +610,9 @@ function show(lang,previous,open,shopDay){
   dialog.append(host);
   dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
   dialog.addEventListener('close',()=>{dialog.remove();if(open?.isConnected)open.focus({preventScroll:true})},{once:true});
-  document.body.append(dialog);mount(host,lang,()=>dialog.close(),previous,open?null:shopDay);dialog.showModal();
+  document.body.append(dialog);mount(host,lang,()=>dialog.close(),previous,open?null:shopDay,onFinish);dialog.showModal();
   host.shadowRoot.querySelector('h1').focus({preventScroll:true});
   return dialog
 }
-scope.BakeryBreakfast={addToAlbum,show};
+scope.BakeryBreakfast={addToAlbum,show,memory};
 })(window);

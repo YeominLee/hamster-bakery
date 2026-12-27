@@ -1,5 +1,16 @@
 const bakeryReleases=[
  {
+  "version":"6.3",
+  "build":66,
+  "title":["빵집에 남은 아침","A morning to keep","Утро на память"],
+  "summary":["다시 온 손님에게 빵을 추천하고 보리의 아침을 빵집에 걸어 보세요.","Recommend a bake to a returning guest and hang a breakfast photo in your bakery.","Посоветуйте выпечку гостю и украсьте пекарню снимком с завтрака."],
+  "highlights":[["31명 손님의 뒷이야기와 오늘의 추천 빵","New chapters and recommendations for 31 guests","Продолжения историй и выбор выпечки для 31 гостя"],
+   ["아침 이야기 그림 8장과 결말 사진 두 장","Eight scenes including two ending portraits","Восемь иллюстраций, включая два финала"],
+   ["대량 주문은 남은 수량을 보며 이어 구워요.","See how many more to bake for large orders.","Узнайте, сколько осталось испечь для большого заказа."]],
+  "notes":[["영업 7일째부터 두 결말을 모아 앨범에서 바꿔 걸 수 있어요. 토리의 편지는 실제 날짜마다 도착해요.","Collect both endings from shop day 7 and swap them in the album. Tori’s letters follow calendar days.","С 7-го дня работы собирайте обе концовки и меняйте фото в альбоме. Письма Тори идут по календарю."],
+   ["첫 세 주문 뒤에는 피버가 아닐 때도 정성껏 구운 빵의 수제 보상이 30% 늘어요. 시식 카드와 케이크는 제외돼요.","After three orders, skilled regular bakes outside fever pay 30% more. Excludes tasting cards and cakes.","После трёх заказов за умелую выпечку вне жара платят на 30% больше. Кроме дегустационных карт и тортов."]]
+ },
+ {
   "version":"6.2.1",
   "build":65,
   "highlights":[["영업 7일째, 토리와 봄이가 아침 식사에 초대해요.","On shop day 7, Tori and Bomi invite you to breakfast.","На 7-й день работы пекарни Тори и Боми зовут вас на завтрак."],

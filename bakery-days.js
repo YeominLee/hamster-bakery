@@ -274,6 +274,7 @@ const counterHall=(()=>{
    const base=tasting?tr('시식 수제 수당 ','Tasting pay ','За дегустацию ')+tasting+' G':tr('수제 수당','Handmade','За ручную работу')
    const bonuses=[o.i===9&&tr('케이크 ×3','Cake ×3','Торт ×3'),fever&&tr('완벽 시 피버 ×3','Perfect → fever ×3','Идеал → жар ×3')]
    const hints=[]
+   if(o.card<0&&o.i>=s.ovenLevel)hints.push(tr('오늘의 시식 · 오븐 Lv.'+(o.i+1)+'부터 자유 제작','Tasting · bake freely at oven Lv.'+(o.i+1),'Проба · своя выпечка с ур. печи '+(o.i+1)))
    if(o.i===9||fever)hints.push(base+' · '+bonuses.filter(Boolean).join(' · '))
    if(grant){
     const sec=festival.beginnerSeconds
@@ -335,6 +336,13 @@ const counterHall=(()=>{
    if(!live())return enter()
    if(run)return chat(true)
    act(()=>guestStories.choose(slot,o,b,view,i))
+   if(view.menu&&(ticket.i!==s.orderRecipe[slot]||ticket.qty!==s.orderQty[slot])){
+    ticket=order(slot)
+    const bill=scene.querySelector('.guestBill')
+    bill.querySelector('.counterBread').replaceChildren(bakerPath.dishArt(ticket))
+    bill.querySelector('strong').textContent=request()
+    bill.querySelector('b').textContent=fmt(ticket.reward)+' G'
+   }
    chat()
   })))
   if(!run&&!view.options.length)answers.append(node('small','chatEnd',tr('빵을 건네면 대화 하트와 추억이 남아요.','Deliver the bread to keep your chat hearts and memory.','Вручите хлеб, чтобы сохранить сердечки и воспоминания.')))
@@ -445,6 +453,9 @@ const counterHall=(()=>{
   const food=node('span','packingFood')
   food.append(bake)
   pack.append(food,img(asset('parcel'),'ribbonBox'))
+  const active=counter.bond(ticket).chat?.active
+  const mark=active?.ticket===ticket.id&&guestStories.stamp(counter.key(ticket),active)
+  if(mark)pack.append(mark)
   hall.append(pack)
   const tie=()=>{
    if(!live()||p.packed)return

@@ -97,6 +97,9 @@ async function check(browser,locale,lang,width,height,shopDay=0){
   if(shopDay){
    // Start from a real saved shop with no Tori letters, not from a completed letter log.
    await p.evaluate(d=>{
+    // Arrange the saved date off the shop floor. The 150ms render tick can
+    // otherwise open and mark the invitation seen before the test reload.
+    home.navigate('collect',6)
     const w=bakeryDays.week()
     w.day=d;w.seen=d;w.visits=w.max-1
     s.memories.counter.coachDone=true
@@ -178,7 +181,7 @@ async function check(browser,locale,lang,width,height,shopDay=0){
   root=current
   await p.reload();await tap('#resumeBakery');await p.waitForSelector('#storefront .character')
   assert.deepEqual(await p.evaluate(snapshot),saved)
-  assert.equal(await p.evaluate(()=>bakeryReleases[0].version),'6.2.1')
+  assert.equal(await p.evaluate(()=>bakeryReleases[0].version),'6.3')
   for(let n=0;n<7;n++){
    await p.evaluate(count=>{
     const view=document.createElement('div'),data=s.memories.tori,rows=data.rows

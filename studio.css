@@ -79,6 +79,10 @@ body.bakingPage #workshop.storyPrep #guestLine{display:none!important}
 body #workshop #toriChoice .toriBreads button[aria-pressed=true]{border:2px solid #c44962;background:#ffe2df;color:#74203c}
 #roomScene .toriPot{width:17%;height:19%;left:32%;top:59%;object-fit:contain;pointer-events:none;margin:0}
 #toriGiftButton,.dayGift{color:#395b40;background:#e0eed5;margin-block:6px}
+#pages .morningPrint{display:grid;gap:7px;margin:12px 0;padding:10px;border-radius:16px;background:#fff9ee;border:1px solid #e4c7a3;color:#613c2a;line-height:1.48}
+#pages .morningPrint img{width:100%;aspect-ratio:3/2;border-radius:10px}
+#pages .morningPrint p{margin:0}
+#pages .morningPrint button{min-height:44px}
 #pages .toriLog p{margin:4px 0 15px}
 @media(max-height:735px){#toriChoice:not([hidden]){font-size:13px;padding:6px 8px}}
 
