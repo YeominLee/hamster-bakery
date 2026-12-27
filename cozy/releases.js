@@ -1,5 +1,13 @@
 const bakeryReleases=[
  {
+  "version":"6.2.1",
+  "build":64,
+  "title":["보리도 앉아야 아침이야","Breakfast Starts When You Sit Down","Завтрак начнётся, когда ты сядешь"],
+  "summary":["토리의 편지 일곱 장을 모으면 앨범에서 여덟 번째 아침을 열 수 있어요.","Collect all seven letters from Tori to open the eighth morning in your album.","Соберите семь писем Тори, чтобы открыть в альбоме восьмое утро."],
+  "notes":[["앨범에서 ‘토리의 일곱 아침’을 펼쳐 보세요. 마지막 편지에 따라 새 이야기의 첫 장이 달라져요.","Open Seven mornings with Tori in your album. Your last letter changes the first page.","Откройте «Семь утр с Тори» в альбоме. От последнего письма зависит начало истории."],
+   ["두 가지 결말을 찾아보세요. 마지막에 봉투를 뒤집어 보는 것도 잊지 마세요!","Find both endings and remember to turn the bag over!","Найдите обе концовки и не забудьте перевернуть пакетик!"]]
+ },
+ {
   "version":"6.2.0",
   "build":63,
   "title":["마음을 굽는 빵집","Baked with heart","Выпечка с душой"],
