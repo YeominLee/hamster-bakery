@@ -1,7 +1,7 @@
 const bakeryReleases=[
  {
   "version":"6.3",
-  "build":66,
+  "build":67,
   "title":["빵집에 남은 아침","A morning to keep","Утро на память"],
   "summary":["다시 온 손님에게 빵을 추천하고 보리의 아침을 빵집에 걸어 보세요.","Recommend a bake to a returning guest and hang a breakfast photo in your bakery.","Посоветуйте выпечку гостю и украсьте пекарню снимком с завтрака."],
   "highlights":[["31명 손님의 뒷이야기와 오늘의 추천 빵","New chapters and recommendations for 31 guests","Продолжения историй и выбор выпечки для 31 гостя"],

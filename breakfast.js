@@ -511,9 +511,11 @@ function keepsake(stacked,milk){
   '</g></g>'
  return card
 }
+// Share the revised illustration URL between the reader, album and framed shop photo.
+const morningArt=key=>'assets/mornings/'+key+'.webp?v=2';
 function memory(lang,key,picks){
  const line=k=>copy[k][lang];
- return {url:'assets/mornings/'+(key==='a'?'together':'neighbor')+'.webp',title:line('h'+key),
+ return {url:morningArt(key==='a'?'together':'neighbor'),title:line('h'+key),
   words:line('q'+key),note:line('sketch4'+picks[4])+' '+line('sketch5'+picks[5])+' '+line('p'+picks[1])}
 }
 function mount(host,initial,onClose,previous,shopDay,onFinish){
@@ -551,7 +553,7 @@ function mount(host,initial,onClose,previous,shopDay,onFinish){
    picks[5]?(picks[5]==='a'?'cheeks':'milk'):'breakfast','breakfast','breakfast',
    picks[7]==='a'?'together':'neighbor'][page];
   if(frame){
-   const bg=art.querySelector('.bg'),url='assets/mornings/'+frame+'.webp';
+   const bg=art.querySelector('.bg'),url=morningArt(frame);
    const fallback=bg.src;
    bg.onerror=()=>{bg.onerror=bg.onload=null;bg.src=fallback};
    bg.onload=()=>{
