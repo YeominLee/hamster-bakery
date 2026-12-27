@@ -66,7 +66,7 @@ const home=(()=>{
    if(active)return
    const A=social.sdk.A
    if(reset){await A.sendPasswordResetEmail(social.auth,email);set('gateMessage',t('onlineResetSent'));return}
-   if(join)await pocket.register(()=>A.createUserWithEmailAndPassword(social.auth,email,pass))
+   if(join){await pocket.register(()=>A.createUserWithEmailAndPassword(social.auth,email,pass));window.hbGameMetric?.('signup')}
    else await A.signInWithEmailAndPassword(social.auth,email,pass)
   }catch(err){
    const msgs={'auth/email-already-in-use':['이미 가입한 이메일이에요. 로그인해 주세요.','Email already registered. Please sign in.','Адрес занят. Войдите.'],'auth/weak-password':['비밀번호는 6자 이상 입력하세요.','Use at least 6 characters.','Минимум 6 символов.'],'auth/invalid-credential':['이메일과 비밀번호를 확인하세요.','Check email and password.','Проверьте адрес и пароль.']}
@@ -97,6 +97,7 @@ const home=(()=>{
    set('legacyPrompt',t('v4Migrate'))
    $('legacyPrompt').onclick=()=>{if(!old.disabled&&migrateGuest())$('legacyPrompt').hidden=true}
   }
+  window.hbGameMetric?.('entered')
   // The guide remains available on demand.
  }
  function exitTrial(){pocket.account()}
