@@ -204,9 +204,16 @@ const home=(()=>{
   lastTab=tab;lastLang=lang
   menuTour.navigated()
  }
+ let viewOwner
  function sync(){
   counterHall.releaseStale()
+  tori.syncReader()
   if(!mounted||!active)return
+  if(viewOwner!==s){
+   viewOwner=s
+   delete $('guestAlbum').dataset.marker
+   if(tab==='collect')lastTab=''
+  }
   const digits=String(fmt(Math.floor(s.gold)).length)
   if($('gold').style.getPropertyValue('--digits')!==digits)$('gold').style.setProperty('--digits',digits)
   if(!$('legacyPrompt').hidden&&!guestAvailable())$('legacyPrompt').hidden=true

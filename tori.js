@@ -39,7 +39,7 @@ const tori=(()=>{
    if(rows.length===7||!/^\d{4}-\d\d-\d\d$/.test(r?.date)||!Number.isInteger(r.i)||!RECIPES[r.i]||rows.at(-1)?.date>=r.date)break
    rows.push({date:r.date,i:r.i,top:[0,1,2].includes(r.top)?r.top:-1})
   }
-  return {rows,date:typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',count:int(v.count,0,3),
+  return {rows,breakfastSeen:v.breakfastSeen===true,date:typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:'',count:int(v.count,0,3),
    gift:[0,1].includes(v.gift)?v.gift:-1,show:v.show!==false}
  }
  const data=()=>s.memories.tori
@@ -187,12 +187,70 @@ const tori=(()=>{
   }
   el.append(picks)
  }
+ // Shop days unlock the story. The letter log keeps its own real-date clock.
+ let reading
+ function unlocked(){return bakeryDays.week().day>=7||data().rows.length===7||data().breakfastSeen}
+ const timedOrder=()=>s.orderState.some((state,k)=>state==='ACCEPTED'&&!s.calm[k])
+ function availability(button,blocked){
+  if(!button||button.disabled===blocked)return
+  button.disabled=blocked
+  if(blocked){
+   button.dataset.title=button.textContent
+   button.textContent=tr('도전 주문을 마치고 이야기를 읽어요.','Finish your timed order to read the story.','Завершите заказ на время, чтобы прочитать историю.')
+  }else button.textContent=button.dataset.title
+ }
+ function readBreakfast(button,resume){
+  if(!home.active||!unlocked()||timedOrder())return false
+  const player=s,d=data()
+  const dialog=window.BakeryBreakfast?.show(li(),d.rows[6]?branch(d.rows[6]):null,button,bakeryDays.week().day)
+  if(!dialog)return false
+  if(!button)bakeryDays.storyDay()
+  reading={player,dialog}
+  dialog.addEventListener('close',()=>{
+   if(reading?.dialog!==dialog)return
+   reading=null
+   if(player===s&&home.active&&document.body.classList.contains('shopFront')&&
+    !$('serviceFloor')&&!document.querySelector('dialog[open]'))resume?.()
+  },{once:true})
+  if(!d.breakfastSeen){d.breakfastSeen=true;save()}
+  return true
+ }
+ let lastTimed
+ function syncReader(){
+  if(tab==='collect'&&home.active&&lastTimed!==timedOrder()){
+   lastTimed=timedOrder()
+   document.querySelectorAll('.breakfastOpen').forEach(b=>availability(b,lastTimed))
+  }
+  if(reading&&(reading.player!==s||!home.active)){
+   reading.dialog.close()
+   reading=null
+  }
+ }
+ function morning(resume){
+  const w=bakeryDays.week()
+  if(w.day<7||data().breakfastSeen||w.report?.unread||!home.active||document.hidden||document.querySelector('main').hidden||
+    !document.body.classList.contains('shopFront')||$('serviceFloor')||
+    !$('bakeryLoad').hidden||!$('celebrate').hidden||!$('lesson').hidden||!$('tutorialModal').hidden||
+    menuTour.running()||s.job||s.fest.batch.parcel||s.kitchenRecipe>=0&&s.kitchenStage<5||
+    s.orderState.includes('ACCEPTED'))return false
+  return readBreakfast(null,resume)
+ }
  function archive(el){
   const d=data(),n=d.rows.length
   const box=node('details','postBook toriLog')
   box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7'))
-  // The last delivered topping already identifies the seventh letter, even on older saves.
-  if(n===7)window.BakeryBreakfast?.addToAlbum(box,li(),branch(d.rows[6]))
+  const day=bakeryDays.week().day
+  // Keep the original album entitlement for players with all seven letters.
+  if(unlocked()){
+   const entry=window.BakeryBreakfast?.addToAlbum(el,li(),null,button=>{
+    if(button.isConnected&&d===data())readBreakfast(button)
+   })
+   availability(entry,timedOrder())
+  }
+  else el.append(node('p','sub breakfastHint',tr(
+   '영업 7일째에 보리의 이야기가 열려요. 지금은 '+day+'일째예요.',
+   'Barley’s story opens on shop day 7. Today is day '+day+'.',
+   'История Колоска откроется на 7-й день работы пекарни. Сегодня день '+day+'.')))
   if(!n)box.append(node('p','',tr('토리에게 빵을 구워 주면 첫 편지가 도착해요.','Bake for Tori to start her story.','Испеките хлеб для Тори, чтобы начать историю.')))
   d.rows.forEach((r,i)=>{
    box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('기기 날짜가 바뀌면 답장이 와요.','The reply arrives on the next local date.','Ответ придёт на следующий календарный день.')))
@@ -232,5 +290,5 @@ const tori=(()=>{
    })
   }
  }
- return {clean,active,chapter,due,invitation,request:i=>tr(...wishes[i]),reply,settle,delivery,todayCount,panel,archive,reward,room}
+ return {clean,active,chapter,due,invitation,request:i=>tr(...wishes[i]),reply,settle,delivery,todayCount,panel,archive,morning,syncReader,reward,room}
 })()

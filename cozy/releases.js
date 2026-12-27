@@ -1,14 +1,14 @@
 const bakeryReleases=[
  {
   "version":"6.2.1",
-  "build":64,
-  "highlights":[["토리의 편지 7장을 모으면 새 이야기가 열려요.","Collect seven letters from Tori to unlock a story.","Соберите семь писем Тори для новой истории."],
-   ["앨범에서 여덟 번째 아침을 읽어 보세요.","Read the eighth morning in your album.","В альбоме вас ждёт восьмое утро."],
+  "build":65,
+  "highlights":[["영업 7일째, 토리와 봄이가 아침 식사에 초대해요.","On shop day 7, Tori and Bomi invite you to breakfast.","На 7-й день работы пекарни Тори и Боми зовут вас на завтрак."],
+   ["바쁘다면 앨범에서 언제든 다시 읽어요.","Busy now? Read the story later in your album.","Нет времени? Историю можно прочитать позже в альбоме."],
    ["두 가지 결말과 봉투 뒤의 쪽지를 찾아보세요.","Find two endings and a note on the bag.","Найдите две концовки и записку на пакете."]],
   "title":["보리도 앉아야 아침이야","Breakfast Starts When You Sit Down","Завтрак начнётся, когда ты сядешь"],
-  "summary":["토리의 편지 일곱 장을 모으면 앨범에서 여덟 번째 아침을 열 수 있어요.","Collect all seven letters from Tori to open the eighth morning in your album.","Соберите семь писем Тори, чтобы открыть в альбоме восьмое утро."],
-  "notes":[["앨범에서 ‘토리의 일곱 아침’을 펼쳐 보세요. 마지막 편지에 따라 새 이야기의 첫 장이 달라져요.","Open Seven mornings with Tori in your album. Your last letter changes the first page.","Откройте «Семь утр с Тори» в альбоме. От последнего письма зависит начало истории."],
-   ["두 가지 결말을 찾아보세요. 마지막에 봉투를 뒤집어 보는 것도 잊지 마세요!","Find both endings and remember to turn the bag over!","Найдите обе концовки и не забудьте перевернуть пакетик!"]]
+  "summary":["영업 7일째에 보리의 이야기가 시작돼요. 앨범에서 다시 읽을 수 있어요.","Barley’s story starts on shop day 7. Revisit it in your album.","На 7-й день работы пекарни начнётся история Колоска. Перечитать её можно в альбоме."],
+  "notes":[["손님을 맞아 영업 7일째가 되면 이야기가 한 번 열려요. 이미 7일이 지났다면 빵집에 돌아올 때 만나요.","Serve guests to reach shop day 7. The story opens once, even if you’re already past day 7.","Обслуживайте гостей, чтобы наступил 7-й день работы. История откроется один раз, даже если этот день уже прошёл."],
+   ["편지를 다 모으지 않아도 돼요. 일곱 번째 편지가 있다면 첫 장에 그 추억이 담겨요.","No letters required. If you have Tori’s seventh letter, the first page remembers it.","Собирать письма не обязательно. Если у вас есть седьмое письмо Тори, оно изменит начало истории."]]
  },
  {
   "version":"6.2.0",

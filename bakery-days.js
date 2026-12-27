@@ -71,6 +71,10 @@ const bakeryDays=(()=>{
   if(banner&&(owner!==s||!home.active))hideNotice()
   if(!home.active||document.hidden)return
   const w=week(),date=day(now)
+  // Let navigation (including a direct jump to the next guest) finish first.
+  if(w.day>=7&&!s.memories.tori.breakfastSeen&&document.body.classList.contains('shopFront')&&!$('serviceFloor')){
+   queueMicrotask(()=>{if(home.active&&w===week())tori.morning()})
+  }
   if(!w.date)w.date=date
   if(w.seen===w.day&&date===w.date)return
   const floor=$('serviceFloor')
@@ -98,7 +102,9 @@ const bakeryDays=(()=>{
   w.date=date;w.seen=w.day
   timer=setTimeout(hideNotice,changed?3100:2450)
  }
- return {clean,week,visit,label,progress,calendar}
+ // The invitation carries the day label, so a second banner must not cover the next guest.
+ function storyDay(){hideNotice();week().seen=week().day}
+ return {clean,week,visit,label,progress,calendar,storyDay}
 })()
 
 // The counter is a page. Only the existing kitchen and delivery functions settle a sale.
@@ -173,6 +179,7 @@ const counterHall=(()=>{
   if(!s.orderQty[k])return
   if(mode==='arrive'&&bakeryDays.week().report?.unread)return documentPage()
   if(match()){k=s.activeOrder;mode='parcel'}
+  if(mode==='arrive'&&tori.morning(()=>enter(k)))return
   const o=order(k)
   if(o.closed)return
   showGuest(o,k,mode)
@@ -533,7 +540,7 @@ const counterHall=(()=>{
   box.append(node('p','',bakeryDays.label()+' · '+bakeryDays.progress()),
    node('small','',tr('손님을 모두 맞으면 다음 영업일이 돼요. 편지와 출석은 기기 날짜를 따라가요.','Serving all guests advances the shop day. Letters and check-ins use your local date.','После всех гостей начинается новый день пекарни. Письма и отметки зависят от даты на устройстве.')),
    shopRep.practice()?button('buy returnCounter',shopRep.practiceLabel(),()=>{close();shopRep.startPractice()}):
-    button('buy returnCounter',shopRep.mission()?tr('회복 미션 시작','Help the bakery','Помочь пекарне'):counter.label(),()=>enter()),
+    button('buy returnCounter',shopRep.mission()?tr('회복 미션 시작','Help the bakery','Помочь пекарне'):counter.label(),()=>{close();enter()}),
    button('quiet returnHome',tr('빵집으로','Bakery','В пекарню'),()=>returnFrom()))
   scene.append(box)
  }

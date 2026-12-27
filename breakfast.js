@@ -1,6 +1,6 @@
 (function(scope){
 'use strict';
-// Replayable eighth morning. Each open dialog owns its choices. No save writes.
+// Self-contained story reader. The game owns unlock and first-visit state.
 const copy={
  "title": [
   "보리도 앉아야 아침이야",
@@ -8,9 +8,9 @@ const copy={
   "Завтрак начнётся, когда ты сядешь"
  ],
  "eyebrow": [
-  "토리의 여덟 번째 아침",
-  "Tori’s eighth morning",
-  "Восьмое утро с Тори"
+  "토리와 봄이의 아침 초대",
+  "Tori and Bomi’s invitation",
+  "Приглашение Тори и Боми"
  ],
  "tease": [
   "오늘 첫 주문은… 빵이 아니었어요.",
@@ -68,9 +68,9 @@ const copy={
   "Кто меня опередил?"
  ],
  "n1": [
-  "꼭두새벽. 보리는 이웃집 문에 걸어 줄 첫 크루아상 반쪽을 챙겼어요. 그런데 빵집 문고리엔 벌써 종이봉투 하나가 대롱대롱.",
-  "At dawn, Barley split the first croissant to leave half on a neighbour’s door. But a little bag was already swinging from the bakery doorknob.",
-  "На рассвете Колосок разломил первый круассан, чтобы отнести половинку соседям. А на двери пекарни уже качался бумажный пакетик."
+  "새벽부터 이웃집에 빵을 나누러 가던 보리. 문 앞에 분홍 상자가 놓여 있어요. 리본 사이엔 종이봉투가 쏙!",
+  "At dawn, Barley set off to share a croissant. On the doorstep sat a pink box with a paper bag tucked under the bow.",
+  "На рассвете Колосок нёс соседям круассан. А у двери — розовая коробка! Под бантиком спрятан бумажный пакетик."
  ],
  "d1": [
   "어라. 내 발보다 부지런한 발이 있네?",
@@ -139,8 +139,8 @@ const copy={
  ],
  "n3": [
   "창가엔 나란히 놓인 의자 둘. 그 사이로 봄이가 꽃집에서 쓰던 나무 상자를 낑낑 밀고 왔어요.",
-  "Two chairs stood together by the window, just as the sisters had left them. Bomi nudged a wooden crate from her flower shop between them.",
-  "У окна стояли два стула, которые сёстры вчера сдвинули вместе. Боми с пыхтением втиснула между ними ящик из цветочной лавки."
+  "By the window, Bomi squeezed a wooden crate from her flower shop between two chairs.",
+  "У окна два стула. Боми, пыхтя, втиснула между ними ящик из цветочной лавки."
  ],
  "d3": [
   "보리 키에 딱 맞게 만들었는데… 귀 끝만 보여.",
@@ -188,9 +188,9 @@ const copy={
   "«Подержишь меня за хвостик?»"
  ],
  "b4": [
-  "두 앞발을 식탁에 얌전히 올리기",
-  "Rest both paws on the table",
-  "Сложить лапки на столе"
+  "앞발 하나를 식탁에 얌전히 올리기",
+  "Rest one paw on the table",
+  "Положить лапку на стол"
  ],
  "r4a": [
   "토리가 뒤를 빼꼼 봤어요. “…어디요?” 결국 꼬리 대신 보리의 앞발을 꼭 잡았어요.",
@@ -244,23 +244,23 @@ const copy={
  ],
  "n6a": [
   "토리가 단추와 꽃잎을 다시 주머니에 넣었어요. 그리고 아까 모자랐던 만큼, 두 팔을 쭉 벌려 보리를 꼬옥 안았어요.",
-  "Tori put the button and petals back in her pocket. Then she stretched her arms wide and paid the rest in one long hug.",
-  "Тори убрала пуговицу и лепестки в карман. Потом широко раскинула лапки и расплатилась долгим объятием."
+  "Tori pocketed the button and petals. She paid the rest in one long hug.",
+  "Тори спрятала пуговицу и лепестки. А в счёт остатка крепко обняла Колоска."
  ],
  "n6b": [
   "오븐이 식으며 작게 딱, 딱, 딱. 토리가 귀를 기울였어요. “통역해 드릴게요. 설거지도 우리한테 맡기래요.”",
-  "Tick, tick, tick went the cooling oven. Tori tilted an ear. “I’ll translate. It says we’re doing the dishes, too.”",
-  "Остывая, печка тихонько щёлкнула три раза. Тори наклонила ухо. «Перевожу. Посуду тоже моем мы»."
+  "The oven ticked. Tori listened. “It says we’re doing the dishes, too.”",
+  "Печка щёлкнула. Тори навострила уши. «Перевожу. Посуду тоже моем мы!»"
  ],
  "d6": [
   "나… 맨날 따뜻할 때 드시라고 했는데. 갓 구운 내 빵은 이런 맛이구나.",
-  "I always tell everyone to eat it while it’s warm. So this is what my bread tastes like fresh out of the oven.",
-  "Я всем говорю, что надо есть, пока тёплое. Вот, значит, какой у меня хлеб прямо из печки."
+  "I always say, “Eat it warm!” So this is how my bread tastes fresh from the oven.",
+  "Я всем твержу «Ешьте тёплым!» Вот он какой, мой хлеб из печки…"
  ],
  "soft": [
   "봄이가 웃었어요. “그러니까 내일도 꼭 앉아. 보리도 앉아야 아침이야.” 유리창에 동그란 입김 세 개가 나란히 피었어요.",
-  "Bomi smiled. “Same seat tomorrow, Barley. Breakfast doesn’t start till you sit down.” Three little clouds of breath bloomed side by side on the window.",
-  "Боми улыбнулась. «Завтра садись сюда же, Колосок. Без тебя и завтрак не завтрак». На стекле рядышком расцвели три облачка от дыхания."
+  "“See you here tomorrow, Barley. Breakfast starts when you sit down.” Three little puffs misted the window.",
+  "«Завтра садись с нами. Без тебя и завтрак не завтрак!» На стекле расцвели три облачка."
  ],
  "h7": [
   "내일은 몇 시에 열어요?",
@@ -268,9 +268,9 @@ const copy={
   "А завтра во сколько откроетесь?"
  ],
  "n7": [
-  "봄이가 꽃다발에 매다는 작은 종이표를 꺼냈어요. 뒷면에는 ‘빵집 여는 시간’이라고 쓰여 있었어요.",
-  "Bomi took out a little tag from a bouquet. On the back she’d written “Bakery hours”.",
-  "Боми достала бирку от букета. На обороте она написала «Часы работы пекарни»."
+  "봄이가 ‘빵집 여는 시간’이라고 적힌 꽃다발 꼬리표를 꺼냈어요. 그러고는 장난스레 허리를 꾸벅 숙였어요.",
+  "Bomi held up a flower tag marked “Bakery hours” and gave a playful bow.",
+  "Боми показала бирку от букета с надписью «Часы работы пекарни» и шутливо поклонилась."
  ],
  "d7": [
   "사장님, 여기 몇 시라고 쓸까요?",
@@ -337,15 +337,45 @@ const copy={
   "P.S. Tomorrow I’m hiding my ears too. Even if you spot them, keep looking for a little bit, okay?",
   "P. S. Завтра я и ушки спрячу. Даже если заметишь, поищи меня ещё чуточку, ладно?"
  ],
+ "sketch4a": [
+  "꼭 잡은 두 앞발 옆에",
+  "Beside two paws holding hands,",
+  "Рядом с двумя лапками, взявшимися за руки,"
+ ],
+ "sketch4b": [
+  "포개진 세 앞발 옆에",
+  "Beside three stacked paws,",
+  "Рядом с тремя лапками одна на другой"
+ ],
+ "sketch5a": [
+  "볼이 빵빵한 보리 그림이 있어요.",
+  "a sketch of Barley with puffed cheeks.",
+  "нарисован Колосок с полными щёчками."
+ ],
+ "sketch5b": [
+  "우유 콧수염을 단 보리 그림이 있어요.",
+  "a sketch of Barley with a milk moustache.",
+  "нарисован Колосок с молочными усами."
+ ],
  "sig": [
   "첫 손님 토리가",
   "Your very first customer, Tori",
   "Твоя первая гостья Тори"
  ],
- "label": [
-  "여덟 번째 아침 · 보리도 앉아야 아침이야",
-  "Morning eight · A seat for Barley",
-  "Восьмое утро · Место для Колоска"
+ "invitation": [
+  "봉투에 토끼 발자국 두 쌍이 찍혀 있어요. 토리와 언니 봄이가 다녀갔나 봐요.",
+  "Two sets of bunny prints on the bag! Tori and her big sister Bomi must have stopped by.",
+  "На пакете два ряда заячьих следов. Наверное, заходили Тори и её старшая сестра Боми."
+ ],
+ "later": [
+  "나중에 앨범에서 읽기",
+  "Read later in the album",
+  "Прочитать позже в альбоме"
+ ],
+ "done": [
+  "이야기 덮기",
+  "Close the story",
+  "Закрыть историю"
  ],
  "book": [
   "이야기 읽기",
@@ -363,14 +393,14 @@ const copy={
   "Кончик бантика на фартуке тихонько качнулся."
  ],
  "promise0": [
-  "어제 토리가 편지에 썼어요. “다음엔 네 자리도 비워 둘게요.”",
-  "Yesterday Tori wrote, “We’ll save you a seat.”",
-  "Вчера Тори написала «Оставим место и тебе»."
+  "토리의 마지막 편지엔 이렇게 쓰여 있었어요. “다음엔 네 자리도 비워 둘게요.”",
+  "In her last letter, Tori wrote, “We’ll save you a seat.”",
+  "В последнем письме Тори написала «Оставим место и тебе»."
  ],
  "promise1": [
-  "어제 봄이가 봉투에 그린 세 친구. 오늘은 그 그림에서 빵 냄새가 나요.",
-  "Yesterday Bomi drew all three friends on a paper bag. Today the picture smells of warm bread.",
-  "Вчера Боми нарисовала всех троих на пакете. А сегодня от рисунка пахнет тёплым хлебом."
+  "봄이가 봉투에 그린 세 친구. 오늘은 그 그림에서 빵 냄새가 나요.",
+  "Bomi drew all three friends on a paper bag. Today the picture smells of warm bread.",
+  "Боми нарисовала всех троих на пакете. А сегодня от рисунка пахнет тёплым хлебом."
  ]
 };
 const src={
@@ -383,7 +413,8 @@ const src={
  "door": "assets/shop/entry.webp",
  "room": "assets/shop/tier-1.webp",
  "bread": "assets/v50/breads/0.webp",
- "gift": "assets/shop/parcel.webp"
+ "gift": "assets/shop/parcel.webp",
+ "chair": "assets/shop/breakfast-chair.webp"
 };
 const css=`
 :host{display:block;width:100%;font:500 16px/1.6 var(--game-font,system-ui),sans-serif;color:#532e23;letter-spacing:0;text-align:left}
@@ -400,6 +431,11 @@ figure .bg{filter:none;object-fit:cover;bottom:0;width:100%;height:100%;max-widt
 figure .l{left:23%;height:73%;bottom:9%}figure .r{left:77%;height:75%;bottom:9%}figure .m{height:82%;bottom:3%}
 figure .l2{left:32%;height:83%}figure .r2{left:68%;height:79%}
 figure .prop{left:74%;height:39%;bottom:4%}
+figure .chair{height:63%;bottom:4%}
+figure .joy{height:65%}
+.sign{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(-3deg);padding:4px 12px;border:2px solid #a76736;outline:1px solid #f9d08e;border-radius:7px;box-shadow:0 3px 6px #65260455,inset 0 0 0 1px #ffda92;background:linear-gradient(#35705c,#224e40);color:#fff8d9;font-size:clamp(12px,1.8svh,15px);font-weight:800;white-space:nowrap;line-height:1.25}
+.sign:before,.sign:after{content:'';position:absolute;width:2px;background:#dbaf67;bottom:90%;height:30px;left:13%}
+.sign:after{left:87%}
 .story{padding:17px 22px 22px}
 header{color:#a45033;font-size:13px;font-weight:800;line-height:1.25;margin-bottom:9px}
 header small{color:#826049;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -410,24 +446,69 @@ blockquote{padding:12px 15px 13px;border-radius:5px 19px 19px 19px;background:#f
 blockquote b{display:block;font-size:13px;margin:0 0 4px;color:#9d4835}
 aside{padding:16px 4px 3px;color:#655137;font-size:15px}
 footer{margin-top:19px;align-items:stretch;flex-direction:column}
+.keepsake{position:absolute;top:20%;right:5%;width:54%;height:62%;transform:rotate(4deg);padding:5px;background:repeating-linear-gradient(0deg,#fbda9d24 0 1px,transparent 1px 4px),#fff1ce;border:3px double #ba855a99;border-radius:5px;box-shadow:0 4px 9px #73330c65}
+figure .writer{left:20%;height:81%}
+.sketch{margin-top:6px;font-size:14px;line-height:1.35;color:#855138}
+.finish{background:transparent;color:#75452b;font-size:15px;font-weight:700;min-height:44px}
 .go,.choice{min-height:46px;border-radius:15px;font-size:16px;font-weight:750;line-height:1.42;padding:12px 14px}
 .go{color:#fff9ed;background:#226353;box-shadow:inset 0 -3px #0c403433}
 .choice{color:#75331e;background:#ffedcf;border:1px solid #edc28f;text-align:left;padding-left:33px}
 .choice:before{content:'♥';position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#c45342;font-size:13px}
 button:active{filter:brightness(.92)}button:hover{outline:2px solid #ba784f;outline-offset:-2px}
 @media(max-width:370px),(max-height:705px){.story{padding:10px 15px 13px}header{margin-bottom:6px}aside{padding:10px 0 0;font-size:14px;line-height:1.45}figure{height:clamp(123px,25svh,173px)}.top{padding:7px 14px}p,blockquote{font-size:15px;line-height:1.45}footer{margin-top:10px}.go,.choice{font-size:15px;padding-block:9px}h1{font-size:21px;margin-bottom:7px}blockquote{margin-top:7px;padding:7px 11px}}
+@media(max-height:610px){
+ .top{padding:4px 10px}.top b{font-size:10px;letter-spacing:.6px}
+ figure{min-height:95px;height:24svh}
+ .story{padding:8px 12px 10px}header{margin-bottom:3px}h1{font-size:19px;margin-bottom:5px}
+ p,blockquote{font-size:15px;line-height:1.35}
+ blockquote{margin:6px 0 0;padding:6px 9px}blockquote b{margin:0}
+ aside{padding-top:6px;line-height:1.36}
+ footer{margin-top:7px;gap:6px}.go,.choice{min-height:44px;padding-block:7px}
+}
 `;
 const langNames=['한국어','English','Русский'];
 const speakers=['','who','tor','bom','tor','bom','who','bom'];
 const stage=[['tori','bomi','barley'],['barley','gift'],['tori','gift'],['bomi','barley'],['happy','barley'],['barley','bread'],['happy','flowers','barley'],['flowers','barley']];
 function view(i,p){
  if(i===0)return ['title','tease',null,null,stage[0]];
- if(i===8)return ['h'+p[7],'f'+p[7],'tor','q'+p[7],p[7]==='a'?['happy','flowers','joy']:['flowers','happy']];
+ if(i===8)return ['h'+p[7],'f'+p[7],'tor','q'+p[7],p[7]==='a'?['happy','flowers','joy']:['flowers','happy','chair']];
  if(i===9)return ['back','p'+p[1],null,null,['happy']];
- if(p[i])return ['h'+i,'r'+i+p[i],null,null,i===5?['joy']:i===3?['flowers','barley']:['happy','barley']];
+ if(p[i])return ['h'+i,'r'+i+p[i],null,null,i===5?['joy']:i===3?['flowers','barley']:i===4&&p[4]==='b'?stage[6]:['happy','barley']];
  return ['h'+i,i===6?'n6'+p[2]:'n'+i,speakers[i],'d'+i,stage[i]];
 }
-function mount(host,initial,onClose,previous){
+// Tori's little keepsake changes with two independent choices, without fetching four pictures.
+function keepsake(stacked,milk){
+ const card=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ card.setAttribute('viewBox','0 0 224 124')
+ card.setAttribute('class','keepsake')
+ card.setAttribute('aria-hidden','true') // Captioned in the reader's current language.
+ const paw=(pose,fur)=>'<g transform="'+pose+'">'+
+  '<path fill="'+fur+'" d="M5 -9Q-5 0 5 10Q14 12 23 10C29 20 49 20 50 12Q61 12 60 5Q69 -2 60 -7Q58 -16 48 -13Q35 -21 23 -10Z"/>'+
+  '<g fill="#d56a59" stroke="none"><ellipse cx="36" cy="0" rx="8" ry="7"/><circle cx="48" cy="-8" r="3.8"/><circle cx="54" cy="0" r="4"/><circle cx="48" cy="8" r="3.8"/></g></g>'
+ const paws=stacked?
+  paw('translate(16 91) rotate(5)','#ffba60')+
+  paw('translate(97 65) rotate(-7) scale(-1 1)','#fff4cf')+
+  paw('translate(12 38) rotate(10)','#ffd1b9'):
+  '<path fill="#f6af61" d="M15 50L35 57Q45 42 53 57L65 66Q72 80 52 82L38 76L16 69Z"/>'+
+  '<path fill="#ffedd6" d="M90 46L71 53Q60 48 55 55L44 66Q42 78 54 73L66 66L73 71L91 62Z"/>'+
+  '<path d="M47 63l6 4M52 58l6 5M64 67l7-6"/>'
+ card.innerHTML='<g stroke="#874327" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">'+
+  paws+
+  '<path fill="#e87570" stroke="none" transform="translate(0 -10)" d="M53 37Q30 21 41 16Q49 12 53 22Q62 8 69 18Q75 25 53 37Z"/>'+
+  '<g transform="translate(152 61) rotate(-6)">'+
+  '<path fill="#ef9961" d="M-40 -10C-61 -31 -31 -51 -19 -31Q0 -39 19 -31C33 -53 61 -28 40 -10Z"/>'+
+  '<path fill="#f9ba69" d="M-38 -4Q-35 -34 0 -33Q36 -34 39 -3C60 25 30 40 0 39C-32 40 -57 23 -38 -4Z"/>'+
+  (milk?'':'<path fill="#ffdfaa" d="M-38 -4C-65 -4 -65 36 -21 36M39 -3C67 -3 63 37 21 36"/>')+
+  '<path fill="#fff4dc" stroke="none" d="M-36 12Q0 -6 36 12Q39 33 1 36Q-36 35 -36 12Z"/>'+
+  '<path stroke="#502e1f" d="M-25 4q6 -10 13 -2M12 2q7 -8 13 2M-8 15q5 6 8 0q5 6 9 0"/>'+
+  '<path fill="#d76a54" stroke="none" d="M-6 -19q-9 -10 2 -9l4 4q3 -9 10 -3q5 4 -10 14ZM-4 7q4 -3 9 0l-5 5Z"/>'+
+  '<path stroke="#ee917a" stroke-width="7" d="M-32 11l7 1m50 0 7 -1"/>'+
+  (milk?'<path fill="white" stroke="#ba855a" stroke-width="2" d="M0 13Q8 9 13 15Q18 19 25 14Q19 30 0 19Q-19 30 -25 14Q-18 19 -13 15Q-8 9 0 13Z"/>':'<path stroke="#ce7946" d="M-46 13l5 6m-1 -9 6 7M39 17l5 -6m-1 10 5 -6"/>')+
+  '<path stroke="#db9634" d="M-54 -25v-11m-6 6h11M56 -26v-15m-7 8h14"/>'+
+  '</g></g>'
+ return card
+}
+function mount(host,initial,onClose,previous,shopDay){
  const root=host.shadowRoot||host.attachShadow({mode:'open'});
  let page=0,picks={},lang=[0,1,2].includes(initial)?initial:0;
  const txt=k=>copy[k][lang];
@@ -441,26 +522,39 @@ function mount(host,initial,onClose,previous){
  function draw(focus=true){
   const [title,narr,who,line,cast]=view(page,picks);
   const card=el('main');card.lang=['ko','en','ru'][lang];card.setAttribute('aria-label',txt('title'));
+  host.parentElement.lang=card.lang;
+  host.parentElement.setAttribute('aria-label',txt('title'));
   const nav=el('div','top'),select=el('select');
   select.setAttribute('aria-label','언어 / Language / Язык');
   langNames.forEach((name,n)=>select.add(new Option(name,n,false,n===lang)));
   select.onchange=()=>{lang=Number(select.value);draw(false);root.querySelector('select').focus({preventScroll:true})};
-  nav.append(el('b','','LITTLE HAMSTER BAKERY'),select);
+  nav.append(el('b','','HAMSTER BAKERY'),select);
   const close=el('button','x','×');close.type='button';close.setAttribute('aria-label',txt('close'));close.onclick=onClose;nav.append(close);
   const art=el('figure');
   function pic(key,cls){
-   const img=el('img',cls);img.alt='';img.src=src[key];img.onerror=()=>img.remove();art.append(img);
+   const img=el('img',cls);img.alt='';
+   if(key==='chair'||key==='joy')img.classList.add(key);
+   img.onerror=()=>img.remove();img.src=src[key];art.append(img);
   }
   pic(page===1?'door':'room','bg');
-  cast.forEach((key,n)=>pic(key,cast.length===3?['l','r','m'][n]:cast.length===1?'solo':cast[1]==='bread'||cast[1]==='gift'?['l2','prop'][n]:['l2','r2'][n]));
+  cast.forEach((key,n)=>pic(key,cast.length===3?['l','r','m'][n]:cast.length===1?(page===9?'writer':'solo'):cast[1]==='bread'||cast[1]==='gift'?['l2','prop'][n]:['l2','r2'][n]));
+  if(page===9)art.append(keepsake(picks[4]==='b',picks[5]==='b'));
+  if(page===8&&picks[7]==='a'){
+   const sign=el('span','sign',txt('ha'));
+   sign.setAttribute('aria-hidden','true');art.append(sign);
+  }
   const text=el('section','story'),top=el('header');
-  top.append(el('span','',page===8?txt('end'):txt('eyebrow')),el('small','',page===0?'♥':page<8?page+' / 7':'♥ ♥ ♥'));
+  top.append(el('span','',page===8?txt('end'):txt('eyebrow')),el('small','',page===0?(shopDay?['영업 '+shopDay+'일째','Shop day '+shopDay,'День '+shopDay][lang]:'♥'):page<8?page+' / 7':'♥ ♥ ♥'));
   const h=el('h1','',txt(title));h.tabIndex=-1;
   text.append(top,h,el('p','',txt(narr)));
-  if(page===0&&(previous===0||previous===1))text.append(el('aside','',txt('promise'+previous)));
+  if(page===0)text.append(el('aside','',txt(previous==null?'invitation':'promise'+previous)));
   if(who){const q=el('blockquote');q.append(el('b','',txt(who)),document.createTextNode(txt(line)));text.append(q)}
   if(page===6)text.append(el('aside','',txt('note6'+picks[3])+' '+txt('soft')));
-  if(page===9)text.append(el('aside','',txt('sig')));
+  if(page===9){
+   const note=el('aside','',txt('sig'));
+   note.append(el('div','sketch',txt('sketch4'+picks[4])+' '+txt('sketch5'+picks[5])));
+   text.append(note);
+  }
   const actions=el('footer');
   function act(k,fn,style='go'){
    const b=el('button',style,txt(k));b.type='button';b.dataset.key=k;b.onclick=()=>{if(!b.isConnected)return;fn();draw()};actions.append(b);
@@ -469,25 +563,34 @@ function mount(host,initial,onClose,previous){
   else if([1,2,3,4,5,7].includes(page)&&!picks[page]){
    for(const key of ['a','b'])act(key+page,()=>{picks[page]=key;if(page===7)page=8},'choice');
   }else act(page===0?'start':page===8?'extra':'next',()=>page++);
+  if(page===0&&shopDay||page===9){
+   const finish=el('button','finish',txt(page===0?'later':'done'));
+   finish.type='button';finish.onclick=onClose;actions.append(finish);
+  }
   text.append(actions);card.append(nav,art,text);root.replaceChildren(cssEl,card);
   if(focus){h.focus({preventScroll:true});host.parentElement.scrollTop=0}
  }
  draw(false)
 }
-function addToAlbum(parent,lang,previous=null){
+function addToAlbum(parent,lang,previous=null,read){
  const open=document.createElement('button');open.type='button';open.className='quiet breakfastOpen';open.setAttribute('aria-haspopup','dialog');
  open.style.cssText='display:block;width:100%;min-height:46px;height:auto;margin:2px 0 14px;padding:10px 12px;border-radius:14px;background:#26634f;color:#fff9ed;white-space:normal;line-height:1.45';
- open.textContent=copy.label[lang]||copy.label[0];
- open.onclick=()=>{
+ open.textContent=copy.book[lang]+' · '+copy.title[lang];
+ open.onclick=()=>read?read(open):show(lang,previous,open);
+ parent.append(open)
+ return open
+}
+function show(lang,previous,open,shopDay){
+  if(document.querySelector('dialog[open]'))return null;
   const dialog=document.createElement('dialog'),host=document.createElement('div');
   dialog.className='breakfastStory';
   dialog.style.cssText='box-shadow:0 14px 50px #54362050;overscroll-behavior:contain;width:min(94vw,445px);max-width:94vw;max-height:96vh;max-height:96dvh;background:#fffaf0;padding:0;margin:auto;overflow:auto;border:0;border-radius:27px;color:#532e23';
-  dialog.setAttribute('aria-label',open.textContent);dialog.append(host);
-  dialog.addEventListener('close',()=>{dialog.remove();if(open.isConnected)open.focus({preventScroll:true})},{once:true});
-  document.body.append(dialog);mount(host,lang,()=>dialog.close(),previous);dialog.showModal();
+  dialog.append(host);
+  dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+  dialog.addEventListener('close',()=>{dialog.remove();if(open?.isConnected)open.focus({preventScroll:true})},{once:true});
+  document.body.append(dialog);mount(host,lang,()=>dialog.close(),previous,open?null:shopDay);dialog.showModal();
   host.shadowRoot.querySelector('h1').focus({preventScroll:true});
- };
- parent.append(open)
+  return dialog
 }
-scope.BakeryBreakfast={addToAlbum};
+scope.BakeryBreakfast={addToAlbum,show};
 })(window);
