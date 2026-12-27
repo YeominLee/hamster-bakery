@@ -242,3 +242,22 @@ body:has(dialog.cupHelp[open]){overflow:hidden}
  color:white;box-shadow:0 2px 0 #2e553f;border:1px solid #39654e;font-size:14px}
 .cupHelp .cupBack{margin-top:5px}
 .cupTarget{outline:3px solid #ce485c;outline-offset:2px}
+
+/* One explicit opt-in per offer. Keep each amount visible even before launch. */
+#adRewards{display:grid;gap:10px;margin:14px 0}
+.rewardOffer{display:grid;grid-template-columns:clamp(34px,11vw,50px) minmax(0,1fr) minmax(78px,31%);gap:9px;align-items:center;
+ padding:12px 9px;border-radius:18px;border:1px solid #edc9a9;background:linear-gradient(120deg,#fff6e8,#fffaf6);text-align:left}
+.rewardOffer img{width:100%;aspect-ratio:1;object-fit:contain}
+.rewardOffer strong,.rewardOffer span{display:block;line-height:1.32;overflow-wrap:anywhere;word-break:keep-all}
+.rewardOffer strong{font-size:15px}
+.rewardOffer span{font-size:14px;font-weight:700;color:#995119;margin-top:3px}
+.rewardOffer.claimed{border-color:#b8d1ae;background:#f0f6e9}
+.v4-ad .rewardOffer button{width:100%;min-width:0;max-width:100%;margin:0;min-height:46px;padding:8px 5px;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.v4-ad .rewardOffer button:disabled{opacity:1;color:#755541;background:#f4e8d7;box-shadow:none;border:1px solid #e7d4c2}
+.v4-ad .rewardOffer.claimed button:disabled{color:#386142;background:#deecd5;border-color:#bad6b5}
+.v4-ad #v4AdStatus{text-align:center;font-weight:650}
+.rewardPrompt .shopCard{padding:20px}
+.rewardPrompt h2{margin:0;font-size:20px;color:#87364d}
+.rewardPrompt p{line-height:1.55;margin:12px 0 18px}
+.rewardPrompt button+button{margin-top:10px}
+@media(max-width:350px){#adRewards{gap:7px;margin:8px 0}.rewardOffer{gap:6px;padding:7px 6px;grid-template-columns:32px minmax(0,1fr) 84px}.rewardOffer strong,.rewardOffer span{font-size:13px}}

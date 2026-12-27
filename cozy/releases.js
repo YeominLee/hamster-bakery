@@ -1,13 +1,14 @@
 const bakeryReleases=[
  {
   "version":"6.2.0",
-  "build":61,
+  "build":62,
   "title":["마음을 굽는 빵집","Baked with heart","Выпечка с душой"],
   "summary":["손님과 나눈 말이 포장과 작별 인사, 다음 만남으로 이어져요.","From the first chat to the next visit, your guests remember your words.","Гости помнят ваши слова и при получении заказа, и при следующей встрече."],
   "highlights":[["손님과 나눈 이야기를 앨범에서 다시 읽어요.","Revisit conversations in your album.","Перечитайте беседы в альбоме."],
    ["손기술 네 가지를 모두 익혀 걸작에 도전해요.","Try all four skills for a masterpiece.","Освойте четыре навыка для шедевра."],
    ["방을 넓혀 새로운 풍경을 만나 보세요.","Expand your room to enjoy a new view.","Расширьте комнату, чтобы сменить вид."]],
-  "notes":[["대회에서 잠김을 누르면 부족한 조건을 확인하고 준비하러 갈 수 있어요.","Tap a locked contest to see what you need and go straight to the next step.","Нажмите на закрытый конкурс, чтобы узнать, чего не хватает, и перейти к подготовке."],
+  "notes":[["선택형 제빵 보너스에 출석 기본 골드 2배, 체력 완전 회복, 특별 선물을 준비하고 있어요.","Optional rewards are in preparation. Double your base check-in gold, refill energy or get a daily gift.","Готовим бонусы за просмотр рекламы. Можно удвоить золото за вход, восстановить силы или получить подарок."],
+   ["대회에서 잠김을 누르면 부족한 조건을 확인하고 준비하러 갈 수 있어요.","Tap a locked contest to see what you need and go straight to the next step.","Нажмите на закрытый конкурс, чтобы узнать, чего не хватает, и перейти к подготовке."],
    ["손님 31명이 저마다 포장을 부탁해요. 대화에서 고른 답에 따라 마지막 인사와 다음 만남의 이야기가 달라져요.","Each of 31 guests has a wrapping request. Your replies shape their farewells and next visits.","У каждого из 31 гостя своя просьба об упаковке. От ваших ответов зависят прощание и следующая встреча."],
    ["제빵 품질을 다섯 단계로 나눴어요. 손기술을 놓치면 다음에 시도할 방법을 알려드려요.","Five quality levels and tips show how to improve your next bake.","Пять уровней качества и подсказки помогут в следующий раз."],
    ["익숙한 빵은 간편하게 만들 수 있어요. 숙련도 3부터는 성형도 건너뛸 수 있어요.","Quick bake familiar recipes. At mastery 3 you can skip shaping, too.","Знакомую выпечку можно готовить быстрее. С мастерства 3 можно пропустить и формовку."],
