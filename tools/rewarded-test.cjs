@@ -36,11 +36,14 @@ async function test(browser,locale,width,height,mode){
   const full=path.resolve(root,file)
   if(!full.startsWith(root+path.sep)||!fs.existsSync(full))return r.abort()
   if(file==='cozy/rewarded.js'){
-   const body=fs.readFileSync(full,'utf8')
-    .replace('https://yeominlee.github.io',mode==='preview'?'https://yeominlee.github.io':origin)
-    .replace('enabled:false','enabled:'+(mode!=='off'))
-    .replace('privacyReady:false','privacyReady:'+(mode!=='privacy'))
-    .replace("network:''",mode==='missing'?"network:''":"network:'123'")
+   // In review mode exercise the actual release settings on a simulated site.
+   // Other modes vary one guard at a time. All SDK requests use the stub above.
+   let body=fs.readFileSync(full,'utf8')
+   if(mode!=='preview')body=body.replace('https://yeominlee.github.io',origin)
+   if(mode!=='review')body=body
+    .replace(/enabled:(?:true|false)/,'enabled:'+(mode!=='off'))
+    .replace(/privacyReady:(?:true|false)/,'privacyReady:'+(mode!=='privacy'))
+   if(mode==='missing')body=body.replace(/network:'\d*'/,"network:''")
    return r.fulfill({contentType:'application/javascript',body})
   }
   return r.fulfill({path:full})
@@ -68,7 +71,9 @@ async function test(browser,locale,width,height,mode){
  assert(await p.evaluate(()=>[...document.querySelectorAll('.rewardOffer button')].every(el=>el.offsetHeight>=44&&el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=el.parentElement.getBoundingClientRect().right)&&document.documentElement.scrollWidth<=innerWidth))
  if(mode!=='on'){
   assert.equal(await p.locator('#adRewards button:disabled').count(),3)
-  assert.equal(await p.evaluate(()=>watchBakery('gift')),false)
+  if(mode==='review')assert.deepEqual(await p.evaluate(()=>[BAKERY_ADS.network,BAKERY_ADS.enabled,BAKERY_ADS.privacyReady]),['23418619154',false,false])
+  if(mode==='missing')assert.equal(await p.evaluate(()=>BAKERY_ADS.network),'')
+  for(const kind of ['check','energy','gift'])assert.equal(await p.evaluate(k=>watchBakery(k),kind),false)
   assert.equal(requests,0)
   assert.deepEqual(errors,[])
   console.log(engine.name(),mode,'disabled, no requests')
@@ -109,7 +114,7 @@ async function test(browser,locale,width,height,mode){
  for(const [i,id] of ['Check','Energy','Gift'].entries()){
   const before=await adState()
   await start(id);await waitSlot(5+i)
-  assert.equal(await p.evaluate(()=>fakeAds.slots.at(-1).unit),'/123/hb_'+(id==='Check'?'checkin':id.toLowerCase()))
+  assert.equal(await p.evaluate(()=>fakeAds.slots.at(-1).unit),'/23418619154/hb_'+(id==='Check'?'checkin':id.toLowerCase()))
   assert.equal(await p.evaluate(()=>watchBakery('gift')),false)
   await emit('rewardedSlotGranted')
   await p.evaluate(()=>fakeAds.emit('rewardedSlotReady',{slot:{}}))
@@ -145,7 +150,7 @@ async function test(browser,locale,width,height,mode){
 ;(async()=>{
  const b=await engine.launch(engine===chromium?{channel:'chrome'}:{})
  try{
-  for(const mode of ['off','privacy','missing','preview'])await test(b,'ko-KR',390,844,mode)
+  for(const mode of ['review','off','privacy','missing','preview'])await test(b,'ko-KR',390,844,mode)
   for(const [locale,w,h] of [['ko-KR',390,844],['en-US',360,640],['ru-RU',320,568]])await test(b,locale,w,h,'on')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

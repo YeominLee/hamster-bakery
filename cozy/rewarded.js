@@ -4,7 +4,7 @@
 const BAKERY_ADS=Object.freeze({
  enabled:false,
  privacyReady:false,
- network:'',
+ network:'23418619154',
  units:Object.freeze({check:'hb_checkin',energy:'hb_energy',gift:'hb_gift'})
 })
 const bakeryRewardKinds={

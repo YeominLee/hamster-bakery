@@ -1,7 +1,7 @@
 const bakeryReleases=[
  {
   "version":"6.2.0",
-  "build":62,
+  "build":63,
   "title":["마음을 굽는 빵집","Baked with heart","Выпечка с душой"],
   "summary":["손님과 나눈 말이 포장과 작별 인사, 다음 만남으로 이어져요.","From the first chat to the next visit, your guests remember your words.","Гости помнят ваши слова и при получении заказа, и при следующей встрече."],
   "highlights":[["손님과 나눈 이야기를 앨범에서 다시 읽어요.","Revisit conversations in your album.","Перечитайте беседы в альбоме."],
