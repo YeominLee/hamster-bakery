@@ -388,13 +388,13 @@ const src={
 const css=`
 :host{display:block;width:100%;font:500 16px/1.6 var(--game-font,system-ui),sans-serif;color:#532e23;letter-spacing:0;text-align:left}
 *{box-sizing:border-box}h1,p,figure,blockquote{margin:0}button,select{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}button{border:0;position:relative}button:focus-visible,select:focus-visible{outline:3px solid #208267;outline-offset:2px}
-main{max-width:445px;margin:auto;background:#fffaf0;border:1px solid #edcfaa;box-shadow:0 18px 54px #6a331b24;border-radius:27px;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+main{display:flex;flex-direction:column;max-height:96vh;max-height:96dvh;max-width:445px;margin:auto;background:#fffaf0;border:1px solid #edcfaa;box-shadow:0 18px 54px #6a331b24;border-radius:27px;overflow:auto;overscroll-behavior:contain;word-break:keep-all;overflow-wrap:anywhere}
 .top,footer,header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .top{padding:12px 16px 10px;color:#36594e;background:#fff6dd}
 .top b{font:800 11px/1.45 system-ui;letter-spacing:1.1px;text-wrap:balance}.top b:before{content:'♥';font-size:15px;color:#d4584b;margin-right:6px}
 select,.x{background:#fffaf1;border:1px solid #dfc79f;color:#74462b;font-size:13px;font-weight:750;border-radius:18px;padding:5px 8px;min-height:44px}
 .x{min-width:44px;font-size:22px;line-height:1}select{margin-left:auto;font-size:16px;max-width:38%}
-figure{height:clamp(150px,30svh,266px);position:relative;overflow:hidden;background:linear-gradient(#ffe6bd,#df9967)}
+.top,.story{flex:none}figure{min-height:112px;height:clamp(150px,30svh,266px);position:relative;overflow:hidden;background:linear-gradient(#ffe6bd,#df9967)}
 figure img{position:absolute;bottom:5%;height:86%;object-fit:contain;max-width:72%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 5px #6d382b44)}
 figure .bg{filter:none;object-fit:cover;bottom:0;width:100%;height:100%;max-width:none;object-position:50% 58%}
 figure .l{left:23%;height:73%;bottom:9%}figure .r{left:77%;height:75%;bottom:9%}figure .m{height:82%;bottom:3%}
@@ -415,7 +415,7 @@ footer{margin-top:19px;align-items:stretch;flex-direction:column}
 .choice{color:#75331e;background:#ffedcf;border:1px solid #edc28f;text-align:left;padding-left:33px}
 .choice:before{content:'♥';position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#c45342;font-size:13px}
 button:active{filter:brightness(.92)}button:hover{outline:2px solid #ba784f;outline-offset:-2px}
-@media(max-width:370px),(max-height:705px){.story{padding:13px 16px 17px}figure{height:clamp(123px,25svh,173px)}.top{padding:7px 14px}p,blockquote{font-size:15px}footer{margin-top:13px}.go,.choice{font-size:15px;padding-block:9px}h1{font-size:21px}blockquote{margin-top:9px;padding:9px 12px}}
+@media(max-width:370px),(max-height:705px){.story{padding:10px 15px 13px}header{margin-bottom:6px}aside{padding:10px 0 0;font-size:14px;line-height:1.45}figure{height:clamp(123px,25svh,173px)}.top{padding:7px 14px}p,blockquote{font-size:15px;line-height:1.45}footer{margin-top:10px}.go,.choice{font-size:15px;padding-block:9px}h1{font-size:21px;margin-bottom:7px}blockquote{margin-top:7px;padding:7px 11px}}
 `;
 const langNames=['한국어','English','Русский'];
 const speakers=['','who','tor','bom','tor','bom','who','bom'];
@@ -481,7 +481,7 @@ function addToAlbum(parent,lang,previous=null){
  open.onclick=()=>{
   const dialog=document.createElement('dialog'),host=document.createElement('div');
   dialog.className='breakfastStory';
-  dialog.style.cssText='box-shadow:0 14px 50px #54362050;overscroll-behavior:contain;width:min(94vw,445px);max-width:94vw;max-height:92vh;max-height:92dvh;background:#fffaf0;padding:0;margin:auto;overflow:auto;border:0;border-radius:27px;color:#532e23';
+  dialog.style.cssText='box-shadow:0 14px 50px #54362050;overscroll-behavior:contain;width:min(94vw,445px);max-width:94vw;max-height:96vh;max-height:96dvh;background:#fffaf0;padding:0;margin:auto;overflow:auto;border:0;border-radius:27px;color:#532e23';
   dialog.setAttribute('aria-label',open.textContent);dialog.append(host);
   dialog.addEventListener('close',()=>{dialog.remove();if(open.isConnected)open.focus({preventScroll:true})},{once:true});
   document.body.append(dialog);mount(host,lang,()=>dialog.close(),previous);dialog.showModal();
