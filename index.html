@@ -110,7 +110,7 @@ h1,h2,h3,strong,b{font-weight:750}
  <div class="diaryHead"><h2 id="diaryTitle"></h2><button type="button" id="diaryClose">×</button></div>
  <div id="diaryEntries"></div>
 </dialog>
-<script src="./cozy/releases.js?v=70"></script><script src="./cozy/arrival.js?v=111"></script>
+<script src="./cozy/releases.js?v=70"></script><script src="./cozy/arrival.js?v=112"></script>
 <dialog id="friendProfile" aria-labelledby="bakerName"></dialog>
 <dialog id="installOffer" aria-labelledby="offerTitle" aria-describedby="offerHint">
  <img src="icon-192.png" width="76" height="76" alt="">
@@ -165,7 +165,7 @@ h1,h2,h3,strong,b{font-weight:750}
 @keyframes dust{to{transform:translateY(-34px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bake[data-phase=baking]::after{display:none}#bake[data-phase=baking] #heroPortrait{transform:none}#heroPortrait{transition:none}}
 </style>
-<script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=94"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=65"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=91"></script><script src="./cozy/reputation.js?v=59"></script><script src="./bakery-days.js?v=120"></script><script src="./counter.js?v=113"></script><script src="./cozy/storefront.js?v=121"></script><script src="./breakfast.js?v=6"></script><script src="./tori.js?v=110"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=108"></script><script src="./bakebook.js?v=106"></script><script src="./pastry.js?v=109"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=108"></script><script src="./memories.js?v=104"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=63"></script><script src="./festival.js?v=109"></script><script src="./sync.js?v=106"></script><script src="./cozy/navigation.js?v=110"></script><script src="./home.js?v=112"></script><script src="./guide.js?v=109"></script><script src="./cozy/tour.js?v=110"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=111"></script><script src="./cozy/rewarded.js?v=2"></script><script>
+<script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=94"></script><script src="./assets/v50/ready.js?v=32"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=65"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=91"></script><script src="./cozy/reputation.js?v=59"></script><script src="./bakery-days.js?v=120"></script><script src="./counter.js?v=113"></script><script src="./cozy/storefront.js?v=121"></script><script src="./breakfast.js?v=6"></script><script src="./tori.js?v=110"></script><script src="./cake.js?v=85"></script><script src="./studio.js?v=108"></script><script src="./bakebook.js?v=106"></script><script src="./pastry.js?v=109"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=108"></script><script src="./memories.js?v=104"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=63"></script><script src="./festival.js?v=109"></script><script src="./sync.js?v=106"></script><script src="./cozy/navigation.js?v=110"></script><script src="./home.js?v=113"></script><script src="./guide.js?v=109"></script><script src="./cozy/tour.js?v=110"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=111"></script><script src="./cozy/rewarded.js?v=2"></script><script>
 'use strict';
 const WORK_STAGES=6;
 const REAL_WORK=Array.from({length:WORK_STAGES},(_,i)=>window.v50Files['backgrounds/REAL_WORK'+i]);
@@ -216,6 +216,7 @@ const PORTRAITS=FRIENDS.map((_,i)=>window.v50Files['hamsters/'+i+'/idle']);
 const DECORS=[["🪴", "화분", "Plant", "Растение", 1, 0], ["🌷", "튤립", "Tulips", "Тюльпаны", 2, 100], ["🧸", "곰인형", "Teddy", "Мишка", 3, 350], ["🎀", "리본", "Ribbon", "Бант", 4, 800], ["🌟", "별 조명", "Star lamp", "Звезда", 5, 1500]];
 let lang='ko',tab='bakery',storageOK=true,offlineNotice=0,statusKey='welcome',statusValue;
 try{const l=localStorage.getItem(LANG_KEY);if(Object.hasOwn(I18N,l))lang=l}catch(e){storageOK=false}
+if(bakeryArrival.linkedLang)lang=bakeryArrival.linkedLang;
 const numberFormats=new Map()
 function fmt(n){
  const locale=I18N[lang].locale
@@ -972,7 +973,18 @@ async function seasonRank(){const u=social.user,{F}=social.sdk;if(!u)return;cons
 function initV4(){$('v4DailyClaim').onclick=()=>act(claimDailyAll);$('v4WeekClaim').onclick=()=>act(claimWeek);$('v4Migrate').onclick=()=>migrateGuest();$('v4FriendRefresh').onclick=()=>socialTask(friendList);$('v4FriendAdd').onclick=()=>socialTask(addFriend);$('v4SeasonPublish').onclick=()=>socialTask(publishWeek);$('v4SeasonRefresh').onclick=()=>socialTask(seasonRank);$('v4SeasonRemove').onclick=()=>socialTask(async()=>{const u=social.user,{F}=social.sdk;if(!u)return;await F.deleteDoc(F.doc(social.db,'weeks',seasonId(),'entries',u.uid));if(social.user?.uid===u.uid)await seasonRank()});initBakeryRewards();window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;renderV4();window.dispatchEvent(new Event('bakery-install-change'))});window.addEventListener('appinstalled',()=>{installPrompt=null;renderV4()});try{if(localStorage.getItem(KEY+'-v4-autoauth')==='1')socialConnect()}catch(_){}if(navigator.serviceWorker&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 
 bakeryArrival.step(.78);home.init();bakerPath.wire();offlineNotice=advance();applyLanguage();initSocial();initV4();document.addEventListener('pointerdown',()=>{if(s.music||s.sound)activateAudio()});
-$('recWatch').onclick=()=>watchRecovery();$('recDismiss').onclick=()=>{if(recoveryFlight?.shown)return;if(recoveryFlight&&!recoveryFlight.kind)finishRecovery(recoveryFlight,'recClosed');recoveryHiddenId=s.recovery.offer?.id||'';recoveryMessage='';$('recoveryCard').hidden=true;render()};$('recReopen').onclick=()=>{recoveryHiddenId='';recoveryMessage='';render();$('recoveryCard').scrollIntoView({block:'center',behavior:'smooth'})};$('language').onchange=()=>{const next=$('language').value;if(!Object.hasOwn(I18N,next))return;lang=next;try{localStorage.setItem(LANG_KEY,lang)}catch(e){storageOK=false}applyLanguage()};
+$('recWatch').onclick=()=>watchRecovery();$('recDismiss').onclick=()=>{if(recoveryFlight?.shown)return;if(recoveryFlight&&!recoveryFlight.kind)finishRecovery(recoveryFlight,'recClosed');recoveryHiddenId=s.recovery.offer?.id||'';recoveryMessage='';$('recoveryCard').hidden=true;render()};$('recReopen').onclick=()=>{recoveryHiddenId='';recoveryMessage='';render();$('recoveryCard').scrollIntoView({block:'center',behavior:'smooth'})};$('language').onchange=()=>{const next=$('language').value;if(!Object.hasOwn(I18N,next))return;lang=next;
+ // Don't let the original link undo a manual language change on reload.
+ if(bakeryArrival.linkedLang&&next!==bakeryArrival.linkedLang){
+  try{
+   const url=new URL(location.href);
+   if(url.searchParams.has('lang')){
+    url.searchParams.delete('lang');
+    history.replaceState(history.state,'',url.href);
+   }
+  }catch{}
+ }
+ try{localStorage.setItem(LANG_KEY,lang)}catch(e){storageOK=false}applyLanguage()};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==tab;for(const x of document.querySelectorAll('[data-tab]'))x.setAttribute('aria-selected',String(x===b));render.prev='';render()};$('tutorialOpen').onclick=()=>openTutorial(0);$('tutorialOpen2').onclick=()=>openTutorial(0);$('tutorialNext').onclick=coach.start;$('lessonNext').onclick=coach.run;$('lessonSkip').onclick=()=>closeTutorial(true);$('tutorialSkip').onclick=()=>closeTutorial(true);$('tutorialModal').onclick=e=>{if(e.target.id==='tutorialModal')closeTutorial(true)};$('celebrateClose').onclick=()=>{$('celebrate').hidden=true};$('celebrate').onclick=e=>{if(e.target.id==='celebrate')$('celebrate').hidden=true};
 // Touch is handled once on release, even while the hamster is busy.
 const bakeSurface=$('scene');

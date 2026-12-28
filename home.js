@@ -421,7 +421,7 @@ const home=(()=>{
   $('gateHelp').onclick=$('settingsHelp').onclick=showTips
   let saved=false
   try{saved=Object.hasOwn(I18N,localStorage.getItem(LANG_KEY))}catch{}
-  if(!saved){
+  if(!saved&&!bakeryArrival.linkedLang){
    const preferred=(navigator.language||'en').split('-')[0].toLowerCase()
    lang=['ko','en','ru'].includes(preferred)?preferred:'en'
    authLabels()
