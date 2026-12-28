@@ -117,7 +117,7 @@ const coach=(()=>{
    if(s.kitchenStage===1)return point('#workArt',bakerPath.motion())
    if(s.kitchenStage===2){
     if(s.energy<SPECIAL_ENERGY)return point('#kitchenRest',tr('체력을 회복하세요.','Rest to restore energy.','Отдохните.'))
-    if(s.kitchenHits<shapeGoal())return point('#workArt',studio.task())
+    if(s.kitchenHits<shapeGoal())return point('#workArt',bakerPath.motion())
     return point('#specialBakeButton',tr('이제 오븐에 넣어요.','Now bake it.','Пора в печь.'))
    }
    if(s.kitchenStage===3)return point(s.fest.heat?null:'#heatControl',tr('초록 구간에 한 번! 다음은 지정 토핑이에요.','Tap once in green, then match the topping.','Нажмите на зелёном, затем выберите декор.'))
@@ -189,7 +189,7 @@ const bakeCoach=(()=>{
    if(st===2&&s.kitchenHits>=shapeGoal())set('benchGuest',tr('첫 수업 3/5 · 발효와 예열','First bake 3/5 · Proof & preheat','Урок 3/5 · Расстойка и разогрев'))
   }
   if(st===1&&$('lesson').hidden){
-   const label=s.fest.batch.beats<2&&s.kitchenRecipe!==9?tr('밀어서 반죽 · 초록 두 번은 보너스','Swipe to knead · two green taps earn a bonus','Месите движением · два такта дают бонус'):bakerPath.motion()
+   const label=bakerPath.motion()+(s.fest.batch.beats<2?tr(' · 초록 두 번 +1',' · 2 green beats +1',' · 2 такта на зелёном +1'):'')
    const status=$('kitchenStatus'),count=status.querySelector('.gestureCount')
    if(count)status.replaceChildren(document.createTextNode(label+' '),count)
   }
@@ -216,9 +216,9 @@ const bakeCoach=(()=>{
   const mode=c&&!c.done?(c.ready?'now':active()||c.st===3&&earlyOven===s.job?'wait':''):''
   if(!mode){prompt.hidden=true;return}
   if(prompt.dataset.mode!==mode)prompt.dataset.mode=mode
-  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):c.st===1?(s.fest.batch.beats?tr('한 번 더! 다음 초록을 기다려요','One more! Wait for green','Ещё раз! Ждите зелёного'):tr('초록이 올 때마다 한 번씩 톡!','Tap once each time it turns green','Нажимайте раз на каждый зелёный такт')):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
+  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):c.st===1?(s.fest.batch.beats?tr('한 번 더! 다음 초록을 기다려요','One more! Wait for green','Ещё раз! Ждите зелёного'):tr('초록색에 맞춰 밀어요','Roll on green','Катайте на зелёном')):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
   set('breadSignal',word)
-  const hint=mode==='now'?action():''
+  const hint=mode==='now'?(c.st===1?bakerPath.motion():action()):''
   if(prompt.dataset.hint!==hint)prompt.dataset.hint=hint
   prompt.hidden=false
   if(c.ready)$('bakerCue').hidden=true

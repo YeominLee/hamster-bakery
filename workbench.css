@@ -160,6 +160,15 @@ body .keptPastry img.keptBase{height:100%;filter:drop-shadow(0 5px 4px #7a380f47
  text-align:center;color:#853919;box-shadow:0 3px 11px #73381930;font-weight:720;line-height:1.25;font-size:14px
 }
 #workshop #bakerCue.success{color:#245632;background:#f2ffe6f5;border-color:#a5bf84}
+#workshop #ovenNote{
+ position:absolute;z-index:2;top:8%;left:50%;transform:translateX(-50%);
+ width:max-content;max-width:94%;text-align:center;color:#fff3c8;background:#522910ef;
+ border:1px solid #dfa55f;padding:5px 12px;border-radius:14px;font-weight:710;
+ font-size:clamp(12px,4cqi,15px);line-height:1.25;pointer-events:none
+}
+#workshop #workArt:has(:is(#breadSignal,#bakerCue):not([hidden])) #ovenNote{visibility:hidden}
+/* Leave the centre clear while the dough grows. Keep the signal inside the tap area. */
+#workshop #workArt #breadSignal[data-mode=now]{top:25%}
 /* Leave space for the hint, save message and swipe strip on the recipe step. */
 @media(min-height:681px){
  body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:not(.storyPrep):has(#ingredientHint:not([hidden])) #workArt[data-stage="0"]{

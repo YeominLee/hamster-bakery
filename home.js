@@ -203,6 +203,10 @@ const home=(()=>{
    b.setAttribute('aria-pressed',String(i===j));b.lastChild.textContent=text(...labels[j])
   }
   lastTab=tab;lastLang=lang
+  // Navigation returns to the page top. A timed round must reopen at the worktop.
+  if(tab==='contest'&&section===0&&s.empire.contest)requestAnimationFrame(()=>{
+   if(tab==='contest'&&section===0&&s.empire.contest)$('contestArena').scrollIntoView({block:'start',behavior:'instant'})
+  })
   menuTour.navigated()
  }
  let viewOwner

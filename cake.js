@@ -21,7 +21,7 @@ const cakeStudio=(()=>{
  }
  function title(){
   if(s.kitchenStage===1)return tr('반죽 섞기','Whisk batter','Взбивание')
-  if(s.kitchenStage===2)return tr('틀에 붓기','Fill the tin','Форма')
+  if(s.kitchenStage===2)return s.kitchenHits<shapeGoal()?tr('기포 빼기','Tap out bubbles','Убираем пузырьки'):tr('오븐 예열','Preheat oven','Разогрев духовки')
   if(s.kitchenStage===3)return tr('시트 굽기','Bake sponge','Выпечка коржа')
   if(cooling())return tr('시트 식히기','Cool sponge','Остужаем корж')
   if(pending())return phase()==='cream'?tr('생크림 바르기','Spread cream','Крем'):tr('딸기 장식','Add berries','Украшение')

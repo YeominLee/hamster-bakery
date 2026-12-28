@@ -11,7 +11,7 @@ const bakebook=(()=>{
  const cleanMarks=marks=>Array.isArray(marks)?marks.slice(0,10).map(point).filter(Boolean):[]
  const slot=r=>r.card>=7?r.card+3:r.i
  const count=bits=>[1,2,4,8].filter(bit=>bits&bit).length
- const steps=i=>[i===9?tr('반죽 섞기','Whisk','Взбивание'):t('stage1'),[8,9].includes(i)?tr('예열','Preheat','Разогрев'):tr('발효','Proof','Расстойка'),tr('불 조절','Heat','Нагрев'),tr('토핑','Topping','Декор')]
+ const steps=i=>[i===9||i===5?tr('반죽 섞기','Whisk','Взбивание'):t('stage1'),festival.restLabel(i),i===4?tr('뒤집기','Flip','Переворот'):tr('불 조절','Heat','Нагрев'),tr('토핑','Topping','Декор')]
  // The four recorded skills describe quality. The older grade still drives
  // perfect-bake progress and must never be used as an index into this list.
  const ranks=[
@@ -24,9 +24,9 @@ const bakebook=(()=>{
  const perfectRule=()=>tr('완벽 제빵 보너스 · 불 조절과 토핑 모두 성공','Perfect bake bonus · get heat and topping right','Бонус за идеальную выпечку · точный нагрев и декор')
  function challenges(i,freeChoice){
   const tips=[
-   tr('초록이 올 때마다 한 번씩, 두 번 톡!','Tap once on each of two green passes.','По нажатию на двух зелёных тактах.'),
-   tr('성형 후 초록 구간에서 굽기','Start baking in green after shaping.','Начните печь в зелёной зоне.'),
-   tr('오븐 바가 초록일 때 불 조절','Set heat when the oven bar reaches green.','Настройте жар в зелёной зоне.'),
+   bakerPath.preparation(i)==='whisk'?tr('초록 구간에서 두 번 휘저어요','Whisk on two green beats.','Дважды взбейте в зелёной зоне.'):tr('초록 구간에서 두 번 밀어요','Swipe on two green beats.','Дважды проведите в зелёной зоне.'),
+   tr('성형 후 초록 구간에 다음 단계로','Move on in green after shaping.','Продолжите в зелёной зоне после формовки.'),
+   i===4?tr('초록색에 도넛을 뒤집어요','Flip in green.','Переверните в зелёной зоне.'):tr('오븐 바가 초록일 때 불 조절','Set heat when the oven bar reaches green.','Настройте жар в зелёной зоне.'),
    freeChoice?tr('토리의 편지에는 어떤 토핑이든 좋아요','For Tori’s letter, choose any topping.','Для Тори — любой декор.'):
     tr('시간 안에 표시된 토핑 고르기','Choose the shown topping before time runs out.','Успейте выбрать указанный декор.')
   ]

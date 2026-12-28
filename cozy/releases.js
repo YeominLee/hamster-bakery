@@ -1,5 +1,17 @@
 const bakeryReleases=[
  {
+  "version":"6.4",
+  "build":72,
+  "title":["손끝으로 빚는 빵","A baker’s touch","Руки пекаря"],
+  "summary":["반죽을 직접 빚고 제빵 대회에 무료로 연습 참가해요.","Shape the dough and practise every cup for free.","Придайте тесту форму и бесплатно тренируйтесь в конкурсах."],
+  "highlights":[["빵에 따라 모양과 손동작이 달라져요.","Each dough takes a different touch.","У каждого теста свои движения."],
+   ["트로피에서 대회 6종을 무료로 연습해요.","Practise six cups from the trophy.","У кубка доступны шесть тренировок."],
+   ["불 조절과 장식까지 채점해요.","Heat and decoration count too.","Важны нагрев и украшение."]],
+  "notes":[["작업대에서 반죽을 밀어 보세요. 빵마다 다른 손길과 휴식이 필요해요.","Slide on the worktop. Each recipe needs its own touch and rest.","Ведите по тесту. У каждого рецепта своя техника и свой отдых."],
+   ["대회에서는 박자에 맞춰 밀고 점에서 화살표까지 이어요. 초록색에 불을 조절하세요. 덜 익히거나 태우면 메달을 받지 못해요.","Start on the beat, trace the arrows and manage heat in green. Raw and burnt entries cannot win medals.","Месите в такт, ведите по стрелкам и регулируйте жар в зелёной зоне. За сырую или горелую выпечку медалей нет."],
+   ["무료 연습에는 참가비도, 보상도 없어요. 정식 도전에서 메달과 상금을 받아요.","Free practice has no fees or prizes. Earn medals in ranked rounds.","Тренировки бесплатны и без наград. Получайте медали и призы в конкурсах."]]
+ },
+ {
   "version":"6.3.1",
   "build":70,
   "title":["다음 손님은 누구일까요?","Who’s next?","Кто следующий?"],

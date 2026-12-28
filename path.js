@@ -277,11 +277,26 @@ const bakerPath=(()=>{
   shortcut.id='cupRoute';card.prepend(shortcut)
  }
  const techniques=['roll','cut','twist','fold','circle','hold','circle','dot','grid','dot']
+ function preparation(i){
+  if(i===5||i===9)return 'whisk'
+  if(i===0||i===8)return 'roll'
+  if(i===2)return 'rope'
+  if(i===7)return 'press'
+  return 'knead'
+ }
+ function shapeTask(){
+  return s.kitchenRecipe===5?tr('꾹 눌러 반죽을 짜고 원이 차면 떼요','Hold to pipe batter, release at a full ring','Зажмите, чтобы налить тесто. Отпустите на полном круге'):studio.task()
+ }
  function motion(){
   if(s.kitchenRecipe<0||s.kitchenStage<1||s.kitchenStage>2)return ''
-  if(s.kitchenRecipe===9&&s.kitchenStage===1)return tr('거품기로 좌우로 섞어요','Whisk the batter side to side','Взбейте тесто движениями из стороны в сторону')
-  if(s.kitchenStage===1)return tr('반죽을 좌우로 문질러요','Rub the dough back and forth','Растирайте тесто из стороны в сторону')
-  return s.kitchenHits>=shapeGoal()?t('bakeOrder'):studio.task()
+  if(s.kitchenStage===2)return s.kitchenHits>=shapeGoal()?t('bakeOrder'):shapeTask()
+  switch(preparation(s.kitchenRecipe)){
+   case 'whisk':return tr('거품기로 원을 그려요','Whisk in circles','Взбивайте по кругу')
+   case 'roll':return tr('밀대를 좌우로 밀어요','Roll side to side','Катайте скалку туда-сюда')
+   case 'rope':return tr('좌우로 길게 늘려요','Roll into a rope','Раскатайте в жгут')
+   case 'press':return tr('좌우로 눌러 펴요','Press and spread','Расплющите тесто')
+   default:return tr('좌우로 밀고 접어요','Push and fold','Растяните и сложите')
+  }
  }
  function track(){
   const b=$('friendTrack')
@@ -303,16 +318,41 @@ const bakerPath=(()=>{
    const dx=e.clientX-a.x,dy=e.clientY-a.y
    const pie=a.stage===2
    if(pie&&s.kitchenHits>=shapeGoal())return
-   const axis=pie&&Math.abs(dy)>Math.abs(dx)?'y':'x'
+   // A curved stroke around the bowl counts once per half-turn. A straight
+   // sweep still works with a thumb. Lock to one method until release.
+   if(a.whisk&&!a.direction){
+    const turn=rotate(a,e)
+    if(!a.circular&&turn>=.55)a.circular=true
+    if(a.circular){
+     if(turn>=Math.PI-.18){
+      a.turn=0;a.direction=0;a.x=e.clientX;a.y=e.clientY
+      act(kitchenAction)
+     }
+     return
+    }
+   }
+   const both=pie||s.kitchenRecipe===8
+   const axis=both&&Math.abs(dy)>Math.abs(dx)?'y':'x'
    const delta=axis==='x'?dx:dy
    const dir=Math.sign(delta)
    if(axis===a.axis&&dir===a.direction){a.x=e.clientX;a.y=e.clientY;return}
-   if(Math.abs(delta)<a.threshold||(!pie&&Math.abs(dx)<=Math.abs(dy)))return
+   if(Math.abs(delta)<a.threshold||(!both&&Math.abs(dx)<=Math.abs(dy)))return
    a.axis=axis;a.direction=dir;a.x=e.clientX;a.y=e.clientY
    act(()=>{
     if(pie)s.fest.batch.hand=(s.fest.batch.hand||0)+1
     kitchenAction()
    })
+  }
+  function rotate(a,e){
+   const x=e.clientX-a.cx,y=e.clientY-a.cy
+   if(Math.hypot(x,y)<18){a.angle=undefined;a.turn=0;return 0}
+   const angle=Math.atan2(y,x)
+   if(a.angle!==undefined){
+    const diff=angle-a.angle
+    a.turn=(a.turn||0)+Math.atan2(Math.sin(diff),Math.cos(diff))
+   }
+   a.angle=angle
+   return Math.abs(a.turn||0)
   }
   art.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||e.button!==0||![1,2].includes(s.kitchenStage)||s.job||s.kitchenStage===2&&s.kitchenHits>=shapeGoal())return
@@ -323,6 +363,8 @@ const bakerPath=(()=>{
    if(rubbing()&&Math.hypot(e.clientX-cx,e.clientY-cy)>box.width*(thumb ? .47 : .43))return
    const threshold=Math.max(28,Math.min(box.width*.16,thumb?36:Infinity))
    start={id:e.pointerId,x:e.clientX,y:e.clientY,threshold,direction:0,batch:s.fest.batch,stage:s.kitchenStage,time:performance.now(),arc:0,cx,cy}
+   start.whisk=start.stage===1&&preparation(s.kitchenRecipe)==='whisk'
+   if(start.whisk)rotate(start,e)
    art.setPointerCapture(e.pointerId)
   })
   art.addEventListener('pointermove',e=>{
@@ -330,15 +372,7 @@ const bakerPath=(()=>{
    if(!a||a.id!==e.pointerId||a.batch!==s.fest.batch||s.kitchenStage!==a.stage||s.job)return
    if(rubbing())return rub(a,e)
    if(a.stage!==2||techniques[s.kitchenRecipe]!=='circle')return
-   const x=e.clientX-a.cx,y=e.clientY-a.cy
-   if(Math.hypot(x,y)<18){a.angle=undefined;return}
-   const angle=Math.atan2(y,x)
-   if(a.angle!==undefined){
-    const diff=angle-a.angle
-    a.turn=(a.turn||0)+Math.atan2(Math.sin(diff),Math.cos(diff))
-    a.arc=Math.abs(a.turn)
-   }
-   a.angle=angle
+   a.arc=rotate(a,e)
   })
   for(const type of ['pointercancel','lostpointercapture'])art.addEventListener(type,e=>{
    if(start?.id===e.pointerId)start=null
@@ -358,13 +392,16 @@ const bakerPath=(()=>{
    }
    const dx=e.clientX-a.x,dy=e.clientY-a.y
    const technique=a.stage===2?techniques[s.kitchenRecipe]:''
-   const length=Math.hypot(dx,dy)
-   const precise=technique==='dot'?length<16:technique==='hold'?length<22&&performance.now()-a.time>=350:technique==='circle'?a.arc>3.5:false
-   const custom=a.stage===2&&studio.action(e,a,art)
-   if(custom||!(a.stage===2&&s.kitchenRecipe===4)&&(precise||stroke(dx,dy))){
+   const custom=studio.action(e,a,art)
+   // In the first lesson a short horizontal roll on the dough is also valid.
+   const box=art.getBoundingClientRect()
+   const assist=s.kitchenRecipe===0&&trainingBatch()&&Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>25&&
+    Math.abs(a.x-box.left-box.width/2)<box.width*.32&&Math.abs(a.y-box.top-box.height/2)<box.height*.33
+   if(custom||assist){
     act(()=>{
      workbench.stamp(e)
-     const extra=a.stage===2&&![2,3,4,6,8,9].includes(s.kitchenRecipe)&&!trainingBatch()&&s.kitchenHits+1<shapeGoal()
+     // Each cut, deposit and chip leaves exactly one visible mark.
+     const extra=s.kitchenRecipe===0&&!trainingBatch()&&s.kitchenHits+1<shapeGoal()
      if(custom)s.fest.batch.hand=(s.fest.batch.hand||0)+(extra?2:1)
      if(extra)s.kitchenHits++
      kitchenAction()
@@ -585,5 +622,5 @@ const bakerPath=(()=>{
   return group
  }
  function dish(o){const k=taste(o);return bakebook.chocolateChip(o.i,o.card,k)?secretName(7):tastingMenu.label(o.card)||(k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
- return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,starterPay,activeStarter,tastingPay,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,short}
+ return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,starterPay,activeStarter,tastingPay,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,preparation,short}
 })()
