@@ -1,5 +1,17 @@
 const bakeryReleases=[
  {
+  "version":"6.3.1",
+  "build":70,
+  "title":["다음 손님은 누구일까요?","Who’s next?","Кто следующий?"],
+  "summary":["굽는 동안 손기술을 확인하고 다음 손님을 미리 만나요.","Track your skills as you bake and see who’s next.","Следите за навыками и узнайте, кто придёт дальше."],
+  "highlights":[["손기술 네 가지를 굽는 중에 확인해요.","See all four skills as you bake.","Четыре навыка видны во время выпечки."],
+   ["다음 손님과 주문을 미리 볼 수 있어요.","Preview the next guest and their order.","Узнайте, кто следующий и что он закажет."],
+   ["앨범에 아침 초대장과 편지 예고가 생겼어요.","Look for the breakfast invitation and next letter in your album.","В альбоме вас ждут приглашение и анонс письма."]],
+  "notes":[["토리에게 줄 토핑은 세 가지 중에서 자유롭게 골라요. 손기술을 얻을 때마다 초록 도장이 찍혀요.","Choose any of three toppings for Tori. A green stamp marks each skill you earn.","Выберите любой из трёх вариантов для Тори. Зелёная печать отмечает каждый освоенный навык."],
+   ["주문에는 기본 금액, 정산에는 다음 손님과 빵을 표시해요. 앨범에서 보리와의 아침까지 며칠 남았는지 확인해 보세요.","See the base price on the order and your next customer on the receipt. Count down to breakfast with Barley in your album.","В заказе указана базовая цена, а в чеке — следующий гость. В альбоме можно следить за днями до завтрака с Колоском."],
+   ["작은 화면의 첫 안내를 정리했어요. 이용 통계는 동의한 경우에만 수집해요.","The welcome screen fits small phones better. Usage statistics are optional.","Приветствие адаптировано для маленьких экранов. Статистика собирается только с вашего согласия."]]
+ },
+ {
   "version":"6.3",
   "build":68,
   "title":["빵집에 남은 아침","A morning to keep","Утро на память"],

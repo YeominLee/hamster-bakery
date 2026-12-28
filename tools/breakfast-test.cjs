@@ -183,7 +183,7 @@ async function check(browser,locale,lang,width,height,shopDay=0){
   root=current
   await p.reload();await tap('#resumeBakery');await p.waitForSelector('#storefront .character')
   assert.deepEqual(await p.evaluate(snapshot),saved)
-  assert.equal(await p.evaluate(()=>bakeryReleases[0].version),'6.3')
+  assert.equal(await p.evaluate(()=>bakeryReleases[0].version),'6.3.1')
   for(let n=0;n<7;n++){
    await p.evaluate(count=>{
     const view=document.createElement('div'),data=s.memories.tori,rows=data.rows

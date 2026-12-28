@@ -90,8 +90,8 @@ body #workshop #benchHead #skipBakeCoach{
  background:#fff8ee;color:#804139;border-radius:14px;white-space:nowrap;justify-self:end;min-width:max-content;padding-inline:5px
 }
 @media (max-width:600px) and (orientation:portrait) and (min-height:740px){
- body #workshop.firstBake.reachBoard:has(#workArt[tabindex="0"]) #benchPortrait{display:block}
- body #workshop.firstBake.reachBoard:has(#workArt[tabindex="0"]) #benchHead #skipBakeCoach{
+ body #workshop.firstBake.reachBoard:has(#workArt[tabindex]) #benchPortrait{display:block}
+ body #workshop.firstBake.reachBoard:has(#workArt[tabindex]) #benchHead #skipBakeCoach{
   grid-column:1;grid-row:3;padding:0 13px
  }
 }

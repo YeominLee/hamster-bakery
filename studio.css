@@ -196,3 +196,20 @@ body.cozyVisit #staffAlbum:has(.firstBaker){display:block}
  body #celebrate.breadReceipt .receiptSplit{line-height:1.22}
  body #celebrate.breadReceipt .receiptSplit span{padding-block:2px}
 }
+:is(#pages,#tales) .breakfastHint{
+ display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px;
+ border:1px solid #e5bd8c;border-radius:18px;color:#753d29;
+ background:linear-gradient(110deg,#fbe5cb,#fff6db 50%,#fff9ef)
+}
+:is(#pages,#tales) .breakfastHint img{width:20%;max-width:78px;aspect-ratio:1;object-fit:contain}
+:is(#pages,#tales) .breakfastHint>div{flex:1;min-width:0}
+:is(#pages,#tales) .breakfastHint b{font-size:16px}
+:is(#pages,#tales) .breakfastHint small,:is(#pages,#tales) .replyPreview{display:block;font-size:13px;line-height:1.3;margin-top:3px}
+#pages .replyPreview{padding-left:14px;color:#705242}
+.morningStamps{display:flex;gap:3px;margin-top:6px}
+.morningStamps span{
+ display:grid;place-items:center;flex:1;max-width:25px;aspect-ratio:1;
+ border-radius:50%;border:1px dashed #cfa270;background:#fffdf7;font-weight:700;font-size:12px
+}
+.morningStamps .done{background:#447352;color:white;border:0}
+.morningStamps .today{background:#a63c58;color:white;border:0}

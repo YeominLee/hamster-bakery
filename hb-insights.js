@@ -167,14 +167,14 @@
   const make=(type,cl)=>{const el=document.createElement(type);el.className=cl;return el;};
   const style=make('style','hb-consent-style');
   style.textContent=`
-   .hb-stat-box,.hb-stat-settings,.hb-stat-launch{font:500 14px/1.5 Bakery,var(--game-font,system-ui),sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+   .hb-stat-box,.hb-stat-settings,.hb-stat-launch{font:500 14px/1.5 var(--game-font,system-ui),sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
    .hb-stat-box[hidden],.hb-stat-launch[hidden]{display:none!important}
    .hb-stat-box{box-sizing:border-box;isolation:isolate;color:#5d4130;text-align:left}
    .hb-stat-box b{display:block;font-size:16px;color:#40291c;line-height:1.32;margin-bottom:4px}
    .hb-stat-box a{color:#893521;text-decoration:underline;text-underline-offset:2px;display:inline-block}
    .hb-stat-buttons{display:flex;gap:10px;margin:12px 0 0}
    body .hb-stat-box .hb-stat-buttons button,#arrival .hb-stat-box .hb-stat-buttons button{
-    cursor:pointer;display:block;flex:1;border:1px solid #9a7250;font:700 15px/1.3 Bakery,var(--game-font,system-ui),sans-serif;
+    cursor:pointer;display:block;flex:1;border:1px solid #9a7250;font:700 15px/1.3 var(--game-font,system-ui),sans-serif;
     border-radius:15px;min-width:0;min-height:44px;color:#573e2e;background:#fffaf1;margin:0;padding:8px 4px;width:auto;box-shadow:none}
    body .hb-stat-box .hb-stat-buttons button:hover,#arrival .hb-stat-box .hb-stat-buttons button:hover{background:#ffecd0}
    .hb-stat-web{position:fixed;bottom:max(env(safe-area-inset-bottom),16px);left:max(14px,env(safe-area-inset-left));width:min(382px,calc(100% - 28px));max-height:65dvh;overflow:auto;z-index:12;
@@ -186,9 +186,6 @@
    body .hb-stat-launch,body .hb-stat-close{display:inline-block;cursor:pointer;padding:6px 2px;margin:0;background:transparent;box-shadow:none;border:none;text-decoration:underline;text-underline-offset:4px;color:#783925;font-size:14px;min-height:44px;line-height:1.4}
    #frontDoor>.hb-stat-launch{align-self:center}
    .hb-stat-settings .hb-stat-close{display:block;margin:7px auto 0}
-   @media(max-height:740px){
-     #arrival:has(.hb-stat-welcome:not([hidden])) #welcomeCast{max-height:22dvh;object-fit:cover;object-position:center}
-   }
    @media(max-height:480px){.hb-stat-web{font-size:13px;padding:10px 14px}.hb-stat-buttons{margin-top:6px}}
    @media print{.hb-stat-box,.hb-stat-launch,.hb-stat-settings{display:none!important}}
   `;

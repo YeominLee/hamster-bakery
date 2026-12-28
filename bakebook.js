@@ -107,11 +107,15 @@ const bakebook=(()=>{
   }
   return book
  }
+ // Live badges and the final receipt must use the very same four checks.
+ function skillBits(d=s.fest.batch){
+  return (d.beats===2?1:0)|(d.proof?2:0)|(s.fest.heat===2?4:0)|(d.onTime?8:0)
+ }
  function current(){
   const d=s.fest.batch
   return {hand:(d.hand||0)>=shapeGoal(),i:s.kitchenRecipe,card:s.tasting.batch,flavor:s.kitchenRecipe===7&&d.secret?5:s.path.flavor,top:d.topping??-1,baker:growth.worker(),date:day(),
    ...(d.quick&&{quick:true}),...(d.freeChoice&&{freeChoice:true}),
-   marks:cleanMarks(d.marks),drop:point(d.drop),grade:d.grade,bits:(d.beats===2?1:0)|(d.proof?2:0)|(s.fest.heat===2?4:0)|(d.onTime?8:0)}
+   marks:cleanMarks(d.marks),drop:point(d.drop),grade:d.grade,bits:skillBits(d)}
  }
  function record(){
   if(activeSignature())return
@@ -388,7 +392,10 @@ const bakebook=(()=>{
   if(help){
    const summary=note.querySelector('summary')
    const parts=help.querySelector('.missedParts')
-   summary.textContent=tr('제빵 팁과 보상 보기','Baking tips & rewards','Советы и награды')
+   // Give one practical tip without making the player open a second panel.
+   const tip=help.querySelector('dd')?.textContent
+   summary.textContent=tip&&!parts?tr('다음엔 · ','Next time · ','Совет · ')+tip:
+    tr('제빵 팁과 보상 보기','Baking tips & rewards','Советы и награды')
    summary.after(help.querySelector('.skillHints'))
    if(parts)help.append(parts)
    else help.remove()
@@ -396,5 +403,5 @@ const bakebook=(()=>{
   card.scrollTop=0
   next.focus({preventScroll:true})
  }
- return {title,chipArt,chipThumb,chocolateChip,print,current,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src,qualityGuide,qualityText,result}
+ return {title,chipArt,chipThumb,chocolateChip,print,current,skillBits,garnish,finishSrc,finishName,restore,record,plate,receipt,showcase,album,cleanMarks,point,clearReceipt,src,qualityGuide,qualityText,result}
 })()

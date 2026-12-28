@@ -169,7 +169,7 @@ const bakeCoach=(()=>{
   if(st===1||st===2&&s.kitchenHits<shapeGoal())return $('workArt')
   if(st===4){
    if(cakeStudio.pending()||donutGlaze.pending())return $('workArt')
-   return $('finishChoices').children[festival.target()]
+   return tori.active()?$('finishChoices'):$('finishChoices').children[festival.target()]
   }
  }
  const action=()=>tr('빵이나 초록 바를 톡!','Tap the bread or green bar!','Нажмите хлеб или зелёный участок!')
@@ -189,7 +189,7 @@ const bakeCoach=(()=>{
    if(st===2&&s.kitchenHits>=shapeGoal())set('benchGuest',tr('첫 수업 3/5 · 발효와 예열','First bake 3/5 · Proof & preheat','Урок 3/5 · Расстойка и разогрев'))
   }
   if(st===1&&$('lesson').hidden){
-   const label=s.fest.batch.beats<2&&s.kitchenRecipe!==9?tr('좌우로 밀거나 초록에서 톡!','Swipe or tap in green!','Водите или жмите на зелёном!'):bakerPath.motion()
+   const label=s.fest.batch.beats<2&&s.kitchenRecipe!==9?tr('밀어서 반죽 · 초록 두 번은 보너스','Swipe to knead · two green taps earn a bonus','Месите движением · два такта дают бонус'):bakerPath.motion()
    const status=$('kitchenStatus'),count=status.querySelector('.gestureCount')
    if(count)status.replaceChildren(document.createTextNode(label+' '),count)
   }
@@ -216,7 +216,7 @@ const bakeCoach=(()=>{
   const mode=c&&!c.done?(c.ready?'now':active()||c.st===3&&earlyOven===s.job?'wait':''):''
   if(!mode){prompt.hidden=true;return}
   if(prompt.dataset.mode!==mode)prompt.dataset.mode=mode
-  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):c.st===1?tr('밀어도 돼요 · 초록은 보너스','Swipe anytime · green is a bonus','Водите сразу · зелёный даёт бонус'):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
+  const word=mode==='now'?tr('지금이야!','Now!','Сейчас!'):c.st===1?(s.fest.batch.beats?tr('한 번 더! 다음 초록을 기다려요','One more! Wait for green','Ещё раз! Ждите зелёного'):tr('초록이 올 때마다 한 번씩 톡!','Tap once each time it turns green','Нажимайте раз на каждый зелёный такт')):tr('초록까지 기다려요','Wait for green','Ждите зелёного')
   set('breadSignal',word)
   const hint=mode==='now'?action():''
   if(prompt.dataset.hint!==hint)prompt.dataset.hint=hint

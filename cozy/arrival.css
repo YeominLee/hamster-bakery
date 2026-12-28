@@ -117,3 +117,22 @@ body:has(#bakeryLoad:not([hidden]),#arrival[open]) #frontDoor .coverArt{
 }
 
 #arrivalTitle:focus{outline:none}
+/* Keep all sixteen faces in view when the optional statistics choice is present. */
+@media (orientation:portrait){
+ body #arrival:has(.hb-stat-welcome:not([hidden])) #welcomeCast{
+  object-fit:contain;max-height:clamp(90px,calc(var(--cover-limit) - 456px),285px);
+  background:linear-gradient(90deg,#f9dfbb,#fbebd4 16% 84%,#f9dfbb)
+ }
+}
+@media (max-height:760px){
+ body #arrival:has(.hb-stat-welcome:not([hidden])) .welcomePaper{padding:7px 11px 9px}
+ body #arrival .hb-stat-box{margin-top:8px;padding-top:7px;line-height:1.32}
+ body #arrival .hb-stat-buttons{margin-top:4px}
+ #arrival:has(.hb-stat-welcome:not([hidden])) .ovenNews{margin:6px 0;padding:0 9px 7px}
+ #arrival:has(.hb-stat-welcome:not([hidden])) #arrivalHint{margin:1px 0 6px}
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:540px){
+ body #arrival:has(.hb-stat-welcome:not([hidden])) #welcomeCast{object-fit:contain;max-height:var(--cover-limit)}
+ body #arrival:has(.hb-stat-welcome:not([hidden])) .welcomePaper{padding-block:3px}
+ body #arrival:has(.hb-stat-welcome:not([hidden])) .ovenNews{margin-block:3px}
+}

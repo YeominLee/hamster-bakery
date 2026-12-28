@@ -308,10 +308,23 @@ const tori=(()=>{
    if(el.id==='pages'&&tab==='collect'&&entry&&!entry.disabled&&!reading)BakeryBreakfast.warmCover()
    prints(el,d)
   }
-  else el.append(node('p','sub breakfastHint',tr(
-   '영업 7일째에 보리의 이야기가 열려요. 지금은 '+day+'일째예요.',
-   'Barley’s story opens on shop day 7. Today is day '+day+'.',
-   'История Колоска откроется на 7-й день работы пекарни. Сегодня день '+day+'.')))
+  else{
+   const invite=node('div','sub breakfastHint')
+   const text=node('div',''),stamps=node('div','morningStamps')
+   stamps.setAttribute('aria-hidden','true')
+   for(let k=1;k<=7;k++)stamps.append(node('span',k<day?'done':k===day?'today':'',k<day?'✓':String(k)))
+   text.append(node('b','',tr('보리의 아침 초대장','Breakfast with Barley','Завтрак с Колоском')),
+    node('small','',tr('영업 '+day+'일째 · 7일째에 열려요','Shop day '+day+' · Opens on day 7','День работы '+day+' · Откроется на 7-й день')),stamps)
+   const portrait=artImage('assets/guests/0-joy.webp')
+   portrait.alt=''
+   invite.append(portrait,text)
+   el.append(invite)
+  }
+  if(n>0&&n<7){
+   const due=d.rows[n-1].date<today()
+   const when=due?tr('도착한 답장','Reply received','Ответ получен'):tr('내일의 편지','Tomorrow’s letter','Письмо завтра')
+   box.querySelector('summary').append(node('small','replyPreview',when+' · '+tr(...titles[n])))
+  }
   if(!n)box.append(node('p','',tr('토리에게 빵을 구워 주면 첫 편지가 도착해요.','Bake for Tori to start her story.','Испеките хлеб для Тори, чтобы начать историю.')))
   d.rows.forEach((r,i)=>{
    box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('기기 날짜가 바뀌면 답장이 와요.','The reply arrives on the next local date.','Ответ придёт на следующий календарный день.')))

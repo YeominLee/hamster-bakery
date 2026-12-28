@@ -53,10 +53,12 @@ async function run(){
       const img=$('welcomeCast'),b=$('arrivalEnter').getBoundingClientRect(),a=$('arrival')
       return img.naturalWidth>=960&&img.naturalWidth/img.naturalHeight===1.5&&
        a.scrollWidth<=a.clientWidth+1&&a.scrollHeight<=a.clientHeight+1&&
-       b.bottom<=innerHeight&&b.height>=44&&Array.from(a.querySelectorAll('button')).every(x=>x.getBoundingClientRect().height>=44)
+       b.bottom<=innerHeight&&b.height>=44&&Array.from(a.querySelectorAll('button')).every(x=>x.closest('.hb-stat-box[hidden]')||x.getBoundingClientRect().height>=44)
      }),'dialog fit '+JSON.stringify(p.viewportSize()))
     }
     await fits()
+    assert.equal(await p.locator('#arrival .hb-stat-buttons button:visible').count(),2)
+    assert.equal(await p.locator('#welcomeCast').evaluate(el=>getComputedStyle(el).objectFit),'contain')
     await snap('welcome')
     for(const code of ['en','ru','ko',lang]){
      await tap('#arrival [lang="'+code+'"]')
@@ -68,6 +70,12 @@ async function run(){
      for(const [w,h] of [[844,390],[1920,1080],[390,844]]){
       await p.setViewportSize({width:w,height:h})
       await fits()
+      if(w===844){
+       for(const code of ['ru','en',lang]){
+        await tap('#arrival [lang="'+code+'"]')
+        await fits()
+       }
+      }
      }
     }
     await tap('#arrivalNotes')
@@ -77,6 +85,9 @@ async function run(){
     await tap('#devDiary details:last-child summary')
     assert(await p.isVisible('#devDiary details:last-child ul'))
     await tap('#diaryClose')
+    await tap('#arrival .hb-stat-buttons button:first-child')
+    assert(await p.isHidden('#arrival .hb-stat-welcome'))
+    await fits()
     const originalNewsHeight=await p.locator('.ovenNews').evaluate(el=>el.offsetHeight)
     await tap('#arrivalEnter')
     assert.equal(await p.evaluate(()=>localStorage.getItem(LANG_KEY)),lang)

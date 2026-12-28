@@ -202,7 +202,9 @@ const counterHall=(()=>{
   profile.append(node('b','',visitor.name),node('span','', '♥ '+counter.bond(ticket).heart))
   const bill=node('div','guestBill'),bread=node('span','counterBread')
   bread.append(bakerPath.dishArt(ticket))
-  bill.append(bread,node('strong','',request()),node('b','',fmt(ticket.reward)+' G'))
+  const price=node('b','',fmt(ticket.reward)+' G')
+  price.dataset.label=tr('기본','Base','База')
+  bill.append(bread,node('strong','',request()),price)
   const lane=node('div','walkLane')
   lane.append(face)
   stage.append(lane,profile,bill)
@@ -341,7 +343,7 @@ const counterHall=(()=>{
     const bill=scene.querySelector('.guestBill')
     bill.querySelector('.counterBread').replaceChildren(bakerPath.dishArt(ticket))
     bill.querySelector('strong').textContent=request()
-    bill.querySelector('b').textContent=fmt(ticket.reward)+' G'
+    price.textContent=fmt(ticket.reward)+' G'
    }
    chat()
   })))
@@ -478,7 +480,7 @@ const counterHall=(()=>{
    busy=true;scene.dataset.mode='handoff'
    later(reduced.matches?20:520,()=>{
     let delivered=false,before
-    const old=bakeryDays.week().report
+    const {report:old,day:servedDay}=bakeryDays.week()
     act(()=>{
      if(!live())return
      before=s.gold
@@ -508,18 +510,45 @@ const counterHall=(()=>{
      if(!stockOnly&&!$('celebrate').hidden){
       home.navigate('orders',1)
       const btn=document.querySelector('.receiptNext')
-      if(btn)btn.onclick=()=>{$('celebrate').hidden=true;next()}
+      if(btn){
+       previewNext(btn,servedDay)
+       btn.onclick=()=>{$('celebrate').hidden=true;next()}
+      }
       if(bakeryDays.week().report?.unread){
        $('celebrateClose').addEventListener('click',()=>{if(bakeryDays.week().report?.unread)documentPage()},{once:true})
       }
       close()
      }else{
-      deck.append(node('small','',counter.note(ticket)),button('buy nextCustomer',tr('다음 손님','Next guest','Следующий гость'),next))
+      const btn=button('buy nextCustomer',tr('다음 손님','Next guest','Следующий гость'),next)
+      previewNext(btn,servedDay)
+      deck.append(node('small','',counter.note(ticket)),btn)
      }
     })
    })
   }
   show()
+ }
+ // Read the settled queue only. Never advance it while drawing the preview.
+ function previewNext(btn,servedDay){
+  const w=bakeryDays.week()
+  if(w.report?.unread){
+   btn.textContent=tr('주간 평가서 열기','Open weekly review','Открыть итоги недели')
+   return
+  }
+  if(w.day>=7&&!s.memories.tori.breakfastSeen){
+   btn.textContent=tr('보리의 아침 이야기','Breakfast with Barley','Завтрак с Колоском')
+   return
+  }
+  const k=front(),o=s.orderQty[k]&&order(k)
+  if(!o||o.closed)return
+  const card=node('span','nextTicket')
+  const title=w.day>servedDay?tr('영업 '+w.day+'일째 시작','Start shop day '+w.day,'Начать день '+w.day):btn.textContent
+  const line=storefront.visitor(o).name+' · '+bakerPath.dish(o)
+  card.append(node('b','',title),node('small','',line))
+  const face=img(counter.portrait(o),'upcomingGuest')
+  face.alt=''
+  btn.classList.add('withTicket')
+  btn.replaceChildren(face,card)
  }
  function next(){
   close();home.navigate('bakery')

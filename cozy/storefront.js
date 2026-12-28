@@ -158,7 +158,7 @@ const storefront=(()=>{
    root.innerHTML=`
     <link rel="stylesheet" href="./cozy/bakery.css?v=101">
     <link rel="stylesheet" href="./cozy/orders.css?v=101">
-    <link rel="stylesheet" href="./counter.css?v=97">
+    <link rel="stylesheet" href="./counter.css?v=98">
     <style>
       .blink,.smile{display:none}
       .blinking .blink,.nuzzle .smile{display:block}

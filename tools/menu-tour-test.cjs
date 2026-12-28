@@ -72,8 +72,12 @@ async function test(engine,locale,width,height){
   assert(await p.evaluate(()=>s.kitchenStage===3&&s.fest.batch.proof))
   await hitBread('#heatControl.idealHeat')
   assert.equal(await p.evaluate(()=>s.fest.heat),2)
-  await p.waitForSelector('#finishChoices .tourMark:enabled')
-  await tap('#finishChoices .tourMark')
+  await p.waitForSelector('#finishChoices .tourMark:enabled,#finishChoices.tourMark button:enabled')
+  if(await p.evaluate(()=>tori.active())){
+   assert.equal(await p.locator('#finishChoices.tourMark button:enabled').count(),3)
+   assert.equal(await p.locator('#finishChoices button.tourMark').count(),0)
+   await tap('#finishChoices button:nth-child(2)')
+  }else await tap('#finishChoices .tourMark')
   for(let i=0;i<2;i++){
    await mark('.wrapAction');await tap('.wrapAction')
   }
@@ -123,6 +127,14 @@ async function test(engine,locale,width,height){
     return document.documentElement.scrollWidth<=innerWidth+1&&b.height>=44&&b.top>=0&&b.bottom<=innerHeight&&el.contains(document.elementFromPoint(b.left+b.width/2,b.top+12))
    })
    assert(fit,'next button '+id)
+   if(id==='collect:4'||id==='collect:6'){
+    const root=id==='collect:4'?'#tales':'#pages'
+    const invitation=p.locator(root+' .breakfastHint')
+    assert.equal(await invitation.locator('.morningStamps span').count(),7)
+    assert.equal(await invitation.locator('.today').innerText(),'1')
+    assert(await invitation.locator('img').evaluate(img=>img.width>0&&img.width<=78))
+    assert(await p.isVisible(root+' .replyPreview'))
+   }
    if(i===1||i===12||i===total)await snap('page'+i)
    if(i===2){
     const prev=await read()

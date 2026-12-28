@@ -452,6 +452,12 @@ const workbench=(()=>{
   canvas.id='pastryBoard';canvas.setAttribute('aria-hidden','true');art.append(canvas)
   ctx=canvas.getContext('2d');ctx.scale(2.5,2.5)
   bakeCoach.connect(art)
+  const ribbon=node('div','')
+  ribbon.id='skillRibbon'
+  ribbon.setAttribute('role','status')
+  ribbon.hidden=true
+  for(let j=0;j<4;j++)ribbon.append(node('span',''))
+  art.append(ribbon)
   $('leaveBench').onclick=()=>home.navigate('bakery')
   art.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||![1,2].includes(s.kitchenStage))return
@@ -562,12 +568,30 @@ const workbench=(()=>{
   if(st===1&&beats<lastBatch.beats)feedback(tr('좋은 박자! ','On beat! ','В такт! ')+lastBatch.beats+'/2',true)
   beats=lastBatch.beats;prevHeat=s.fest.heat
  }
+ function showSkills(i,st){
+  const bar=$('skillRibbon'),d=s.fest.batch
+  const show=i>=0&&st>=1&&st<=4&&!d.quick&&$('lesson').hidden&&!d.parcel&&!cakeStudio.pending()&&!donutGlaze.pending()
+  if(bar.hidden===show)bar.hidden=!show
+  if(!show)return
+  const bits=bakebook.skillBits(),key=[li(),i,st,d.beats,bits].join('/')
+  if(bar.dataset.key===key)return
+  bar.dataset.key=key
+  const labels=[tr('박자','Beat','Такт'),i>=8?tr('예열','Preheat','Разогрев'):tr('발효','Rise','Рост'),tr('불','Heat','Жар'),tr('토핑','Top','Декор')]
+  labels.forEach((label,j)=>{
+   const item=bar.children[j],earned=bits&(1<<j)
+   const mode=earned?'earned':j===st-1?'current':j<st-1?'past':''
+   if(item.className!==mode)item.className=mode
+   const text=(earned?'✓ ':'')+label+(j===0&&st===1&&!earned?' '+d.beats+'/2':'')
+   if(item.textContent!==text)item.textContent=text
+  })
+ }
  function draw(){
   if(!canvas)connect()
   const i=s.kitchenRecipe,st=s.kitchenStage
   $('workshop').classList.toggle('hasBatch',i>=0)
   $('workshop').classList.toggle('quickOven',st===3&&!!s.fest.batch.quick)
   cozyNav.stage(i,st)
+  showSkills(i,st)
   $('workshop').classList.toggle('kneadingNow',st===1&&$('lesson').hidden)
   const decorating=cakeStudio.pending()||donutGlaze.pending(),active=decorating||i>=0&&(st===1||st===2&&s.kitchenHits<shapeGoal())
   $('workshop').classList.toggle('reachBoard',i>=0&&(st===1||st===2||decorating)&&$('lesson').hidden)
