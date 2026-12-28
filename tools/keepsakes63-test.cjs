@@ -15,7 +15,7 @@ async function check(browser){
  try{
   await p.goto(url);await require('./first-visit.cjs')(p);await tap('#trial')
   await p.waitForSelector('#storefront .character')
-  assert.equal(await p.evaluate(()=>bakeryReleases[0].version),'6.3.1')
+  assert.equal(await p.evaluate(()=>bakeryReleases[0].version),'6.4')
   assert(!await p.isVisible(photo))
   await p.evaluate(()=>{
    home.navigate('collect',6)

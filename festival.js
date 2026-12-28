@@ -173,6 +173,17 @@ const festival=(()=>{
    if(d.beats===2)sound('reward')
   }
  }
+ // Keep one saved clock for all recipes. Only yeast dough expands here.
+ const restKind=i=>i===6?'boil':i===5||i===9?'preheat':i===7||i===8?'chill':'proof'
+ const fryTitle=()=>tr('도넛 튀기는 중','Frying doughnut','Жарим пончик')
+ function restLabel(i,short=false){
+  switch(restKind(i)){
+   case 'boil':return tr('데치기','Boil','Варка')
+   case 'preheat':return tr('예열','Preheat','Разогрев')
+   case 'chill':return short?tr('냉장','Chill','Холод'):tr('냉장 숙성','Chill','Охлаждение')
+   default:return short?tr('발효','Rise','Рост'):tr('발효','Proof','Расстойка')
+  }
+ }
  const riseRatio=now=>(now-s.fest.batch.rise)/(3000+s.kitchenRecipe*100)
  function riseZone(){
   const margin=growth.workPower(7)*.02
@@ -269,9 +280,10 @@ const festival=(()=>{
    set('timingHint',done?tr('리듬 성공 · 빵 +1','On beat · +1 pastry','В такт · +1'):hint)
    return !done
   }
-  const phase=[8,9].includes(s.kitchenRecipe)?tr('예열','Preheat','Разогрев'):tr('발효','Proofing','Расстойка')
-  const hint=done?tr('보너스 종료 · 그대로 구워요','Bonus over · bake anytime','Бонус окончен · можно печь'):
-   ready?tr('지금 구우면 빵 +1개!','Bake now for +1 pastry!','В печь сейчас за +1 шт.!'):
+  const phase=restLabel(s.kitchenRecipe)
+  const fry=s.kitchenRecipe===4
+  const hint=done?fry?tr('보너스 종료 · 바로 튀겨요','Bonus over · fry anytime','Бонус окончен · можно жарить'):tr('보너스 종료 · 그대로 구워요','Bonus over · bake anytime','Бонус окончен · можно печь'):
+   ready?fry?tr('지금 튀기면 도넛 +1개!','Fry now for +1 doughnut!','Жарьте сейчас за +1 шт.!'):tr('지금 구우면 빵 +1개!','Bake now for +1 pastry!','В печь сейчас за +1 шт.!'):
    tr('초록에서 빵이나 바를 톡! +1개','Tap bread or bar in green · +1','На зелёном нажмите хлеб или шкалу · +1')
   set('timingHint',phase+' · '+hint)
   return !done
@@ -367,7 +379,8 @@ const festival=(()=>{
   const portion=Math.min(.5,Math.min(.48,Math.max(.18,650/(j.end-j.start)))+.04*growth.workPower(12))
   return [.75-portion/2,.75+portion/2]
  }
- const degrees=(j,r)=>Math.round([195,230,215,180,175,170,210,165,190,160][j.i]+(r-.75)*100)
+ const ovenTarget=i=>[195,230,215,180,175,170,210,165,190,160][i]
+ const degrees=(j,r)=>Math.round(ovenTarget(j.i)+(r-.75)*100)
  function controlHeat(now=Date.now()){
   const j=s.job
   if(s.fest.batch.quick||s.kitchenStage!==3||j?.mode!=='special'||s.fest.heat||now<j.start||now>=j.end)return false
@@ -429,7 +442,10 @@ const festival=(()=>{
    const temp=s.fest.batch.temp||degrees(j,ratio)
    const range=degrees(j,start)+'–'+degrees(j,end)+'°C'
    heat.classList.toggle('idealHeat',!!signal?.ready)
-   set('heatControl',temp+'°C · '+(s.fest.heat===2?tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1'):s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):tr('불 조절 ','Set heat ','Нагрев ')+range))
+   const flip=j.i===4
+   const success=flip?tr('뒤집기 성공 · 도넛 +1','Perfect flip · +1','Точный переворот · +1'):tr('불 조절 성공 · 빵 +1','Perfect heat · +1 pastry','Верный жар · +1')
+   const action=flip?tr('뒤집기 ','Flip ','Перевернуть '):tr('불 조절 ','Set heat ','Нагрев ')
+   set('heatControl',temp+'°C · '+(s.fest.heat===2?success:s.fest.heat?tr('구간을 놓쳤어요','Missed the zone','Мимо зоны'):action+range))
   }
   const box=$('freshTiming')
   box.hidden=stage!==4||!!s.fest.batch.quick||cakeStudio.pending()||donutGlaze.pending()
@@ -482,5 +498,5 @@ const festival=(()=>{
    root.append(a)
   }
  }
- return {holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,feverRule,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,beginnerSeconds,toppingDeadline,tr}
+ return {restKind,restLabel,fryTitle,ovenTarget,holdLesson,ovenRatio,atRisk,batch,cue,knead,proof,bonusBread,assess,quality,deliverySummary,results,toggleSecret,burst,finishChain,drawChain,feverRule,controlHeat,fresh,restore,checkIn,redeem,calendar,wardrobe,display,label,target,finishPanel,timer,windowMs,beginnerSeconds,toppingDeadline,tr}
 })()

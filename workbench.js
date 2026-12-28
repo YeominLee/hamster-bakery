@@ -34,7 +34,147 @@ const workbench=(()=>{
  function shadow(size=8){
   ctx.shadowColor='#5c210866';ctx.shadowBlur=size*2;ctx.shadowOffsetY=size*1.4
  }
- function roll(p){
+ function pin(x,y,angle){
+  ctx.save()
+  ctx.translate(x,y);ctx.rotate(angle);shadow(5)
+  for(const [width,length,colors] of [
+   [16,279,['#763816','#c67835','#e29a54','#843d13']],
+   [44,193,['#925129','#df9650','#ffe2a3','#ebac62','#b06837','#733b1b']]
+  ]){
+   ctx.beginPath();ctx.roundRect(-width/2,-length/2,width,length,8)
+   ctx.fillStyle=gradient(ctx.createLinearGradient(-width/2,0,width/2,0),colors)
+   ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle='#713612';ctx.stroke()
+  }
+  ctx.shadowColor='transparent'
+  for(const side of [-1,1])for(const edge of [84,88,103,126]){
+   const w=edge<100?21:7
+   ctx.fillStyle=edge===84?'#fff2c890':'#76370f90'
+   ctx.fillRect(-w,edge*side-1,w*2,2)
+  }
+  for(let j=0;j<14;j++){
+   const t=j*29%37-18
+   ctx.strokeStyle=j%2?'#fff1c732':'#94481d31';ctx.lineWidth=.85
+   ctx.beginPath();ctx.moveTo(t,-76);ctx.bezierCurveTo(t+3,-48,t-4,37,t,76);ctx.stroke()
+  }
+  ctx.restore()
+ }
+ function prepare(i,hits,kick,total=kneadGoal(),pointer=hand){
+  const kind=bakerPath.preparation(i),p=clamp(hits/total)
+  const x=pointer?clamp(pointer.x,65,295):180,y=pointer?clamp(pointer.y,82,278):180
+  const dx=pointer?clamp((x-pointer.ox)/120,-1,1):0,dy=pointer?clamp((y-pointer.oy)/120,-1,1):0
+  const spring=kick*Math.sin(kick*Math.PI*1.55)
+  ctx.save();shadow(9)
+  if(kind==='whisk'){
+   // The handle tracks the angle around the bowl. Keep the rim stationary.
+   const angle=pointer?Math.atan2(y-180,x-180)+.85:0
+   ctx.translate(180,180);ctx.rotate(pointer?angle:spring*.15)
+   drawImg(cakeStudio.file('batter'),0,0,280)
+   ctx.restore();return
+  }
+  const roll=kind==='roll',rope=kind==='rope',flat=kind==='press'
+  const width=roll?180+p*106:rope?178+p*132:flat?170+p*104:219
+  const stretch=roll?1:1+Math.abs(dx)*.16+spring*.09
+  const height=rope?1-p*.78:roll?1-p*.13:flat?.93:.91
+  ctx.translate(180+(roll?0:dx*23),182+spring*5)
+  if(!roll&&!rope)ctx.rotate(-dx*.17+hits*.12)
+  ctx.scale(stretch,height/stretch)
+  drawImg(bakebook.src('dough'),0,0,width)
+  ctx.restore()
+  if(roll){
+   const vertical=i===8&&Math.abs(dy)>Math.abs(dx)
+   pin(pointer?vertical?180:x:hits%2?250:110,vertical?y:180,vertical?Math.PI/2:-.09+dx*.12)
+  }else if(pointer){
+   const u=clamp(x,117,243),v=clamp(y,148,209)
+   dot(u,v,42,31,gradient(ctx.createRadialGradient(u,v,0,u,v,42),['#88471166','#ba743128','#fff9ec00']))
+  }
+ }
+ // Build the knot from three continuous dough ropes. Each end crosses the
+ // loop independently, so a partially shaped pretzel survives a reload.
+ // Sample the centre of our own dough so a curved rope carries real flour
+ // grain. Reuse the pattern instead of reading pixels on every pointer move.
+ let grain
+ function flour(){
+  if(grain)return grain
+  const img=picture(bakebook.src('dough'))
+  if(!img.naturalWidth)return
+  const sample=document.createElement('canvas')
+  sample.width=sample.height=384
+  const size=Math.min(img.naturalWidth,img.naturalHeight)*.49
+  sample.getContext('2d').drawImage(img,(img.naturalWidth-size)/2,(img.naturalHeight-size)/2,size,size,0,0,384,384)
+  grain=ctx.createPattern(sample,'repeat')
+  return grain
+ }
+ function pretzel(n,turn){
+  function rope(path){
+   ctx.save()
+   ctx.lineCap='round';ctx.lineJoin='round';shadow(6)
+   for(const [width,color] of [[45,'#a96730'],[42,'#d39950'],[37,'#e7b76a'],[31,'#f6cf88'],[23,'#ffdf9e'],[12,'#ffe7b2'],[4,'#fff0c8']]){
+    ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke(path)
+    ctx.shadowColor='transparent';ctx.translate(-.8,-2)
+   }
+   ctx.translate(5.6,14)
+   if(flour()){
+    ctx.globalAlpha=.53;ctx.lineWidth=39;ctx.strokeStyle=grain;ctx.stroke(path)
+    ctx.globalAlpha=.33;ctx.globalCompositeOperation='multiply';ctx.stroke(path)
+   }
+   ctx.restore()
+  }
+  rope(new Path2D('M73 147 C41 325 319 325 287 147'))
+  for(const side of [1,-1]){
+   const offset=side===1?0:1
+   const passes=Math.ceil((shapeGoal()-offset)/2)
+   const part=passes?clamp((Math.ceil((n-offset)/2)+(n%2===offset?turn:0))/passes):turn
+   ctx.save();ctx.translate(180,0);ctx.scale(side,1)
+   const arm=new Path2D()
+   arm.moveTo(-107,147)
+   arm.bezierCurveTo(-113,90,-76+part*12,55,-72+part*52,103)
+   arm.bezierCurveTo(-63+part*75,130,-58+part*98,115+106*part,-59+part*124,97+145*part)
+   rope(arm);ctx.restore()
+  }
+ }
+ // Fill a paper case with batter. The frosting belongs on the cooled cake.
+ function cupcake(fill,brown=0){
+  ctx.save();shadow(7)
+  const wrapper=new Path2D('M61 164 L89 263 C105 306 255 306 271 263 L299 164Z')
+  ctx.fillStyle=gradient(ctx.createLinearGradient(60,0,300,0),['#713024','#c16454','#f4b294','#d58368','#93443b','#663021'])
+  ctx.fill(wrapper);ctx.shadowColor='transparent'
+  ctx.save();ctx.clip(wrapper)
+  for(let k=-13;k<=13;k++){
+   const x=Math.sin(k*.12)
+   ctx.strokeStyle='#fff2d78a';ctx.lineWidth=4
+   ctx.beginPath();ctx.moveTo(180+x*119,160);ctx.lineTo(180+x*88,299);ctx.stroke()
+   ctx.translate(3,0);ctx.strokeStyle='#763c3166';ctx.lineWidth=2;ctx.stroke();ctx.translate(-3,0)
+  }
+  ctx.restore()
+  dot(180,164,119,76,'#fff2de')
+  dot(180,164,115,72,gradient(ctx.createLinearGradient(0,87,0,239),['#854334','#e1a68a','#f9e0bc']))
+  const canRise=brown>0
+  if(fill>0){
+   const cy=187-25*fill,rx=42+71*fill,ry=rx*.63
+   const blend=gradient(ctx.createRadialGradient(154,cy-24,4,180,cy,rx),['#fff6c8','#f7d28c','#b57432'])
+   dot(180,cy,rx,ry,blend)
+   if(canRise){
+    ctx.globalAlpha=clamp(brown*1.25)
+    dot(180,cy-brown*13,rx+2,ry+13*brown,gradient(ctx.createRadialGradient(148,cy-58,5,180,cy,127),['#ffdf89','#eca13d','#b35b18','#7b330d']))
+   }
+   const crumb=picture(cakeStudio.file(canRise?'baked':'pan'))
+   if(crumb.naturalWidth){
+    ctx.save()
+    ctx.beginPath();ctx.ellipse(180,cy-13*brown,rx,ry+13*brown,0,0,tau);ctx.clip()
+    const w=crumb.naturalWidth,h=crumb.naturalHeight
+    ctx.globalAlpha=.64
+    ctx.drawImage(crumb,w*.225,h*.185,w*.55,h*.355,180-rx,cy-ry-27*brown,rx*2,ry*2+28*brown)
+    ctx.restore()
+   }
+   ctx.globalAlpha=.26
+   for(let j=0;j<64;j++){
+    const r=rx*Math.sqrt((j+.5)/67),x=180+Math.sin(j*2.4)*r,y=cy-13*brown+Math.cos(j*2.4)*r*.58
+    dot(x,y,1+j%3,.8+j%2,j%2?'#af6723':'#fffbe9')
+   }
+  }
+  ctx.restore()
+ }
+ function roll(p,chocolate=s.path.flavor===5){
   ctx.save();shadow(8)
   if(p>=1){
    drawImg(bakebook.src('laminated'),180,180,250)
@@ -49,7 +189,7 @@ const workbench=(()=>{
     drawImg(bakebook.src('laminated'),0,-8,217+25*p)
     ctx.restore()
    }
-   if(s.path.flavor===5)drawImg(window.v50Files['ingredients/5'],180,edge-51,45)
+   if(chocolate)drawImg(window.v50Files['ingredients/5'],180,edge-51,45)
   }
   ctx.restore()
  }
@@ -60,8 +200,10 @@ const workbench=(()=>{
    ctx.restore()
   }
  }
- function shape(i,p,n){
+ function shape(i,p,n,turn,total=shapeGoal()){
   if(i===0)return roll(p)
+  if(i===2)return pretzel(n,turn)
+  if(i===5)return cupcake(p)
   if(i===9){
    ctx.save();shadow(8)
    drawImg(cakeStudio.file('pan'),180,180,284)
@@ -72,10 +214,10 @@ const workbench=(()=>{
    }
    return
   }
-  if(i===7||i===5){
+  if(i===7){
    ctx.save();shadow(9)
-   if(i===7)drawImg(bakebook.src('cookie'),180,180,266)
-   if(i===5)drawImg(BREAD_ART[i],180,183,273)
+   ctx.translate(180,180);ctx.scale(1,.87)
+   drawImg(bakebook.src('dough'),0,0,254)
    ctx.restore()
    return decorate(i)
   }
@@ -83,33 +225,32 @@ const workbench=(()=>{
    ctx.save();shadow(9)
    if(p>=1)drawImg(bakebook.src('milk-pan'),180,180,288)
    else for(let j=-1;j<=1;j++){
-    ctx.save();ctx.translate(180+j*(94-p*20),178+Math.abs(j)*(1-p)*14)
-    ctx.rotate(j*(1-p)*.22);ctx.scale(.65+.12*p,1.2-p*.26)
+    const folded=clamp(n-j-1+(j===n%3-1?turn:0))
+    ctx.save();ctx.translate(180+j*(94-folded*20),194-folded*20)
+    ctx.rotate(j*(1-folded)*.22);ctx.scale(.65+.12*folded,1.2-folded*.26)
     drawImg(bakebook.src('dough'),0,0,144)
     ctx.restore()
    }
    ctx.restore()
    return
   }
-  if(i===4||i===6||i===2){
+  if(i===4||i===6){
    ctx.save();shadow(5)
-   if(i===2){
-    // Cross the two arms in opposite directions with the player's swipe.
-    const t=hand?Math.min(1,Math.abs(hand.x-hand.ox)/145):0
-    ctx.translate(180,180);ctx.rotate((1-p)*.18*(n%2?1:-1)+t*(n%2?-.16:.16))
-    ctx.scale(.84+.16*p,1-.11*t);drawImg(BREAD_ART[2],0,0,270)
-   }else if(i===4){
+   if(i===4){
     if(n>=shapeGoal())drawImg(donutGlaze.file('ring'),180,180,270)
     else{
      ctx.translate(180,180);ctx.scale(1,hand&&!quiet.matches ? .84 : .93)
      drawImg(bakebook.src('dough'),0,0,273)
     }
-   }else if(p>=1)drawImg(BREAD_ART[6],180,180,265)
-   else{
-    ctx.translate(180,180);ctx.rotate(n*Math.PI/2)
-    ctx.scale(1+p*.12,1-p*.08)
-    ctx.beginPath();ctx.rect(-160,-160,320,320);ctx.moveTo(10+p*43,0);ctx.arc(0,0,10+p*43,0,tau)
+   }else{
+    const a=n*Math.PI/2
+    ctx.translate(180+Math.cos(a)*turn*17,180+Math.sin(a)*turn*17)
+    ctx.scale(1+p*.12+(n%2?0:turn*.13),1-p*.08+(n%2?turn*.13:0))
+    const hole=10+p*31
+    ctx.beginPath();ctx.rect(-160,-160,320,320);ctx.moveTo(hole,0);ctx.arc(0,0,hole,0,tau)
     ctx.clip('evenodd');drawImg(bakebook.src('dough'),0,0,243)
+    ctx.shadowColor='transparent'
+    dot(0,0,hole+21,hole+21,gradient(ctx.createRadialGradient(0,0,hole,0,0,hole+21),['#7a351d99','#ffc46700']))
    }
    ctx.restore();return
   }
@@ -117,7 +258,7 @@ const workbench=(()=>{
    // Lay parallel ribbons first, then weave the crossing strands. Clip only
    // along the gaps between ribbons, never across the middle of the pie.
    const layers=['assets/finish/ribbons.webp','assets/finish/lattice.webp']
-   const goal=shapeGoal(),half=Math.max(1,Math.floor(goal/2))
+   const goal=total,half=Math.max(1,Math.floor(goal/2))
    ctx.save();shadow(7)
    drawImg(bakebook.src('orchard'),180,180,265)
    ctx.restore()
@@ -140,16 +281,133 @@ const workbench=(()=>{
   ctx.translate(180,180);ctx.rotate(-.26);ctx.scale(1,.4)
   drawImg(bakebook.src('dough'),0,0,286)
   ctx.restore()
-  for(let j=0;j<n;j++){
+  for(let j=0;j<n+(turn>0?1:0);j++){
    const [[x,y],[u,v]]=studio.line(i,j)
    if(i===1){
-    ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(.55)
-    dot(1,2,7,31,'#ffecc4');dot(0,0,5,29,'#97501e');ctx.restore()
+    const cut=j<n?1:turn
+    ctx.save();ctx.translate(x+(u-x)*cut/2,y+(v-y)*cut/2);ctx.rotate(.55)
+    dot(1,2,8,35*cut,'#ffeec2')
+    dot(0,0,6,33*cut,gradient(ctx.createLinearGradient(-6,0,6,0),['#79371a','#b7702c','#f6ca7b']))
+    ctx.restore()
    }
   }
  }
+ // Reuse the regular rolling pin, bowl and pastry layers in competition.
+ // The drawing is synchronous. An image load only redraws the still-current surface.
+ function drawCup(surface,round,point=null,turn=0){
+  const {i,stage,hits:n}=round,recipe=COMPETITIONS[i][12]
+  const total=stage===1?contestKneads(i):contestShapes(i)
+  const p=clamp((n+turn)/total),src=bakebook.src
+  const urls=stage===1?[recipe===9?cakeStudio.file('batter'):src('dough')]:
+   recipe===0?[src('laminated'),src('starter')]:
+   recipe===8?[src('orchard'),'assets/finish/ribbons.webp','assets/finish/lattice.webp']:
+   recipe===4?[src('dough'),donutGlaze.file('ring')]:[src('dough')]
+  if(!surface.ready){
+   surface.ready=true
+   for(const url of urls){
+    const frame=picture(url)
+    if(!frame.complete)frame.addEventListener('load',()=>{
+     if(surface.isConnected&&s.empire.contest===round)drawCup(surface,round)
+    },{once:true})
+   }
+  }
+  const previous=ctx
+  try{
+   ctx=surface.getContext('2d')
+   ctx.setTransform(surface.width/360,0,0,surface.height/360,0,0)
+   ctx.clearRect(0,0,360,360)
+   if(stage===1)prepare(recipe,n,0,total,point)
+   else if(recipe===0)roll(p,false)
+   else if(recipe===8)shape(recipe,p,n+turn,0,total)
+   else if(recipe===4){
+    ctx.save();shadow(6)
+    if(p===1)drawImg(donutGlaze.file('ring'),180,180,260)
+    else{
+     drawImg(src('dough'),180,180,268)
+     ctx.beginPath();ctx.arc(180,180,95,-Math.PI/2,tau*p-Math.PI/2)
+     ctx.strokeStyle='#ac642b';ctx.lineWidth=5;ctx.stroke()
+    }
+    ctx.restore()
+   }
+  }finally{ctx=previous}
+ }
  function wake(){
   if(!frame&&canvas&&!document.hidden)frame=requestAnimationFrame(paint)
+ }
+ // The water bath and oil share a steel pan, but have different surface
+ // tension, bubble patterns and colour. Draw the dough above the liquid.
+ function pan(oil,now){
+  ctx.save();shadow(6)
+  const steel=['#39281e','#9f9388','#faf4de','#756050','#f9deaf','#675040']
+  ctx.save();ctx.translate(180,178);ctx.rotate(-.77)
+  ctx.fillStyle=gradient(ctx.createLinearGradient(0,-21,0,21),steel)
+  ctx.beginPath();ctx.roundRect(128,-21,130,42,12);ctx.fill()
+  ctx.fillStyle='#453328';ctx.beginPath();ctx.roundRect(167,-17,94,34,9);ctx.fill()
+  dot(181,0,5,5,'#e4d5bc');ctx.restore()
+  dot(180,184,159,150,'#452e20')
+  dot(180,177,158,150,gradient(ctx.createLinearGradient(26,61,317,252),steel))
+  ctx.shadowColor='transparent'
+  dot(180,177,150,142,gradient(ctx.createLinearGradient(180,32,180,300),['#33221a','#9c8b78','#e5ddcd','#655444']))
+  dot(180,181,146,134,gradient(ctx.createRadialGradient(137,122,24,180,181,145),oil?
+   ['#ffdb6b','#d88a1e','#89440a','#582400']:['#edf8f3','#a7c9cd','#679095','#435a62']))
+  for(let j=0;j<(oil?130:68);j++){
+   const t=(j*.314+(quiet.matches?0:now/(oil?680:1450)))%1
+   const a=j*2.4,r=90+(j*17%39)+t*14
+   const x=180+Math.cos(a)*r,y=181+Math.sin(a)*r*.9
+   const size=(oil?1.8:3.5)*(1+Math.sin(t*3.14)*1.1)
+   ctx.globalAlpha=.42+.55*Math.sin(t*3.14)
+   dot(x,y,size,size,oil?'#fff5c690':'#edfaff91')
+   dot(x-1,y-1,size*.45,size*.45,'#ffffffcf')
+  }
+  ctx.restore()
+ }
+ let flipJob,flipTime
+ function fry(now,brown){
+  pan(true,now)
+  if(flipJob!==s.job){flipJob=s.job;flipTime=s.fest.heat?0:null}
+  if(s.fest.heat&&flipTime===null)flipTime=now
+  const t=quiet.matches||flipTime===null||!flipTime?1:clamp((now-flipTime)/340)
+  const lift=Math.sin(t*Math.PI)
+  ctx.save();ctx.translate(180,181-lift*24)
+  ctx.scale(1,1-lift*.82)
+  shadow(8)
+  if(brown<1)drawImg(donutGlaze.file('ring'),0,0,222)
+  ctx.globalAlpha=brown
+  drawImg(donutGlaze.file('bare'),0,0,222)
+  ctx.restore()
+ }
+ // Build a pale crust once per product. Preserve its silhouette and crumb
+ // texture while the oven darkens it, even on browsers without ctx.filter.
+ let rawCrust,crustSource
+ function bakeCrust(src,brown){
+  const img=picture(src)
+  if(!img.naturalWidth)return
+  const h=270*img.naturalHeight/img.naturalWidth
+  if(crustSource!==src){
+   rawCrust=rawCrust||document.createElement('canvas')
+   rawCrust.width=540;rawCrust.height=Math.round(h*2)
+   const c=rawCrust.getContext('2d')
+   c.drawImage(img,0,0,540,rawCrust.height)
+   c.globalCompositeOperation='screen';c.fillStyle='#d7ae76';c.fillRect(0,0,540,rawCrust.height)
+   c.globalCompositeOperation='destination-in';c.drawImage(img,0,0,540,rawCrust.height)
+   crustSource=src
+  }
+  if(brown<1)ctx.drawImage(rawCrust,45,180-h/2,270,h)
+  ctx.globalAlpha=brown;drawImg(src,180,180,270)
+  ctx.globalAlpha=1
+ }
+ function ovenNote(i,ratio){
+  const batch=s.fest.batch
+  const state=$('ovenNote')
+  const text=i===4?(s.fest.heat?tr('반대쪽도 익혀요','Frying the other side','Жарим с другой стороны'):
+   tr('초록에서 도넛을 뒤집어요','Flip in green','Переверните на зелёном')):
+   s.fest.heat===1?(batch.temp<festival.ovenTarget(i)?
+   tr('옅은 빛깔','Pale crust','Светлая корочка'):tr('진한 빛깔','Deep brown','Тёмная корочка')):
+   ratio<.35?i===7?tr('버터가 녹아요','Butter melts','Масло тает'):
+   tr('오븐 열에 부풀어요','Rising in the oven','Тесто растёт'):
+   ratio<.67?tr('표면이 익어 가요','Crust forming','Появляется корочка'):
+   tr('노릇하게 익었어요','Golden brown','Золотистая корочка')
+  if(state.textContent!==text)state.textContent=text
  }
  function paint(now){
   frame=0
@@ -159,16 +417,17 @@ const workbench=(()=>{
   if(st===4&&donutGlaze.pending()&&donutGlaze.idle()&&now-lastPaint<40){wake();return}
   if(st===3&&now-lastPaint<(quiet.matches?300:40)){wake();return}
   lastPaint=now
-  const material=st===1?'dough':st===2?({4:'dough',6:'dough',0:hits>=shapeGoal()?'laminated':'starter',1:'dough',3:hits>=shapeGoal()?'milk-pan':'dough',7:'cookie',8:'orchard',9:'shortcake'})[i]:null
-  const necessary=[bakebook.src(st===3?'oven':'bench')]
-  if(st===2&&[2,6].includes(i))necessary.push(BREAD_ART[i])
+  const material=st===1?'dough':st===2?({4:'dough',6:'dough',0:hits>=shapeGoal()?'laminated':'starter',1:'dough',3:hits>=shapeGoal()?'milk-pan':'dough',7:'dough',8:'orchard'})[i]:null
+  const back=st===3&&i!==4?'oven':'bench'
+  const necessary=[bakebook.src(back)]
   if(i===4){
    if(st===2||st===3)necessary.push(donutGlaze.file('ring'))
    if(st===3||st===4)necessary.push(donutGlaze.file('bare'))
    if(st===4)necessary.push(BREAD_ART[4])
   }
-  if(i===9){
-   if(st===1)necessary.push(cakeStudio.file('batter'))
+  if(i===5&&st>=2&&st<4)picture(cakeStudio.file(st===2?'pan':'baked'))
+  if(st===1&&bakerPath.preparation(i)==='whisk')necessary.push(cakeStudio.file('batter'))
+  else if(i===9){
    if(st===2||st===3)necessary.push(cakeStudio.file('pan'))
    if(st===3)necessary.push(cakeStudio.file('baked'))
    if(st===4)necessary.push(cakeStudio.file('sheet'),cakeStudio.file('sandwich'),cakeStudio.file('spread'),bakebook.src('shortcake'),bakebook.garnish(9))
@@ -178,79 +437,70 @@ const workbench=(()=>{
   const missing=necessary.some(src=>{const img=picture(src);return img.complete&&!img.naturalWidth})
   $('workArt').classList.toggle('artUnavailable',missing)
   if(missing)return
-  backdrop(st===3?'oven':'bench')
+  backdrop(back)
   const kick=quiet.matches?0:clamp(1-(now-change)/350)
-  const dx=hand?clamp((hand.x-hand.ox)/120,-1,1):0
-  const turn=hand?Math.min(1,Math.hypot(hand.x-hand.ox,hand.y-hand.oy)/100):0
+  const turn=hand&&st===2&&hits<shapeGoal()?i===5?clamp((now-hand.time)/350):clamp(Math.hypot(hand.x-hand.ox,hand.y-hand.oy)/(i===2?190:100)):0
   const p=st===3?1:clamp((hits+turn*.94)/shapeGoal())
   if(st===4){
    if(donutGlaze.pending())donutGlaze.paint(ctx,drawImg,now,wake)
    else cakeStudio.paint(ctx,drawImg)
-  }else if(i===9&&st===1){
-   ctx.save();shadow(9);ctx.translate(180,180)
-   ctx.rotate(quiet.matches?0:dx*.18+kick*.06*(hits%2?1:-1))
-   drawImg(cakeStudio.file('batter'),0,0,295);ctx.restore()
   }else if(st===1){
-   // Compression and lateral travel follow the pointer. Elastic recovery
-   // and a short flour burst happen only after an accepted action.
-   const yieldX=Math.abs(dx),scale=1+Math.min(hits,7)*.013
-   const spring=kick*Math.sin(kick*Math.PI*1.55)
-   ctx.save()
-   ctx.translate(180+dx*31,182+spring*6);ctx.rotate(-dx*.17+hits*.12)
-   ctx.scale(scale*(1+yieldX*.23+spring*.12),(.93-yieldX*.16-spring*.09)/scale)
-   shadow(10)
-   drawImg(bakebook.src('dough'),0,0,221)
-   ctx.restore()
-   if(hand){
-    const x=clamp(hand.x,121,239),y=clamp(hand.y,130,210)
-    const dent=gradient(ctx.createRadialGradient(x,y,0,x,y,36),['#8847115c','#ba743128','#fff9ec00'])
-    dot(x,y,36,33,dent)
-   }
+   prepare(i,hits,kick)
   }else if(st===2){
-   const puff=i>=8?1:s.fest.batch.rise?clamp((Date.now()-s.fest.batch.rise)/3000):0
-   ctx.save();ctx.translate(180,180);if(i<8)ctx.scale(1+.05*puff,1+.09*puff);ctx.translate(-180,-180)
-   shape(i,p,hits)
+   const proof=festival.restKind(i)==='proof'&&hits>=shapeGoal()
+   const boil=i===6&&hits>=shapeGoal()
+   if(boil)pan(false,now)
+   const puff=proof?clamp(festival.cue(Date.now())?.progress||0):0
+   ctx.save();ctx.translate(180,180)
+   if(proof&&!quiet.matches)ctx.scale(.91+.15*puff,.87+.23*puff)
+   if(boil)ctx.scale(.8,.82)
+   ctx.translate(-180,-180)
+   shape(i,p,hits,turn)
    ctx.restore()
    if(hand&&i===5&&hits<shapeGoal()){
-    const size=12+clamp((now-hand.time)/350)*22
-    drawImg(bakebook.garnish(i),hand.x,hand.y,size*1.7);if(size<34)wake()
+    const x=clamp(hand.x,105,255),y=clamp(hand.y,130,210)
+    dot(x,y,8+turn*23,6+turn*16,gradient(ctx.createRadialGradient(x-5,y-6,0,x,y,31),['#fff9cb','#ebb660','#a46419']))
+    if(turn<1)wake()
    }
    studio.guide(ctx,i,hits,hand,now)
-   if(puff<1&&s.fest.batch.rise&&!quiet.matches)wake()
+   if(proof&&puff<1&&s.fest.batch.rise&&!quiet.matches)wake()
+   if(boil&&!quiet.matches&&Date.now()-s.fest.batch.rise<3800)wake()
   }else if(s.job){
    const ratio=clamp(festival.ovenRatio(s.job,Date.now()))
-   const size=quiet.matches?206:166+ratio*58
+   const size=quiet.matches?206:165+clamp(ratio/.55)*(i===7?64:53)
+   // The locked heat changes the colour only. Rewards still settle once.
+   const miss=s.fest.heat===1?s.fest.batch.temp-festival.ovenTarget(i):0
+   const brown=clamp((ratio-.18)/.64)*(miss<0?.66:1)
+   ovenNote(i,ratio)
+   if(i===4){
+    fry(now,brown)
+    if(ratio<1)wake()
+    return
+   }
    ctx.save()
    ctx.translate(180,218);ctx.scale(size/270,size/270);ctx.translate(-180,-180)
    dot(180,256,136,24,gradient(ctx.createRadialGradient(180,256,0,180,256,136),['#501700c0','#541c0900']))
    ctx.save();shadow(12)
    const product=$('finishedPic').getAttribute('href')||BREAD_ART[i]
-   if(i===9){
-    const brown=clamp((ratio-.12)/.76)
+   if(i===5&&!activeSignature()){
+    cupcake(1,brown)
+   }else if(i===9){
     drawImg(cakeStudio.file('pan'),180,180,266)
     ctx.globalAlpha=brown
     drawImg(cakeStudio.file('baked'),180,180,266)
    }else if(i===8&&!activeSignature()&&picture('assets/finish/lattice.webp').naturalWidth){
-    const brown=clamp((ratio-.22)/.64)
     if(brown<1)drawImg('assets/finish/lattice.webp',180,180,265)
     if(brown>0){ctx.globalAlpha=brown;drawImg(product,180,180,270)}
    }else if(i===0){
-    const brown=clamp((ratio-.2)/.68)
     if(brown<1)drawImg(bakebook.src('laminated'),180,180,250)
     if(brown>0){ctx.globalAlpha=brown;drawImg(product,180,180,270)}
    }else if(i===7&&!activeSignature()){
-    const brown=product===bakebook.chipArt&&picture(product).naturalWidth?clamp((ratio-.58)/.36):0
-    if(brown<1)shape(i,1,shapeGoal())
-    if(brown){ctx.globalAlpha=brown;drawImg(product,180,180,266)}
+    bakeCrust(bakebook.src('cookie'),brown)
+    decorate(i)
    }
-   else if(i===4&&!activeSignature()){
-    const brown=clamp((ratio-.14)/.72)
-    if(brown<1)drawImg(donutGlaze.file('ring'),180,180,270)
-    ctx.globalAlpha=brown
-    drawImg(donutGlaze.file('bare'),180,180,270)
-   }
-   else drawImg(product,180,180,270)
+   else bakeCrust(product,brown)
    ctx.restore();ctx.restore()
+   if(miss>0)dot(180,218,145,116,gradient(ctx.createRadialGradient(180,218,24,180,218,132),['#7c290755','#7c290700']))
    ctx.fillStyle=gradient(ctx.createLinearGradient(0,0,0,360),['#ffb44130','#ff8b1c00','#ff9b240e'])
    ctx.fillRect(0,0,360,360)
    if(!quiet.matches)for(let j=0;j<10;j++){
@@ -374,7 +624,7 @@ const workbench=(()=>{
  }
  function hint(technique){
   if(s.kitchenStage===1)return feedback(tr('손을 떼지 말고 좌우로 밀어 보세요','Slide back and forth in one touch','Водите пальцем туда и обратно'))
-  if(s.kitchenStage===2)return feedback(studio.task())
+  if(s.kitchenStage===2)return feedback(bakerPath.motion())
   const hints={
    dot:['가볍게 한 번 톡!','Tap lightly once','Коснитесь один раз'],
    hold:['조금 더 꾹 눌러 주세요','Hold a little longer','Удерживайте чуть дольше'],
@@ -451,6 +701,7 @@ const workbench=(()=>{
   canvas=document.createElement('canvas');canvas.width=canvas.height=900
   canvas.id='pastryBoard';canvas.setAttribute('aria-hidden','true');art.append(canvas)
   ctx=canvas.getContext('2d');ctx.scale(2.5,2.5)
+  const state=node('span','');state.id='ovenNote';state.setAttribute('role','status');art.append(state)
   bakeCoach.connect(art)
   const ribbon=node('div','')
   ribbon.id='skillRibbon'
@@ -558,8 +809,16 @@ const workbench=(()=>{
   }
   if(st===1)set('kitchenStatus',bakerPath.motion()+tr(' · 초록에서 보너스!',' · Green earns extra!',' · Зелёный — бонус!'))
   if(st===2&&s.kitchenRecipe===4&&s.kitchenHits>=shapeGoal())$('bakerCue').hidden=true
-  if(st===2&&s.kitchenHits>=shapeGoal())set('kitchenStatus',s.kitchenRecipe===9?tr('기포가 빠졌어요. 시트를 구워요','Ready to bake the sponge','Пора выпекать корж'):s.kitchenRecipe===8?tr('격자가 완성됐어요.','The lattice is ready.','Решётка готова.'):tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
-  if(st===2&&s.kitchenHits<shapeGoal())set('kitchenStatus',studio.task())
+  if(st===2&&s.kitchenHits>=shapeGoal()){
+   const i=s.kitchenRecipe,kind=festival.restKind(i)
+   if(i===4)set('specialBakeButton',tr('도넛 튀기기','Fry doughnut','Жарить пончик'))
+   if(i===6)set('specialBakeButton',tr('씨앗 묻혀 굽기','Coat with seeds and bake','Посыпать и выпечь'))
+   set('kitchenStatus',kind==='boil'?tr('살짝 데친 뒤 씨앗을 묻혀요','Boil briefly, then coat with seeds','Обварите и обсыпьте семенами'):
+    kind==='preheat'?tr('오븐을 데워요','Preheat the oven','Разогрев духовки')+' · '+festival.ovenTarget(i)+'°C':
+    kind==='chill'?tr('버터가 굳도록 반죽을 식혀요','Chill the dough to firm the butter','Охладите тесто, чтобы масло застыло'):
+    tr('반죽이 부풀고 있어요.','Watch the dough rise.','Тесто поднимается.'))
+  }
+  if(st===2&&s.kitchenHits<shapeGoal())set('kitchenStatus',bakerPath.motion())
   if(st===1||st===2&&s.kitchenHits<shapeGoal()){
    const progress=node('strong','gestureCount',s.kitchenHits+' / '+(st===1?kneadGoal():shapeGoal()))
    $('kitchenStatus').append(progress)
@@ -573,13 +832,14 @@ const workbench=(()=>{
   const show=i>=0&&st>=1&&st<=4&&!d.quick&&$('lesson').hidden&&!d.parcel&&!cakeStudio.pending()&&!donutGlaze.pending()
   if(bar.hidden===show)bar.hidden=!show
   if(!show)return
-  const bits=bakebook.skillBits(),key=[li(),i,st,d.beats,bits].join('/')
+  const shaping=st===2&&s.kitchenHits<shapeGoal()
+  const bits=bakebook.skillBits(),key=[li(),i,st,shaping,d.beats,bits].join('/')
   if(bar.dataset.key===key)return
   bar.dataset.key=key
-  const labels=[tr('박자','Beat','Такт'),i>=8?tr('예열','Preheat','Разогрев'):tr('발효','Rise','Рост'),tr('불','Heat','Жар'),tr('토핑','Top','Декор')]
+  const labels=[tr('박자','Beat','Такт'),festival.restLabel(i,true),i===4?tr('뒤집기','Flip','Переворот'):tr('불','Heat','Жар'),tr('토핑','Top','Декор')]
   labels.forEach((label,j)=>{
    const item=bar.children[j],earned=bits&(1<<j)
-   const mode=earned?'earned':j===st-1?'current':j<st-1?'past':''
+   const mode=earned?'earned':j===st-1&&!shaping?'current':j<st-1?'past':''
    if(item.className!==mode)item.className=mode
    const text=(earned?'✓ ':'')+label+(j===0&&st===1&&!earned?' '+d.beats+'/2':'')
    if(item.textContent!==text)item.textContent=text
@@ -596,6 +856,7 @@ const workbench=(()=>{
   const decorating=cakeStudio.pending()||donutGlaze.pending(),active=decorating||i>=0&&(st===1||st===2&&s.kitchenHits<shapeGoal())
   $('workshop').classList.toggle('reachBoard',i>=0&&(st===1||st===2||decorating)&&$('lesson').hidden)
   const art=$('workArt')
+  $('ovenNote').hidden=st!==3||s.fest.batch.quick||!$('lesson').hidden
   if(!cakeStudio.pending())delete art.dataset.cake
   art.toggleAttribute('data-glaze',donutGlaze.pending())
   art.tabIndex=active?0:-1
@@ -606,10 +867,10 @@ const workbench=(()=>{
   const key=[i,st,s.kitchenOrderId,s.fest.batch.start].join(':')
   if(key!==stageKey){
    $('bakerCue').hidden=true
-   if(st===3&&s.fest.batch.proof&&lastBatch===s.fest.batch)feedback(i>=8?tr('예열 딱 맞았어요!','Perfect preheat!','Печь прогрелась!'):tr('발효 성공!','Perfect proof!','Тесто подошло!'),true)
+   if(st===3&&s.fest.batch.proof&&lastBatch===s.fest.batch)feedback(festival.restLabel(i)+tr(' 성공!',' · Perfect!',' · Отлично!'),true)
    stageKey=key;stamped=false;hand=null;previousHits=0
    if(st===0||st===1){
-    picture(bakebook.src('bench'));picture(i===9?cakeStudio.file('batter'):bakebook.src('dough'))
+    picture(bakebook.src('bench'));picture(bakerPath.preparation(i)==='whisk'?cakeStudio.file('batter'):bakebook.src('dough'))
    }
    if(i===4){
     if(st===1)picture(donutGlaze.file('ring'))
@@ -662,5 +923,5 @@ const workbench=(()=>{
   bakeCoach.step(st)
   if(!canvas.hidden)wake()
  }
- return {draw,stamp,topping,armFinish,clock,placeByButton,hint}
+ return {draw,drawCup,stamp,topping,armFinish,clock,placeByButton,hint}
 })()

@@ -75,7 +75,7 @@ const journal=(()=>{
     [tr('완벽 제빵','Perfect bakes','Идеальная выпечка'),w.perfect,7],
     [tr('오늘의 빵을 만든 날','Days baking the daily pick','Дней с выпечкой дня'),w.picks,3],
     [tr('직접 제빵','Handmade batches','Выпечка вручную'),w.craft,20]
-   ][Number(w.id)%4]
+   ][((Number(w.id)||0)%4+4)%4]
    return {label,n,goal,base:320}
   }
   if(k==='pick')return {label:name(RECIPES[d.pick]),n:+d.picked,goal:1,base:100}
