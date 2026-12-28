@@ -8,7 +8,11 @@ const bakeryArrival=(()=>{
  const seenKey='hb.welcome.build'
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const savedLang=read('hamster-bakery-language')
- const preferred=langs.includes(savedLang)?savedLang:(navigator.language||'en').split('-')[0].toLowerCase()
+ // A localized site link selects this visit without rewriting an existing preference.
+ const requested=new URLSearchParams(location.search).getAll('lang')
+ const linkedLang=requested.length===1&&['en','ru'].includes(requested[0])?requested[0]:null
+ const preferred=linkedLang||(langs.includes(savedLang)?savedLang:(navigator.language||'en').split('-')[0].toLowerCase())
+ if(linkedLang)document.documentElement.lang=linkedLang
  // Older installs can have a bakery but no welcome marker. Only inspect key names.
  function visited(){
   if(read(seenKey)||langs.includes(savedLang))return true
@@ -192,7 +196,7 @@ const bakeryArrival=(()=>{
    panel.lang=selected
    $id('arrivalTitle').textContent=first?tr('방문해주셔서 감사합니다!','Thanks for stopping by!','Спасибо, что заглянули!'):
     tr('다시 만나서 반가워요!','Welcome back!','С возвращением!')
-   if(first)$id('arrivalHint').textContent=tr('언어를 선택해주세요','Choose your language','Выберите язык')
+   if(first)$id('arrivalHint').textContent=linkedLang?tr('언어 변경','Change language','Изменить язык'):tr('언어를 선택해주세요','Choose your language','Выберите язык')
    $id('arrivalVersion').textContent=version+(local?tr(' 미리보기',' Preview',' · Тест'):'')
    $id('arrivalNotes').textContent=ui(journalName,selected)+' ›'
    $id('arrivalSummary').textContent=ui(release.summary,selected)
@@ -240,5 +244,5 @@ const bakeryArrival=(()=>{
  }
  layer.hidden=false
  requestAnimationFrame(run)
- return {step,finish,openDiary,version,diaryLabel:()=>ui(journalName)}
+ return {step,finish,openDiary,version,linkedLang,diaryLabel:()=>ui(journalName)}
 })()
