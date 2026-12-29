@@ -84,7 +84,7 @@ const bakeryArrival=(()=>{
   bar('c',25,10,1,3);bar('c',36,9,1,4)
   bar('k',22,13,20,5);bar('c',23,14,18,3);bar('w',24,14,15,2)
   bar('s',24,16,15)
-  // Pink bow tucked against the ear, as in Bori’s Season 2 portrait.
+  // Pink bow tucked against the ear, as in Bori’s portrait.
   stamp(12,13,[' aa      aa ','apjpa  apjpa','ajpppaapppja','apprrjjrrppa',' aaappppaa  ','   aprra    ','  ap  rpa   '])
  }
  function hug(){

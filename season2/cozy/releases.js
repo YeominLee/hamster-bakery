@@ -1,11 +1,11 @@
 const bakeryReleases=[
  {
- "version": "6.4 S2",
+ "version": "6.4",
  "build": 73,
  "title": [
-  "여섯 시의 약속",
-  "A Promise at Six",
-  "Встреча в шесть"
+  "시즌 1 업데이트 · 여섯 시의 약속",
+  "Season 1 Update · A Promise at Six",
+  "Обновление первого сезона · Встреча в шесть"
  ],
  "summary": [
   "낮에 만난 손님과 저녁의 약속이 아침 편지로 이어져요.",
@@ -24,9 +24,9 @@ const bakeryReleases=[
    "За 42 вечера соберите письма в альбоме и украсьте комнату сувенирами."
   ],
   [
-   "시즌 2는 이 브라우저에 따로 저장돼요. 원작 계정과 진행 기록을 공유하지 않아요.",
-   "Season 2 saves separately in this browser. It does not share accounts or progress with the original game.",
-   "Сезон 2 сохраняется отдельно в этом браузере. У оригинальной игры свои аккаунты и прогресс."
+   "이 버전의 진행 기록은 지금 쓰는 브라우저에만 저장돼요. 기존 빵집의 계정 기록은 그대로 유지돼요.",
+   "Progress here is saved only in this browser. Your existing bakery account is unchanged.",
+   "Здесь прогресс сохраняется только в этом браузере. Данные вашей пекарни в аккаунте не изменятся."
   ]
  ],
  "notes": [
@@ -41,9 +41,9 @@ const bakeryReleases=[
    "За 42 вечера соберите письма в альбоме и украсьте комнату сувенирами."
   ],
   [
-   "시즌 2는 이 브라우저에 따로 저장돼요. 원작 계정과 진행 기록을 공유하지 않아요.",
-   "Season 2 saves separately in this browser. It does not share accounts or progress with the original game.",
-   "Сезон 2 сохраняется отдельно в этом браузере. У оригинальной игры свои аккаунты и прогресс."
+   "이 버전의 진행 기록은 지금 쓰는 브라우저에만 저장돼요. 기존 빵집의 계정 기록은 그대로 유지돼요.",
+   "Progress here is saved only in this browser. Your existing bakery account is unchanged.",
+   "Здесь прогресс сохраняется только в этом браузере. Данные вашей пекарни в аккаунте не изменятся."
   ]
  ]
 },
