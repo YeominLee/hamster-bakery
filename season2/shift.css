@@ -1,0 +1,39 @@
+#bakery .shiftRow{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(0,1fr);gap:2cqw;min-height:49px;flex:1;width:100%}
+#bakery .shiftRow .tickets{min-width:0;max-height:100%;margin:0}
+#bakery .shiftRow .tickets .welcomeStrip{grid-template-columns:21% 1fr 21%;border-radius:18px}
+#bakery .shiftRow .welcomeStrip .guestName strong{font-size:clamp(13px,3.95cqw,20px);line-height:1.08}
+#bakery .shiftRow .welcomeStrip .guestName b{font-size:clamp(10px,2.68cqw,15px);line-height:1.1}
+#bakery button.sunsetShift{position:relative;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:1cqw;background:linear-gradient(150deg,#3c705f,#143d35);border:1px solid #613224;box-shadow:0 3px #60311d,inset 0 0 0 2px #efc58d,inset 0 1px 12px #ffde9266;text-shadow:0 1px 2px #341506;color:#fff1c5;line-height:1.12;padding:0 3px;min-height:49px;width:100%;height:100%;border-radius:18px;overflow:hidden;touch-action:manipulation}
+#bakery .sunsetShift:before,#bakery .sunsetShift:after{display:none}
+#bakery .sunsetShift span{position:relative;display:grid;gap:3px;text-align:center}
+#bakery .sunsetShift .moonStamp{font:700 clamp(20px,6.3cqw,32px) Georgia;color:#ffd385;rotate:-19deg}
+.sunsetShift b{font-size:clamp(14px,4cqw,20px);color:#fff5ce}
+.sunsetShift small{font-weight:600;color:#ffe4ac;font-size:clamp(11px,2.9cqw,15px)}
+#bakery .scene .shiftGift{position:absolute;z-index:8;right:1%;top:39%;width:18%;aspect-ratio:1;min-height:44px;background:transparent;padding:0;filter:drop-shadow(2px 3px 2px #41220988)}
+#bakery .shiftGift img{width:100%;height:100%;object-fit:contain}
+@media(max-height:650px){#bakery .shiftRow{max-height:64px}}
+@media(max-width:364px){#bakery .sunsetShift .moonStamp{display:none}}
+
+#bakery .shiftRow.oneAction{grid-template-columns:100%}
+#bakery .shiftRow.oneAction .tickets{display:none}
+#bakery .shiftRow.oneAction .sunsetShift{gap:3cqw;background:radial-gradient(ellipse at 90% 100%,#ce7a40a6,transparent 50%),linear-gradient(155deg,#4d416d,#302241)}
+#bakery .oneAction .sunsetShift .moonStamp{display:grid;font-size:1.8em}
+
+/* Keep the helper in flow, away from the art and the gesture rail. */
+:host #bakery[data-theme]:has(.boriTip:not([hidden])){grid-template-rows:max(54px,8.8%) minmax(0,1fr) auto clamp(120px,17%,168px) 22px max(64px,9.8%)}
+#bakery .boriTip:not([hidden]){display:flex;align-items:center;gap:8px;text-align:left;min-height:48px;padding:2px 14px 2px 11px;color:#583123;background:linear-gradient(98deg,#fff1db,#fff9e8 77%,#ffedcf);border-block:1px solid #d6a36a;box-shadow:inset 0 3px #fff9ef;position:relative;z-index:2}
+#bakery .boriTip img{height:43px;width:39px;object-fit:contain;filter:drop-shadow(0 2px 1px #71350e35)}
+#bakery .boriTip b{font-size:clamp(13px,3.8cqw,17px);color:#a13c40}
+#bakery .boriTip span{font-weight:700;font-size:clamp(13px,4cqw,17px);line-height:1.16;overflow-wrap:anywhere;word-break:keep-all;padding-left:9px;border-left:1px solid #e7bf94}
+#bakery .boriTip i{margin-left:auto;font:700 26px/1 system-ui;color:#995238}
+#bakery .boriTip:is([data-kind=oven],[data-kind=hire],[data-kind=expand],[data-kind=ready],[data-kind=gift]) span{color:#27624b}
+@media(max-height:640px){
+ :host #bakery[data-theme]:has(.boriTip:not([hidden])){grid-template-rows:54px minmax(0,1fr) auto 118px 20px 58px}
+ #bakery .boriTip:not([hidden]){min-height:44px;padding:0 9px;gap:6px}
+ #bakery .boriTip img{height:38px;width:34px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:400px){
+ :host #bakery[data-theme]:has(.boriTip:not([hidden])){grid-template-rows:47px minmax(0,1fr) auto 18px 46px}
+ #bakery .boriTip:not([hidden]){grid-column:1/-1;grid-row:3}
+ #bakery .orders{grid-row:2;grid-column:2}
+}

@@ -1,0 +1,380 @@
+body #orderList .ordercard .dualbtns button{min-height:45px}
+#benchHead{display:none}
+#roomScene .roomSpot,.roomPrint .printProp{isolation:isolate;filter:drop-shadow(1px 3px 2px #6b361d55)}
+.roomPrint .printProp{position:absolute;aspect-ratio:1}
+.roomPrint .printProp img{position:static;width:100%;height:100%;object-fit:contain;transform:none;margin:0}
+#roomScene .roomSpot:has(img):before,.roomPrint .printProp:before{
+ content:"";position:absolute;inset:78% 0 -7%;z-index:-1;
+ background:radial-gradient(ellipse,#572d1ca6,transparent 68%)
+}
+#roomScene .roomSpot.miniature:before,.roomPrint .printProp.miniature:before{
+ inset:77% -6% 0;background:radial-gradient(ellipse,#a05b31 50%,#eeb474 68%,#865332 71%);border-radius:50%;box-shadow:0 3px 0 #784324
+}
+#roomScene .roomSpot.miniature img,.roomPrint .miniature img{transform:translateY(-8%)}
+#roomScene .roomSpot{min-width:44px;min-height:44px}
+#roomScene .roomSpot[aria-pressed=true]{outline-color:#ffefc3}
+#roomScene .keepsakeToken{max-width:12%}
+
+#pastryBoard{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ingredientFlight{position:fixed;left:0;top:0;width:48px;height:48px;object-fit:contain;z-index:99;pointer-events:none}
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]){
+ background:radial-gradient(ellipse at 50% 30%,#fffdf5,#f8e9d4);
+ padding-bottom:env(safe-area-inset-bottom)
+}
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]) main{
+ max-width:520px;padding:5px 10px calc(10px + env(safe-area-inset-bottom));margin:auto
+}
+body.bakingPage main:has(#nextCustomer:not([hidden])):has(#celebrate[hidden]){
+ min-height:calc(100dvh - env(safe-area-inset-bottom));touch-action:pan-y pinch-zoom
+}
+body.bakingPage:has(#workshop.hasBatch):has(#lesson[hidden]) :is(main>header,#stats,#bottomBar,#pageBar,main>footer,#orders .foldHelp,#orders .shop>h2,#orders .shop>p,#workshop .focusbox,#comboStats,#yieldInfo,#feverMeter,#workshop #kitchenRest:disabled){display:none!important}
+body.bakingPage:has(#lesson[hidden]) #orders>.shop:has(.hasBatch),
+body.bakingPage:has(#lesson[hidden]) #orders #workshop.hasBatch{
+ background:none;border:0;box-shadow:none;padding:0;margin:0
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #benchHead{
+ display:grid;grid-template-columns:auto minmax(0,1fr) 52px;gap:10px;align-items:center;text-align:center;
+ padding:5px 0;font-weight:760
+}
+#benchHead b,#benchHead small{display:block;line-height:1.25;overflow-wrap:anywhere}
+#benchHead b{font-size:clamp(16px,4.8vw,21px)}
+#benchHead small{color:#946648;margin-top:2px;font-size:13px}
+#benchPortrait{width:52px;height:52px;object-fit:contain}
+#leaveBench{font-size:14px;min-height:44px;padding:0 12px;border-radius:18px}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #stagePath{
+ display:flex;gap:4px;margin:4px auto 10px
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch .stagepill{
+ flex:1;height:6px;font-size:0;padding:0;background:#ebd9c2
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch .stagepill.past{background:#acca9f}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch .stagepill.on{background:#507962}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch .stagepill>*{display:none}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt{
+ display:block;width:min(100%,clamp(190px,calc(100dvh - 360px),460px));height:auto;aspect-ratio:1;
+ border-radius:26px;border:3px solid #fff9ee;margin:auto;box-shadow:0 4px 14px #85512728
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt[data-stage="0"]{
+ width:min(100%,clamp(88px,calc(100dvh - 493px),340px))
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt[data-stage="4"]{width:min(100%,calc(100dvh - 397px))}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons{margin-top:5px;gap:6px}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons:empty,
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch .workcontrols:has(#undoMix[hidden]),
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#workArt[data-stage="0"]) #workProgress{display:none}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button{
+ min-height:46px;min-width:0;padding:3px 0;overflow-wrap:anywhere;border-radius:16px
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button img{
+ width:clamp(28px,5.3dvh,46px);height:clamp(28px,5.3dvh,46px)
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #kitchenStatus{
+ color:#69422c;font-size:15px;line-height:1.3;margin:7px 0;text-align:center
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch .workcontrols{display:grid;grid-template-columns:repeat(auto-fit,minmax(28%,1fr));gap:8px;margin:7px 0}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch :is(#specialBakeButton,#heatControl,#nextCustomer){
+ position:static!important;min-height:52px;font-size:17px;color:white;background:linear-gradient(#638967,#456f57);
+ border-radius:18px;text-shadow:0 1px 1px #324f35;box-shadow:0 3px #34553e;margin:5px 0
+}
+#workshop .icingIcon{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:4px;pointer-events:none}
+#finishChoices button{touch-action:none}
+#workArt.icingTarget{outline:3px solid #648959}
+
+#workArt #plateLabel{z-index:2}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #heatControl.idealHeat{background:#27824b;outline:3px solid #fbc94d}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #guestLine{text-align:center;margin:5px 0;color:#765340}
+@media(max-height:680px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #guestLine{display:none}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #needGrid{margin:5px 0}
+}
+
+/* The kitchen, the receipt and the album all use the same composition. */
+.keptPastry{display:block;position:relative;aspect-ratio:1;width:100%;isolation:isolate;pointer-events:none}
+body .keptPastry img,#pages .keptPastry img{
+ display:block;position:absolute;left:50%;top:50%;width:100%;height:auto;aspect-ratio:1;
+ max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%);
+ margin:0;float:none;border:0;background:none;filter:drop-shadow(0 2px 2px #6431114a)
+}
+body .keptPastry img.keptBase{height:100%;filter:drop-shadow(0 5px 4px #7a380f47)}
+#workArt>.keptPastry{position:absolute;width:79%;top:5%;left:10.5%}
+#workArt:has(.keptPastry) svg{visibility:hidden}
+#workArt:is([data-stage="1"],[data-stage="2"],[data-stage="3"]) svg{opacity:0}
+#workArt:is([data-stage="1"],[data-stage="2"]) {background:#e5ac6e url(assets/renewal/bench.webp) center/cover}
+#workArt[data-stage="3"] {background:#8a3f19 url(assets/renewal/oven.webp) center/cover}
+#workshop.hasBatch #workArt:is([data-stage="4"],[data-stage="5"]){
+ background:radial-gradient(circle at 50% 46%,#fffdf5 53%,#f3dfbd 54%,#fffaf1 55% 58%,#d0a269 59%,#fff7e3 60%,#88583033 61%,transparent 64%),url(assets/renewal/bench.webp) center/cover;
+}
+#workArt #plateLabel{background:#fff9efec;color:#643516;font-weight:750}
+@media(prefers-reduced-motion:no-preference){
+ #workArt .artisanFinish{animation:glazeSet .24s ease-out}
+ @keyframes glazeSet{from{opacity:.55;scale:.97}}
+ #workshop .ingbtn.filled{animation:mixDone .28s ease-out}
+ @keyframes mixDone{50%{transform:translateY(-3px)}}
+}
+#celebrate.breadReceipt{padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));backdrop-filter:blur(5px)}
+#celebrate.breadReceipt[data-effect] .celebrate-card{
+ width:min(380px,100%);max-height:calc(100dvh - 28px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow:auto;
+ padding:14px 16px 12px;position:relative;overscroll-behavior:contain;
+ border:2px solid #e0ab70;border-radius:28px;background:linear-gradient(#fffdf8,#fbefd9);
+ box-shadow:inset 0 0 0 5px #fff9eb,0 20px 65px #44222255;color:#522c1d
+}
+#celebrate.breadReceipt .sparkles{display:none}
+#celebrate.breadReceipt #celebrateIcon{
+ display:flex;align-items:center;justify-content:center;gap:2%;height:clamp(70px,17dvh,150px);
+ background:linear-gradient(90deg,#fff4eccc,#fff5ea22,#fff4eccc),repeating-linear-gradient(0deg,#e79d7d24 0 10px,transparent 10px 20px),repeating-linear-gradient(90deg,#e79d7d24 0 10px,transparent 10px 20px);
+ border-radius:18px;margin-bottom:8px
+}
+#celebrate.breadReceipt #celebrateIcon .deliveryGuest{margin:0;height:96%;width:40%;filter:drop-shadow(1px 3px 2px #8d38192e)}
+#celebrate.breadReceipt #celebrateIcon .keptPastry{width:auto;height:86%}
+#celebrate.breadReceipt #celebrateTitle{font-size:clamp(18px,2.9dvh,23px);letter-spacing:-.035em}
+#celebrate.breadReceipt #celebrateText{margin:6px auto 8px;line-height:1.38;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+#celebrate.breadReceipt #celebrateText>*{display:block}
+.breadReceipt .returnLine{margin-top:4px;color:#42654f;font-size:13px;font-weight:720}
+.breadReceipt .payLine{display:flex;gap:5px;align-items:center;justify-content:space-between;padding:8px 3px;border-top:1px dashed #d9ac7e;font-size:14px;text-align:left}
+.payLine strong{color:#a5452c;font-size:18px;white-space:nowrap}
+.receiptGift{display:block;padding:6px 8px;margin-bottom:7px;border-radius:10px;background:#f6d9cb;color:#873b31;font-size:13px}
+.craftScore{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.craftScore span{display:grid;place-content:center;text-align:center;font-size:12px;color:#775b4b;background:#eee1d2;border-radius:9px;padding:7px 2px;line-height:1.2;overflow-wrap:anywhere}
+.craftScore span.earned{background:#d8eacb;color:#35593d;font-weight:750}
+.receiptDetails{font-size:13px;color:#7b5136;white-space:pre-line}
+.receiptDetails summary{display:list-item;cursor:pointer;min-height:44px;padding:12px 0}
+.receiptDetails div{padding:0 0 10px}
+#celebrate.breadReceipt .receiptNext,#celebrate.breadReceipt #celebrateClose,.bakeViewer button{
+ width:100%;min-height:46px;border-radius:16px;background:#476d51;color:#fff9ec;border:none;font-size:16px;font-weight:740
+}
+#celebrate.breadReceipt #celebrateClose{background:none;color:#805338;box-shadow:none;font-size:14px;margin:0}
+#celebrate.breadReceipt .confetti{pointer-events:none}
+#pages .bakeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+#pages .bakePrint{display:grid;justify-items:center;padding:9px 7px;border-radius:18px;background:linear-gradient(#fff3dc,white);box-shadow:0 3px 8px #6e35100f;color:#533520;border:1px solid #ecc79d;font-size:14px}
+.bakePrint .keptPastry{width:min(95%,145px);margin:0 auto 6px}
+.bakePrint small{color:#466348}
+.bakeViewer{width:min(90%,385px);text-align:center;color:#6c4023;background:#fff9eb;border:2px solid #e7b779;border-radius:24px;max-height:90dvh}
+.bakeViewer .keptPastry{width:min(86%,40dvh);margin:10px auto}
+.bakeViewer h3{margin:0 0 5px}
+.bakeViewer button{margin-top:14px}
+.bakeViewer::backdrop{background:#331a0c99;backdrop-filter:blur(4px)}
+
+#workshop #bakerCue{
+ position:absolute;z-index:4;top:7%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;
+ pointer-events:none;padding:.52em .95em;background:#fff9eefa;border:1px solid #d9a165;border-radius:18px;
+ text-align:center;color:#853919;box-shadow:0 3px 11px #73381930;font-weight:720;line-height:1.25;font-size:14px
+}
+#workshop #bakerCue.success{color:#245632;background:#f2ffe6f5;border-color:#a5bf84}
+#workshop #ovenNote{
+ position:absolute;z-index:2;top:8%;left:50%;transform:translateX(-50%);
+ width:max-content;max-width:94%;text-align:center;color:#fff3c8;background:#522910ef;
+ border:1px solid #dfa55f;padding:5px 12px;border-radius:14px;font-weight:710;
+ font-size:clamp(12px,4cqi,15px);line-height:1.25;pointer-events:none
+}
+#workshop #workArt:has(:is(#breadSignal,#bakerCue):not([hidden])) #ovenNote{visibility:hidden}
+/* Leave the centre clear while the dough grows. Keep the signal inside the tap area. */
+#workshop #workArt #breadSignal[data-mode=now]{top:25%}
+/* Leave space for the hint, save message and swipe strip on the recipe step. */
+@media(min-height:681px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:not(.storyPrep):has(#ingredientHint:not([hidden])) #workArt[data-stage="0"]{
+  width:min(100%,clamp(146px,calc(100dvh - 535px - env(safe-area-inset-bottom)),340px))
+ }
+}
+@media(max-height:620px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #stagePath{margin:1px 0 5px}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #needGrid:not(:empty){margin:3px 0;gap:0 6px;background:#fff7df}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #needGrid .needchip{font-size:13px;line-height:21px}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #ingredientButtons{gap:3px;margin:2px 0}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #ingredientButtons button{font-size:11px;line-height:1.1}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) .workcontrols{margin:4px 0}
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch:has(#ingredientHint:not([hidden])) #specialBakeButton{min-height:45px;margin:2px 0}
+}
+#mixNote{display:contents}
+#mixNote:has(#ingredientHint:not([hidden])){
+ display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0
+}
+body.bakingPage #workshop.hasBatch #mixNote:has(#ingredientHint:not([hidden])) #kitchenStatus{
+ min-width:0;margin:0;font-size:13px;line-height:1.25;overflow-wrap:anywhere
+}
+#workshop #ingredientHint{
+ flex:none;min-height:44px;min-width:68px;margin:0;padding:5px 12px;border:1px solid #daa67c;
+ border-radius:22px;background:#fff8ec;color:#87402f;font-size:13px;box-shadow:0 2px #e7c8af
+}
+#workshop #ingredientHint[aria-pressed=true]{background:#fbe5b5;color:#653917;border-color:#b48146}
+#workshop #ingredientHint:active{transform:translateY(1px)}
+#workshop #ingredientButtons .ingbtn{touch-action:none;user-select:none;-webkit-user-select:none}
+#workshop #ingredientButtons .ingbtn img{pointer-events:none;-webkit-user-drag:none}
+#workshop #workArt.mixTarget{outline:4px solid #86b079}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button.wanted{
+ background:linear-gradient(#fffdf5,#fff1cd);border:1px solid #c98b47;box-shadow:0 2px #d7ae73;color:#643517;font-weight:750
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button.filled{
+ background:#e6f2d8;border-color:#82a172;box-shadow:inset 0 2px 4px #43502d18;color:#395930
+}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button small{display:inline-block;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #ingredientButtons button.wrong{background:#ffe1d8;border:1px solid #b8523b}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch :is(#specialBakeButton,#heatControl,#nextCustomer){border:1px solid #476945;touch-action:manipulation}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch :is(#specialBakeButton,#heatControl,#nextCustomer):active{translate:0 2px;box-shadow:none}
+#workshop.hasBatch #workArt:is([data-stage="1"],[data-stage="2"]){touch-action:none;cursor:grab}
+#workshop.hasBatch #workArt:active{cursor:grabbing}
+#workshop #workArt[data-stage="4"]{touch-action:pan-y pinch-zoom}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt[data-stage="4"]:is([data-cake],[data-glaze]){
+ width:min(100%,clamp(220px,calc(100dvh - 280px),460px));
+ touch-action:none;cursor:grab;background:#e5ac6e url(assets/renewal/bench.webp) center/cover
+}
+#workArt:is([data-cake],[data-glaze]) :is(svg,#plateLabel){visibility:hidden}
+#workArt[data-cake="fruit"]{cursor:pointer!important}
+.bakingPage #workshop:has(#workArt[data-glaze]) #workProgress{display:block;background:#f1ded0}
+#workshop:has(#workArt[data-glaze]) #workBar{background:linear-gradient(90deg,#e16d71,#c93d61);transition:width .1s}
+.bakingPage #workshop:has(#workArt:is([data-cake],[data-glaze])) #kitchenStatus{
+ display:block;border:1px solid #dab28c;background:#fff7e6;border-radius:16px;
+ padding:12px 6px;font-weight:730;text-wrap:balance
+}
+#workshop:has(#workArt[data-cake="fruit"]) #kitchenStatus{background:#ffefea;border-color:#daa198}
+.cakePremium{color:#95402e;font-weight:750}
+
+#workshop #workArt,#workshop #workArt *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#workshop .pinBake,.bakeViewer .pinBake{
+ width:100%;display:block;background:#fff5e8;color:#8e3f35;border:1px solid #dca183;box-shadow:0 2px #e5c9ae;
+ font-weight:700;font-size:15px;border-radius:15px;margin:8px auto 4px;min-height:46px
+}
+#keepsakes:has(.bakeShelf)>#keepsakeTitle{display:none}
+#keepsakes .bakeShelf h3{text-align:center;margin:3px 0 8px}
+#keepsakes .onDisplay{color:#944329;font-size:13px}
+#keepsakes .bakePrint:has(.onDisplay){background:#fff0d7;border:2px solid #ce8c4b}
+body:has(#collect:not([hidden]) #keepsakes:not(.away) .bakeShelf) main>:is(#stats,.topline,#xpMeter,#status){display:none}
+#workshop #benchTimer{color:#914734}
+#workshop #toriChoice:has(#quickBake){text-align:center;gap:5px;background:#fffbec}
+#workshop #toriChoice #quickBake{
+ flex-direction:column;gap:2px;line-height:1.25;background:#e3f0d7;color:#315b39;
+ border:1px solid #89ad7f;box-shadow:0 2px #afc89f;touch-action:manipulation
+}
+#quickBake strong{font-size:15px}
+#quickBake small,#quickTerms{font-size:13px;line-height:1.25;font-weight:550;text-wrap:balance}
+#workshop #toriChoice #quickBake:disabled{background:#f2ecdc;border-color:#cab895;color:#70472d;box-shadow:none}
+#workshop #toriChoice #quickBake:active{transform:translateY(2px);box-shadow:none}
+#workshop.quickOven #workProgress.timedBake{background:#ead7be;cursor:default}
+#workshop.quickOven #workProgress.timedBake i{background:#649268;border:0}
+@media(max-width:370px),(max-height:620px){
+ #workshop #toriChoice:has(#quickBake){padding:4px;gap:3px}
+ #quickBake strong{font-size:14px}
+ #quickBake small,#quickTerms{font-size:12px}
+}
+.bakeViewer .pinBake{padding:8px}
+@media(prefers-reduced-motion:reduce){
+ #workshop .ingbtn,#workshop #workArt,#workshop #workArt *,#celebrate.breadReceipt *{animation:none!important;transition:none!important}
+}
+
+#workshop #workArt.artUnavailable #pastryBoard{visibility:hidden}
+#workshop #workArt.artUnavailable svg{opacity:1}
+/* The board is the input surface. Keep the oven control available after shaping. */
+#workshop #specialBakeButton[hidden]{display:none!important}
+#workshop .gestureCount{display:inline-block;padding:2px 10px;margin-left:.5em;border-radius:16px;background:#f6e3c6;color:#71471f;font-variant-numeric:tabular-nums;white-space:nowrap}
+#workshop #workArt[tabindex="0"]:focus-visible{outline:3px solid #44745d;outline-offset:2px}
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt:is([data-stage="1"],[data-stage="2"]){width:min(100%,clamp(190px,calc(100dvh - 312px),460px))}
+body #workshop #finishChoices button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ border:1px solid #deb787;border-radius:16px;padding:5px 2px;background:linear-gradient(#fffdf7,#ffead1);
+ color:#683c2c;line-height:1.16;font-weight:750;font-size:clamp(12px,3.5vw,15px);text-wrap:balance;
+ box-shadow:0 2px 0 #c89166;touch-action:none
+}
+body #workshop #finishChoices button:active{background:#f9d3b6;transform:translateY(1px)}
+body #workshop #finishChoices .icingIcon{width:100%;height:clamp(48px,8dvh,82px);object-fit:contain;margin:0;filter:drop-shadow(0 2px 2px #673c252b)}
+@media(max-height:700px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch #workArt[data-stage="4"]{width:min(100%,clamp(126px,calc(100dvh - 431px),232px))}
+ body #workshop #finishChoices .icingIcon{height:41px}
+}
+
+/* The old heat button now lands on the result, never a topping. */
+body.bakingPage:has(#lesson[hidden]) #workshop.hasBatch.directFinish #workArt[data-stage]{
+ width:min(100%,clamp(130px,calc(100dvh - var(--finish-space,405px)),460px))
+}
+#workshop #ovenResult:not([hidden]){
+ display:grid;place-items:center;min-height:62px;margin:6px 0 0;
+ font-size:17px;font-weight:750;text-align:center;color:#375c43
+}
+#workshop #ovenResult:not([hidden]) + #freshTiming:not([hidden]){
+ display:grid;place-items:center;min-height:52px;margin:0 0 10px
+}
+#workshop :is(#finishChoices button,#plainFinish):disabled{opacity:.58;cursor:default}
+@media(max-height:740px){
+ #workshop.directFinish{--finish-space:427px}
+ #workshop #ovenResult:not([hidden]){min-height:56px;margin-top:3px;font-size:15px}
+}
+
+/* On a phone, give the guest the spare space above the player's hands.
+   The canvas stays square and in normal flow. Long text can still scroll. */
+@media (max-width:600px) and (orientation:portrait){
+ body.bakingPage:has(#lesson[hidden]) main #orders:not([hidden]):has(.reachBoard),
+ #orders>.shop:has(.reachBoard),#orders #workshop.reachBoard{
+  display:flex;flex-direction:column;flex:1 0 auto
+ }
+ #orders #workshop.reachBoard>*{flex-shrink:0}
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.reachBoard #workArt{
+  margin-block:0;align-self:center
+ }
+ #workshop.reachBoard #benchHead{
+  flex:1 0 auto;min-height:62px;position:relative;
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(100deg,#ffeeddfa 5%,#fff4e4f5 45%,#ffe6d390 84%),url(assets/v50/backgrounds/REAL_BACKGROUND.webp) center 71%/cover
+ }
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard #stagePath{margin:8px 0}
+ #workshop.reachBoard #workArt[tabindex="0"]{order:1}
+ #workshop.reachBoard #workProgress{order:2;margin:8px 0 0}
+ #orders #workshop.reachBoard #workArt[tabindex="0"]{touch-action:none}
+ #workshop.reachBoard #workArt[tabindex="-1"]~#workProgress{order:0}
+ /* Once shaping is finished, keep both the timing meter and bake control clear of the swipe bar. */
+ body.bakingPage:has(#lesson[hidden]) #orders #workshop.reachBoard #workArt[tabindex="-1"]{
+  width:min(100%,clamp(160px,calc(100dvh - 370px - env(safe-area-inset-bottom)),460px))
+ }
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard:has(#workArt[tabindex="-1"]) #benchHead{
+  grid-template-columns:auto 1fr 24%;padding-right:4px
+ }
+ #workshop.reachBoard:has(#workArt[tabindex="-1"]) #benchPortrait{
+  position:absolute;grid-column:3;inset:5% 0;width:100%;height:90%
+ }
+ #workshop.reachBoard #benchPortrait{filter:drop-shadow(0 4px 4px #65311330)}
+ #workshop.reachBoard #leaveBench{margin-left:6px}
+ #workshop.reachBoard #timingZone{margin:0 0 8px}
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard #kitchenStatus{margin:3px 0 9px}
+}
+@media (max-width:600px) and (orientation:portrait) and (min-height:740px){
+ body.bakingPage:has(#lesson[hidden]) #workshop.reachBoard:has(#workArt[tabindex]) #benchHead{
+  grid-template-columns:56% 44%;grid-template-rows:auto auto;gap:6px 0;
+  align-content:center;justify-items:center;padding:8px 6px
+ }
+ #workshop.reachBoard:has(#workArt[tabindex]) #leaveBench{margin:0}
+ #workshop.reachBoard:has(#workArt[tabindex]) #benchHead>div{grid-column:1;grid-row:2}
+ #workshop.reachBoard:has(#workArt[tabindex]) #benchPortrait{
+  position:absolute;grid-column:1/-1;inset:5% 2% 5% auto;width:44%;height:90%;object-fit:contain
+ }
+ #workshop.reachBoard:has(#workArt[tabindex]) #benchRecipe{font-size:clamp(17px,5.3vw,23px)}
+}
+
+#workshop.partialOrder #repeatBake{background:var(--leaf,#396549);color:white;border-color:#385c46;min-height:52px;font-weight:800;line-height:1.25;box-shadow:0 3px #264d37}
+#workshop.partialOrder #benchGuest{color:#336046;overflow-wrap:anywhere;white-space:normal}
+/* A score stamp is distinct from a swipe. The board still receives every gesture. */
+#workshop #skillRibbon:not([hidden]){
+ position:absolute;z-index:3;bottom:4%;left:50%;transform:translateX(-50%);
+ display:flex;gap:2px;align-items:center;width:max-content;max-width:97%;pointer-events:none;
+ padding:3px;border-radius:18px;background:#fffaeef5;color:#795640;
+ font-size:clamp(11px,3.2vw,13px);line-height:1.3;font-weight:700;
+ box-shadow:0 2px 7px #57251142
+}
+#workArt[data-stage="4"] #skillRibbon:not([hidden]){bottom:auto;top:3%}
+#skillRibbon span{padding:3px clamp(3px,1.5vw,7px);border-radius:14px;white-space:nowrap}
+#skillRibbon .earned{background:#356346;color:#fff}
+#skillRibbon .current{background:#f8d598;color:#65330f}
+#skillRibbon .past{color:#806c61;background:#efe7da}
+#workshop #finishChoices.tourMark{border-radius:16px;outline-offset:0}
+@media(prefers-reduced-motion:no-preference){
+ #skillRibbon .earned{animation:skillEarned .34s ease-out}
+ @keyframes skillEarned{50%{transform:translateY(-3px) scale(1.06);box-shadow:0 2px 8px #dea443}}
+}
+#workArt{container:board / inline-size}
+@container board (max-width:245px){
+ #workshop #skillRibbon:not([hidden]){font-size:11px;gap:1px}
+ #skillRibbon span{padding:2px 3px}
+ #skillRibbon span:not(.current){width:16px;text-align:center;font-size:0}
+ #skillRibbon span:not(.current)::after{content:"·";font-size:11px}
+ #skillRibbon span.earned::after{content:"✓"}
+ #skillRibbon span.past::after{content:"–"}
+}
+@container board (max-width:127px){
+ #workshop #skillRibbon:not([hidden]){display:none}
+}
