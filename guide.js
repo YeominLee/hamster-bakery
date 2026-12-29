@@ -142,7 +142,8 @@ const coach=(()=>{
 // five-lesson school and never awards gold, marks lessons or resets a recipe.
 const bakeCoach=(()=>{
  const tr=(...a)=>a[li()]
- const active=()=>!s.orders&&!s.empire.handmadeOrders&&!s.tutorialSeen&&
+ const guidedSignature=()=>firstDay.enabled()&&!!s.sunset.paid[0]&&!s.sunset.paid[2]&&!!activeSignature()&&s.kitchenStage<5
+ const active=()=>guidedSignature()||!['off','done'].includes(firstDay.status())&&!firstDay.mail()&&!s.orders&&!s.empire.handmadeOrders&&!s.tutorialSeen&&
   !s.memories.counter.coachDone&&$('lesson').hidden&&!menuTour.running()
  let prompt,skip,press,marked
  function focus(el){
@@ -180,13 +181,13 @@ const bakeCoach=(()=>{
   focus(help?nextTarget(st):null)
   if(help){
    set('skipBakeCoach',tr('안내 끄기','Skip','Пропуск'))
-   set('benchGuest',tr('첫 수업','First bake','Урок')+' '+(st+1)+'/5 · '+t('stage'+st))
+   set('benchGuest',(guidedSignature()?tr('인증 수업','Signature','Печать'):tr('첫 수업','First bake','Урок'))+' '+(st+1)+'/5 · '+t('stage'+st))
    if(st===0){
     const need=kitchenNeeds(),i=need.findIndex((n,j)=>s.mix[j]<n)
     if(i>=0&&!s.mix.some((n,j)=>n>need[j]))
      set('kitchenStatus',tr('테두리가 있는 재료를 눌러요','Tap the outlined ingredients','Нажимайте продукты в рамке')+' · '+iname(i))
    }
-   if(st===2&&s.kitchenHits>=shapeGoal())set('benchGuest',tr('첫 수업 3/5 · 발효와 예열','First bake 3/5 · Proof & preheat','Урок 3/5 · Расстойка и разогрев'))
+   if(st===2&&s.kitchenHits>=shapeGoal())set('benchGuest',tr('3/5 · 발효와 예열','3/5 · Proof & preheat','3/5 · Расстойка и разогрев'))
   }
   if(st===1&&$('lesson').hidden){
    const label=bakerPath.motion()+(s.fest.batch.beats<2?tr(' · 초록 두 번 +1',' · 2 green beats +1',' · 2 такта на зелёном +1'):'')
@@ -256,7 +257,7 @@ const bakeCoach=(()=>{
   prompt.id='breadSignal';prompt.hidden=true;prompt.setAttribute('role','status')
   art.append(prompt)
   skip=node('button','quiet');skip.type='button';skip.id='skipBakeCoach';skip.hidden=true
-  skip.onclick=()=>{focus(null);s.memories.counter.coachDone=true;save();render.prev='';render()}
+  skip.onclick=()=>{focus(null);if(firstDay.enabled())firstDay.change("off");s.memories.counter.coachDone=true;save();render.prev='';render()}
   $('benchHead').append(skip)
   for(const target of [art,$('timingMeter'),$('workProgress')]){
    target.addEventListener('pointerdown',begin)

@@ -169,7 +169,7 @@ body #bake #heroPortrait{transform-origin:center}
 #workshop #specialBakeButton{position:sticky;bottom:calc(var(--bar,120px) + 5px);z-index:6}
 main:has(#lesson:not([hidden])) #specialBakeButton{position:static}
 #workshop #workArt[data-stage="0"] svg{height:100%}
-#tutorialModal #tutorialIcon{background:url("assets/v50/hamsters/0/idle.webp") center/contain no-repeat}
+#tutorialModal #tutorialIcon{background:url("assets/v50/hamsters/0/idle.webp?v=bori2") center/contain no-repeat}
 #tutorialModal #tutorialIcon .tutorial-photo{background:#fff7e9}
 @media(prefers-reduced-motion:no-preference){
  #roomScene .resident{transform-origin:50% 100%;animation:breath 4s ease-in-out infinite}

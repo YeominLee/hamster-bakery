@@ -1,7 +1,7 @@
 // Account-local snapshots only. Store IDs, never HTML or translated text.
 const memories=(()=>{
  const tr=(...a)=>a[li()]
- const asset=id=>'assets/renewal/'+id+'.webp'
+ const asset=id=>'assets/renewal/'+id+'.webp'+(id==='tea'?'?v=bori2b':['bed','sofa','blink'].includes(id)?'?v=bori2':'')
  const topping=i=>i>=0?t(['toppingSugar','toppingBerry','toppingChoc'][i]):''
  const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:''
  const pastry=r=>({
@@ -184,7 +184,7 @@ const memories=(()=>{
    if(document.hidden||!button.offsetWidth||!still()||button.classList.contains('nuzzle')||button.dataset.mood||s.skin!==0||growth.wearing(0)||matchMedia('(prefers-reduced-motion:reduce)').matches)return
    const img=root.querySelector('.blink')
    if(!img.hasAttribute('src'))img.src=asset('blink')
-   if(!img.naturalWidth||!hero.src.endsWith('/0/idle.webp'))return
+   if(!img.naturalWidth||!hero.src.endsWith(PORTRAITS[0]))return
    button.classList.add('blinking')
    setTimeout(()=>button.classList.remove('blinking'),150)
   },4500)
@@ -434,7 +434,7 @@ const memories=(()=>{
   const perfect=m.perfect
   if(perfect.i>=0&&!Object.values(m.book).some(r=>r.grade===2&&r.date===perfect.date&&r.i===perfect.i))entry(perfect.i===0&&perfect.flavor===5?asset('choco'):BREAD_ART[perfect.i],tr('완벽한 한 판','Perfect batch','Идеальная выпечка')+' · '+bread(perfect)+' '+topping(perfect.top)+' · '+perfect.date)
   if(!images.children.length&&!Object.keys(m.book).length)pages.append(node('p','sub',tr('내 방에서 사진을 남기거나 보리와 완벽한 빵을 구워 보세요.','Take a room portrait or make a perfect bake with Barley.','Сделайте фото в комнате или испеките идеальный хлеб с Колоском.')))
-  tori.archive(pages);bakebook.album(pages)
+  window.sundown.album(pages);tori.archive(pages);bakebook.album(pages)
   keepsake.album(pages)
   if(home.guest)pages.append(pocket.button())
   pages.append(images,node('h3','',tr('손편지','Letters','Письма')))

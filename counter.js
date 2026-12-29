@@ -141,7 +141,7 @@ const counter=(()=>{
  // Guest art stays independent of baking props and the selected baker skin.
  function guestPortrait(o,mood){
   const id=o.arrival.friend
-  if(mood!=='enter'||id===11)return 'assets/guests/'+id+'-'+mood+'.webp'
+  if(mood!=='enter'||id===11)return 'assets/guests/'+id+'-'+mood+'.webp'+(id===0?'?v=bori2':'')
   return window.v50Files['hamsters/'+id+'/idle']
  }
  function disappointed(o){
@@ -389,7 +389,7 @@ const counter=(()=>{
     return
    }
    ready=initKitchen(o.i,k)
-   if(ready)s.fest.batch.front=true
+   if(ready){s.fest.batch.front=true;s.fest.batch.preference=sundown.preference(o)}
   })
   if(ready){sound('tap');home.navigate('orders',1)}
   else home.navigate('orders')

@@ -1134,6 +1134,7 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
   const personalScene=personal+id
   if(!recent.includes(personalScene))return personalScene
   if(!recent.includes(personalScene+errands.length))return personalScene+errands.length
+  if(!recent.includes(epilogue+id))return epilogue+id
   const all=s.memories.counter.people.flatMap(p=>p.chat?.pages||[]).sort((a,b)=>b.ticket-a.ticket).slice(0,4)
   const choices=visits.map((_,i)=>side+(id+i+(m.visits||0))%visits.length).filter(x=>!recent.includes(x))
   return choices.find(x=>!all.some(p=>p.scene===x))??choices[0]??personalScene
@@ -1154,6 +1155,7 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
   return bonus
  }
  function opening(n,profile){
+  if(passage(n))return passage(n)[0][li()]
   if(isReturn(n))return errands[(n-personal)%errands.length][2+li()+(n>=personal+errands.length?3:0)]
   if(n>=neighborsAt)return profile.story
   if(n>=side)return tr(...visits[n-side])
@@ -1166,7 +1168,11 @@ Nabi and I will launch it at the pond.|A paper sailor just like Nabi!`,
   const n=active?.scene??episode(id,o,m),rows=episodes[n][li()],picks=active?.picks||[]
   const history=[]
   const recent=m.pages?.at(-1)
-  if(recent?.picks.length===1){
+  const continuation=passage(recent?.scene)
+  if(continuation&&recent.picks.length){
+   const pick=recent.picks[0]
+   history.push({role:'memory',choice:continuation[1+pick*2][li()],text:continuation[5+pick][li()]})
+  }else if(recent?.picks.length===1){
    const old=episodes[recent.scene][li()][recent.picks[0]]
    history.push({role:'memory',text:thoughts[li()][recent.scene],choice:old[0]})
   }else if(m.last&&(!recent||recent.picks.length>=2)){
@@ -1396,7 +1402,7 @@ Tell me about your day with Nabi?|I’ll bring the logbook Nabi drew!`,
    tr('이 향을 이웃에게도 전하고 싶어요.','Let me take that aroma around the neighborhood.','Хочу поделиться этим ароматом с соседями.')
   const m=counter.bond(o).chat||{visits:0},id=counter.key(o)
   const n=m.active?.ticket===o.id?m.active.scene:episode(id,o,m)
-  if(isReturn(n)&&m.active?.ticket===o.id&&m.active.picks[0]===0){
+  if(isReturn(n)&&!passage(n)&&m.active?.ticket===o.id&&m.active.picks[0]===0){
    const mark=paper[id][li()]
    return packed?tr(mark+' 그림은 오려서 간직할래요.','I’ll keep the drawing of '+mark+'.','Сохраню рисунок на память!'):
     tr('그림이 보이게 접어 주세요!','Fold it so the drawing shows!','Пусть рисунок будет виден!')
@@ -1649,19 +1655,303 @@ I’ll find a way to fit Nabi on board.`,
   'M2 13L12 16L22 13L17 20H7ZM6 14L12 5L18 14M12 5V16'
  ]
  function stamp(id,page){
-  if(!isReturn(page?.scene)||page.picks[0]!==0)return null
+  if(!isReturn(page?.scene)||passage(page.scene)||page.picks[0]!==0)return null
   const ns='http://www.w3.org/2000/svg',seal=document.createElementNS(ns,'svg'),ink=document.createElementNS(ns,'path')
   seal.setAttribute('class','paperSeal');seal.setAttribute('viewBox','0 0 24 24')
   seal.setAttribute('role','img');seal.setAttribute('aria-label',paper[id][li()])
   ink.setAttribute('d',marks[id]);seal.append(ink)
   return seal
  }
+ // Personal epilogues: opening, two replies and answers, then two next-visit memories.
+const nextVisits=[
+  [ // 0
+   "꽃집 의자가 둘이 앉기엔 좁아요. 언니한테 뭐라고 할까요?|Our flower shop chair is too small for two. What do I tell my sister?|На стуле в цветочной лавке тесно вдвоём. Что сказать сестре?",
+   "무릎을 빌려 달라고 해요|Ask for a lap|Попроситесь на колени",
+   "언니 무릎에 앉으면 제가 꽃다발이겠네요!|On her lap I’d be the bouquet!|На коленях у сестры я сама буду букетом!",
+   "여기서 한 개 빌려 갈래요?|Borrow a chair here?|Одолжить вам стул?",
+   "두 의자 사이엔 빵 바구니를 놓을게요.|I’ll put our bread basket between us.|Между стульями поставлю корзинку с хлебом.",
+   "언니 품에서 꽃 냄새를 맡다가 잠들었어요.|I fell asleep among the flowers on her lap.|На коленях у сестры я уснула среди цветов.",
+   "의자 돌려드리러 왔어요. 꽃 한 송이도요.|I brought your chair back. And a flower.|Вот ваш стул. И цветок."
+  ],
+  [ // 1
+   "늦은 기차에 타니 늘 뛰던 분이 보여요. 오늘은 눈이 마주쳤는데…|There’s another runner on the later train. Today we made eye contact…|В поздней электричке тоже есть любитель бега. Сегодня мы встретились глазами…",
+   "옆자리 비었다고 해요|Offer the next seat|Предложите место рядом",
+   "가방부터 치워 둬야겠네요. 늘 두 자리나 차지했네.|I’ll move my bag. It’s been hogging a whole seat.|Уберу сумку. Она давно занимает целое место.",
+   "빵 한 조각 건네 봐요|Share a slice|Угостите кусочком",
+   "둘 다 숨이 차서 말은 못 해도 이건 통하겠죠?|We’re both out of breath. This needs no words.|Оба запыхались. Тут и слов не надо.",
+   "그 자리에 오늘은 제 몫의 커피가 있었어요.|Today a coffee was waiting for me on that seat.|Сегодня на том месте меня ждал кофе.",
+   "오늘은 그분이 빵을 반으로 나누더라고요.|Today the other runner split a roll for me.|Сегодня сосед сам разделил булочку."
+  ],
+  [ // 2
+   "시집 맨 뒤에 친구가 빈 줄을 남겼어요. 제 차례라네요.|My friend left the poem’s last line blank for me.|Друг оставил мне последнюю строчку в книге стихов.",
+   "리본을 책갈피로 끼워요|Mark it with a ribbon|Вложите ленту",
+   "이건 끝이 아니라 잠깐 쉬는 표시군요.|A pause, then, not an ending.|Значит, пауза. Можно не ставить точку.",
+   "오늘 들은 소리를 적어요|Write down a sound|Запишите звук",
+   "‘딸랑.’ 누군가 문을 여는 걸로 맺을래요.|“Ding.” I’ll end with someone opening a door.|«Дзинь». В конце кто-то откроет дверь.",
+   "리본 뒤로 시가 세 줄 더 자랐어요.|Three more lines grew past the ribbon.|За лентой выросли ещё три строчки.",
+   "낭독회 때 진짜 문을 열어 다들 웃었어요.|We opened a real door at the reading. Everyone laughed.|На чтении открыли настоящую дверь. Все смеялись."
+  ],
+  [ // 3
+   "꼬마 오리 한 마리가 자꾸 바구니 속으로 쏙 들어가요.|One duckling keeps diving into my basket.|Один утёнок всё время ныряет в мою корзину.",
+   "빈 바구니를 내려놔요|Put it down empty|Опустите пустую корзинку",
+   "수건도 깔아야지. 졸린 줄은 몰랐네요.|I’ll line it with a towel. The little one must be sleepy.|Постелю полотенце. Наверное, кроха хочет спать.",
+   "엄마 오리를 찾아봐요|Look for its mum|Поищем маму",
+   "아, 저기 갈대가 흔들려요. 꽥 소리도 들려요!|Look, the reeds are moving! I hear a quack!|Ой, камыши шевелятся. Слышу кряканье!",
+   "오리 낮잠은 딱 빵 한 개 먹을 시간이더군요.|A duckling’s nap lasts exactly one bun.|Утёнок проспал ровно одну булочку.",
+   "엄마 오리가 제 바구니까지 배웅해 줬어요.|Mama duck saw my basket safely home.|Утка проводила мою корзинку до дома."
+  ],
+  [ // 4
+   "시식회 첫 질문을 못 정했어요. 별점은 빼려고요.|I need a first question for the tasting. No star ratings.|Как начать дегустацию? Хочется обойтись без оценок.",
+   "누구랑 먹고 싶나요?|Who would you share it with?|С кем бы вы поделились?",
+   "전 늘 혼자 평가했는데, 오늘은 사장님이랑요.|I always judge alone. Today, with you.|Обычно оцениваю в одиночку. Сегодня — с вами.",
+   "언제 떠오르는 맛인가요?|When do you crave it?|Когда хочется этого вкуса?",
+   "마지막 원고를 넘긴 새벽 네 시요. 딱 그때!|Four in the morning, just after filing my last review.|В четыре утра, когда последняя статья уже в редакции!",
+   "시식회에서 가장 많이 나온 답은 ‘엄마’였어요.|“Mum” was the most popular tasting answer.|На дегустации чаще всего отвечали «с мамой».",
+   "다들 새벽 네 시에 먹어 보고 싶대요.|Now everyone wants a tasting at four in the morning.|Теперь все хотят дегустацию в четыре утра."
+  ],
+  [ // 5
+   "막내가 간식을 똑같이 나누고도 한 조각이 남았대요.|Our youngest divided everything evenly. One piece left!|Малыш всё поделил поровну. Остался один кусочек!",
+   "간식 대장 몫이죠|For the snack captain|Капитану угощений",
+   "그럼 대장님 접시에 몰래 올려놔야겠어요.|I’ll sneak it onto the captain’s plate.|Подложу капитану на тарелку незаметно.",
+   "한 번 더 나눠요|Divide it again|Поделим ещё раз",
+   "부스러기 한 알씩이면 열두 명도 충분하겠네!|A crumb each will feed all twelve of us!|По крошке каждому — хватит всем двенадцати!",
+   "막내가 접시를 보고 뿌듯해서 어깨를 폈어요.|The captain saw that plate and stood so tall.|Увидев тарелку, малыш гордо расправил плечи.",
+   "부스러기를 세다가 다 같이 웃고 말았어요.|We all burst out laughing counting crumbs.|Мы считали крошки и хохотали."
+  ],
+  [ // 6
+   "행진곡 마지막에 봉지가 찢어졌어요! 다들 거기서 웃는데…|A bag ripped in our finale. Everyone laughed…|В финале марша пакет лопнул. Все засмеялись…",
+   "그대로 끝내요|Keep that ending|Оставьте этот финал",
+   "웃음도 악보에 그릴 수 있겠어요. 입꼬리 두 개!|I can score laughter. Just two little smiles!|Смех можно записать в нотах. Нарисую две улыбки!",
+   "북으로 대답해 봐요|Answer with a drum|Ответьте барабаном",
+   "바스락, 툭, 두둥! 한 소절 더 생겼어요.|Rustle, pop, boom! A whole extra bar!|Шорох, хлоп, бум! Ещё один такт!",
+   "악보 끝에 관객이 직접 웃음을 그려 줬어요.|The audience drew their own smiles on the score.|Зрители сами нарисовали улыбки в нотах.",
+   "북소리가 나자 관객도 발을 굴렀어요.|Even the audience stomped along to the drum.|Под барабан затопал весь зал."
+  ],
+  [ // 7
+   "차 배달을 마치고 보니 눈밭에 작은 발자국이 남았어요.|After my tea rounds I found tiny tracks in the snow.|Разношу чай, а на снегу за мной крошечные следы.",
+   "누구 발자국일까요?|Whose tracks?|Чьи следы?",
+   "어라, 제 장화 옆으로 새가 콩콩 따라왔어요.|A bird was hopping right beside my boots!|Ой, рядом с сапогами прыгала птичка!",
+   "발자국을 그려 두죠|Sketch the tracks|Зарисуем их",
+   "눈이 녹아도 길을 잃지 않을 거예요.|Now I’ll know the path even after the thaw.|Теперь и в оттепель дорога не потеряется.",
+   "그 새가 오늘은 우편함에서 기다렸어요.|The bird waited at the mailbox today.|Сегодня птица ждала у почтового ящика.",
+   "발자국 그림이 첫 배달 지도가 됐어요.|Our sketch became my first delivery map.|Рисунок стал моей первой картой доставки."
+  ],
+  [ // 8
+   "봄이가 꽃잎을 병에 넣었대요. 빈 병 하나가 더 있다는데요?|Bomi put my petal in a jar. She has another empty one.|Боми положила лепесток в баночку. Осталась ещё одна.",
+   "씨앗을 보내요|Send seeds|Пошлём семена",
+   "한 병엔 어제, 한 병엔 내년 봄이 담기겠네요.|Yesterday in one jar, next spring in the other.|В одной баночке вчера, в другой будущая весна.",
+   "토리의 편지를 말아 넣어요|Roll up Tori’s note|Сверните записку Тори",
+   "꽃잎처럼 펼쳐 읽을 수 있게 접어 볼게요.|I’ll fold it so it opens like a flower.|Сложу записку так, чтобы она раскрылась цветком.",
+   "봄이 창가에 벌써 초록 점이 둘이래요.|Bomi counted two green dots on her sill.|Боми заметила на окне две зелёные точки.",
+   "편지를 펼친 봄이가 종이꽃을 보내 왔어요.|Bomi unfolded the note and sent a paper flower back.|В ответ на записку Боми прислала бумажный цветок."
+  ],
+  [ // 9
+   "갈매기 바위에 갔더니 약속한 친구 대신 조개가 둘 놓여 있어요.|Two shells waited at Gull Rock in place of my friend.|У скалы Чайки вместо друга меня ждали две ракушки.",
+   "귀에 대 봐요|Listen inside|Прислушайтесь",
+   "쉿, 한쪽에서 웃음이… 바위 뒤에 숨어 있었네요!|Wait, a giggle… My friend’s behind the rock!|Слышите смешок? Да он за скалой!",
+   "옆에 하나 더 놓아요|Add a third shell|Добавим третью",
+   "셋을 나란히 놓으면 작은 돛단배 같겠어요.|Three in a row will make a tiny sailboat.|Три в ряд — получится парусник.",
+   "이제 바위 뒤에서 제가 웃을 차례죠.|It’s my turn to giggle behind the rock.|Теперь моя очередь смеяться за скалой.",
+   "조개 세 개가 마을 표지가 됐어요.|Those three shells are our village sign now.|Три ракушки стали знаком деревни."
+  ],
+  [ // 10
+   "전시회에 낙엽 초대장을 들고 온 아이가 제 그림도 만져 봐도 되냐네요.|A child brought my leaf invitation and asked to touch the painting.|Ребёнок принёс билет-листочек и хочет потрогать картину.",
+   "같이 새 그림을 그려요|Paint one together|Нарисуйте вместе",
+   "손바닥을 겹치면 숲이 되겠어요!|Our overlapping paw prints could make a forest!|Отпечатки наших лапок превратятся в лес!",
+   "진짜 잎으로 액자를 만들죠|Frame it in real leaves|Рамка из листьев",
+   "눈을 감아도 가을인 걸 알겠네요.|You could feel autumn with your eyes closed.|Осень можно будет узнать даже с закрытыми глазами.",
+   "둘이 그린 숲에 오늘은 새가 열 마리예요.|Ten birds live in our painting now.|В нашем нарисованном лесу уже десять птиц.",
+   "잎사귀 액자 앞에 손을 내민 줄이 길었어요.|Little paws lined up to touch the leaf frame.|К рамке из листьев выстроилась очередь."
+  ],
+  [ // 11
+   "문에 달린 종이 고장 났어. 우리 노래 첫 음을 어디서 찾지?|The doorbell broke. How do we find our first note?|Колокольчик сломался. Где взять первую ноту?",
+   "내가 먼저 흥얼거릴게|I’ll hum it|Я начну напевать",
+   "응, 네가 숨 쉴 때 내가 이어 부를게.|Then I’ll take over when you need a breath.|А я подхвачу, когда тебе понадобится вдох.",
+   "찻잔을 살짝 두드려 봐|Tap a teacup|Звякни чашкой",
+   "딩! 이 소리면 아침마다 차부터 마시겠네.|Ting! We’ll have to start each morning with tea.|Дзинь! Придётся начинать каждое утро с чая.",
+   "네가 시작한 노래를 집까지 부르고 갔어.|I sang your tune all the way home.|Твоя мелодия звучала всю дорогу домой.",
+   "찻잔마다 다른 음이 나. 다음엔 합주하자.|Each cup has its own note. Let’s play a duet.|У каждой чашки своя нота. Сыграем дуэтом?"
+  ],
+  [ // 12
+   "일찍 일어났더니 달이 아직 있어. 누구부터 깨워야 할까?|I woke so early the moon’s still up. Who should I wake?|Так рано, что луна ещё на небе. Кого разбудить?",
+   "찻주전자부터|The teapot first|Сначала чайник",
+   "하암… 주전자도 나처럼 하품을 하네.|Yawn… It yawns just like me.|А-а-ах… И он зевает, совсем как я.",
+   "달님이 잘 때까지 기다리자|Let the moon tuck in|Пусть луна уснёт",
+   "그럼 내 담요 반쪽은 네가 덮어.|Then you can have half my blanket.|Тогда держи половинку моего пледа.",
+   "이젠 주전자 소리에 눈이 떠져.|Now the kettle wakes me up.|Теперь меня будит чайник.",
+   "담요에 아직도 네 빵 냄새가 나.|My blanket still smells like your bread.|Плед до сих пор пахнет твоим хлебом."
+  ],
+  [ // 13
+   "남겨 둔 딸기 꽃잎이 녹아서 분홍 물이 들었어!|Your strawberry petal melted into a pink puddle!|Твой клубничный лепесток растаял. Осталась розовая лужица!",
+   "붓을 빌려줄까?|Need a brush?|Дать кисточку?",
+   "좋아! 접시 가장자리에 장미를 그릴래.|Yes! I’ll paint a rose on the rim.|Да! Нарисую розу на краешке тарелки.",
+   "우유에 섞어 볼까?|Swirl it into milk?|Добавим в молоко?",
+   "딸기 구름이다! 수염에 묻으면 닦아 줘.|A strawberry cloud! Tell me if it gets on my whiskers.|Клубничное облачко! Сотри, если попадёт на усы.",
+   "장미가 아까워서 접시를 못 씻겠더라.|That rose made it so hard to wash the plate.|Так жалко было смывать розу с тарелки.",
+   "분홍 수염을 보고 다들 따라 마셨어.|Everyone saw my pink whiskers and wanted a sip.|Все увидели розовые усы и захотели глоточек."
+  ],
+  [ // 14
+   "첫입 소리를 녹음했는데 와삭 뒤에 이상한 소리가 나.|I recorded the first crunch. What’s that sound after it?|После хруста на записи какой-то странный звук.",
+   "더 크게 틀어 봐|Turn it up|Сделай погромче",
+   "꼬르륵… 설마 내 배야? 녹음은 여기까지!|Grrrumble… My tummy? End of recording!|Ур-р… Это мой живот? Конец записи!",
+   "그 소리로 박자를 맞춰 봐|Tap along|Отбей ритм",
+   "와삭, 톡, 톡. 부스러기가 접시를 치는 소리구나.|Crunch, tap, tap. Crumbs hitting the plate!|Хрусть, тук, тук. Это крошки стучат о тарелку!",
+   "두 번째 녹음은 배부를 때 했어.|I made the second recording on a full tummy.|На второй записи живот был сытым.",
+   "부스러기 박자가 신곡에 들어갔어.|Our crumb beat made it into a song.|Ритм крошек попал в песню."
+  ],
+  [ // 15
+   "도넛 눈사람이 봄에도 같이 있고 싶대. 어떡하지?|My doughnut snowman wants to stay for spring. How?|Снеговик из пончиков хочет остаться до весны. Как быть?",
+   "사진을 남기자|Take a picture|Сделаем снимок",
+   "초코 단추 하나 떼서 코로 달면 더 잘 나오겠지?|What if a chocolate button became its nose?|Может, сделать ему нос из шоколадной пуговки?",
+   "봄옷을 입혀 줘|Dress it for spring|Надень весенний наряд",
+   "민트 잎 두 장이면 멋진 나비넥타이야!|Two mint leaves make a splendid bow tie!|Два листика мяты — вот и галстук-бабочка!",
+   "눈사람 사진에 나도 코를 맞대 봤어.|I touched noses with the snowman in the photo.|Теперь мы с ним на фото нос к носу.",
+   "나비넥타이에서 봄 냄새가 났어.|That bow tie smelled of spring.|От бабочки пахло весной."
+  ],
+  [ // 16
+   "모래시계를 뒤집기도 전에 오븐 앞에 꼬마 제자가 앉았어.|A tiny apprentice is watching the oven before I’ve even set the timer.|Ещё часы не перевернули, а ученик уже у печи.",
+   "모래시계를 맡겨 봐|Let them keep time|Доверь ему часы",
+   "내가 조수라니! 앞치마부터 반듯하게 매야지.|Me, the assistant! I’d better straighten my apron.|Я теперь помощник! Надо поправить фартук.",
+   "향으로 맞혀 보자|Guess by scent|Угадаем по запаху",
+   "꼬마 코가 벌써 들썩여. 나보다 먼저 알지도 몰라.|That little nose is twitching. It may beat mine.|Носик уже шевелится. Вдруг он угадает раньше меня?",
+   "제자가 날 조수님이라고 불렀어. 꽤 좋더라.|My apprentice called me chief assistant. I liked it.|Мне понравилось звание старшего помощника.",
+   "꼬마가 한 발 빨랐어. 오븐보다도!|That little nose even beat the oven timer!|Носик опередил даже таймер!"
+  ],
+  [ // 17
+   "매듭 별자리를 돌려 보니 새로운 모양이야. 뭐로 보여?|I turned my knot constellation around. What do you see?|Поворачиваю созвездие Узла. Что видишь?",
+   "나비 두 날개|Butterfly wings|Крылья бабочки",
+   "양쪽 별이 번갈아 반짝여. 진짜 날아가겠다.|The stars blink in turns. It might fly away.|Звёзды мигают по очереди. Сейчас взлетит.",
+   "손을 잡은 둘|Two holding hands|Двое держатся за руки",
+   "그러네. 가운데 작은 별이 우리 손이구나.|Oh! The little star in the middle is our paws.|А маленькая звезда в центре — наши лапки.",
+   "어젯밤 나비가 지붕 너머까지 날아갔어.|Last night the butterfly flew over the roof.|Ночью бабочка перелетела через крышу.",
+   "가운데 별을 보니 네 손이 생각났어.|That little star reminded me of your paw.|Маленькая звезда напомнила мне твою лапку."
+  ],
+  [ // 18
+   "동생이 오늘은 울상이야. 컵케이크에 어떤 얼굴을 그리지?|My little sister’s sad. Which face goes on her cupcake?|Сестрёнке грустно. Какое лицо нарисовать на кексе?",
+   "같이 울어 주는 얼굴|One that cries with her|Тоже грустное",
+   "설탕 눈물 하나만. 나도 네 마음 안다고 말이야.|One sugar tear to say I understand.|Одна сахарная слезинка. Чтобы знала, что я понимаю.",
+   "한쪽 눈만 찡긋|Give her a wink|Пусть подмигнёт",
+   "우리끼리의 비밀 신호야. 옆에 앉아도 좋다는 뜻!|Our secret sign! It means come sit next to me.|Это наш знак! Он значит «сядь рядом».",
+   "동생이 설탕 눈물을 먼저 닦아 줬어.|My sister wiped the sugar tear away first.|Сестрёнка первым делом вытерла сахарную слезу.",
+   "동생도 윙크해서 나란히 앉았어.|She winked back. We sat side by side.|Она подмигнула в ответ. Мы сели рядом."
+  ],
+  [ // 19
+   "할머니가 내 이름 쓴 접시를 자꾸 찬장 위에 올려놔.|Grandma keeps putting my special plate on the top shelf.|Бабушка ставит тарелку с моим именем на самую верхнюю полку.",
+   "오늘이 특별한 날이라고 해|Say today’s special|Скажи, что сегодня праздник",
+   "맞아. 올해 첫 사과가 떨어진 날이잖아!|It is! The first apple fell today!|Точно! Сегодня упало первое яблоко!",
+   "할머니 접시도 그리자|Make one for her|Распишем тарелку для неё",
+   "나란히 두면 사과 하나가 되게 반쪽씩 그릴래.|I’ll draw half an apple on each, so they fit together.|На каждой будет половинка яблока. Сдвинешь — целое!",
+   "할머니가 그날을 사과 기념일로 정했어.|Grandma declared it Apple Day.|Бабушка объявила тот день Днём яблока.",
+   "두 접시를 붙여 놓고 사과 파이를 나눴어.|We joined the plates and split an apple pie.|Мы сдвинули тарелки и разделили пирог."
+  ],
+  [ // 20
+   "내 산책 지도를 본 다람쥐가 점선을 따라 도토리를 묻었어.|A squirrel buried acorns along the dotted line on my map.|Белка закопала жёлуди вдоль пунктирной линии на моей карте.",
+   "그 길에 이름을 붙이자|Name the path|Назовём тропинку",
+   "‘겨울 도시락길’ 어때? 다람쥐만 읽게 작게 쓸래.|“Winter Lunch Lane.” In letters only squirrels can read.|«Тропа зимних обедов». Напишу мелко, только для белок.",
+   "새싹이 날 때 또 가자|Visit when they sprout|Вернёмся к первым росткам",
+   "그땐 그늘에서 먹을 간식도 넉넉히 챙겨야지.|I’ll bring extra treats to share in the shade.|Тогда возьму побольше еды для пикника в тени.",
+   "도시락길에 다람쥐 발자국이 늘었어.|Lunch Lane is full of squirrel tracks now.|На Тропе обедов полно беличьих следов.",
+   "첫 새싹 옆에 소풍 자리부터 정했어.|I picked a picnic spot by the first sprout.|У первого ростка уже есть место для пикника."
+  ],
+  [ // 21
+   "첫 딸기를 따려는데 작은 달팽이가 꼭 붙어 있어!|I went to pick my first strawberry. A snail is hugging it!|На первой ягоде устроилась улитка!",
+   "그건 달팽이 몫으로 둘까?|Leave that one for it?|Оставим ей ягоду?",
+   "딸기보다 먼저 친구가 생겼네. 이름은 한입이!|A friend before a harvest! I’ll call it Nibble.|Ещё нет урожая, а уже есть подруга. Назову Крошкой!",
+   "잎사귀 다리를 놓자|Make a leaf bridge|Мостик из листа",
+   "와, 내 손까지 건너왔어. 간지러워!|It crossed onto my paw. It tickles!|Перебралась ко мне на лапку. Щекотно!",
+   "한입이는 이름대로 딱 한 입만 먹었어.|Nibble took exactly one nibble.|Крошка съела ровно одну крошку.",
+   "잎사귀 다리에 은빛 길이 생겼어.|There’s a silver trail across our leaf bridge.|На мостике осталась серебряная дорожка."
+  ],
+  [ // 22
+   "하트 모양 빵 두 개를 나란히 뒀더니 하나가 찌그러졌어.|One of my two heart loaves got squished.|Один из моих двух хлебных сердечек помялся.",
+   "서로 기대게 놓아 봐|Lean them together|Прислони их друг к другу",
+   "어? 서로 꼭 안아 주는 모양이 됐네.|Oh! Now they’re hugging.|Ой, теперь они обнимаются.",
+   "내가 그걸 먹을래|I want that one|Мне вот это",
+   "그럴 줄 알았어. 사실 제일 폭신한 곳이 거기야.|I knew it. That spot’s the fluffiest bit.|Так и знал. Там самое мягкое место.",
+   "서로 안은 하트가 우리 가게 인기 메뉴야.|Hugging hearts are a bestseller now.|Сердечки в обнимку теперь хит.",
+   "이건 네가 좋아한 폭신한 쪽이야.|Here’s the fluffy side you liked.|Вот твоя любимая мягкая половинка."
+  ],
+  [ // 23
+   "집으로 돌려보낸 별이 밤마다 창을 똑똑 두드려.|The star I sent home taps on my window every night.|Звезда, которая вернулась домой, по ночам стучит в окно.",
+   "두 번 답해 봐|Tap back twice|Стукни дважды в ответ",
+   "똑똑. 또 똑똑! 이제 내게도 밤 인사가 생겼어.|Tap tap. Tap tap! My own goodnight signal.|Тук-тук! И ещё раз! Теперь у меня есть ночное приветствие.",
+   "창에 작은 지도를 붙여 줘|Put a map in the window|Приклей к окну карту",
+   "이번엔 돌아오는 길도 그려야지.|This time I’ll draw the way back here too.|На этот раз отмечу и дорогу обратно.",
+   "어젯밤에는 옆집에서도 똑똑 답이 왔어.|Last night the neighbors tapped back too.|Вчера постучали в ответ и соседи.",
+   "별이 지도에 빛나는 점을 하나 더 찍고 갔어.|The star left a glowing dot on the map.|Звезда оставила на карте светящуюся точку."
+  ],
+  [ // 24
+   "쪽지책을 묶은 실이 풀렸어. 무슨 순서로 다시 엮을까?|My book of notes came unbound. Which page comes first?|Нитка порвалась. В каком порядке собрать записки?",
+   "제일 짧은 쪽지부터|Shortest first|Начни с короткой",
+   "‘와 줘.’ 두 글자 덕에 여기까지 왔네.|“Come over.” Two words brought me all this way.|«Приходи». Одно слово привело меня сюда.",
+   "빈 쪽지를 맨 앞에|A blank page first|Сначала пустой лист",
+   "그럼 오늘 네가 첫 줄 써 줄래?|Will you write the first line today?|Напишешь сегодня первую строчку?",
+   "다음 쪽지에는 ‘또 와 줘’라고 썼어.|My next note says “Come back soon.”|В новой записке написано «Приходи ещё».",
+   "첫 줄 덕에 다음 이야기가 술술 풀렸어.|After that first line, the whole story came easily.|После первой строки рассказ пошёл сам собой."
+  ],
+  [ // 25
+   "냅킨을 돌렸더니 다들 내게도 하나씩 주는구려. 이 산더미를 어쩌지?|I passed out napkins. Everyone gave me one back! What shall I do with this mountain?|Раздал салфетки, а мне в ответ целую гору! Что с ними делать?",
+   "왕관을 접어 봐요|Fold a crown|Сложите корону",
+   "오늘은 누구든 왕이 될 수 있겠소!|Today everyone gets to be king!|Сегодня каждый может стать королём!",
+   "식탁을 길게 이어요|Join the tables|Сдвинем столы",
+   "아하! 이 길이만큼 회의를 줄이면 되겠구려.|Aha! We’ll shorten the meeting by that much!|Вот на столько и сократим заседание!",
+   "왕관을 쓴 막내가 첫 명령으로 간식 시간을 정했소.|Our youngest decreed snack time in that crown.|Первый указ юного короля — время перекуса.",
+   "긴 식탁 덕에 오늘 회의는 오 분 만에 끝났소.|The long table cut our meeting to five minutes.|За длинным столом совещание заняло пять минут."
+  ],
+  [ // 26
+   "그분이 고른 차에서 낯익은 향이 나요. 무슨 향일까요?|My guest’s tea smells so familiar. What is it?|Чай гостя так знакомо пахнет. Чем же?",
+   "구운 사과 향인가요?|Baked apples?|Печёными яблоками?",
+   "맞아요. 찻잔 속에 작은 과수원이 있군요.|Yes. A tiny orchard inside a cup.|Да. Целый сад в чашке.",
+   "둘이 처음 만난 날?|The day you first met?|Днём вашей встречи?",
+   "그날도 비가 왔죠. 젖은 나무 의자 냄새까지 떠올라요.|It rained that day. I can even smell the damp bench.|Тогда шёл дождь. Даже помню запах мокрой скамьи.",
+   "그 차를 사과나무 아래서 또 마셨어요.|We had that tea under an apple tree.|Мы снова пили тот чай под яблоней.",
+   "비 오는 날이면 그 벤치에 찻잔을 둘 놓아요.|On rainy days I set two cups on that bench.|В дождь я ставлю на ту скамью две чашки."
+  ],
+  [ // 27
+   "토리 도시락에 답장을 넣고 싶어요. 데이지에 어울리는 게 뭘까요?|I want a lunchbox reply for Tori. What goes with daisies?|Хочу оставить Тори ответ в коробочке с обедом. Что подойдёт к ромашке?",
+   "꿀벌을 그려요|Draw a bee|Нарисуйте пчёлку",
+   "동생 꽃을 찾아 날아가는 중이라고 적을래요.|I’ll write “Flying home to my sister’s flower.”|Подпишу «Лечу домой, к цветку сестрёнки».",
+   "꽃 옆에 빈 의자를 그려요|Draw an empty chair|Нарисуйте рядом стул",
+   "‘퇴근하면 여기서 만나.’ 토리라면 알아볼 거예요.|“Meet me here after work.” Tori will know where.|«Встретимся здесь после работы». Тори догадается где.",
+   "토리가 꿀벌 길을 꽃으로 채워 줬어요.|Tori filled the bee’s path with flowers.|Тори украсила путь пчёлки цветами.",
+   "퇴근하니 토리가 그 자리에 앉아 있었어요.|Tori was in that chair when I got off work.|После смены меня на том стуле ждала Тори."
+  ],
+  [ // 28
+   "조카가 손자국 그림에 제목을 달아 달래요. 물감에선 빵 냄새가 나고요.|My niece wants a title for her paw print. The paint smells like bread.|Племяннице нужно название для отпечатка лапки. Краски пахнут хлебом.",
+   "‘갓 구운 발자국’ 어때요?|Freshly Baked Tracks?|«Следы из печки»?",
+   "그럼 마르기 전에 전시해야겠네요!|Then we should exhibit it while it’s warm!|Тогда надо выставить, пока не остыло!",
+   "‘잡고 싶은 향기’는요?|A Scent to Hold?|«Аромат в ладошке»?",
+   "그 말 듣고 제 손을 꼭 잡아 주면 좋겠어요.|I hope she takes my paw when she hears that.|Может, услышав это, она возьмёт меня за лапку.",
+   "전시 첫날 조카가 그림을 오븐 옆에 걸었어요.|My niece hung her print by the oven for opening day.|На открытии племянница повесила рисунок у печи.",
+   "조카가 제 손바닥에도 물감을 묻혀 줬어요.|She painted my paw too.|Племянница раскрасила и мою лапку."
+  ],
+  [ // 29
+   "주소 없는 편지에 붙인 우표가 자꾸 떨어져요. 보낼 수 있을까요?|The stamp keeps peeling off my letter with no address. Can it still travel?|Марка отклеивается от письма без адреса. Оно дойдёт?",
+   "창가에 우체통을 두죠|A mailbox by the window|Ящик у окна",
+   "매일 여섯 시에 여기서 수거할게요. 첫 우체국이네요!|I’ll collect at six every day. Our first post office!|Буду забирать письма в шесть. Вот и первая почта!",
+   "직접 건네면 어때요?|Deliver it yourself?|Вручите лично",
+   "사실 받는 분은 제 앞에 있어요. 두 손 내밀어 주세요.|Actually, it’s for you. Hold out both paws.|Вообще-то оно вам. Протяните обе лапки.",
+   "어제 여섯 시에 첫 편지가 두 통이나 왔어요.|Two letters arrived at six yesterday!|Вчера в шесть пришло целых два письма.",
+   "그 편지를 받던 두 손이 아직도 생각나요.|I remember your paws holding that letter.|Помню письмо в ваших ладошках."
+  ],
+  [ // 30
+   "무당벌레 두 마리가 종이배에 탔는데 한쪽으로 기울어요!|Two ladybirds boarded my paper boat. It’s tipping!|В бумажной лодке две божьи коровки. Её кренит!",
+   "반대쪽에 꽃잎을 얹어요|Balance it with a petal|Лепесток на другой борт",
+   "수평이 됐어요! 꽃잎 아래로 둘 다 숨어 버렸지만요.|All level! Though now they’ve both hidden under it.|Ровно! Правда, обе спрятались под лепестком.",
+   "배 한 척 더 접어요|Fold a second boat|Сложим ещё лодочку",
+   "두 배를 실로 이으면 헤어질 일도 없겠어요.|I’ll tie the boats together so they never drift apart.|Свяжу лодки ниткой, чтобы не расстались.",
+   "꽃잎 지붕에 밤새 이슬이 맺혔어요.|Dew settled on the petal roof overnight.|За ночь на крыше из лепестка собралась роса.",
+   "두 배 사이 실에 작은 깃발도 달았어요.|There’s a tiny flag on the string between our boats.|На нитке между лодками теперь флажок."
+  ]
+ ].map(row=>row.map(line=>line.split('|')))
  const personal=episodes.length
+ const epilogue=personal+2*errands.length
+ const passage=scene=>nextVisits[scene-epilogue]
  const pair=id=>errands[id].slice(0,2)
  const isReturn=n=>n>=personal
  const linkScene=n=>n>=linkAt&&n<personal
  // Each scene is saved by its stable index. Older side stories retain all their answers.
- for(let chapter=0;chapter<2;chapter++)for(const [id,row] of errands.entries()){
+ for(let chapter=0;chapter<3;chapter++)for(const [id,row] of errands.entries()){
   const turns=[[],[],[]],ends=[[],[],[]]
   for(let l=0;l<3;l++){
    const t=(...a)=>a[l],first=chapter===0
@@ -1674,6 +1964,10 @@ I’ll find a way to fit Nabi on board.`,
     [t('오늘의 추천으로 할까요?','Today’s special?','Сегодняшнее меню?'),t('향이 참 좋네요. 그걸로 주세요.','It smells wonderful. I’ll take it.','Какой аромат! Беру.'),t('봉투에 남은 향 덕에 돌아오는 길에도 웃었어요.','I smiled all the way back at the scent in the bag.','По дороге назад я всё улыбался от запаха из пакета.')],
     [t('다른 맛도 궁금하세요?','Try another flavor?','Попробуем новый вкус?'),t('네, 처음 먹는 순간이 제일 좋아요.','Yes! The first bite is my favorite.','Да! Люблю первый кусочек.'),t('눈을 감고 첫입을 먹었더니 그 순간이 생각났어요.','I closed my eyes and that moment came back.','С первым кусочком ко мне вернулось то самое мгновение.')]
    ]
+   if(chapter===2){
+    const text=nextVisits[id]
+    for(let i=0;i<2;i++)turns[l][i]=[text[1+i*2][l],text[2+i*2][l]+' '+ask]
+   }
    ends[l]=[[t('봉투에 오늘 날짜도 쓸까요?','Shall I date the bag?','Написать дату?'),t('네, 오늘을 기억하고 싶어요.','Yes, I want to remember today.','Да, на память.')],[t('첫입은 천천히 드세요.','Take your time with that first bite.','Первый кусочек — не спеша.'),t('그럼 향부터 맡아 볼게요.','I’ll start with the aroma.','Начну с аромата.')]]
    followUps[l].push([t('다음에 맛을 들려주세요.','Tell me how it tastes next time.','Потом расскажете, как на вкус?'),t('한 글자로 표현해 볼게요!','I’ll find just the right word!','Найду самое точное слово!')])
    thoughts[l].push(t('오늘 이야기를 들어 줘서 고마워요.','Thanks for listening today.','Спасибо за разговор.'))
@@ -1732,12 +2026,17 @@ I’ll find a way to fit Nabi on board.`,
      const pick=p.picks[i],pair=i===2?(pick?comeBack(p.scene):closing[p.scene][li()][p.picks[1]]):rows[2*i+pick]
      card.append(node('small','',i===1&&p.recipeChoice?offer(p.i):pair[0]),node('p','',pair[1]))
     }
-    card.append(node('strong','',words(p,id)))
+    const text=passage(p.scene),latest=s.memories.counter.people[id].chat.pages.at(-1)
+    if(text&&p.picks.length&&p!==latest)card.append(node('strong','',text[5+p.picks[0]][li()]))
+    else card.append(node('strong','',words(p,id)))
     box.append(card)
    }
   }
   box.addEventListener('toggle',draw)
   el.append(box)
  }
- return {pair,stamp,clean,script,choose,delivered,remember,receipt,parcel,caption,album}
+ function firstReply(page){
+  return episodes[page.scene]?.[li()]?.[page.picks[0]]?.[0]||''
+ }
+ return {firstReply,pair,stamp,clean,script,choose,delivered,remember,receipt,parcel,caption,album}
 })()

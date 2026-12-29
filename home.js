@@ -32,7 +32,7 @@ const home=(()=>{
   const items=Array(4).fill(-1)
   for(let i=0;i<=level;i++){
    const k=a.home?.items?.[i]
-   if(Number.isInteger(k)&&DECORS[k]&&(k<5||b.owned.includes(k)||memories.gifts(b.orders).includes(k))&&!items.includes(k))items[i]=k
+   if(Number.isInteger(k)&&DECORS[k]&&(k<5||b.owned.includes(k)||window.sundown.items(b).includes(k)||memories.gifts(b.orders).includes(k))&&!items.includes(k))items[i]=k
   }
   b.home=a.home?{level,items,layout:atticStudio.layout(a.home.layout),visit:b.unlockedSkins?.includes(a.home.visit)?a.home.visit:-1}:{level:1,items:[0,2,-1,-1]}
   return b
@@ -86,11 +86,13 @@ const home=(()=>{
   if(trial){guest=true;s=restored||fresh();offlineNotice=0;advance()}
   ensureOrders();tastingMenu.welcome()
   active=true
+  window.sundown.entered()
   $('gatePass').value='';$('gateMail').value=''
   $('frontDoor').hidden=true;main.hidden=false
   $('trialJoin').hidden=!guest;$('accountLink').hidden=guest
   document.body.classList.toggle('noSave',guest)
   applyLanguage();navigate('bakery');if(guest)save()
+  window.sundown.resumeSession()
   if(!guest&&guestAvailable()){
    const old=$('v4Migrate')
    $('legacyPrompt').hidden=false
@@ -284,7 +286,7 @@ const home=(()=>{
  function drawRoom(){
   const a=s.home
   slot=Math.min(slot,a.level)
-  const next=JSON.stringify([a,memories.roomCost(),memories.gifts(s.orders),s.memories.tori,s.memories.visits,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
+  const next=JSON.stringify([a,memories.roomCost(),memories.gifts(s.orders),window.sundown.items(s),s.sunset?.pin,s.memories.tori,s.memories.visits,s.path.step,slot,s.skin,s.owned,lang,s.room,growth.level(s.skin),growth.wearing(s.skin)])
   if(next===roomKey)return
   roomKey=next
   const area=$('roomScene'),list=$('roomItems')
@@ -305,17 +307,18 @@ const home=(()=>{
    if(a.items[i]!==-1)b.append(itemArt('furniture',a.items[i]))
    atticStudio.drag(b,i,x,y,()=>{slot=i});b.onclick=()=>{slot=i;drawRoom()};area.append(b)
   })
-  for(const i of new Set([0,1,2,3,4,...memories.gifts(s.orders),...s.owned])){
+  for(const i of new Set([0,1,2,3,4,...window.sundown.items(s),...memories.gifts(s.orders),...s.owned])){
    if(!DECORS[i]||[7,8].includes(DECOR_META[i].cat))continue
    const b=node('button','roomChoice')
    const full=name(DECORS[i]),short=shortGifts[i]
    b.append(itemArt('furniture',i),node('span','',short?text(...short):full))
    if(short)b.setAttribute('aria-label',text(...short)+' · '+full)
-   const gift=memories.gifts(s.orders).indexOf(i)
+   const sunsetGift=window.sundown.items(s).indexOf(i)
+   const gift=sunsetGift>=0?10+sunsetGift:memories.gifts(s.orders).indexOf(i)
    if(gift>=0){
     b.classList.add('roomGift')
     b.style.order=String(-1-gift)
-    b.title=text('주문 선물','Order gift','Подарок')+' · '+name(DECORS[i])
+    b.title=sunsetGift>=0?text('여섯 시 선물','Evening gift','Вечерний подарок'):text('주문 선물','Order gift','Подарок')+' · '+name(DECORS[i])
    }
    b.setAttribute('aria-pressed',String(a.items[slot]===i))
    b.onclick=()=>act(()=>{
@@ -325,7 +328,7 @@ const home=(()=>{
    })
    list.append(b)
   }
-  memories.room(area);roomActions(a.level);atticStudio.tools(area,slot);tori.room(area)
+  memories.room(area);roomActions(a.level);atticStudio.tools(area,slot);tori.room(area);sundown.wall(area,drawRoom)
   set('roomClear',text('치우기','Remove','Убрать'))
   set('roomShop',text('가구점','Shop','Магазин'))
   const up=$('roomUp')
@@ -512,8 +515,9 @@ const home=(()=>{
     panel:pagePanel(),route:tab+':'+section,primary:primary(),
     go:direction=>cycle(direction)
   }))
-  authLabels();welcome();if(pocket.returning())$('joinTab').click()
+  authLabels();welcome();if(pocket.returning()){$('joinTab').click();window.sundown.showGate()}
   rankTour.resume()
+  if($('gateForm').classList.contains('rankingGate'))window.sundown.showGate()
   window.addEventListener('pageshow',e=>{if(e.persisted&&guest)location.reload()})
  }
  return {categories,paintPager,offerInstall:()=>offerInstall(),locations,furnishing,init,navigate,session,sync,page,clean,ledger,get guest(){return guest},get active(){return active}}

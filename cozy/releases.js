@@ -1,5 +1,53 @@
 const bakeryReleases=[
  {
+ "version": "6.5",
+ "build": 73,
+ "title": [
+  "시즌 1 업데이트 · 여섯 시의 약속",
+  "Season 1 Update · A Promise at Six",
+  "Обновление первого сезона · Встреча в шесть"
+ ],
+ "summary": [
+  "낮에 만난 손님과 저녁의 약속이 아침 편지로 이어져요.",
+  "Meet guests by day, bake for two at six and read their letters in the morning.",
+  "Днём встречайте гостей, в шесть пеките для двоих, а утром читайте письма."
+ ],
+ "highlights": [
+  [
+   "보리와 첫 사흘을 함께 보내고, 그 뒤에도 보리의 추천에서 다음 할 일을 찾아보세요.",
+   "Spend your first three days with Bori. Her tips stay available after the lessons.",
+   "Первые три дня рядом Бори. Её подсказки останутся и после обучения."
+  ],
+  [
+   "42번의 저녁을 보내며 앨범에 편지를 모으고 내 방에 추억을 전시해요.",
+   "Collect letters across 42 evenings and display keepsakes in your room.",
+   "За 42 вечера соберите письма в альбоме и украсьте комнату сувенирами."
+  ],
+  [
+   "기존 계정으로 로그인하면 저녁 이야기까지 자동 백업돼요. 체험 기록이 두 개라면 첫 화면에서 전환할 수 있어요.",
+   "Sign in to back up both shifts. If you have two local bakeries, switch between them on the title screen.",
+   "Войдите для автосохранения обеих смен. Если на устройстве две пекарни, их можно выбрать на первом экране."
+  ]
+ ],
+ "notes": [
+  [
+   "보리와 첫 사흘을 함께 보내고, 그 뒤에도 보리의 추천에서 다음 할 일을 찾아보세요.",
+   "Spend your first three days with Bori. Her tips stay available after the lessons.",
+   "Первые три дня рядом Бори. Её подсказки останутся и после обучения."
+  ],
+  [
+   "42번의 저녁을 보내며 앨범에 편지를 모으고 내 방에 추억을 전시해요.",
+   "Collect letters across 42 evenings and display keepsakes in your room.",
+   "За 42 вечера соберите письма в альбоме и украсьте комнату сувенирами."
+  ],
+  [
+   "기존 계정으로 로그인하면 저녁 이야기까지 자동 백업돼요. 체험 기록이 두 개라면 첫 화면에서 전환할 수 있어요.",
+   "Sign in to back up both shifts. If you have two local bakeries, switch between them on the title screen.",
+   "Войдите для автосохранения обеих смен. Если на устройстве две пекарни, их можно выбрать на первом экране."
+  ]
+ ]
+},
+ {
   "version":"6.4",
   "build":72,
   "title":["손끝으로 빚는 빵","A baker’s touch","Руки пекаря"],

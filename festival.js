@@ -32,6 +32,7 @@ const festival=(()=>{
    cakeStudio.restore(q,b,d)
    donutGlaze.restore(q,b,d)
    counterHall.restore(q,b,d)
+   if(d.front&&[0,1,2].includes(q.preference))d.preference=q.preference
    if(b.kitchenStage>=3){d.proof=q.proof===true;d.temp=int(q.temp,0,300)}
    if(b.kitchenStage===5&&Number.isInteger(q.grade)){
     d.topping=Number.isInteger(q.topping)?int(q.topping,-1,2):-1;d.grade=int(q.grade,-1,2);d.extra=int(q.extra,0,4);d.found=q.found===true
@@ -152,7 +153,7 @@ const festival=(()=>{
    box.append(toggle)
   }
  }
- const target=()=>((s.kitchenRecipe+Math.floor(s.kitchenReadyAt/1000))%3)
+ const target=()=>s.fest.batch.preference>=0?s.fest.batch.preference:((s.kitchenRecipe+Math.floor(s.kitchenReadyAt/1000))%3)
  const beginnerSeconds=4
  const windowMs=(grant=bakerPath.activeStarter())=>s.kitchenRecipe===9?5000:
   (grant?beginnerSeconds*1000:Math.max(1200,2200-s.kitchenRecipe*100))+growth.workPower(2)*150
@@ -467,7 +468,7 @@ const festival=(()=>{
     tr('다른 선택은 실패 · 0 G','Other choices fail · 0 G','Иначе провал · 0 G')+(loss?tr(' · 평판 −',' · Rep −',' · реп. −')+loss:''))
    return
   }
-  const wanted=bakebook.finishName(s.kitchenRecipe,pick)
+  const wanted=left&&s.fest.batch.preference>=0?sundown.clue(pick):bakebook.finishName(s.kitchenRecipe,pick)
   if(grant){
    const expired=tr('시간 초과 · 새내기 수당 없음','Too late for the new baker bonus','Время вышло · без бонуса новичка')
    set('freshTiming',left?wanted+bonus:expired+' · '+wanted)

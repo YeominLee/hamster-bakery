@@ -7,4 +7,8 @@ module.exports=async page=>{
  await page.locator('#bakeryLoad').waitFor({state:'hidden'})
  if(await page.locator('#arrival[open]').count())await confirm()
  await page.addLocatorHandler(returning,confirm)
+ const entry=page.locator('#togetherWelcome[open] #promiseLogin')
+ await page.removeLocatorHandler(entry)
+ if(await entry.isVisible())await entry.click()
+ await page.addLocatorHandler(entry,()=>entry.click())
 }

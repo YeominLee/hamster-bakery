@@ -238,7 +238,7 @@ const bakebook=(()=>{
   const rows=Object.values(s.memories.book).sort((a,b)=>b.date.localeCompare(a.date))
   host.classList.toggle('goldFrame',s.memories.studio.stamps.length>=7)
   const shelf=node('section','bakeShelf')
-  const h=node('h3','',tr('함께 구운 빵','Our bakes','Мы испекли')+' · '+rows.length+'/14')
+  const h=node('h3','',tr('낮에 구운 빵','Daytime bakes','Дневная выпечка')+' · '+rows.length+'/14')
   const grid=node('div','bakeGrid')
   for(const r of rows){
    const b=node('button','bakePrint'),best=r.best??count(r.bits)
@@ -346,8 +346,7 @@ const bakebook=(()=>{
   body.append(summary)
   const batch=s.fest.batch
   const report=result(r,batch,missedBonus(o.missedStarter,payout))
-  body.append(report)
-  // Keep amounts visible and share one expandable area for tips and rewards.
+  // The guest's reaction and earnings come first.
   const breakdownHost=report
   if(counter.note(o,true))breakdownHost.append(node('strong','revivalResult',counter.note(o,true)))
   const ledger=breakdown(payout,o.tasting)
@@ -363,6 +362,7 @@ const bakebook=(()=>{
   }
   const note=node('details','receiptDetails')
   note.append(node('summary','',tr('제빵 기록과 보상 보기','Bake details & rewards','Выпечка и награды')))
+  note.append(report)
   if(counter.note(o))note.append(node('small','friendNote',counter.note(o)))
   const milestone=memories.milestone(s.orders)
   if(milestone)note.append(node('strong','receiptGift',milestone))
@@ -380,7 +380,7 @@ const bakebook=(()=>{
   }
   note.append(node('div','',[...details,$('feverLabel').textContent].filter(Boolean).join('\n')))
   if(home.guest&&s.orders===1)note.append(pocket.button())
-  breakdownHost.append(note);tori.reward(body);line.after(body)
+  body.append(note);tori.reward(body);line.after(body)
   const next=node('button','receiptNext',tr('다음 손님 만나기','Next guest','К следующему гостю'))
   next.onclick=()=>{$('celebrateClose').click();home.navigate('bakery')}
   $('keepBakery').before(next)

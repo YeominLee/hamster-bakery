@@ -244,6 +244,7 @@ const bakerPath=(()=>{
   dialog.scrollTop=0
  }
  function guideCup(card,i){
+  card.dataset.event=i
   const price=COMPETITIONS[i][5],locked=!contestEligible(i),shortFee=s.gold<price
   const busy=!!s.empire.contest,explain=locked||shortFee
   const label=locked?t('competitionLocked'):shortFee?tr('참가비 부족','Need more gold','Не хватает золота'):busy?t('contestBusy'):t('contestStart')
@@ -622,5 +623,5 @@ const bakerPath=(()=>{
   return group
  }
  function dish(o){const k=taste(o);return bakebook.chocolateChip(o.i,o.card,k)?secretName(7):tastingMenu.label(o.card)||(k>=0?iname(k)+' ':'')+name(RECIPES[o.i])}
- return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,starterPay,activeStarter,tastingPay,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,orders,wire,motion,preparation,short}
+ return {customer,guestBook,guestKind,request,dishArt,variant,secretName,album,track,taste,dish,estimate,quote,starterPay,activeStarter,tastingPay,flavor,specialLabel,remodel,upgrade,backdrop,special,premium,badge,stroke,cue,fresh,restore,draw,graduation,baked,room,claim,tip,tipGold,vip,guideCup,cupTarget,orders,wire,motion,preparation,short}
 })()

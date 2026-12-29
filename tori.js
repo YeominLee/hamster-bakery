@@ -1,4 +1,4 @@
-// One chapter per local calendar day. A choice is committed only on paid delivery.
+// One chapter per shop day. A choice is committed only on paid delivery.
 const tori=(()=>{
  const tr=(...a)=>a[li()]
  const today=(now=Date.now())=>day(new Date(now))
@@ -36,8 +36,9 @@ const tori=(()=>{
  function clean(m){
   const v=m?.tori||{},rows=[]
   for(const r of (Array.isArray(v.rows)?v.rows:Array.isArray(m?.visits?.[0])?m.visits[0]:[])){
-   if(rows.length===7||!/^\d{4}-\d\d-\d\d$/.test(r?.date)||!Number.isInteger(r.i)||!RECIPES[r.i]||rows.at(-1)?.date>=r.date)break
-   rows.push({date:r.date,i:r.i,top:[0,1,2].includes(r.top)?r.top:-1})
+   if(rows.length===7||!/^\d{4}-\d\d-\d\d$/.test(r?.date)||!Number.isInteger(r.i)||!RECIPES[r.i]||
+      (r.shopDay?(!Number.isInteger(r.shopDay)||r.shopDay<1||r.shopDay<=(rows.at(-1)?.shopDay||0)):rows.at(-1)?.date>=r.date))break
+   rows.push({date:r.date,shopDay:r.shopDay||0,i:r.i,top:[0,1,2].includes(r.top)?r.top:-1})
   }
   const endings={}
   for(const key of ['a','b']){
@@ -51,7 +52,7 @@ const tori=(()=>{
  const data=()=>s.memories.tori
  function due(now=Date.now()){
   const a=data().rows
-  return a.length<7&&(!a.length||a.at(-1).date<today(now))
+  return a.length<7&&(!a.length||data().rows.at(-1)?.shopDay!==bakeryDays.week().day)
  }
  const chapter=o=>!!o&&!o.arrival&&o.neighbor==null&&o.familiar==null&&(o.regular===0||o.id===0&&o.card===0&&o.regular<0)
  function active(){
@@ -91,13 +92,15 @@ const tori=(()=>{
   return n?tr('답장이 왔어요','A letter arrived','Вам письмо')+' · '+(n+1)+'/7':tr('언니가 밤새 일했어요.','She worked all night.','Сестра работала всю ночь.')
  }
  function settle(o,pick,now){
-  const d=data(),date=today(now)
+  const d=data()
   if(!chapter(o)||!due(now))return ''
+  const date=today(now)
+  const shopDay=bakeryDays.week().day
   const j=d.rows.length
-  d.rows.push({date,i:o.i,top:[0,1,2].includes(pick)?pick:-1})
+  d.rows.push({date,shopDay,i:o.i,top:[0,1,2].includes(pick)?pick:-1})
   if(j===2){d.gift=branch(d.rows[j]);d.show=true}
   const intro=tr('토리 · ','Tori · ','Тори · ')+(j+1)+'/7'
-  const next=j<6?tr('실제 내일 · ','Tomorrow (local) · ','Завтра по календарю · ')+tr(...titles[j+1]):tr('일곱 아침을 앨범에 담았어요.','Seven mornings in your album.','Семь утр в вашем альбоме.')
+  const next=j<6?tr('다음 영업일 · ','Next shop day · ','На следующий день · ')+tr(...titles[j+1]):tr('일곱 아침을 앨범에 담았어요.','Seven mornings in your album.','Семь утр в вашем альбоме.')
   return [intro,j===6?tr(...answers[j][branch(d.rows[j])]):tr('언니에게 꼭 전할게요.','I’ll bring it straight to her.','Передам сестре.'),next].join('\n')
  }
  function delivery(now){
@@ -193,7 +196,7 @@ const tori=(()=>{
   }
   el.append(picks)
  }
- // Shop days unlock the story. The letter log keeps its own real-date clock.
+ // Shop days unlock the story. Daily attendance uses the device date.
  let reading
  function unlocked(){return bakeryDays.week().day>=7||data().rows.length===7||data().breakfastSeen}
  const timedOrder=()=>s.orderState.some((state,k)=>state==='ACCEPTED'&&!s.calm[k])
@@ -297,7 +300,7 @@ const tori=(()=>{
  function archive(el){
   const d=data(),n=d.rows.length
   const box=node('details','postBook toriLog')
-  box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7 · '+tr('실제 날짜','Calendar days','Дни календаря')))
+  box.append(node('summary','',tr('토리의 일곱 아침','Seven mornings with Tori','Семь утр с Тори')+' · '+n+'/7 · '+tr('영업일','Shop days','Дни работы')))
   const day=bakeryDays.week().day
   // Keep the original album entitlement for players with all seven letters.
   if(unlocked()){
@@ -315,19 +318,19 @@ const tori=(()=>{
    for(let k=1;k<=7;k++)stamps.append(node('span',k<day?'done':k===day?'today':'',k<day?'✓':String(k)))
    text.append(node('b','',tr('보리의 아침 초대장','Breakfast with Barley','Завтрак с Колоском')),
     node('small','',tr('영업 '+day+'일째 · 7일째에 열려요','Shop day '+day+' · Opens on day 7','День работы '+day+' · Откроется на 7-й день')),stamps)
-   const portrait=artImage('assets/guests/0-joy.webp')
+   const portrait=artImage('assets/guests/0-joy.webp?v=bori2')
    portrait.alt=''
    invite.append(portrait,text)
    el.append(invite)
   }
   if(n>0&&n<7){
-   const due=d.rows[n-1].date<today()
+   const due=data().rows.at(-1)?.shopDay!==bakeryDays.week().day
    const when=due?tr('도착한 답장','Reply received','Ответ получен'):tr('내일의 편지','Tomorrow’s letter','Письмо завтра')
    box.querySelector('summary').append(node('small','replyPreview',when+' · '+tr(...titles[n])))
   }
   if(!n)box.append(node('p','',tr('토리에게 빵을 구워 주면 첫 편지가 도착해요.','Bake for Tori to start her story.','Испеките хлеб для Тори, чтобы начать историю.')))
   d.rows.forEach((r,i)=>{
-   box.append(node('b','',r.date+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.date<today()?reply(i):tr('기기 날짜가 바뀌면 답장이 와요.','The reply arrives on the next local date.','Ответ придёт на следующий календарный день.')))
+   box.append(node('b','',(r.shopDay?tr('영업 ','Day ','День ')+r.shopDay:r.date)+' · '+tr(...titles[i])),node('p','',i+1<n||i===6||r.shopDay!==day?reply(i):tr('다음 영업일 아침에 답장이 와요.','Check back next shop morning.','Ответ придёт на следующее утро в пекарне.')))
   })
   el.append(box)
  }
@@ -350,7 +353,7 @@ const tori=(()=>{
    preview.id='toriTomorrow'
    const n=d.rows.length
    preview.textContent=tr('세 손님에게 빵을 건넸어요. ','Three guests served. ','Три гостя ушли с хлебом. ')+
-    (n>0&&n<7?tr('실제 내일 토리의 편지 · ','Tomorrow’s letter (local date) · ','Письмо завтра по календарю · ')+tr(...titles[n]):tr('보리와 잠시 쉬어요.','Rest with Barley.','Отдохните с Колоском.'))
+    (n>0&&n<7?tr('다음 영업일 토리의 편지 · ','Next shop morning · ','Утреннее письмо · ')+tr(...titles[n]):tr('보리와 잠시 쉬어요.','Rest with Barley.','Отдохните с Колоском.'))
    $('roomItems').after(preview)
   }
   b.onclick=()=>act(()=>{d.show=!d.show})

@@ -30,12 +30,18 @@ const bakeryDays=(()=>{
  }
  function progress(){
   const w=week()
-  return tr('평판 ','Rep ','Реп. ')+state().rep+' · '+tr('손님 ','Guests ','Гости ')+w.visits+'/'+w.max
+  const pair=sundown.running()
+  return tr('평판 ','Rep ','Реп. ')+state().rep+' · '+(pair?tr('낮 손님 ','Day guests ','Днём '):tr('손님 ','Guests ','Гости '))+w.visits+'/'+(pair?w.max-1:w.max)
  }
  // Only settled tickets advance the shop day. Refusals and timeouts earn no points.
- function visit(o,score=0,exhausted=false){
+ function visit(o,score=0,exhausted=false,evening=false){
   const w=week()
   if(o){const r=w.rows[o.i];r[0]++;r[1]+=score}
+  // The final place at the counter belongs to the evening pair.
+  if(!evening&&sundown.running()){
+   w.visits=exhausted?w.max-1:Math.min(w.visits+1,w.max-1)
+   return
+  }
   if(++w.visits<w.max&&!exhausted)return
   if(w.day%7===0){
    let best=-1,visits=0,points=0
@@ -71,8 +77,9 @@ const bakeryDays=(()=>{
   if(banner&&(owner!==s||!home.active))hideNotice()
   if(!home.active||document.hidden)return
   const w=week(),date=day(now)
+  if(sundown.clock()==='21:00')return
   // Let navigation (including a direct jump to the next guest) finish first.
-  if(w.day>=7&&!s.memories.tori.breakfastSeen&&document.body.classList.contains('shopFront')&&!$('serviceFloor')){
+  if(!document.querySelector('dialog[open]')&&!sundown.hold()&&w.day>=7&&!s.memories.tori.breakfastSeen&&document.body.classList.contains('shopFront')&&!$('serviceFloor')){
    queueMicrotask(()=>{if(home.active&&w===week())tori.morning()})
   }
   if(!w.date)w.date=date
@@ -176,6 +183,7 @@ const counterHall=(()=>{
   if(!reduced.matches)face.animate([{rotate:'0deg'},{rotate:'-3deg',translate:'0 -3%'},{rotate:'2deg'},{rotate:'0deg'}],{duration:470})
  }
  function enter(k=front(),mode='arrive'){
+  if(mode==='arrive'&&sundown.hold())return sundown.prepare()
   if(!s.orderQty[k])return
   if(mode==='arrive'&&bakeryDays.week().report?.unread)return documentPage()
   if(match()){k=s.activeOrder;mode='parcel'}
@@ -309,6 +317,13 @@ const counterHall=(()=>{
   if(run)header.append(button('readWarning',tr('협회 편지','Letter','Письмо'),documentPage))
   if(!run&&o.arrival&&!s.unlockedSkins.includes(o.arrival.friend))
    header.append(button('showGoals',tr('해금 조건','Unlock','Открыть'),()=>{close();friendAlbum.inspect({id:o.arrival.friend})}))
+  const wish=sundown.preference(o)
+  if(!run&&!view.step){
+   const shared=sundown.yesterday(id)
+   const first=view.history.at(-1)
+   if(shared)first.text=shared+' '+first.text
+   if(wish>=0)first.text+=' '+sundown.clue(wish)
+  }
   for(const line of view.history){
    const row=node('div','utterance '+line.role)
    if(line.role==='memory'||line.role==='letter')row.append(node('small','',line.role==='memory'?tr('지난번 이야기','Last visit','В прошлый раз'):tr('언니의 답장','Her sister’s letter','Ответ сестры')))
@@ -356,6 +371,7 @@ const counterHall=(()=>{
   const go=button('buy startGuestBake',again?tr('이어서 굽기','Resume','Продолжить'):tr('빵 만들기','Start baking','Испечь'),bake)
   if(o.i===9)go.append(node('small','',cakeStudio.rare()))
   go.classList.toggle('tourMark',bakeCoach.active())
+  if(!run)firstDay.atCounter(info,answers,go,view.step)
   opts.append(go)
   deck.append(header,log,answers,opts)
   requestAnimationFrame(()=>{
@@ -530,6 +546,10 @@ const counterHall=(()=>{
  }
  // Read the settled queue only. Never advance it while drawing the preview.
  function previewNext(btn,servedDay){
+  if(sundown.hold()){
+   btn.textContent=tr('16:00 · 저녁 준비하기','16:00 · Prepare for six','16:00 · К вечерней смене')
+   return
+  }
   const w=bakeryDays.week()
   if(w.report?.unread){
    btn.textContent=tr('주간 평가서 열기','Open weekly review','Открыть итоги недели')
@@ -578,7 +598,7 @@ const counterHall=(()=>{
    if(r.unread)act(()=>{r.unread=false})
   }else if(!shopRep.mission())box.append(node('p','',tr('일요일 영업을 마치면 최고의 빵과 보상을 알려 드려요.','Finish Sunday to see your best bake and reward.','В воскресенье после закрытия назовём лучшее изделие и награду.')))
   box.append(node('p','',bakeryDays.label()+' · '+bakeryDays.progress()),
-   node('small','',tr('손님을 모두 맞으면 다음 영업일이 돼요. 편지와 출석은 기기 날짜를 따라가요.','Serving all guests advances the shop day. Letters and check-ins use your local date.','После всех гостей начинается новый день пекарни. Письма и отметки зависят от даты на устройстве.')),
+   node('small','',tr('저녁 주문을 마치면 다음 영업일로 넘어가요. 출석은 기기 날짜를 따라가요.','Finish dinner service for the next shop day. Check-ins use your local date.','После вечернего заказа начнётся новый день. Отметки зависят от даты на устройстве.')),
    shopRep.practice()?button('buy returnCounter',shopRep.practiceLabel(),()=>{close();shopRep.startPractice()}):
     button('buy returnCounter',shopRep.mission()?tr('회복 미션 시작','Help the bakery','Помочь пекарне'):counter.label(),()=>{close();enter()}),
    button('quiet returnHome',tr('빵집으로','Bakery','В пекарню'),()=>returnFrom()))

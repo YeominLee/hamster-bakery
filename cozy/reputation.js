@@ -221,7 +221,7 @@ const shopRep=(()=>{
   delete shop.dataset.reaction
   if(mood){
    reaction.onload=()=>{if(shop.dataset.light===key)shop.dataset.reaction=mood}
-   const src='assets/guests/'+s.skin+'-'+mood+'.webp'
+   const src='assets/guests/'+s.skin+'-'+mood+'.webp'+(s.skin===0?'?v=bori2':'')
    if(reaction.getAttribute('src')!==src)reaction.src=src
    if(reaction.complete&&reaction.naturalWidth)reaction.onload()
    if(mood==='joy')setTimeout(()=>{

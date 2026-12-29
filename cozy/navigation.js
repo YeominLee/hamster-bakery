@@ -174,7 +174,7 @@ const cozyNav=(()=>{
    $('language').onchange()
   })
   footer.append(button('menuAccount',account.textContent,act(()=>account.click())),
-   button('menuGuide',$('tutorialOpen').textContent,act(()=>{menuTour.pause();$('tutorialOpen').click()})),langSelect,
+   button('menuGuide',firstDay.label(),act(()=>{menuTour.pause();firstDay.describe()})),langSelect,
    button('menuAudio',tr('음악과 효과음','Music & sound','Музыка и звуки'),act(bakeryAudio.open)))
   const help=node('div','menuHelp')
   help.append(menuTour.link(),rankTour.link(),diary)
@@ -221,7 +221,9 @@ const cozyNav=(()=>{
  function receipt(){
   shownReceipt={batch:s.fest.batch,owner:s}
   const parent=$('celebrate').querySelector('.celebrate-card')
-  menuTour.offer(parent.querySelector('.receiptBody'))
+  parent.querySelector('.firstDayResult')?.remove()
+  if(firstDay.status()==='on')firstDay.receipt(parent)
+  else if(firstDay.status()!=='off')menuTour.offer(parent.querySelector('.receiptBody'))
   const main=button('receiptHome',tr('메인 메뉴로 돌아가기','Back to main menu','В главное меню'),toShop)
   $('celebrateClose').after(main)
   const rail=node('div','wayStrip receiptWay')

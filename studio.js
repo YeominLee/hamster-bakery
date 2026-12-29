@@ -75,7 +75,25 @@ const studio=(()=>{
 
 // Only a successful, explicitly selected new-user registration can consume a local bakery.
 const pocket=(()=>{
- const key='hb.studio.local.1',tr=(...a)=>a[li()]
+ const standard='hb.studio.local.1',promise='hb.together.local.1',tr=(...a)=>a[li()]
+ // Keep each pre-upgrade bakery in its own slot. No copy or merge on login.
+ let key=standard
+ try{
+  const pick=new URLSearchParams(location.search).get('save')||sessionStorage.getItem('hb.local.choice')
+  if(localStorage.getItem(promise)&&(pick==='promise'||!localStorage.getItem(standard)))key=promise
+ }catch{}
+ function both(){try{return !!localStorage.getItem(standard)&&!!localStorage.getItem(promise)}catch{return false}}
+ function choose(){
+  if(home.active||pending||!both())return
+  key=key===standard?promise:standard
+  const url=new URL(location.href)
+  url.searchParams.set('save',key===promise?'promise':'bakery')
+  try{history.replaceState(null,'',url);sessionStorage.setItem('hb.local.choice',url.searchParams.get('save'))}catch{}
+  label($('joinTab').getAttribute('aria-pressed')==='true')
+ }
+ function caption(){
+  return key===standard?tr('기존 빵집','Original bakery','Прежняя пекарня'):tr('여섯 시의 약속','A Promise at Six','Встреча в шесть')
+ }
  const claims=['daily-all','weekly','ad-energy','ad-check']
  let enabled=false,last='',failed=false,pending=null
  function read(){try{return localStorage.getItem(key)||''}catch{return ''}}
@@ -87,10 +105,12 @@ const pocket=(()=>{
   if(!box){box=node('div','');box.id='localWarning';box.setAttribute('role','alert');document.body.append(box)}
   box.textContent=msg
  }
+ function fmtSummary(){try{return fmt(int(JSON.parse(read()).gold))+' G'}catch{return tr('기록 확인','Check save','Проверить сохранение')}}
  function label(join=false){
   const raw=read(),has=!!raw
   set('resumeBakery',tr('내 빵집 이어하기','Continue my bakery','Продолжить игру'))
   $('resumeBakery').hidden=!has
+  if(has&&both())set('resumeBakery',caption()+' · '+fmtSummary())
   $('trial').classList.toggle('tourMark',!has&&!join&&!home.active)
   set('trial',has?tr('새로 시작','Start over','Начать заново'):tr('바로 놀러 가기','Play now','Играть сразу'))
   set('trialNote',tr('이 브라우저에 자동 저장 · 가입하면 기록을 옮길 수 있어요.','Autosaved in this browser. Transfer when signing up.','Автосохранение в браузере. Перенос при регистрации.'))
@@ -178,7 +198,7 @@ const pocket=(()=>{
    return result
   }finally{pending=null;release()}
  }
- return {save,button,label,start,account,returning,register,get pending(){return pending},get enabled(){return enabled}}
+ return {save,button,label,start,account,returning,register,both,choose,caption,fmtSummary,has:()=>!!read(),get pending(){return pending},get enabled(){return enabled}}
 })()
 const keepsake=(()=>{
  const tr=(...a)=>a[li()]

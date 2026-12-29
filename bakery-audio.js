@@ -239,5 +239,5 @@ const bakeryAudio=(()=>{
   dialog.append(close);dialog.onclose=()=>dialog.remove()
   document.body.append(dialog);dialog.showModal()
  }
- return {play,unlock,sync,open,voice,prepare,hush,tapBaker,petBaker}
+ return {shift(v){paused=v;visibility()},play,unlock,sync,open,voice,prepare,hush,tapBaker,petBaker}
 })()

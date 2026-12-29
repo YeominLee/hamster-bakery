@@ -1,6 +1,6 @@
 // V6 Cozy Edition shell and local artwork: no Firebase, authentication, ad or user data caching.
-const CACHE='hamster-bakery-shell-v6-cozy-72';
-const SHELL=['index.html','championship.js?v=1','championship.css?v=1','cozy/releases.js?v=72','cozy/arrival.js?v=112','cozy/arrival.css?v=112','cozy/reputation.js?v=59','bakery-days.js?v=120','stories.js?v=91','counter.js?v=113','counter.css?v=98','bakery-audio.js?v=94','breakfast.js?v=6','tori.js?v=110','studio.css?v=103','cake.js?v=86','studio.js?v=108','bakebook.js?v=107','pastry.js?v=109','glaze.js?v=88','workbench.js?v=109','workbench.css?v=104','memories.js?v=104','renewal.css?v=78','cozy-ui.css?v=64','cozy-ui.js?v=96','cozy/storefront.js?v=121','cozy/bakery.css?v=101','cozy/orders.css?v=101','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2?v=65','sync.js?v=106','home.css?v=107','cozy/navigation.js?v=110','cozy/navigation.css?v=101','cozy/viewport.css?v=111','home.js?v=114','hb-insights.js?v=2','guide.js?v=110','cozy/tour.js?v=110','cozy/rank-tour.js?v=106','path.js?v=112','cozy/rewarded.js?v=2','manifest.webmanifest','icon-192.png','art-remaster.js','v50.js?v=101','growth.js?v=65','regalia.js?v=31','friends.js?v=94','journal.js?v=64','journal.css?v=62','festival.js?v=110','festival.css?v=79','friends.css?v=31','assets/v50/ready.js?v=32'].map(x=>new URL(x,self.registration.scope).href);
+const CACHE='hamster-bakery-shell-v6-cozy-73';
+const SHELL=['index.html','championship.js?v=1','championship.css?v=1','cozy/releases.js?v=73','cozy/arrival.js?v=73.2','cozy/arrival.css?v=112','cozy/reputation.js?v=73.2','bakery-days.js?v=73.2','stories.js?v=73.2','counter.js?v=73.2','counter.css?v=98','bakery-audio.js?v=73.2','breakfast.js?v=73.2','tori.js?v=73.2','studio.css?v=103','cake.js?v=86','studio.js?v=73.2','bakebook.js?v=73.2','pastry.js?v=109','glaze.js?v=88','workbench.js?v=109','workbench.css?v=104','memories.js?v=73.2','renewal.css?v=78','cozy-ui.css?v=64','cozy-ui.js?v=96','cozy/storefront.js?v=73.2','cozy/bakery.css?v=101','cozy/orders.css?v=101','cozy/cast.js?v=60','assets/fonts/BakeryText.woff2?v=65','sync.js?v=106','home.css?v=73.2','cozy/navigation.js?v=73.2','cozy/navigation.css?v=101','cozy/viewport.css?v=111','home.js?v=73.2','hb-insights.js?v=2','guide.js?v=73.2','cozy/tour.js?v=110','cozy/rank-tour.js?v=106','path.js?v=73.2','cozy/rewarded.js?v=2','manifest.webmanifest?v=bori2','icon-192.png?v=bori2','art-remaster.js','v50.js?v=101','growth.js?v=65','regalia.js?v=31','friends.js?v=94','journal.js?v=64','journal.css?v=62','festival.js?v=73.2','festival.css?v=79','friends.css?v=31','assets/v50/ready.js?v=73.2','first-day.js?v=73.2','bori.js?v=73.2','sundown.js?v=73.2','together.css?v=73.2','shift.css','evening/art.js','evening/audio.js','evening/bench.css','evening/bench.js','evening/catalog.js','evening/evenings.js','evening/first-tray.js','evening/index.html','evening/main.js','evening/mechanics.js','evening/pin.js','evening/postcards.js','evening/season.css','evening/season.js','evening/story.js','evening/style.css','evening/art/type.woff2','evening/art/dusk.webp','evening/art/wood.webp','evening/art/tori.webp','evening/art/bori.webp?v=bori2'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE)
  // On the first visit, reuse the browser's fresh directory response. During
@@ -15,7 +15,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of awai
 const staticFiles=new Set(SHELL.slice(1))
 const scopePath=new URL(self.registration.scope).pathname
 const optional=new Set(['attic.webp','icon-512.png','assets/fonts/BakeryNames.woff2'])
-const art=['assets/v50/','assets/renewal/','assets/finish/','assets/cake/','assets/guests/','assets/glaze/','assets/shop/','assets/mornings/']
+const art=['assets/v50/','assets/renewal/','assets/finish/','assets/cake/','assets/guests/','assets/glaze/','assets/shop/','assets/mornings/','evening/art/']
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url)
  if(r.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(scopePath))return
@@ -36,7 +36,7 @@ self.addEventListener('fetch',e=>{
  // Large art, audio and the nickname font are cached only after use.
  if(optional.has(path)||
     (path.startsWith('assets/v41/')&&path.endsWith('.svg'))||
-    (path.startsWith('assets/sound/')&&path.endsWith('.mp3'))||
+    ((path.startsWith('assets/sound/')||path.startsWith('evening/audio/'))&&path.endsWith('.mp3'))||
     (path.endsWith('.webp')&&art.some(dir=>path.startsWith(dir)))){
   e.respondWith((async()=>{
    const cache=await caches.open(CACHE)

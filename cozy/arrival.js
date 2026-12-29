@@ -17,7 +17,7 @@ const bakeryArrival=(()=>{
  function visited(){
   if(read(seenKey)||langs.includes(savedLang))return true
   try{
-   return Object.keys(localStorage).some(k=>k==='hb.studio.local.1'||k==='hamster-bakery-web-v01'||
+   return Object.keys(localStorage).some(k=>k==='hb.together.local.1'||k==='hb.studio.local.1'||k==='hamster-bakery-web-v01'||
     k.startsWith('hamster-bakery-web-v01-account-'))
   }catch{return false}
  }
@@ -49,7 +49,7 @@ const bakeryArrival=(()=>{
  }
  const heart=[' aa aa ','axpapaa','apppaaa',' aaaaa ','  aaa  ','   a   ']
  const tuft=[' ddd ddd ','ddooddddb','dddddddbb',' dddddbb ','  dddbb  ','   dbb   ','    b    ']
- const eye=['  eeee  ',' eeeeee ',' ee  ee ','ee    ee']
+ const eye=['  eeee  ',' eeeeeb ',' exxeeee','eexxeeeb','eeeeeeeb',' eebdbb ','  ebbd  ']
  const pink=[' pppppp ','pjjppppp','prrprrpp',' pppppp ']
  function face(){
   for(const x of [16,47]){
@@ -65,7 +65,7 @@ const bakeryArrival=(()=>{
   oval('w',23,33,11,6);oval('w',43,33,9,6);oval('w',34,34,12,6)
   oval('w',35,30,6,4)
   stamp(30,18,tuft)
-  stamp(21,25,eye);stamp(39,25,eye)
+  stamp(20,23,eye);stamp(40,23,eye)
   stamp(14,30,pink);stamp(45,30,pink)
   stamp(30,29,[
    '   rrrr   ',
@@ -84,6 +84,8 @@ const bakeryArrival=(()=>{
   bar('c',25,10,1,3);bar('c',36,9,1,4)
   bar('k',22,13,20,5);bar('c',23,14,18,3);bar('w',24,14,15,2)
   bar('s',24,16,15)
+  // Pink bow tucked against the ear, as in Bori’s portrait.
+  stamp(12,13,[' aa      aa ','apjpa  apjpa','ajpppaapppja','apprrjjrrppa',' aaappppaa  ','   aprra    ','  ap  rpa   '])
  }
  function hug(){
   // Golden bâtard with three pale scores and a toasted lower crust.
@@ -157,7 +159,7 @@ const bakeryArrival=(()=>{
  }
  hero.onload=()=>artDone(true)
  hero.onerror=()=>artDone(false)
- hero.src='assets/renewal/welcome-16.webp?v=47'
+ hero.src='assets/renewal/welcome-16.webp?v=48'
  function run(now){
   if(ready&&loaded)phase=1
   // Parsing the rest of the page can delay the first paint on a busy phone.
@@ -172,7 +174,7 @@ const bakeryArrival=(()=>{
   if(progress<1)requestAnimationFrame(run)
   else{
    layer.hidden=true
-   welcome()
+   window.sundown.arrive()
   }
  }
  function finish(){
