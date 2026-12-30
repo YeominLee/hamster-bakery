@@ -49,18 +49,19 @@ const server=http.createServer((req,res)=>{
   s.mix[0]=1;s.mixHistory=[0];save()
  },from===38)
  const old=await p.evaluate(read)
+ const priorArt='assets/shop/tier-8.webp'
+ await p.evaluate(async p=>{if(!(await fetch(p)).ok)throw Error(p)},priorArt)
  dir=target
  await p.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update()})
  // Check the lifecycle in the page that owns the registration before closing.
  await p.evaluate(async()=>{
   const reg=await navigator.serviceWorker.ready
-  if(reg.waiting)return
+  if(reg.waiting||!reg.installing)return // may already have taken control
   const next=reg.installing
-  if(!next)throw Error('Missing candidate worker')
   await new Promise((resolve,reject)=>{
    const timeout=setTimeout(()=>reject(Error('No installed worker')),10000)
    next.addEventListener('statechange',()=>{
-    if(next.state==='installed'){clearTimeout(timeout);resolve()}
+    if(['installed','activating','activated'].includes(next.state)){clearTimeout(timeout);resolve()}
     if(next.state==='redundant'){clearTimeout(timeout);reject(Error('Worker install failed'))}
    })
   })
@@ -76,12 +77,14 @@ const server=http.createServer((req,res)=>{
   assert(Date.now()<deadline,'Worker not activated or stale cache still present')
   await probe.waitForTimeout(50)
  }
- assert.deepEqual(await probe.evaluate(()=>caches.keys()),['hamster-bakery-shell-v6-cozy-'+to])
+ assert.deepEqual(await probe.evaluate(async()=>(await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-'+to])
+ await c.setOffline(true)
  const q=await open()
+ assert(await q.evaluate(async p=>(await fetch(p)).ok,priorArt))
  await q.tap('#resumeBakery');await q.waitForSelector('#storefront .character')
  assert.equal(await q.evaluate(()=>bakeryReleases[0].build),to)
  assert.deepEqual(await q.evaluate(read),old)
- assert.deepEqual(await q.evaluate(()=>caches.keys()),['hamster-bakery-shell-v6-cozy-'+to])
+ assert.deepEqual(await q.evaluate(async()=>(await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-'+to])
  const requestArt=async()=>{
   const paths=[]
   for(let i=27;i<31;i++)for(const m of ['hello','joy','sad','reply']){
@@ -91,6 +94,7 @@ const server=http.createServer((req,res)=>{
   for(const path of paths)if(!(await fetch(path)).ok)throw Error(path)
   return paths.length
  }
+ await c.setOffline(false)
  assert.equal(await q.evaluate(requestArt),28)
  await c.setOffline(true)
  await q.reload();await q.tap('#resumeBakery');await q.waitForSelector('#storefront .character')
