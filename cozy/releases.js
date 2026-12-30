@@ -1,5 +1,43 @@
 const bakeryReleases=[
  {
+ "version": "6.5.1",
+ "build": 74,
+ "title": [
+  "빵집 기록 보호",
+  "Bakery save protection",
+  "Защита сохранений"
+ ],
+ "summary": [
+  "저장 확인과 계정 전환을 개선했어요.",
+  "Improved save checks and account switching.",
+  "Улучшена проверка сохранений при смене аккаунта."
+ ],
+ "notes": [
+  [
+   "체험 기록을 옮길 때 기기에 백업을 남겨요.",
+   "A local backup is kept when you transfer a trial save.",
+   "При переносе пробной игры на устройстве остаётся резервная копия."
+  ],
+  [
+   "기록을 읽지 못하면 계정 전환을 멈춰요.",
+   "Account switching pauses if the save cannot be read.",
+   "Если сохранение не читается, смена аккаунта приостанавливается."
+  ]
+ ],
+ "highlights": [
+  [
+   "체험 기록을 옮길 때 기기에 백업을 남겨요.",
+   "A local backup is kept when you transfer a trial save.",
+   "При переносе пробной игры на устройстве остаётся резервная копия."
+  ],
+  [
+   "기록을 읽지 못하면 계정 전환을 멈춰요.",
+   "Account switching pauses if the save cannot be read.",
+   "Если сохранение не читается, смена аккаунта приостанавливается."
+  ]
+ ]
+},
+ {
  "version": "6.5",
  "build": 73,
  "title": [
