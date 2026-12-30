@@ -117,3 +117,54 @@ test('legacy migration simulating applyLanguage save side effect with quota fail
  assert.equal(r('migrateGuest()'),false);assert.equal(r("localStorage.getItem(KEY+'-v4-migrated-to')"),null)
  assert.equal(r('localStorage.setItem=write;migrateGuest()'),true);assert.equal(JSON.parse(data.get(A)).gold,99)
 })
+
+test('Build 76: only regular hand bakes receive the expansion supplement',()=>{
+ const r=game()
+ r(`s=fresh();s.workers=0;s.orders=20;s.ovenLevel=10
+    const ticket={id:17,i:0,type:0,reward:100,card:-1,remain:0}
+    const hand=(room,card=-1,skilled=false)=>{
+     s.room=room
+     const parts={}
+     bakerPath.quote({...ticket,card},true,skilled,false,0,skilled,parts)
+     return parts.hand
+    }`)
+ assert.equal(r('hand(7)'),2000)
+ assert.equal(r('hand(8)'),20000)
+ assert.equal(r('hand(8,-1,true)'),24000)
+ assert.equal(r('hand(10)'),400000)
+ assert.equal(r('hand(11)'),3125000)
+ assert.equal(r('hand(14)'),625000000)
+ assert.equal(r('hand(15)'),625000000)
+ assert.equal(r('hand(14,7)'),200000000)
+ assert.equal(r('s.memories.counter.rep=5;hand(14)'),500000000)
+ assert.equal(r('s.memories.counter.rep=30;bakerPath.quote(ticket,false)'),100)
+ assert.equal(r('s.activeOrder=1;s.kitchenOrderId=17;s.fest.batch.quick=true;hand(14)'),200000000)
+ assert.equal(r('s.kitchenOrderId=18;hand(14)'),625000000)
+ assert.equal(r('s.workers=100;s.ovenLevel=100;hand(8)'),30000)
+ assert.equal(r('s.gold'),0)
+})
+
+test('Build 76: packed order keeps its rate on reload and pays only once',()=>{
+ for(const quick of [false,true]){
+  const r=game()
+  r(`window.queueMicrotask=()=>{} // omit the packaging animation
+     s=fresh();s.sound=false;s.room=14;s.workers=100;s.ovenLevel=100;s.orders=500;s.combo=10
+     s.path.bond[0]=30;s.memories.counter.rep=100
+     s.orderIds=[300,301,302];ensureOrders()
+     const k=0,now=Date.now(),o=order(k),isQuick=${quick}
+     acceptOrder(k,o.id,now);initKitchen(o.i,k)
+     s.fest.batch.front=true;s.fest.batch.quick=isQuick;s.kitchenStage=4
+     s.kitchenQty=specialYield();s.kitchenReadyAt=now;s.fest.heat=isQuick?0:2
+     const pick=isQuick?'plain':festival.target(),slip={}
+     const expected=bakerPath.quote(order(k),true,!isQuick,false,0,!isQuick,slip)`)
+  assert.equal(r('slip.hand'),quick?200000000:625000000)
+  assert.equal(r('finishWork(now,pick)'),true)
+  assert.equal(r('s.gold'),0)
+  assert.equal(r('s.fest.batch.parcel.packed=true;s=normalize(JSON.parse(JSON.stringify(s)));!!s.fest.batch.quick'),quick)
+  assert.equal(r('const p=s.fest.batch.parcel;finishWork(Date.now(),p.pick,p.drop,p)'),true)
+  assert.equal(r('s.gold'),r('expected'))
+  assert.equal(r('finishWork(Date.now(),p.pick,p.drop,p)'),false)
+  assert.equal(r('s.earned'),r('expected'))
+  assert.equal(r('s.orders'),501)
+ }
+})
