@@ -1,6 +1,44 @@
 const bakeryReleases=[
  {
  "version": "6.5.3",
+ "build": 77,
+ "title": [
+  "오프라인 빵집",
+  "Offline bakery",
+  "Пекарня без сети"
+ ],
+ "summary": [
+  "오프라인 실행과 업데이트를 개선했어요.",
+  "Improved offline launch and updates.",
+  "Улучшены запуск без сети и обновления."
+ ],
+ "notes": [
+  [
+   "새 버전의 필수 파일을 모두 받은 뒤에만 전환해요. 플레이 도중에는 화면을 다시 불러오지 않아요.",
+   "Updates wait for all essential files. Your game will not reload mid-order.",
+   "Обновление включится после загрузки основных файлов. Игра не перезапустится посреди заказа."
+  ],
+  [
+   "오프라인에서도 첫 가게와 보리가 보이도록 준비하고, 이미 받은 그림을 업데이트 후에도 보관해요.",
+   "The first shop and Bori are available offline. Previously cached artwork survives updates.",
+   "Первая пекарня и Бори доступны без сети. Загруженные иллюстрации сохраняются при обновлении."
+  ]
+ ],
+ "highlights": [
+  [
+   "새 버전의 필수 파일을 모두 받은 뒤에만 전환해요. 플레이 도중에는 화면을 다시 불러오지 않아요.",
+   "Updates wait for all essential files. Your game will not reload mid-order.",
+   "Обновление включится после загрузки основных файлов. Игра не перезапустится посреди заказа."
+  ],
+  [
+   "오프라인에서도 첫 가게와 보리가 보이도록 준비하고, 이미 받은 그림을 업데이트 후에도 보관해요.",
+   "The first shop and Bori are available offline. Previously cached artwork survives updates.",
+   "Первая пекарня и Бори доступны без сети. Загруженные иллюстрации сохраняются при обновлении."
+  ]
+ ]
+},
+ {
+ "version": "6.5.3",
  "build": 76,
  "title": [
   "정성껏 구운 빵",
