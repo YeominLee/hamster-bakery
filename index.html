@@ -111,7 +111,7 @@ h1,h2,h3,strong,b{font-weight:750}
  <div class="diaryHead"><h2 id="diaryTitle"></h2><button type="button" id="diaryClose">×</button></div>
  <div id="diaryEntries"></div>
 </dialog>
-<script src="./cozy/releases.js?v=76"></script><script src="./cozy/arrival.js?v=73.2"></script>
+<script src="./cozy/releases.js?v=77"></script><script src="./cozy/arrival.js?v=73.2"></script>
 <dialog id="friendProfile" aria-labelledby="bakerName"></dialog>
 <dialog id="installOffer" aria-labelledby="offerTitle" aria-describedby="offerHint">
  <img src="icon-192.png?v=bori2" width="76" height="76" alt="">
@@ -170,7 +170,7 @@ h1,h2,h3,strong,b{font-weight:750}
 @keyframes dust{to{transform:translateY(-34px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bake[data-phase=baking]::after{display:none}#bake[data-phase=baking] #heroPortrait{transform:none}#heroPortrait{transition:none}}
 </style>
-<script src="./first-day.js?v=73.2"></script><script src="./bori.js?v=73.2"></script><script src="./sundown.js?v=73.2"></script><script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=73.2"></script><script src="./assets/v50/ready.js?v=73.2"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=75"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=73.2"></script><script src="./cozy/reputation.js?v=75"></script><script src="./bakery-days.js?v=73.3"></script><script src="./counter.js?v=73.2"></script><script src="./cozy/storefront.js?v=73.2"></script><script src="./breakfast.js?v=73.2"></script><script src="./tori.js?v=76"></script><script src="./cake.js?v=86"></script><script src="./studio.js?v=73.3"></script><script src="./bakebook.js?v=73.2"></script><script src="./pastry.js?v=109"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=73.3"></script><script src="./memories.js?v=73.2"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=75"></script><script src="./festival.js?v=73.2"></script><script src="./sync.js?v=75"></script><script src="./cozy/navigation.js?v=73.2"></script><script src="./home.js?v=75"></script><script src="./guide.js?v=73.2"></script><script src="./cozy/tour.js?v=110"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=75"></script>
+<script src="./first-day.js?v=73.2"></script><script src="./bori.js?v=73.2"></script><script src="./sundown.js?v=77"></script><script>bakeryArrival.step(.36)</script><script src="./bakery-audio.js?v=73.2"></script><script src="./assets/v50/ready.js?v=73.2"></script><script src="./v50.js?v=101"></script><script src="./growth.js?v=75"></script><script src="./regalia.js?v=31"></script><script src="./cozy/cast.js?v=60"></script><script src="./stories.js?v=73.2"></script><script src="./cozy/reputation.js?v=75"></script><script src="./bakery-days.js?v=73.3"></script><script src="./counter.js?v=73.2"></script><script src="./cozy/storefront.js?v=73.2"></script><script src="./breakfast.js?v=73.2"></script><script src="./tori.js?v=76"></script><script src="./cake.js?v=86"></script><script src="./studio.js?v=73.3"></script><script src="./bakebook.js?v=73.2"></script><script src="./pastry.js?v=109"></script><script src="./glaze.js?v=88"></script><script src="./workbench.js?v=73.3"></script><script src="./memories.js?v=73.2"></script><script src="./cozy-ui.js?v=96"></script><script src="./friends.js?v=94"></script><script src="./journal.js?v=75"></script><script src="./festival.js?v=73.2"></script><script src="./sync.js?v=75"></script><script src="./cozy/navigation.js?v=73.2"></script><script src="./home.js?v=75"></script><script src="./guide.js?v=73.2"></script><script src="./cozy/tour.js?v=110"></script><script src="./cozy/rank-tour.js?v=106"></script><script src="./path.js?v=75"></script>
 <script src="./championship.js?v=73.3"></script><script src="./cozy/rewarded.js?v=2"></script><script>
 'use strict';
 const WORK_STAGES=6;
@@ -1065,7 +1065,50 @@ async function addFriend(){const u=social.user,id=social.visit?.id,{F}=social.sd
 async function friendVisitStatus(id){const u=social.user,{F}=social.sdk;$('v4FriendAdd').disabled=true;if(!u||id===u.uid)return;try{const d=await F.getDoc(F.doc(social.db,'friends',u.uid,'items',id));if(social.user?.uid===u.uid&&social.visit?.id===id){set('v4FriendAdd',t(d.exists()?'v4FriendRemove':'v4FriendAdd'));$('v4FriendAdd').disabled=false}}catch(_){}}
 async function publishWeek(){const u=social.user,{F}=social.sdk;if(!u||!social.mine){socStatus(t('onlineNoProfile'));return}advance();const id=seasonId(),points=weekScore();const ref=F.doc(social.db,'weeks',id,'entries',u.uid);await F.setDoc(ref,{week:Number(id),points,updatedAt:F.serverTimestamp()});if(social.user?.uid===u.uid)await seasonRank()}
 async function seasonRank(){const u=social.user,{F}=social.sdk;if(!u)return;const id=seasonId(),col=F.collection(social.db,'weeks',id,'entries'),snap=await F.getDocs(F.query(col,F.orderBy('points','desc'),F.limit(50)));if(social.user?.uid!==u.uid||id!==seasonId())return;const root=$('v4SeasonBoard');root.replaceChildren();let i=0;for(const d of snap.docs){const p=await F.getDoc(F.doc(social.db,'profiles',d.id));if(social.user?.uid!==u.uid||id!==seasonId())return;if(!p.exists())continue;const row=node('div','social-row'),label=node('strong','',`#${++i} · ${p.data().nick} · ${fmt(int(d.data().points,0,1006000))} pt`),b=node('button','quiet',t('onlineVisit'));b.onclick=()=>socialTask(()=>visitBakery(d.id));row.append(label,b);root.append(row)}if(!i)root.append(node('p','sub',t('onlineEmpty')))}
-function initV4(){$('v4DailyClaim').onclick=()=>act(claimDailyAll);$('v4WeekClaim').onclick=()=>act(claimWeek);$('v4Migrate').onclick=()=>migrateGuest();$('v4FriendRefresh').onclick=()=>socialTask(friendList);$('v4FriendAdd').onclick=()=>socialTask(addFriend);$('v4SeasonPublish').onclick=()=>socialTask(publishWeek);$('v4SeasonRefresh').onclick=()=>socialTask(seasonRank);$('v4SeasonRemove').onclick=()=>socialTask(async()=>{const u=social.user,{F}=social.sdk;if(!u)return;await F.deleteDoc(F.doc(social.db,'weeks',seasonId(),'entries',u.uid));if(social.user?.uid===u.uid)await seasonRank()});initBakeryRewards();window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;renderV4();window.dispatchEvent(new Event('bakery-install-change'))});window.addEventListener('appinstalled',()=>{installPrompt=null;renderV4()});try{if(localStorage.getItem(KEY+'-v4-autoauth')==='1')socialConnect()}catch(_){}if(navigator.serviceWorker&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+// Keep the home-screen app on one complete build. Only an untouched title
+// screen can refresh itself: never discard a batch, login form or active save.
+function watchBakeryUpdates(){
+ if(!navigator.serviceWorker||!window.isSecureContext)return
+ const sw=navigator.serviceWorker
+ let reg=null,busy=false,last=0,reloading=false,touched=false
+ const touchedTitle=()=>{touched=true}
+ window.addEventListener('pointerdown',touchedTitle,{once:true,capture:true})
+ window.addEventListener('keydown',touchedTitle,{once:true,capture:true})
+ function status(){
+  const worker=sw.controller
+  if(!worker||document.hidden||typeof MessageChannel==='undefined')return
+  const ch=new MessageChannel()
+  const timer=setTimeout(()=>ch.port1.close(),12000)
+  ch.port1.onmessage=({data})=>{
+   clearTimeout(timer);ch.port1.close()
+   if(worker!==sw.controller||!data?.ready||!Number.isInteger(data.build))return
+   if(data.build===bakeryReleases[0].build)sundown.offlineReady()
+   if(data.build>bakeryReleases[0].build&&!reloading&&!document.hidden&&!home.active&&!touched&&$('togetherWelcome')?.open){
+    reloading=true;location.reload()
+   }
+  }
+  try{worker.postMessage('hb:offline-status',[ch.port2])}catch(_){clearTimeout(timer);ch.port1.close()}
+ }
+ async function check(force=false){
+  if(document.hidden||busy||navigator.onLine===false)return
+  if(!force&&last&&Date.now()-last<60000)return
+  busy=true
+  try{
+   if(!reg)reg=await sw.register('./sw.js',{updateViaCache:'none'})
+   if(reg.active&&!reg.installing&&!reg.waiting)await reg.update()
+   last=Date.now()
+  }catch(_){last=0}
+  finally{busy=false}
+ }
+ function resume(){if(!document.hidden){status();check()}}
+ sw.addEventListener('controllerchange',status)
+ window.addEventListener('online',()=>{status();check(true)})
+ window.addEventListener('pageshow',resume)
+ document.addEventListener('visibilitychange',resume)
+ sw.ready.then(status).catch(()=>{})
+ status();check()
+}
+function initV4(){$('v4DailyClaim').onclick=()=>act(claimDailyAll);$('v4WeekClaim').onclick=()=>act(claimWeek);$('v4Migrate').onclick=()=>migrateGuest();$('v4FriendRefresh').onclick=()=>socialTask(friendList);$('v4FriendAdd').onclick=()=>socialTask(addFriend);$('v4SeasonPublish').onclick=()=>socialTask(publishWeek);$('v4SeasonRefresh').onclick=()=>socialTask(seasonRank);$('v4SeasonRemove').onclick=()=>socialTask(async()=>{const u=social.user,{F}=social.sdk;if(!u)return;await F.deleteDoc(F.doc(social.db,'weeks',seasonId(),'entries',u.uid));if(social.user?.uid===u.uid)await seasonRank()});initBakeryRewards();window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;renderV4();window.dispatchEvent(new Event('bakery-install-change'))});window.addEventListener('appinstalled',()=>{installPrompt=null;renderV4()});try{if(localStorage.getItem(KEY+'-v4-autoauth')==='1')socialConnect()}catch(_){}watchBakeryUpdates();}
 
 bakeryArrival.step(.78);home.init();bakerPath.wire();advance();applyLanguage();initSocial();initV4();document.addEventListener('pointerdown',()=>{if(s.music||s.sound)activateAudio()});
 $('recWatch').onclick=()=>watchRecovery();$('recDismiss').onclick=()=>{if(recoveryFlight?.shown)return;if(recoveryFlight&&!recoveryFlight.kind)finishRecovery(recoveryFlight,'recClosed');recoveryHiddenId=s.recovery.offer?.id||'';recoveryMessage='';$('recoveryCard').hidden=true;render()};$('recReopen').onclick=()=>{recoveryHiddenId='';recoveryMessage='';render();$('recoveryCard').scrollIntoView({block:'center',behavior:'smooth'})};$('language').onchange=()=>{const next=$('language').value;if(!Object.hasOwn(I18N,next))return;lang=next;

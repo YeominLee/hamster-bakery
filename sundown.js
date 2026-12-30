@@ -203,6 +203,15 @@ window.sundown=(()=>{
    display.append(gift)
   }
  }
+ let offline=false
+ function labelVersion(){
+  const title=entrance.querySelector('.headline small')
+  if(!title)return
+  const r=bakeryReleases[0]
+  title.style.letterSpacing='.065em'
+  title.textContent='V'+r.version+' · '+r.build+' · '+(offline?tr('오프라인 준비 완료','Offline ready','Доступно без сети'):'HAMSTER BAKERY')
+ }
+ function offlineReady(){offline=true;labelVersion()}
  function arrive(){
   if(home.active||gate||entrance.open)return
   const resume=pocket.has()
@@ -220,6 +229,7 @@ window.sundown=(()=>{
   entrance.querySelector('.promise').append(login,switcher)
   const find=q=>entrance.querySelector(q)
   function translate(){
+   labelVersion()
    find('h1').textContent=tr('여섯 시의 약속','A Promise at Six','Встреча в шесть')
    guide()
    find('p').textContent=!resume?tr('낮에 나눈 말이 내일 아침 편지로 와요.','A promise today. A letter tomorrow.','Сегодня обещание, завтра письмо.'):tr('낮에는 나의 빵집, 저녁엔 둘만의 한 판','My bakery by day. One tray for two at dusk.','Днём — пекарня. Вечером — выпечка для двоих.')
@@ -363,5 +373,5 @@ window.sundown=(()=>{
    }
   }
  }
- return {restore,items,arrive,mount,paint,attach,disconnect:()=>leave(true),showGate,entered,resumeSession,album,prepare,hold,running,clock,preference,clue,yesterday,wall,morningLine}
+ return {restore,items,offlineReady,arrive,mount,paint,attach,disconnect:()=>leave(true),showGate,entered,resumeSession,album,prepare,hold,running,clock,preference,clue,yesterday,wall,morningLine}
 })()
