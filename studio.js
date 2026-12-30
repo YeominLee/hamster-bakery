@@ -128,7 +128,7 @@ const pocket=(()=>{
   try{
    if((localStorage.getItem(key)||'')!==last)throw Error()
    const value=JSON.stringify({...s,guestClaims:Object.fromEntries(home.ledger)})
-   localStorage.setItem(key,value);last=value
+   durableLocalSet(key,value);last=value
   }catch{warning()}
  }
  function ledger(row){
@@ -188,7 +188,8 @@ const pocket=(()=>{
     const target=scopeKey(uid)
     if(localStorage.getItem(target)!==null)throw Error()
     const payload=JSON.stringify(next)
-    for(const [k,v] of ledger(row))localStorage.setItem(target+'-v4-'+k,v)
+    durableLocalSet(target+'-original-trial',raw)
+    for(const [k,v] of ledger(row))durableLocalSet(target+'-v4-'+k,v)
     localStorage.setItem(target,payload)
     if(localStorage.getItem(target)!==payload)throw Error()
     if(read()===raw)localStorage.removeItem(key)

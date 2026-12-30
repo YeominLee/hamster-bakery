@@ -29,21 +29,22 @@ const bakerySync=(()=>{
   return task.promise
  }
  async function sync(seq,mode,proof){
-  const checking=mode==='rankReward'
+  const owner=s,checking=mode==='rankReward'
   const {F}=social.sdk,uid=scopeUid
   const profile=F.doc(social.db,'profiles',uid),backup=F.doc(social.db,'saves',uid)
   const input=$('socialNick'),draft=input.value,rename=mode==='rename'?draft.trim():''
   if(mode==='rename'&&(rename.length<2||rename.length>24))return socStatus(t('onlineNickInvalid'))
   if(mode==='restore'){
    const snap=await F.getDocFromServer(backup)
-   if(!valid(seq))return
+   if(!valid(seq)||owner!==s)return
    if(!snap.exists())return socStatus(t('onlineEmpty'))
    const next=normalize(JSON.parse(snap.data().payload))
    next.syncRev=revision(snap.data())
    if(!confirm(t('onlineOverwriteLocal')))return
-   localStorage.setItem(saveScope+'-before-cloud-restore',JSON.stringify(s))
+   durableLocalSet(saveScope+'-before-cloud-restore',JSON.stringify(s))
    if(recoveryFlight)finishRecovery(recoveryFlight,'recClosed')
-   s=next;$('celebrate').hidden=true;offlineNotice=advance();save();applyLanguage()
+   durableLocalSet(saveScope,JSON.stringify(next))
+   s=next;$('celebrate').hidden=true;offlineNotice=advance();if(!save())throw Error('restore save failed');applyLanguage()
    await sync(seq,'auto')
    if(valid(seq))socStatus(t('onlineRestoreOK'))
    return
@@ -52,7 +53,7 @@ const bakerySync=(()=>{
   const rev=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
   const result=await F.runTransaction(social.db,async tx=>{
    const cloud=await tx.get(backup),pub=await tx.get(profile)
-   if(!valid(seq))throw Error('session changed')
+   if(!valid(seq)||owner!==s)throw Error('session changed')
    const old=cloud.exists()?JSON.parse(cloud.data().payload):null
    const remote=pub.exists()?pub.data():null
    const hidden=mode==='hide'||(mode!=='show'&&!remote&&!!old?.bakeryHidden)
@@ -92,7 +93,7 @@ const bakerySync=(()=>{
    }
    return {next,nick,conflict,rankTourDone:meta.rankTourDone}
   })
-  if(!valid(seq))return
+  if(!valid(seq)||owner!==s)return
   last=Date.now()
   if(checking){
    if(s!==proof.owner||social.auth?.currentUser?.uid!==uid)return
