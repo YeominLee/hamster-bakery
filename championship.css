@@ -110,3 +110,29 @@
  .cupInfo{min-height:39px;font-size:13px}
  .cupStatus:not(:empty){font-size:12px}
 }
+
+/* Keep the clock and controls together on short landscape screens. */
+@media (orientation:landscape) and (max-height:540px) {
+ body:has(#contest:not([hidden]) #contestArena:not([hidden])) #bottomBar {display:none!important}
+ #contestArena:not([hidden]){
+  position:fixed;z-index:90;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  margin:auto;width:min(850px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px));
+  height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);
+  min-height:0;overflow:auto;overscroll-behavior:contain;padding:3px 10px 8px;
+  box-shadow:0 0 0 100vmax #402818b8;
+ }
+ #contestArena .meter{margin:2px 0;height:4px}
+ #contestArena .cupHead{flex:none}
+ #contestArena #arenaBody{display:grid;grid-template-columns:46fr 54fr;grid-template-rows:1fr auto 1fr;gap:6px 14px;padding:5px 0;align-items:center;min-height:164px}
+ #arenaBody>.cupArea{grid-area:1/1/4/2;align-self:stretch}
+ #arenaBody>.cupInfo{grid-area:1/2;align-self:end;min-height:28px}
+ #arenaBody>.cupFire,#arenaBody>.cupServe{grid-area:3/2;align-self:start}
+ #arenaBody>.cupTrack,#arenaBody>.cupFinishes,#arenaBody>.cupSchedule{grid-area:2/2}
+ #contestArena #arenaBody:has(.cupBins){grid-template-columns:56fr 44fr;grid-template-rows:1fr auto 1fr}
+ #arenaBody>.cupBins{grid-area:1/1/4/2;align-self:stretch;min-height:100px}
+ #arenaBody>.cupRecipe{grid-area:2/2}
+ #contestArena .cupActions{grid-area:3/2;align-self:start}
+ #contestArena .cupActions button{padding:5px 2px}
+ #contestArena .cupFinish{height:clamp(58px,20dvh,92px)}
+ #contestArena .cupBoard{max-width:100%}
+}

@@ -81,6 +81,15 @@ const championship=(()=>{
   b.type='button';b.onclick=fn
   return b
  }
+ // Restore the inline arena when leaving the fixed landscape layout.
+ const compactArena=matchMedia('(orientation: landscape) and (max-height: 540px)')
+ compactArena.addEventListener('change',()=>{
+  if(!compactArena.matches)requestAnimationFrame(()=>{
+   const arena=$('contestArena')
+   if(!compactArena.matches&&tab==='contest'&&arena?.getClientRects().length)
+    arena.scrollIntoView({block:'start',behavior:'instant'})
+  })
+ })
  function start(i){
   let ok=false
   act(()=>{ok=enterCompetition(i,Date.now(),true)})

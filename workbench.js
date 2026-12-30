@@ -833,7 +833,8 @@ const workbench=(()=>{
   if(bar.hidden===show)bar.hidden=!show
   if(!show)return
   const shaping=st===2&&s.kitchenHits<shapeGoal()
-  const bits=bakebook.skillBits(),key=[li(),i,st,shaping,d.beats,bits].join('/')
+  // Older guest saves can carry the previous oven result into preparation.
+  const bits=bakebook.skillBits() & (st<3 ? ~4 : 15),key=[li(),i,st,shaping,d.beats,bits].join('/')
   if(bar.dataset.key===key)return
   bar.dataset.key=key
   const labels=[tr('박자','Beat','Такт'),festival.restLabel(i,true),i===4?tr('뒤집기','Flip','Переворот'):tr('불','Heat','Жар'),tr('토핑','Top','Декор')]

@@ -618,7 +618,16 @@ const counterHall=(()=>{
   const text=node('span','guestName')
   const run=shopRep.mission()
   text.append(node('strong','',service?tr('포장 이어하기','Finish packing','К упаковке'):resume?tr('이어서 굽기','Resume baking','Продолжить'):run?tr('회복 미션 ','Recovery ','Помощь ')+(run.step+1)+'/3':counter.label()),
-   node('b','',resume&&s.activeOrder<0?name(RECIPES[s.kitchenRecipe]):storefront.visitor(o).name+' · '+bakerPath.dish(o)+' × '+o.qty+(o.i===9?' · ×3':'')))
+   node('b','',resume&&s.activeOrder<0?name(RECIPES[s.kitchenRecipe]):storefront.visitor(o).name+' · '+bakerPath.dish(o)+(o.i===9?tr(' '+o.qty+'개 · 수제 수당 3배',' × '+o.qty+' · Handmade pay ×3',' × '+o.qty+' · За ручную работу ×3'):' × '+o.qty)))
+  // Keep quantity and pay readable in the narrow split-shift card.
+  text.style.cssText='min-width:0;white-space:normal;grid-template-columns:minmax(0,1fr);gap:1px'
+  if(li()===0)text.style.wordBreak='keep-all'
+  if(o.i===9||text.lastChild.textContent.length>22){
+   box.style.gridTemplateColumns='16% minmax(0,1fr)'
+   food.style.display='none'
+   text.firstChild.style.fontSize='clamp(13px,3.6cqw,16px)'
+   text.lastChild.style.fontSize='clamp(10px,2.6cqw,12px)'
+  }
   box.append(guest,text,food)
   host.replaceChildren(box)
  }
