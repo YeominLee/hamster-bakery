@@ -27,7 +27,7 @@ const standard='hb.studio.local.1',promise='hb.together.local.1'
  const cloud=()=>p.evaluate(()=>JSON.parse(JSON.parse(localStorage.getItem('hb.tour.fixture'))['saves/local-demo-baker'].payload))
  try{
   await enter()
-  assert.equal(await p.evaluate(()=>bakeryReleases[0].build),73)
+  assert.equal(await p.evaluate(()=>bakeryReleases[0].build),74)
   await p.evaluate(([ordinary,extra])=>{
    const old={...s,gold:7821,orders:12,bread:8,stock:[...s.stock],syncRev:'before',bakeryName:'Baker',bakeryHidden:true}
    old.stock[0]=8
