@@ -1,0 +1,46 @@
+// Run against the locally packaged storefront. The browser and its saves are isolated.
+const assert=require('node:assert/strict')
+const {chromium,webkit}=require('playwright')
+const url=process.env.PREVIEW
+assert(url?.startsWith('http://127.0.0.1:'))
+const engine=process.argv.includes('--webkit')?webkit:chromium
+;(async()=>{
+ const b=await engine.launch(engine===chromium?{channel:'chrome'}:{})
+ try{
+  const p=await b.newPage({locale:engine===chromium?'ko-KR':'ru-RU',isMobile:true,hasTouch:true,viewport:engine===chromium?{width:360,height:780}:{width:390,height:844},serviceWorkers:'block'})
+  await p.route(/^https?:/,r=>r.request().url().startsWith(url)?r.continue():r.abort())
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  const tap=async sel=>p.locator(sel).first().tap()
+  const balance=()=>p.evaluate(()=>[s.gold,s.earned,s.workers,s.ovenLevel,s.sold,specialYield()])
+  p.setDefaultTimeout(6500)
+  await p.goto(url)
+  await p.waitForSelector('#openShop')
+  await p.evaluate(()=>localStorage.setItem('hb.studio.local.1',JSON.stringify({...s,gold:100,sound:false,orders:3,ovenLevel:2,tutorialSeen:true})))
+  const enter=async()=>{await p.reload();await tap('#openShop');await p.waitForSelector('#storefront .spot-oven')}
+  await enter()
+  assert.deepEqual(await balance(),[100,0,0,2,0,3])
+  await tap('#storefront .spot-oven');await tap('.stationCrew')
+  await tap('#hire')
+  const hired=await balance()
+  assert.deepEqual(hired,[80,0,1,2,0,4])
+  const info=await p.locator('#workerEffect').innerText()
+  assert(!/G\/s|초당|в сек/.test(await p.locator('body').innerText()))
+  assert.match(info,/4.*5/)
+  console.log('after hiring',hired,info)
+  await tap('#dock button:first-child')
+  await p.waitForTimeout(15200)
+  assert.deepEqual(await balance(),hired)
+  await enter()
+  assert.deepEqual(await balance(),hired)
+  await tap('#storefront .spot-oven')
+  await tap('.stationQuick')
+  await p.waitForFunction(()=>s.sold===1)
+  await p.waitForTimeout(1400)
+  assert.deepEqual(await balance(),[84,4,1,2,1,4])
+  await enter()
+  assert.deepEqual(await balance(),[84,4,1,2,1,4])
+  assert.deepEqual(errors,[])
+  console.log(engine.name(),'idle 15s 80G unchanged, reload unchanged, one quick bake 84G, reload unchanged')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

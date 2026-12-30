@@ -99,7 +99,7 @@ const bakerPath=(()=>{
   const panel=$('nextSteps')
   panel.hidden=false
   const hire=!s.workers&&s.gold>=workerCost()
-  set('nextGoal',hire?tr('첫 친구를 초대해 자동 판매를 시작해요','Invite a friend for automatic sales','Пригласите друга для автопродаж'):tr('다음 목표 · 주문 3회 납품','Next · Deliver 3 orders','Цель · 3 заказа'))
+  set('nextGoal',hire?tr('첫 친구를 초대해 한 번에 더 많이 구워요','Invite a helper to bake more per batch','Пригласите друга, чтобы печь больше за раз'):tr('다음 목표 · 주문 3회 납품','Next · Deliver 3 orders','Цель · 3 заказа'))
   $('nextHire').hidden=!hire
   set('nextHire',tr('첫 친구 만나기','Meet a helper','Встретить друга')+' · '+formatGold(workerCost()))
   $('nextHire').onclick=()=>{$('celebrate').hidden=true;home.navigate('bakery',1)}
@@ -420,7 +420,7 @@ const bakerPath=(()=>{
   const n=s.empire.renovations,j=tier(),next=milestones[j+1],cost=renovationCost(),btn=$('renovationButton')
   btn.toggleAttribute('disabled',n>=20||s.gold<cost)
   set('renovationButton',n>=20?tr('완료','Max','Готово'):formatGold(cost))
-  set('renovationCount',tr('직원 수익','Staff income','Доход персонала')+' +'+Math.min(n,20)+'%')
+  set('renovationCount',tr('직원 제빵 능력','Staff baking skill','Мастерство помощников')+' +'+Math.min(n,20)+'%')
   set('renovationEffect',next?tr(...shops[j+1])+' · '+n+'/'+next+(s.gold<cost?' · '+short(cost):''):tr('모든 배경 해금','All interiors unlocked','Все интерьеры открыты'))
   const list=$('shopStyles'),key=[lang,j,s.path.theme].join('/')
   if(list.dataset.key===key)return

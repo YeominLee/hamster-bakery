@@ -55,10 +55,9 @@ const journal=(()=>{
   d.invited=true;s.journal.invitedId=id
   return 6
  }
- function away(prev,now,secs,paid,fees,gross){
-  if(now-prev<60000)return
+ function away(prev,now){
+  // The welcome-back gift is a separate, one-time claim, never an automatic payment.
   const j=s.journal
-  j.report={at:now,seconds:Math.min(secs,28800),capped:now-prev>28800000,paid,fees,gross:Math.round(gross)}
   const last=Math.max(j.lastReturn,Number(scopeLedger('return')))
   if(j.returnAt<=last)j.returnAt=0
   if(now-prev>=72*3600000&&prev>=last&&!j.returnAt)j.returnAt=now
@@ -186,16 +185,11 @@ const journal=(()=>{
     tr('오늘의 빵 제작 후 주문 납품','Bake the pick, then deliver an order','Испеките блюдо дня и выполните заказ'))+' · +'+fmt(pay)+' G'
   }
  }
- function report(){
-  const box=$('awaySummary'),r=s.journal.report
-  box.replaceChildren(node('strong','',tr('최근 오프라인 수익','Last offline earnings','Доход за время отсутствия')))
-  if(r){
-   const time=Math.floor(r.seconds/60)+tr('분',' min',' мин')
-   box.append(node('small','',(r.at?day(new Date(r.at))+' · ':'')+time+(r.capped?tr(' · 8시간 한도',' · 8h limit',' · лимит 8 ч'):'')),
-    node('small','',tr('매출','Gross','Выручка')+' '+fmt(r.gross)+' G · '+tr('지출','Costs','Расходы')+' '+fmt(r.fees)+' G'),
-    node('strong','',tr('지급 완료','Credited','Начислено')+' +'+fmt(r.paid)+' G'))
-  }else box.append(node('small','',tr('1분 이상 자리를 비우면 최대 8시간까지 정산해요.','After 1 min away, earn up to 8 hours of income.','После минуты отсутствия доход начисляется максимум за 8 ч.')))
-  if(canReturn()){
+ function drawReturnGift(){
+  const box=$('awaySummary')
+  box.replaceChildren()
+  box.hidden=!canReturn()
+  if(!box.hidden){
    const p=period('return')
    line(box,tr('72시간 복귀 선물','72h welcome gift','Подарок за возврат через 72 ч'),'+'+fmt(dailyPay(400))+' G',t('claim'),()=>claim('return',p),s.gold>LIMIT-dailyPay(400))
   }
@@ -206,7 +200,7 @@ const journal=(()=>{
   row(pick,'pick');row(pick,'visit')
   for(const [k] of missions)row(el,k)
   row(extra,'special')
-  report()
+  drawReturnGift()
  }
  function wire(){
   $('nextFriend').onclick=()=>{

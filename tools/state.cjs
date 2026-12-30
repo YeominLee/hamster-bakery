@@ -55,13 +55,41 @@ test('two slots, stale writer and reload',()=>{
  assert.equal(game(base,data,'?save=promise')('pocket.start(true).value.gold'),321)
  assert.equal(JSON.parse(data.get(day)).gold,210)
 })
-test('offline earnings restart, time reversal and weekly ledger',()=>{
+test('no passive gold after an hour away, restart, time reversal and weekly ledger',()=>{
  const data=new Map(),r=game(base,data)
  r("switchSaveScope('A');s.workers=3;s.lastUpdated=Date.now()-3600000;advance();save()")
- assert(r('s.gold>fresh().gold'));assert(r("markOnce('weekly','0000000050')"))
+ assert.equal(r('s.gold'),r('fresh().gold'));assert(r("markOnce('weekly','0000000050')"))
  const t=game(base,data),g=r('s.gold')
  t("s=normalize(JSON.parse(localStorage.getItem(scopeKey('A'))));scopeUid='A';saveScope=scopeKey('A');advance(s.lastUpdated);advance(s.lastUpdated-1000)")
  assert.equal(t('s.gold'),g);assert.equal(t("markOnce('weekly','0000000050')"),false)
+})
+test('no automatic income or charges from staff, legacy holdings, dividends and listing',()=>{
+ const r=game()
+ r(`s=fresh();s.gold=400;s.earned=990;s.energy=20;s.room=14;s.workers=4;s.ovenLevel=8
+    s.empire.properties[0]=2;s.empire.branches[0]=1;s.empire.shares[0]=7
+    s.empire.acqs[0]=1;s.empire.listed=true;s.empire.expenses=42
+    s.empire.expenseCarry=0.5;s.empire.incomeCarry=0.75;s.remainder=0.6
+    s.journal.report={at:s.lastUpdated,seconds:300,paid:15,fees:2,gross:17,capped:false}
+    const snapshot=()=>JSON.stringify([s.gold,s.earned,s.workers,s.ovenLevel,s.stock,s.owned,
+      s.empire.properties,s.empire.branches,s.empire.shares,s.empire.acqs,s.empire.listed,
+      s.empire.expenses,s.empire.incomeCarry,s.empire.expenseCarry,s.remainder,s.journal.report])`)
+ const before=r('snapshot()')
+ for(const elapsed of [500,1000,15000,60000,8*3600000,72*3600000]){
+  r('advance(s.lastUpdated+'+elapsed+')')
+  assert.equal(r('snapshot()'),before,'elapsed ms '+elapsed)
+ }
+ assert.equal(r('s.energy'),100)
+ assert.equal(r('s.journal.returnAt>0'),true)
+})
+test('a player-started batch still sells once, with no extra staff payments',()=>{
+ const r=game()
+ r('s=fresh();s.sound=false;s.workers=1;s.ovenLevel=2;const sale=growth.sale({i:0,qty:1,baker:s.skin})')
+ assert.equal(r('startBake()'),true)
+ r('advance(s.job.end+60000);advance(s.lastUpdated+3600000)')
+ assert.equal(r('s.sold'),1)
+ assert.equal(r('s.gold'),r('sale'))
+ assert.equal(r('s.earned'),r('sale'))
+ assert.equal(r('s.job'),null)
 })
 for(const lang of ['ko','ru','en','zz'])test('season2 '+lang,()=>{
  const html=fs.readFileSync(path.join(base,'season2/index.html'),'utf8')

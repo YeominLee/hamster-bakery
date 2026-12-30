@@ -37,7 +37,12 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  s=fresh()
  for(let i=0;i<99;i++){
  workers+=workerCost();oven+=ovenCost();s.workers++;s.ovenLevel++
- if([1,5,10,30,99].includes(i+1))results.push([i+1,workers,oven,auto()])
+ if([1,5,10,30,99].includes(i+1)){
+  const before=s.gold
+  advance(s.lastUpdated+10000)
+  ok(s.gold===before,'waiting must not pay staff income')
+  results.push([i+1,workers,oven,specialYield()])
+ }
  }
  return results
  }finally{s=orig}

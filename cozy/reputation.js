@@ -1,5 +1,5 @@
 // Shop reputation belongs to the current save. Never use the active account
-// while normalizing a different save or calculating its worker income.
+// while normalizing a different save.
 const shopRep=(()=>{
  const tr=(...words)=>words[li()]
  const state=()=>s.memories.counter
@@ -60,7 +60,7 @@ const shopRep=(()=>{
   run.step++
   return change(points[n])
  }
- const autoRate=a=>!a||a.rep>=10?1:(a.rep===0 ? .5 : .8)
+ const batchRate=a=>!a||a.rep>=10?1:(a.rep===0 ? .5 : .8)
  const sales=()=>state().rep<10 ? .8 : 1
  // Old saves can have every eligible visitor permanently turned away.
  // Association practice does not undo a refusal or pay out a fake ticket.
@@ -110,7 +110,7 @@ const shopRep=(()=>{
   const list=[tr('다음 영업일 손님 ','Next day · guests ','Гостей завтра ')+quota(rep)]
   if(rep<20)list.push(tr('VIP 방문 중단','No VIP visits','Нет VIP'))
   if(rep<10)list.push(tr('판매 −20%','Sales −20%','Продажи −20%'))
-  if(!rep)list.push(tr('자동 수익 −50%','Auto earnings −50%','Автодоход −50%'))
+  if(!rep)list.push(tr('바로 구운 빵 판매 −50%','Quick-bake sales −50%','Быстрая выпечка −50%'))
   if(mission())list.push(tr('특별 손님 휴식','Special visits paused','Без особых гостей'))
   if(rep>=60)list.push(tr('VIP 팁 +','VIP tips +','Чаевые VIP +')+bonus(rep)+'%')
   if(rep>=80)list.push(tr('VIP 방문 증가','More VIPs','Больше VIP'))
@@ -231,5 +231,5 @@ const shopRep=(()=>{
    },5000)
   }
  }
- return {quota,restore,mission,change,loss,serve,practice,practiceLabel,startPractice,autoRate,sales,bonus,kind,bonusSlot,restricted,guest,title,effects,letter,conversation,task,success,recovered,light,illuminate,interior}
+ return {quota,restore,mission,change,loss,serve,practice,practiceLabel,startPractice,batchRate,sales,bonus,kind,bonusSlot,restricted,guest,title,effects,letter,conversation,task,success,recovered,light,illuminate,interior}
 })()

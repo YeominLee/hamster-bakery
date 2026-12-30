@@ -83,7 +83,7 @@ const home=(()=>{
  }
  function enter(trial,restored){
   if(active)return
-  if(trial){guest=true;s=restored||fresh();offlineNotice=0;advance()}
+  if(trial){guest=true;s=restored||fresh();advance()}
   ensureOrders();tastingMenu.welcome()
   active=true
   window.sundown.entered()
@@ -128,7 +128,7 @@ const home=(()=>{
    'bakery:1':text('친구와 오븐','Helpers & oven','Друзья и печь'),
    'attic:0':text(...labels[2]),
    'daily:0':text('출석 선물 · 미션','Gifts & goals','Подарки и цели'),
-   'daily:1':text('주간 · 수익','Week & income','Неделя и доход'),
+   'daily:1':text('주간 · 보상','Week & rewards','Неделя и награды'),
    'social:1':text('친구와 순위','Friends & ranks','Друзья и рейтинг'),
    'collect:0':text('햄찌 친구들','Bakery friends','Друзья пекарни'),
    'collect:5':text('나의 옷장','My closet','Мой гардероб')

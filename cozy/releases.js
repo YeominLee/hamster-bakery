@@ -1,5 +1,43 @@
 const bakeryReleases=[
  {
+ "version": "6.5.2",
+ "build": 75,
+ "title": [
+  "직접 굽는 빵집",
+  "Hands-on baking",
+  "Печём своими руками"
+ ],
+ "summary": [
+  "가게를 켜 두거나 자리를 비운 동안 골드가 저절로 쌓이지 않아요.",
+  "Waiting no longer earns gold, online or offline.",
+  "Золото больше не начисляется за ожидание в игре или вне её."
+ ],
+ "notes": [
+  [
+   "직원을 고용하면 한 번에 더 많은 수제 빵을 구울 수 있어요.",
+   "Helpers still increase your handmade batch size.",
+   "Помощники по-прежнему увеличивают размер партии ручной выпечки."
+  ],
+  [
+   "기존 골드와 구매 내역은 그대로예요. 빵 판매와 주문 보상도 유지돼요.",
+   "You keep your gold and purchases. Bread sales and order rewards are unchanged.",
+   "Золото и покупки сохранены. Цены продажи и награды за заказы не изменились."
+  ]
+ ],
+ "highlights": [
+  [
+   "직원을 고용하면 한 번에 더 많은 수제 빵을 구울 수 있어요.",
+   "Helpers still increase your handmade batch size.",
+   "Помощники по-прежнему увеличивают размер партии ручной выпечки."
+  ],
+  [
+   "기존 골드와 구매 내역은 그대로예요. 빵 판매와 주문 보상도 유지돼요.",
+   "You keep your gold and purchases. Bread sales and order rewards are unchanged.",
+   "Золото и покупки сохранены. Цены продажи и награды за заказы не изменились."
+  ]
+ ]
+},
+ {
  "version": "6.5.1",
  "build": 74,
  "title": [

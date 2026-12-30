@@ -31,9 +31,11 @@ async function run(){
      for(let id=20;id<40;id++){
       s.orderIds[0]=id;newOrder(0);kinds.push(order(0).type)
      }
+     const balance=s.gold
+     advance(s.lastUpdated+15000)
      return [shopRep.quota(rep),kinds.filter(i=>i===2).length,kinds.includes(6),
       bakerPath.tipGold({reward:200}),growth.sale()/price(0),growth.sale({i:0,qty:100})/price(0),
-      Math.round(100*financials().net/financials().bakery),orderBase(0,3,0)]
+      s.gold-balance,orderBase(0,3,0)]
     })
    }finally{s=original}
   })
@@ -41,15 +43,20 @@ async function run(){
   assert.deepEqual(table.map(row=>row[1]),[0,0,0,0,0,4,4,4,4,4,4,6,6])
   assert(!table[0][2]&&table[5][2])
   assert.deepEqual(table.map(row=>row[3]),[100,100,100,100,100,100,100,100,100,115,115,130,130])
-  assert.deepEqual(table[0].slice(4,7),[80,50,50])
-  assert.deepEqual(table[2].slice(4,7),[80,80,80])
-  assert.deepEqual(table[3].slice(4,7),[100,100,100])
+  assert(table.every(row=>row[6]===0),'no passive gold at any reputation')
+  assert.deepEqual(table[0].slice(4,6),[80,50])
+  assert.deepEqual(table[2].slice(4,6),[80,80])
+  assert.deepEqual(table[3].slice(4,6),[100,100])
   assert.equal(table[0][7],Math.round(table[3][7]*.8))
   const home='#storefront .scene'
   const lighting=async()=>p.locator(home).evaluate(el=>['--exposure','--warmth'].map(k=>+el.style.getPropertyValue(k)))
   const normal=await lighting()
   await p.evaluate(()=>{
    s.orders=s.empire.handmadeOrders=12;s.baked=40;s.gold=1000
+   // This daytime-only recovery scenario needs all three visitor slots.
+   // Until the evening series is complete, the last slot is reserved for the pair.
+   s.sunset.paid=s.sunset.paid.map((_,i)=>({day:i+1,gold:0}))
+   if(sundown.running())throw Error('evening still reserved')
    s.stock[0]=50;s.tasting.next=-1;s.tasting.cards.fill(-1);s.tasting.regulars.fill(-1)
    s.orderRecipe.fill(0);s.orderQty.fill(3)
    const a=s.memories.counter,k=tastingMenu.front()[0]
@@ -121,7 +128,7 @@ async function run(){
   assert.equal(await wear(),'broken')
   assert.notEqual(await guest(),13)
   assert.equal(await p.evaluate(()=>counter.bond(order(tastingMenu.front()[0])).count),0)
-  assert.equal(await p.evaluate(()=>shopRep.autoRate(s.memories.counter)),.8)
+  assert.equal(await p.evaluate(()=>shopRep.batchRate(s.memories.counter)),.8)
   await tap('#storefront .accept')
   await tap('.serveStock')
   await wrap()

@@ -620,7 +620,7 @@ async function checkP3Controls(p){
 }
 async function checkP4(p){
  const result=await p.evaluate(()=>{
-  const prior=s,uid=scopeUid,ledger=new Map(home.ledger),clock=Date,oldNotice=offlineNotice
+  const prior=s,uid=scopeUid,ledger=new Map(home.ledger),clock=Date
   const ms=86400000,start=clock.UTC(2026,0,5,12)
   let now=start,checks=0
   window.Date=class extends clock{
@@ -703,23 +703,22 @@ async function checkP4(p){
    check(weekly.size===4,'four weekly challenges')
    s=fresh();s.workers=1;s.lastUpdated=now-ms*3
    const prev=copy()
-   check(advance(now)===57600&&advance(now)===0,'eight-hour cap')
-   const r=s.journal.report
-   check(r.capped&&r.seconds===28800&&r.paid===57600&&r.fees===0&&r.gross===57600,'receipt')
+   check(advance(now)===0&&advance(now)===0,'no offline income')
+   check(s.gold===0&&s.earned===0&&s.journal.report===null,'no idle receipts')
    reload()
-   check(journal.claim('return')&&s.gold===58000&&!journal.claim('return'),'one return payment')
+   check(journal.claim('return')&&s.gold===400&&!journal.claim('return'),'one return payment')
    s=normalize(prev);advance(now)
    check(!journal.claim('return'),'stale return')
    s=fresh();s.workers=1;s.room=6
    now+=ms*3-1000;advance(now)
-   check(!journal.claim('return')&&s.journal.report.fees>0,'return boundary and payroll')
+   check(!journal.claim('return')&&s.empire.expenses===0&&s.gold===0,'return boundary and no payroll')
    now+=ms*3;advance(now)
    check(journal.claim('return'),'second legitimate absence')
    s=fresh();s.room=5;newOrder(0)
    check(craftPay(order(0),false,false)===400&&craftPay(order(0),true,true)===2325,'skilled bridge')
    return {checks,recipes:choices.size,daily:rotations.size,weekly:weekly.size}
   }finally{
-   window.Date=clock;s=prior;scopeUid=uid;offlineNotice=oldNotice
+   window.Date=clock;s=prior;scopeUid=uid
    home.ledger.clear();for(const [k,v] of ledger)home.ledger.set(k,v)
    $('celebrate').hidden=true;render.prev='';renderV4.prev='';render()
   }
@@ -881,7 +880,7 @@ async function check(){
  await pc.goto(base);await require('./tools/first-visit.cjs')(pc)
  if(await pc.isVisible('#installOffer'))await pc.click('#offerLater')
  await pc.waitForFunction(()=>!!navigator.serviceWorker.controller)
- assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-73'])
+ assert.deepEqual(await pc.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('hamster-bakery-shell-'))),['hamster-bakery-shell-v6-cozy-75'])
  assert(await pc.evaluate(async()=>{
   const path='assets/sound/characters/0-joy.mp3'
   const response=await fetch(path)
@@ -1058,7 +1057,7 @@ async function check(){
    s=fresh();s.workers=1
    const end=s.lastUpdated+10000
    advance(end)
-   ok(s.gold>0,'staff income')
+   ok(s.gold===0&&s.earned===0&&specialYield()===4,'staff increases batch size only')
    const earned=s.gold
    advance(end);ok(s.gold===earned,'staff replay')
    const original=Storage.prototype.setItem
@@ -1181,7 +1180,8 @@ async function check(){
    check(!festival.finishChain(false)&&!s.fest.fever,'miss ends fever')
    s=fresh();s.room=6;s.empire.properties[0]=10;newOrder(0)
    const skilled=craftPay(order(0),true,true)
-   check(skilled>15*financials().net&&craftPay(order(0),true,true,true)===skilled*3,'skilled pay and fever')
+   // Preserve the old payout floor (15s × 10 properties × 7G), even without automatic income.
+   check(skilled>1050&&craftPay(order(0),true,true,true)===skilled*3,'skilled pay and fever')
    s.empire.properties[0]=0
    check(craftPay(order(0),true,true)===skilled,'investment independent')
    s.workers=100;s.ovenLevel=100
@@ -1337,7 +1337,7 @@ async function check(){
  await p.waitForFunction(()=>$('bake').dataset.phase==='idle')
  console.log('touch cycle passed')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)
- assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-73')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
+ assert(await p.evaluate(async()=>{const keys=await caches.keys();return keys.includes('hamster-bakery-shell-v6-cozy-75')&&!keys.includes('hamster-bakery-shell-v5-release-25')}))
  await p.reload()
  const materials=JSON.parse(fs.readFileSync('assets/renewal/manifest.json','utf8')).assets.filter(a=>a.reference==='workbench')
  assert.equal(materials.length,10)

@@ -44,7 +44,7 @@ const bakerySync=(()=>{
    durableLocalSet(saveScope+'-before-cloud-restore',JSON.stringify(s))
    if(recoveryFlight)finishRecovery(recoveryFlight,'recClosed')
    durableLocalSet(saveScope,JSON.stringify(next))
-   s=next;$('celebrate').hidden=true;offlineNotice=advance();if(!save())throw Error('restore save failed');applyLanguage()
+   s=next;$('celebrate').hidden=true;advance();if(!save())throw Error('restore save failed');applyLanguage()
    await sync(seq,'auto')
    if(valid(seq))socStatus(t('onlineRestoreOK'))
    return

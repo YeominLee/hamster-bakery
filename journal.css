@@ -59,7 +59,7 @@ body:has(#daily:not([hidden])) main>:is(.topline,#xpMeter,#status){display:none}
 #dailyPick .line:last-child,#daily #weeklySpecial .line{border-bottom:0}
 #daily #weeklySpecial{margin:8px 0;border-radius:12px;background:#f7e7c7;padding:4px 10px}
 #awaySummary{display:grid;gap:5px;background:#eaf1de;color:#36513a;border-radius:14px;padding:12px;font-size:15px;overflow-wrap:anywhere}
-#awaySummary small{font-size:13px}
+#awaySummary[hidden]{display:none}
 @media(max-width:350px){
  #daily>.shop:nth-child(-n+2){padding:7px}
  #daily .line{gap:4px}
