@@ -1,5 +1,43 @@
 const bakeryReleases=[
  {
+ "version": "6.5.3",
+ "build": 76,
+ "title": [
+  "정성껏 구운 빵",
+  "Made by hand",
+  "Выпечка с душой"
+ ],
+ "summary": [
+  "빵집이 커질수록 직접 구운 빵의 수제 수당이 늘어요.",
+  "Earn more for baking orders by hand as your shop grows.",
+  "Чем больше пекарня, тем выше доплата за ручную выпечку."
+ ],
+ "notes": [
+  [
+   "8단계부터 일반 주문을 직접 구워 납품하면 수당이 늘어요. 11단계부터는 더 많이 받아요.",
+   "Handmade pay for regular orders rises at shop levels 8 and 11.",
+   "На 8-м и 11-м уровнях пекарни растёт доплата за обычные заказы, выполненные вручную."
+  ],
+  [
+   "간편 제작과 시식 카드 보상은 그대로예요. 기다리는 동안에는 골드가 쌓이지 않아요.",
+   "Quick bakes and tasting cards pay as before. Waiting earns no gold.",
+   "Награды за быструю выпечку и дегустации прежние. За ожидание золото не начисляется."
+  ]
+ ],
+ "highlights": [
+  [
+   "8단계부터 일반 주문을 직접 구워 납품하면 수당이 늘어요. 11단계부터는 더 많이 받아요.",
+   "Handmade pay for regular orders rises at shop levels 8 and 11.",
+   "На 8-м и 11-м уровнях пекарни растёт доплата за обычные заказы, выполненные вручную."
+  ],
+  [
+   "간편 제작과 시식 카드 보상은 그대로예요. 기다리는 동안에는 골드가 쌓이지 않아요.",
+   "Quick bakes and tasting cards pay as before. Waiting earns no gold.",
+   "Награды за быструю выпечку и дегустации прежние. За ожидание золото не начисляется."
+  ]
+ ]
+},
+ {
  "version": "6.5.2",
  "build": 75,
  "title": [
