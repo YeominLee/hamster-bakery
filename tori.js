@@ -156,6 +156,7 @@ const tori=(()=>{
     tr('완벽 제빵 '+progress+' · 달성하면 바로 굽기','Perfect bakes '+progress+' · then skip shaping','Идеально '+progress+' · затем сразу в печь')))
    const note=node('small','',tr('손기술 보너스와 숙련도 상승은 직접 만들 때만!','Only full bakes earn skill bonuses and mastery.','Бонусы за технику и рост мастерства — только вручную.'))
    if(grant)note.textContent=tr('간편 제작은 새내기 수당 '+grant+' G와 숙련도·손기술 보너스가 없어요.','Quick bake skips the '+grant+' G bonus, mastery and skill rewards.','Без бонуса '+grant+' G, роста мастерства и наград за технику.')
+   if(s.room>=8&&s.tasting.cards[k]<0)note.textContent=tr('추가 수제 수당과 손기술 보너스는 직접 만들 때만 받아요.','Bake by hand for extra pay and skill bonuses.','Доплата и бонусы за технику — только при ручной выпечке.')
    note.id='quickTerms';b.setAttribute('aria-describedby',note.id)
    b.onclick=()=>{if(b.isConnected&&!b.disabled&&batch===s.fest.batch)act(quick)}
    el.append(b,note);return
